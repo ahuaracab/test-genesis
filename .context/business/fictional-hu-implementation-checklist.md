@@ -107,7 +107,7 @@ test-documentation Phase 0
 
 **Status**: ⚠️ PENDING — boilerplate test-documentation not yet modified
 
-**Note**: The integration guide (`fictional-hu-integration-guide.md`) provides exact implementation guidance; actual modification to test-documentation/SKILL.md deferred to when full test-genesis-final build is ready.
+**Note**: The integration guide (`fictional-hu-integration-guide.md`) provides exact implementation guidance; actual modification to test-documentation/SKILL.md deferred to when full test-genesis build is ready.
 
 ---
 

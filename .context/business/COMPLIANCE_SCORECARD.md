@@ -1,6 +1,6 @@
 # SPRINT 3 Compliance Scorecard
 
-**Date**: 2026-08-31 | **Project**: test-genesis-final | **Status**: ✅ PRODUCTION READY
+**Date**: 2026-08-31 | **Project**: test-genesis | **Status**: ✅ PRODUCTION READY
 
 ---
 

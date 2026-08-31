@@ -1,7 +1,7 @@
 # SPRINT 3 Validation Checklist
 
 **Status Date**: 2026-08-31  
-**Project**: test-genesis-final  
+**Project**: test-genesis  
 **Sprint**: 3 (Final Validation + ISTQB Compliance)
 
 ---

@@ -1,6 +1,6 @@
 # TMS Adaptation Guide — Mapping Jira Concepts to Other Trackers
 
-**Purpose**: test-genesis-final ships with Jira as the reference implementation. This guide explains how to adapt skills, documentation, and fictional HU logic to Azure DevOps, Notion, or Xray.
+**Purpose**: test-genesis ships with Jira as the reference implementation. This guide explains how to adapt skills, documentation, and fictional HU logic to Azure DevOps, Notion, or Xray.
 
 **Philosophy**: Concepts (ATP, ATS, ATR, TC, HU_TYPE) are agnóstic. The TMS provider determines HOW they're stored and updated.
 

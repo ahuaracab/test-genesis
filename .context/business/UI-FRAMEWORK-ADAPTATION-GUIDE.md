@@ -1,6 +1,6 @@
 # UI Framework Adaptation Guide — Playwright / Cypress / Selenium
 
-**Purpose**: test-genesis-final ships with Playwright as the reference UI automation framework. This guide explains how to adapt to Cypress or Selenium.
+**Purpose**: test-genesis ships with Playwright as the reference UI automation framework. This guide explains how to adapt to Cypress or Selenium.
 
 **Philosophy**: Test concepts (ATP, ATS, ATR, TC) are agnóstic. The UI driver determines HOW tests interact with the browser and capture evidence.
 

@@ -153,7 +153,7 @@
 ### 1. Setup Project
 
 ```bash
-cd D:\Projects\test-genesis-final
+cd D:\Projects\test-genesis
 bun install
 bun run agents:setup  # Choose TMS + UI framework
 ```
@@ -277,5 +277,5 @@ All integrated into genesis-final ✅
 
 **Generated**: 2026-09-02 00:00 (end of session)  
 **For**: Angelo Huaraca  
-**Project**: D:\Projects\test-genesis-final  
+**Project**: D:\Projects\test-genesis  
 **Repository**: Genesis-Final (Test Automation Framework, v1.3+ agnósticidad release)

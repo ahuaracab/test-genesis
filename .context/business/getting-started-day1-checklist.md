@@ -1,6 +1,6 @@
 # Getting Started — Day 1 Checklist for Genesis Final
 
-**For**: New QA teams on-boarding test-genesis-final  
+**For**: New QA teams on-boarding test-genesis  
 **Duration**: First 4 hours of setup + first sprint (~2 days working)  
 **Goal**: Complete skill pipeline end-to-end (discovery → testing → docs → automation)
 

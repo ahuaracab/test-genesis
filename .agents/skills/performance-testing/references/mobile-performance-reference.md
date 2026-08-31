@@ -19,7 +19,7 @@ Mobile performance testing covers:
 
 ## Where Mobile Performance Lives
 
-**Primary Reference**: `D:\Projects\test-genesis-final\.agents\skills\mobile-testing\references\mobile-performance-testing.md`
+**Primary Reference**: `D:\Projects\test-genesis\.agents\skills\mobile-testing\references\mobile-performance-testing.md`
 
 The mobile-testing skill is **completely independent** and self-contained:
 - Full coverage of mobile-specific metrics

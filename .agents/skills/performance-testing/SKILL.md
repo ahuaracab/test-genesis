@@ -136,7 +136,7 @@ See `references/web-e2e-performance-doctrine.md` for:
 
 Mobile performance testing is handled by the **mobile-testing skill**, which is completely agnóstic and independent.
 
-**Link**: `D:\Projects\test-genesis-final\.agents\skills\mobile-testing\references\mobile-performance-testing.md`
+**Link**: `D:\Projects\test-genesis\.agents\skills\mobile-testing\references\mobile-performance-testing.md`
 
 **Key points**:
 - Mobile performance is a first-class concern in mobile-testing skill

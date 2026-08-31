@@ -1,0 +1,351 @@
+---
+# Performance Testing Configuration (Shared Across All Modules)
+#
+# This configuration is agnóstic and supports:
+# - API Performance: K6, Gatling, JMeter (see provider: api)
+# - Web e2e Performance: Playwright (see provider: web)
+# - Mobile Performance: See mobile-testing skill (independent)
+#
+# Usage:
+#   bun run perf:api --config ./performance-config.yaml --provider k6
+#   bun run perf:web --config ./performance-config.yaml --scenario cold-load
+#   bun run perf:mobile --config ./performance-config.yaml --provider appium
+#
+# Structure:
+#   - Global settings apply to all modules
+#   - Each module (api, web, mobile) can override global settings
+#   - CLI flags (--vus, --duration) override config values
+
+global:
+  # Timeout for all requests/navigations
+  timeout: 30s
+
+  # Report collection interval
+  summary_duration: 60s
+
+  # Environment: dev, staging, prod
+  environment: "staging"
+
+  # Enable detailed logging (true = verbose, false = summary only)
+  verbose: false
+
+# ============================================================================
+# API Performance Configuration (K6/Gatling/JMeter)
+# ============================================================================
+api_performance:
+  # API base URL (required)
+  base_url: "https://api.example.com"
+
+  # Provider: k6 | gatling | jmeter
+  # CLI override: --provider k6|gatling|jmeter
+  provider: "k6"
+
+  # Scenario: smoke | load | stress | spike | endurance
+  # CLI override: --scenario <name>
+  scenario: "load"
+
+  # Virtual User (VU) Configuration
+  vus:
+    min: 1
+    max: 100
+
+  # Duration configuration (in seconds)
+  # CLI override: --duration 600
+  duration:
+    ramp_up: 120       # 2 minutes
+    plateau: 360       # 6 minutes
+    ramp_down: 120     # 2 minutes
+    # Total: 600 seconds = 10 minutes
+
+  # Endpoints to test
+  # Each endpoint becomes a request in the load test
+  endpoints:
+    - name: "login"
+      method: "POST"
+      path: "/api/auth/login"
+      body:
+        email: "perf-test@example.com"
+        password: "performance-test-password"
+      headers:
+        Content-Type: "application/json"
+      expect_status: 200
+
+    - name: "get_profile"
+      method: "GET"
+      path: "/api/users/profile"
+      headers:
+        Authorization: "Bearer ${AUTH_TOKEN}"
+      expect_status: 200
+
+    - name: "get_dashboard"
+      method: "GET"
+      path: "/api/dashboard"
+      headers:
+        Authorization: "Bearer ${AUTH_TOKEN}"
+      expect_status: 200
+
+    - name: "get_dashboard_widgets"
+      method: "GET"
+      path: "/api/dashboard/widgets/revenue"
+      headers:
+        Authorization: "Bearer ${AUTH_TOKEN}"
+      expect_status: 200
+
+  # Performance Thresholds (provider interprets these)
+  thresholds:
+    # Response time percentiles
+    response_time_p50: 500ms
+    response_time_p95: 2000ms
+    response_time_p99: 5000ms
+
+    # Throughput (requests per second)
+    throughput_min: 100
+
+    # Error rate (0.01 = 1%)
+    error_rate: 0.01
+
+    # Success rate (percentage)
+    success_rate: 99
+
+  # Scenario-Specific Settings
+  scenarios:
+    smoke:
+      vus:
+        min: 1
+        max: 5
+      duration:
+        ramp_up: 30
+        plateau: 60
+        ramp_down: 30
+
+    load:
+      vus:
+        min: 1
+        max: 100
+      duration:
+        ramp_up: 120
+        plateau: 360
+        ramp_down: 120
+
+    stress:
+      vus:
+        min: 1
+        max: 500
+      duration:
+        ramp_up: 180
+        plateau: 300
+        ramp_down: 120
+
+    spike:
+      vus:
+        min: 1
+        max: 300
+      duration:
+        ramp_up: 60
+        plateau: 300
+        ramp_down: 120
+
+    endurance:
+      vus:
+        min: 75
+        max: 75
+      duration:
+        ramp_up: 60
+        plateau: 14400  # 4 hours
+        ramp_down: 60
+
+  # Allure Integration
+  allure:
+    enabled: true
+    results_dir: "./allure-results"
+    attach_timing_data: true
+
+# ============================================================================
+# Web e2e Performance Configuration (Playwright)
+# ============================================================================
+web_e2e_performance:
+  # Application base URL (required)
+  base_url: "https://app.example.com"
+
+  # Provider: playwright (only option for this module)
+  provider: "playwright"
+
+  # Browser: chromium | firefox | webkit
+  # CLI override: --browser firefox
+  browser: "chromium"
+
+  # Scenario: cold-load | warm-cache | slow-network
+  # CLI override: --scenario slow-network
+  scenario: "cold-load"
+
+  # Headless mode (true = no GUI, false = show browser)
+  headless: true
+
+  # Run multiple iterations for statistical significance
+  iterations: 3
+
+  # Timing Configuration
+  timeouts:
+    navigation: 30000      # 30 seconds for page.goto()
+    action: 5000           # 5 seconds for clicks, fill, etc.
+    wait_for: 10000        # 10 seconds for wait_for selectors
+
+  # Scenario-Specific Settings
+  scenarios:
+    cold_load:
+      clear_cache: true
+      run_count: 3
+      thresholds:
+        fcp: 2000          # FCP < 2 seconds
+        lcp: 3500          # LCP < 3.5 seconds
+        page_load: 5000    # Page load < 5 seconds
+        cls: 0.1           # CLS < 0.1
+
+    warm_cache:
+      clear_cache: false
+      bfcache: true
+      run_count: 3
+      thresholds:
+        fcp: 1000          # FCP < 1 second (cached)
+        lcp: 2000          # LCP < 2 seconds
+        page_load: 3000    # Page load < 3 seconds
+        cls: 0.1
+
+    slow_network:
+      network_profile: "3g"  # Options: slow-4g, 4g, 3g, custom
+      throttle:
+        download_speed: 1600  # kbps
+        upload_speed: 750
+        latency: 100          # ms
+      run_count: 1
+      thresholds:
+        fcp: 4000          # FCP < 4 seconds (3G)
+        lcp: 7000          # LCP < 7 seconds (3G)
+        page_load: 10000   # Page load < 10 seconds (3G)
+        cls: 0.1
+
+  # Performance Assertions (all scenarios)
+  thresholds:
+    fcp: 1500              # First Contentful Paint
+    lcp: 2500              # Largest Contentful Paint
+    cls: 0.1               # Cumulative Layout Shift
+    page_load: 3000        # Full page load time
+    interaction_latency: 100  # User interaction response
+
+  # Test Flow: Which user flows to measure
+  test_flows:
+    - name: "login_page_load"
+      path: "/login"
+      actions: []           # Just measure navigation
+
+    - name: "login_and_dashboard"
+      path: "/login"
+      actions:
+        - type: "fill"
+          selector: "input[type='email']"
+          value: "test@example.com"
+        - type: "fill"
+          selector: "input[type='password']"
+          value: "password123"
+        - type: "click"
+          selector: "button[type='submit']"
+        - type: "wait_for"
+          url_pattern: "dashboard|home"
+          timeout: 5000
+
+  # Allure Integration
+  allure:
+    enabled: true
+    results_dir: "./allure-results"
+    attach_screenshots: true
+    attach_performance_metrics: true
+    attach_console_logs: false
+
+# ============================================================================
+# Mobile Performance Configuration
+# ============================================================================
+# NOTE: Mobile performance testing is COMPLETELY INDEPENDENT and lives in
+# the mobile-testing skill. See: `.agents/skills/mobile-testing/`
+#
+# This section is a placeholder. For actual mobile performance setup,
+# refer to mobile-testing/SKILL.md and mobile-testing examples.
+
+mobile_performance:
+  # Reference: Use mobile-testing skill for mobile-specific configuration
+  note: "See .agents/skills/mobile-testing/references/mobile-performance-testing.md"
+  enabled: false  # Set to true only if using mobile tests
+
+# ============================================================================
+# Allure Reporting (Global)
+# ============================================================================
+allure:
+  # Enable Allure reporting
+  enabled: true
+
+  # Results directory
+  results_dir: "./allure-results"
+
+  # Allure server (optional; for CI/CD pipeline)
+  server: null  # Set to "https://allure.example.com" for server integration
+
+  # Clean results before each run
+  clean_before_run: false
+
+  # Generate HTML report after test completion
+  generate_html: true
+  html_dir: "./allure-report"
+
+# ============================================================================
+# CLI Overrides (Examples)
+# ============================================================================
+#
+# All settings above can be overridden via CLI flags:
+#
+# API Performance Overrides:
+#   --provider k6|gatling|jmeter
+#   --scenario smoke|load|stress|spike|endurance
+#   --vus 100
+#   --duration 600
+#   --base-url https://api.staging.example.com
+#
+# Web e2e Performance Overrides:
+#   --browser chromium|firefox|webkit
+#   --scenario cold-load|warm-cache|slow-network
+#   --headless true|false
+#   --no-api (explicit isolation from API tests)
+#   --base-url https://staging.example.com
+#
+# Mobile Performance Overrides:
+#   --provider appium|xctest|espresso
+#   --device "iPhone 14 Pro"
+#   (see mobile-testing skill for full options)
+#
+# Examples:
+#   bun run perf:api --provider k6 --scenario load --vus 150 --duration 900
+#   bun run perf:web --scenario slow-network --browser firefox --headless false
+#   bun run perf:mobile --provider appium --device "Pixel 6"
+
+# ============================================================================
+# Notes
+# ============================================================================
+#
+# 1. Independence:
+#    - API tests (K6/Gatling/JMeter) run independently
+#    - Web tests (Playwright) run independently
+#    - Mobile tests (mobile-testing skill) run independently
+#
+# 2. Multi-Provider:
+#    - API module supports K6, Gatling, JMeter
+#    - Choose one provider per run (--provider flag)
+#    - All providers produce Allure-compatible results
+#
+# 3. Configuration Hierarchy:
+#    1. CLI flags (highest priority)
+#    2. Config file values (this file)
+#    3. Hardcoded defaults (lowest priority)
+#
+# 4. ISTQB Alignment:
+#    - CTAL-TA: Performance Testing module
+#    - CTFL §6: Test Types (Performance)
+#    - Load, stress, spike, endurance patterns
+#    - Core Web Vitals (FCP, LCP, CLS)

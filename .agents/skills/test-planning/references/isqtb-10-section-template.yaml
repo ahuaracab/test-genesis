@@ -1,0 +1,412 @@
+# ISQTB Foundation Level — 10-Section Test Plan Template
+# ISO/IEC/IEEE 29119-3:2013 Structure
+# This YAML template is the canonical format for all test plans created by /test-planning skill.
+# Adapters translate this to TMS-specific format (Jira, Azure DevOps, Notion) per tms-test-plan-mapping.md
+
+version: "1.0"
+metadata:
+  hu_type: "real"  # or "fictional" if @fictional('ID')
+  hu_source: "PROJ-123"  # Story key, module slug, or @fictional('ID')
+  created_by: "qa@example.com"
+  created_date: "2026-09-01"
+  last_modified: "2026-09-01"
+  tms_provider: "jira-xray"  # one of: jira-xray | jira-native | azure-devops | notion
+  tms_artifact_id: null  # populated after TMS creation
+
+# ============================================================================
+# SECTION 1: IDENTIFICATION
+# ============================================================================
+# Uniquely identifies this Test Plan document. Required for tracking and versioning.
+
+identification:
+  test_plan_id: "TP-PROJ-2026-09-001"  # Format: TP-<project>-<YYYY>-<MM>-<seq>
+  title: "Feature: User Authentication — Test Plan"
+  author: "qa@example.com"
+  reviewer: "qa-lead@example.com"  # optional
+  approval_status: "pending"  # approved | pending | rejected
+  created_date: "2026-09-01"
+  version: "1.0"
+  related_documents:
+    - "Story AC-PROJ-123"
+    - "Risk Register 2026-Q3"
+    - "ATP-PROJ-123 (Acceptance Test Plan)"
+
+# ============================================================================
+# SECTION 2: SCOPE
+# ============================================================================
+# Defines what IS and IS NOT tested. Foundation for test case derivation.
+
+scope:
+  # Features explicitly included in this test plan
+  features_in_scope:
+    - "User login with email + password"
+    - "Password reset via email"
+    - "Two-factor authentication (2FA) via authenticator app"
+    - "Session management (timeout, refresh token)"
+
+  # Features explicitly excluded (and WHY)
+  features_out_of_scope:
+    - "OAuth / social login (owned by separate feature spike)"
+    - "SAML / SSO (enterprise feature, tested separately)"
+    - "Biometric authentication (future phase)"
+
+  # 1-2 sentence scope statement
+  scope_statement: |
+    This Test Plan verifies user authentication flows: standard login with email/password,
+    password reset via email, and 2FA via authenticator app. Session lifecycle (timeout,
+    token refresh) is included. Social login, SSO, and biometric auth are out of scope
+    and owned by separate feature initiatives.
+
+  # Acceptance criteria mapping (cross-reference to Story)
+  acceptance_criteria_mapped:
+    - "AC-1: User can log in with valid email + password"
+    - "AC-2: Login fails with invalid credentials"
+    - "AC-3: User can reset forgotten password"
+    - "AC-4: 2FA flow is required for enabled accounts"
+
+# ============================================================================
+# SECTION 3: OBJECTIVES
+# ============================================================================
+# High-level testing goals. Answers "Why are we testing this?"
+
+objectives:
+  - "Verify acceptance criteria conformance (ACs #1-4)"
+  - "Identify boundary conditions: min/max password length, rate limiting on failed attempts"
+  - "Assess security posture: password masking, session timeout, CSRF token validation"
+  - "Verify compatibility: modern browsers (Chrome, Safari, Firefox), mobile viewports"
+  - "Ensure usability: error messaging is clear, recovery flows are intuitive"
+
+# ============================================================================
+# SECTION 4: TESTING APPROACH
+# ============================================================================
+# Strategy, techniques, and priorities. Answers "How will we test?"
+
+approach:
+  # Test-design techniques to be applied (per agentic-qa-core/test-design-doctrine.md)
+  techniques:
+    - name: "Equivalence Partitioning"
+      description: "Partition email inputs: valid format / invalid format / empty. Partition passwords: correct / incorrect / empty."
+    - name: "Boundary Value Analysis"
+      description: "Test password length at boundaries: min (8 chars), max (128 chars), one below, one above."
+    - name: "State-Transition"
+      description: "Model login state machine: Unauthenticated → Authenticated → Session-Expired → Unauthenticated."
+    - name: "Error Guessing"
+      description: "Common auth pitfalls: SQL injection in email, token tampering, session fixation."
+
+  # Automation strategy
+  automation_strategy:
+    total_test_cases: 18
+    candidate_tests: 12  # automation candidates (Playwright, API testing)
+    manual_tests: 4  # user experience, visual feedback, accessibility
+    deferred_tests: 2  # performance regression (owned by perf suite), browser compatibility (owned by cross-browser suite)
+    automation_percentage: "67%"
+
+  # Risk-based priority
+  priority_order: "High-risk items tested first (auth bypass, session hijacking)"
+  risk_coverage:
+    - "Critical: Auth bypass via token manipulation → TC-005, TC-006"
+    - "High: Session hijacking via weak timeout → TC-007, TC-008"
+    - "High: Password exposure in logs → TC-012 (Manual)"
+    - "Medium: Rate limiting bypass → TC-013, TC-014"
+
+# ============================================================================
+# SECTION 5: RESOURCES
+# ============================================================================
+# People, environments, tools, and effort. Answers "What do we need?"
+
+resources:
+  team:
+    - role: "QA Engineer (primary)"
+      name: "Alice Smith"
+      effort_hours: 32
+    - role: "QA Engineer (supporting)"
+      name: "Bob Johnson"
+      effort_hours: 16
+    - role: "Test Automation Engineer"
+      name: "Charlie Lee"
+      effort_hours: 20
+
+  environments:
+    - name: "Development"
+      url: "http://localhost:3000"
+      database: "dev-db"
+      reset_capability: "full reset supported"
+    - name: "Staging"
+      url: "https://staging.myproject.com"
+      database: "staging-db (snapshot of prod)"
+      reset_capability: "data refresh daily"
+    - name: "Production"
+      url: "https://myproject.com"
+      database: "production"
+      reset_capability: "no direct testing; post-release validation only"
+
+  tools:
+    - "Playwright (UI automation for Candidate tests)"
+    - "Postman (API testing for backend auth endpoints)"
+    - "Chrome DevTools (session inspection, network analysis)"
+    - "1Password (test credential management)"
+
+  # Total estimated effort
+  total_effort_hours: 68
+  contingency_hours: 12  # ~15% buffer for discoveries
+  estimated_duration_calendar_days: 5  # assumes 2-3 QAs working in parallel
+
+# ============================================================================
+# SECTION 6: SCHEDULE
+# ============================================================================
+# Timeline and milestones. Answers "When will testing happen?"
+
+schedule:
+  test_start_date: "2026-09-05"
+  test_end_date: "2026-09-09"
+
+  milestones:
+    - date: "2026-09-05"
+      milestone: "Smoke test (login happy path) — GREEN gate"
+      dependencies: "Staging env available, test data loaded"
+    - date: "2026-09-06"
+      milestone: "Functional tests complete (TC-001 to TC-014)"
+      dependencies: "All dev builds deployed to staging"
+    - date: "2026-09-07"
+      milestone: "Manual tests complete (TC-015 to TC-018)"
+      dependencies: "Functional test results reviewed"
+    - date: "2026-09-08"
+      milestone: "Defect triage and re-test of fixes"
+      dependencies: "Dev team applies fixes"
+    - date: "2026-09-09"
+      milestone: "Final regression pass, test report signed off"
+      dependencies: "All Critical/High defects closed"
+
+# ============================================================================
+# SECTION 7: TEST ITEMS
+# ============================================================================
+# What is tested: acceptance criteria, test cases, risks. Traceability matrix.
+
+test_items:
+  # Traceability matrix: AC ↔ TC ↔ Risk
+  traceability_matrix:
+    - acceptance_criteria: "AC-1: User can log in with valid email + password"
+      test_cases:
+        - id: "TC-001"
+          name: "should log in successfully with valid email + password given active account"
+          classification: "Candidate"
+        - id: "TC-002"
+          name: "should reject login with empty email"
+          classification: "Manual"
+      related_risks:
+        - "Auth bypass detection"
+
+    - acceptance_criteria: "AC-2: Login fails with invalid credentials"
+      test_cases:
+        - id: "TC-003"
+          name: "should reject login with wrong password"
+          classification: "Candidate"
+        - id: "TC-004"
+          name: "should reject login with nonexistent email"
+          classification: "Candidate"
+      related_risks:
+        - "Brute force protection"
+
+    - acceptance_criteria: "AC-3: User can reset forgotten password"
+      test_cases:
+        - id: "TC-009"
+          name: "should send password reset email with valid token"
+          classification: "Candidate"
+        - id: "TC-010"
+          name: "should update password with valid reset token"
+          classification: "Manual"
+      related_risks:
+        - "Token expiry enforcement"
+
+    - acceptance_criteria: "AC-4: 2FA flow is required for enabled accounts"
+      test_cases:
+        - id: "TC-011"
+          name: "should prompt 2FA after initial login"
+          classification: "Candidate"
+        - id: "TC-012"
+          name: "should accept valid authenticator code"
+          classification: "Manual"
+      related_risks:
+        - "2FA bypass prevention"
+
+  # Existing TCs from test-documentation (if any)
+  linked_test_cases:
+    - tc_id: "TEST-456"
+      tc_name: "User login validation"
+      source: "test-documentation / sprint-testing"
+      classification: "Candidate"
+
+  # Total count
+  test_case_summary:
+    total: 18
+    candidates: 12
+    manual: 4
+    deferred: 2
+
+# ============================================================================
+# SECTION 8: DELIVERABLES
+# ============================================================================
+# Artifacts to be produced. Answers "What do we deliver?"
+
+deliverables:
+  - name: "Test Plan document"
+    description: "This ISQTB 10-section Test Plan (this YAML exported as PDF/HTML/Markdown)"
+    owner: "QA Lead"
+    due_date: "2026-09-05 (pre-testing)"
+
+  - name: "Test Execution Report"
+    description: "Test run results per environment, per TC (pass/fail, error logs, screenshots)"
+    owner: "QA Engineer (primary)"
+    due_date: "2026-09-09 (end of testing)"
+    format: "HTML report, TMS test run records"
+
+  - name: "Defect Report"
+    description: "List of bugs found, severity, status (opened/fixed/verified), linked to TCs"
+    owner: "QA Engineer (primary)"
+    due_date: "2026-09-09"
+    format: "Jira defect issues, linked to Test Execution"
+
+  - name: "Traceability Matrix"
+    description: "AC ↔ TC ↔ Risk ↔ Defect cross-reference"
+    owner: "QA Lead"
+    due_date: "2026-09-09"
+    format: "Spreadsheet or markdown table"
+
+  - name: "Coverage Report"
+    description: "% of ACs covered by Candidate tests, % by Manual, % by Deferred"
+    owner: "QA Lead"
+    due_date: "2026-09-09"
+    format: "Markdown or HTML"
+
+# ============================================================================
+# SECTION 9: ENTRY / EXIT CRITERIA
+# ============================================================================
+# Gates for starting and finishing testing. Answers "When do we start and stop?"
+
+entry_criteria:
+  - "Story status: Ready for QA (AC clearly defined, not in-progress)"
+  - "Acceptance Test Plan (ATP) complete and approved"
+  - "Staging environment available and stable (connectivity, data, infrastructure)"
+  - "Test account data loaded (test users, test credentials)"
+  - "Build deployed to staging (version matches sprint commit)"
+  - "All team resources available (primary QA, automation QA, dev team for fixes)"
+
+exit_criteria:
+  - "All test cases executed (pass/fail recorded)"
+  - "100% of Candidate test cases automated and passing"
+  - "All Critical-severity defects closed and re-tested"
+  - "80% or higher of High-severity defects closed and re-tested (remainder in backlog)"
+  - "Medium/Low defects triaged and approved for backlog"
+  - "Test Execution Report signed off by QA Lead"
+  - "Coverage matrix delivered and reviewed"
+  - "Story transitioned to Test Complete (or equivalent status)"
+
+suspension_criteria:
+  - "Staging environment down for >30 minutes (suspend, escalate to Ops)"
+  - "Critical blocker discovered affecting >50% of test cases (suspend, escalate to Dev)"
+  - "Insufficient test account data (suspend pending data reload)"
+
+resumption_criteria:
+  - "Environment restored and data reloaded"
+  - "Blocker fixed and deployed"
+  - "QA Lead approves resumption"
+
+# ============================================================================
+# SECTION 10: RISKS & CONTINGENCIES
+# ============================================================================
+# Known risks to testing. Risk mitigation strategies. Answers "What could go wrong?"
+
+risks:
+  - risk_id: "R-001"
+    description: "Staging environment downtime (history: 2-3 outages per sprint)"
+    probability: "High"
+    impact: "High (blocks all testing)"
+    mitigation: "Pre-coordinate with Ops; keep dev env as fallback; test subset locally if needed"
+    contingency: "Extend test window by 1 day; reduce test scope to Critical/High items only"
+
+  - risk_id: "R-002"
+    description: "Test account credentials expire mid-sprint (2FA setup timeout)"
+    probability: "Medium"
+    impact: "Medium (manual test blocker, not automation)"
+    mitigation: "Refresh credentials 3 days before testing; document refresh SOP"
+    contingency: "Defer 2FA manual tests to next sprint; mark as Deferred in Test Plan"
+
+  - risk_id: "R-003"
+    description: "Build not deployed to staging on schedule"
+    probability: "Medium"
+    impact: "High (entry criteria not met)"
+    mitigation: "Confirm deployment schedule with DevOps 2 days prior; align sprint calendar"
+    contingency: "Delay test start by 1-2 days; compress timeline, reduce manual scope"
+
+  - risk_id: "R-004"
+    description: "Critical bug discovered late (day 4 of 5 test window)"
+    probability: "Medium"
+    impact: "Medium (re-test delay, exit criteria at risk)"
+    mitigation: "Run smoke tests early (day 1); prioritize Critical path TCs"
+    contingency: "Extend exit criteria: accept 1 Critical defect if root cause documented and fix scheduled"
+
+  - risk_id: "R-005"
+    description: "Browser compatibility issues (not caught in dev)"
+    probability: "Low"
+    impact: "Low (owned by separate cross-browser suite, not this Test Plan)"
+    mitigation: "Acknowledge: cross-browser testing is DEFERRED to regression suite"
+    contingency: "File defect against regression suite epic; mark as Deferred TC"
+
+# Additional contingency plan sections
+contingency_plans:
+  - scenario: "If primary QA engineer unavailable"
+    action: "Secondary QA (Bob Johnson) takes over; adjust effort allocation; extend timeline 1 day"
+
+  - scenario: "If test-case automation reaches 100% (higher than budgeted 67%)"
+    action: "Celebrate; reduce manual test scope proportionally; reallocate hours to defect analysis"
+
+  - scenario: "If exit criteria not met by end date"
+    action: |
+      Option 1: Extend testing window to next day (if story release can slip).
+      Option 2: Promote story to release with known defects (risky, only if approved).
+      Option 3: Mark story as blocked; move to next sprint (recommended).
+
+# ============================================================================
+# SECTION 10+: MANUAL TEST CASES (Derived from AC, per test-design-doctrine)
+# ============================================================================
+# Full TC definitions below (Section 10+). Reference here; details in separate test-cases.yaml.
+
+manual_test_cases_summary: "See test-cases.yaml for full definitions (18 TCs total: 12 Candidate, 4 Manual, 2 Deferred)"
+
+# Sample TC (illustrative; full set in test-cases.yaml)
+manual_test_cases:
+  - id: "TC-001"
+    name: "should log in successfully with valid email + password given active account"
+    precondition: "User account exists with email=user@example.com, password=SecurePass123; browser at login page"
+    steps:
+      - action: "Enter email: user@example.com in email field"
+        expected: "Email accepted, [Next] button enabled, focus moves to password field"
+      - action: "Enter password: SecurePass123 (characters masked)"
+        expected: "Password field shows dots; [Sign In] button enabled"
+      - action: "Click [Sign In]"
+        expected: "Loading spinner appears; request sent to /api/auth/login"
+      - action: "Wait for login to complete (2-3 seconds)"
+        expected: "Redirect to dashboard; URL changes to /dashboard; user name shown in header"
+    expected_result: "User authenticated, session created, dashboard displayed"
+    classification: "Candidate"
+    data:
+      email: "user@example.com"
+      password: "SecurePass123"
+    notes: "Automate with Playwright; assert localStorage contains authToken"
+
+  - id: "TC-002"
+    name: "should reject login with empty email"
+    precondition: "Browser at login page; email field focused"
+    steps:
+      - action: "Leave email field empty; click in password field"
+        expected: "Email field shows red border; error message: 'Email is required'"
+      - action: "[Next] button attempts click (if clickable)"
+        expected: "Button is disabled; no request sent"
+    expected_result: "Validation error shown, login blocked"
+    classification: "Manual"
+    data:
+      email: ""
+      password: "test123"
+    notes: "Manual test for UX clarity; visual feedback on validation"
+
+  # ... additional TCs (TC-003 through TC-018) follow same structure

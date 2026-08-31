@@ -1,0 +1,336 @@
+# EXAMPLE: Fictional HU Test Plan (Passwordless Auth PoC)
+# This example shows a Test Plan for a fictional HU (exploratory/PoC scenario).
+# Key features:
+#   - HU_TYPE: @fictional (NO TMS artifact will be created)
+#   - Cached locally only at .context/business/fictional-test-plans/passwordless-auth-poc/
+#   - 8 test cases (4 Candidate, 3 Manual, 1 Deferred)
+#   - Sections 1-4, 10 only (quick-scope mode); Sections 5-9 skipped
+#   - Can be migrated to real TMS later when Story key available
+
+---
+version: "1.0"
+
+metadata:
+  hu_type: "fictional"
+  hu_source: "@fictional('passwordless-auth-poc')"
+  created_by: "qa@example.com"
+  created_date: "2026-09-05"
+  last_modified: "2026-09-05"
+  tms_provider: null  # NO TMS write for fictional HU
+  tms_artifact_id: null  # populated ONLY if migrated to real TMS
+
+# ============================================================================
+# SECTION 1: IDENTIFICATION
+# ============================================================================
+
+identification:
+  test_plan_id: "TP-FICTIONAL-PASSWORDLESS-AUTH-POC-2026-09"
+  title: "Passwordless Auth PoC — Test Plan (Fictional HU)"
+  author: "qa@example.com"
+  reviewer: null
+  approval_status: "draft"
+  created_date: "2026-09-05"
+  version: "1.0-experimental"
+  related_documents:
+    - "Design Doc: FIDO2 Passwordless Login (internal wiki)"
+    - "Risk Register: Security implications of passwordless auth"
+    - "Spike: WebAuthn API browser support"
+
+# ============================================================================
+# SECTION 2: SCOPE
+# ============================================================================
+
+scope:
+  features_in_scope:
+    - "User registration with WebAuthn (FIDO2 authenticator setup)"
+    - "Passwordless login via FIDO2 security key (USB, platform authenticator)"
+    - "Session management after FIDO2 auth"
+
+  features_out_of_scope:
+    - "Fallback to password auth (future phase)"
+    - "Backup codes (future phase)"
+    - "Passwordless auth on mobile (separate PoC)"
+
+  scope_statement: |
+    This PoC Test Plan verifies feasibility of WebAuthn (FIDO2) passwordless authentication
+    on desktop browsers. Scope: user registration with authenticator, login via security key,
+    session handling. Out-of-scope: password fallback, backup codes, mobile support.
+
+  acceptance_criteria_mapped:
+    - "AC-1: User can register security key during account setup"
+    - "AC-2: User can log in with registered FIDO2 security key"
+    - "AC-3: Session is created and persists after FIDO2 auth"
+
+# ============================================================================
+# SECTION 3: OBJECTIVES
+# ============================================================================
+
+objectives:
+  - "Verify WebAuthn API works as expected on Chrome, Firefox, Safari (desktop)"
+  - "Validate FIDO2 user flow (register, login, session)"
+  - "Identify security gaps (replay attacks, token handling)"
+  - "Assess user experience (error handling, recovery flows)"
+  - "Document browser support matrix (which browsers/OS combinations work)"
+
+# ============================================================================
+# SECTION 4: TESTING APPROACH
+# ============================================================================
+
+approach:
+  techniques:
+    - name: "Equivalence Partitioning"
+      description: "Authenticator types: platform (MacBook Touch ID) vs external (Yubikey); browsers: Chrome, Firefox, Safari"
+
+    - name: "Error Guessing"
+      description: "WebAuthn edge cases: invalid challenge, cross-origin attacks, timeout during auth flow"
+
+  automation_strategy:
+    total_test_cases: 8
+    candidate_tests: 4  # happy path flows
+    manual_tests: 3     # UX, visual feedback, error messages
+    deferred_tests: 1   # cross-browser matrix (owned by separate cross-browser suite)
+    automation_percentage: "50%"
+    reasoning: "Core WebAuthn API is testable; browser-specific UI is manual. Cross-browser matrix deferred."
+
+  priority_order: "Functional first (happy path), then security edge cases"
+  risk_coverage:
+    - "High: WebAuthn API not supported in target browsers → TC-001, TC-002"
+    - "High: Replay attack via captured credential → TC-005, TC-006"
+    - "Medium: User confusion on first-time setup → TC-003 (Manual)"
+
+# ============================================================================
+# SECTION 5: RESOURCES (quick-scope mode: optional)
+# ============================================================================
+
+resources:
+  team:
+    - role: "QA Engineer"
+      name: "Alice Smith"
+      effort_hours: 16
+
+  environments:
+    - name: "Dev (local)"
+      url: "http://localhost:3000"
+
+  tools:
+    - "Playwright (with webAuthn mock capability)"
+    - "Chrome DevTools"
+    - "Yubikey 5 (test security key)"
+
+  total_effort_hours: 16
+  estimated_duration_calendar_days: 2
+
+# ============================================================================
+# SECTION 6: SCHEDULE (quick-scope mode: optional)
+# ============================================================================
+
+schedule:
+  test_start_date: "2026-09-08"
+  test_end_date: "2026-09-09"
+
+  milestones:
+    - date: "2026-09-08"
+      milestone: "Registration flow test (TC-001, TC-002)"
+    - date: "2026-09-09"
+      milestone: "Login and security tests (TC-003 — TC-008)"
+
+# ============================================================================
+# SECTION 7: TEST ITEMS
+# ============================================================================
+
+test_items:
+  traceability_matrix:
+    - acceptance_criteria: "AC-1: User can register security key during account setup"
+      test_cases:
+        - id: "TC-001"
+          name: "should prompt user to register FIDO2 authenticator during signup"
+          classification: "Candidate"
+        - id: "TC-002"
+          name: "should accept valid FIDO2 credential during registration"
+          classification: "Candidate"
+        - id: "TC-003"
+          name: "should display helpful instructions for first-time authenticator setup"
+          classification: "Manual"
+
+    - acceptance_criteria: "AC-2: User can log in with registered FIDO2 security key"
+      test_cases:
+        - id: "TC-004"
+          name: "should prompt for FIDO2 authenticator on login page"
+          classification: "Candidate"
+        - id: "TC-005"
+          name: "should accept valid FIDO2 credential from registered authenticator"
+          classification: "Candidate"
+
+    - acceptance_criteria: "AC-3: Session is created and persists after FIDO2 auth"
+      test_cases:
+        - id: "TC-006"
+          name: "should create authToken after successful FIDO2 auth"
+          classification: "Candidate"
+        - id: "TC-007"
+          name: "should reject replayed FIDO2 credentials (cross-origin attack mitigation)"
+          classification: "Manual"
+        - id: "TC-008"
+          name: "should work consistently across modern browsers (Chrome, Firefox, Safari)"
+          classification: "Deferred"
+
+  test_case_summary:
+    total: 8
+    candidates: 4
+    manual: 3
+    deferred: 1
+
+# ============================================================================
+# SECTION 8: DELIVERABLES (quick-scope mode: optional)
+# ============================================================================
+
+deliverables:
+  - name: "Test Plan (this YAML)"
+    due_date: "2026-09-08"
+
+  - name: "Execution notes"
+    due_date: "2026-09-09"
+    description: "Browser compatibility matrix, issues found"
+
+# ============================================================================
+# SECTION 9: ENTRY / EXIT CRITERIA (quick-scope mode: optional)
+# ============================================================================
+
+entry_criteria:
+  - "Dev environment with WebAuthn mock setup"
+  - "Test security key (Yubikey 5) available"
+
+exit_criteria:
+  - "All TCs executed"
+  - "Browser support matrix documented"
+  - "Go/No-Go decision made for full feature development"
+
+# ============================================================================
+# SECTION 10: RISKS & CONTINGENCIES
+# ============================================================================
+
+risks:
+  - risk_id: "R-001"
+    description: "WebAuthn API not supported in Chrome/Firefox/Safari versions we target"
+    probability: "High"
+    impact: "Critical"
+    mitigation: "Verify browser support matrix before design finalization"
+    contingency: "Pivot to password + OTP as fallback; reassess passwordless for future phase"
+
+  - risk_id: "R-002"
+    description: "Replay attack: attacker captures FIDO2 response and reuses it"
+    probability: "High"
+    impact: "High"
+    mitigation: "FIDO2 spec includes nonce/challenge to prevent replays; verify implementation"
+    contingency: "If vulnerable, defer to security team; do not release"
+
+  - risk_id: "R-003"
+    description: "User loses security key; needs recovery path"
+    probability: "Medium"
+    impact: "Medium"
+    mitigation: "Out of scope for this PoC; document as future requirement"
+    contingency: "File as backlog item (backup codes, recovery email)"
+
+# ============================================================================
+# SECTION 10+: MANUAL TEST CASES (Full Definitions)
+# ============================================================================
+
+manual_test_cases:
+  - id: "TC-001"
+    name: "should prompt user to register FIDO2 authenticator during signup"
+    precondition: "User on account setup page; step 3 of signup flow"
+    steps:
+      - action: "User clicks 'Add Security Key' button"
+        expected: "Page displays WebAuthn registration flow; browser prompts for authenticator (platform or external)"
+      - action: "User touches or inserts security key"
+        expected: "Authenticator LED blinks; registration completes; success message shown"
+    expected_result: "FIDO2 registration flow initiated and completed successfully."
+    classification: "Candidate"
+    data:
+      authenticator_type: "external_usb_key"
+
+  - id: "TC-002"
+    name: "should accept valid FIDO2 credential during registration"
+    precondition: "User on FIDO2 registration prompt; security key connected"
+    steps:
+      - action: "User performs biometric (fingerprint) or PIN on authenticator"
+        expected: "Authenticator confirms; registration response sent to server"
+      - action: "Server validates credential"
+        expected: "Server accepts credential; stores public key; responds 200 OK"
+    expected_result: "FIDO2 credential accepted and stored server-side."
+    classification: "Candidate"
+    data:
+      expected_http_status: 200
+
+  - id: "TC-003"
+    name: "should display helpful instructions for first-time authenticator setup"
+    precondition: "User on FIDO2 setup page, first time"
+    steps:
+      - action: "User reads on-screen instructions"
+        expected: "Instructions are clear, non-technical, with screenshots showing where to touch/insert key"
+    expected_result: "User understands what to do without needing support."
+    classification: "Manual"
+    data: {}
+
+  - id: "TC-004"
+    name: "should prompt for FIDO2 authenticator on login page"
+    precondition: "User registered FIDO2 key; at login page"
+    steps:
+      - action: "User clicks 'Sign In with Security Key' button"
+        expected: "Browser prompts for authenticator (platform or external)"
+      - action: "User touches/inserts key"
+        expected: "Authenticator responds; login flow progresses"
+    expected_result: "FIDO2 login flow triggered and authenticator prompted."
+    classification: "Candidate"
+    data: {}
+
+  - id: "TC-005"
+    name: "should accept valid FIDO2 credential from registered authenticator"
+    precondition: "User at FIDO2 login prompt; same security key used for registration"
+    steps:
+      - action: "User performs biometric/PIN on authenticator"
+        expected: "Authenticator responds with assertion; sent to server"
+      - action: "Server verifies credential matches registered key"
+        expected: "Server validates signature; responds 200 OK with authToken"
+    expected_result: "Valid FIDO2 assertion accepted. User authenticated."
+    classification: "Candidate"
+    data:
+      expected_response: "200 OK with authToken"
+
+  - id: "TC-006"
+    name: "should create authToken after successful FIDO2 auth"
+    precondition: "User successfully completed FIDO2 login"
+    steps:
+      - action: "Browser stores authToken in localStorage"
+        expected: "localStorage['authToken'] contains valid JWT"
+      - action: "User navigates to protected page (e.g., /dashboard)"
+        expected: "Authorization header includes Bearer token; page loads"
+    expected_result: "Session established with valid authToken. Protected pages accessible."
+    classification: "Candidate"
+    data:
+      expected_token_type: "jwt"
+
+  - id: "TC-007"
+    name: "should reject replayed FIDO2 credentials (cross-origin attack mitigation)"
+    precondition: "User completed FIDO2 login; captured assertion from network tap"
+    steps:
+      - action: "Attacker replays captured FIDO2 assertion (same signature, challenge, origin)"
+        expected: "Server rejects assertion; error: 'Credential already used' or 'Invalid challenge'"
+    expected_result: "Replay attack prevented. Same credential cannot be used twice."
+    classification: "Manual"
+    data:
+      attack_type: "credential_replay"
+
+  - id: "TC-008"
+    name: "should work consistently across modern browsers (Chrome, Firefox, Safari)"
+    precondition: "Test security key available; user on login page in each browser"
+    steps:
+      - action: "Run TC-005 in Chrome (latest)"
+        expected: "FIDO2 login succeeds"
+      - action: "Run TC-005 in Firefox (latest)"
+        expected: "FIDO2 login succeeds"
+      - action: "Run TC-005 in Safari (latest, macOS)"
+        expected: "FIDO2 login succeeds (or documented as unsupported)"
+    expected_result: "FIDO2 works (or documented support/limitation) in Chrome, Firefox, Safari."
+    classification: "Deferred"
+    data:
+      browsers: ["Chrome 120+", "Firefox 120+", "Safari 16+"]

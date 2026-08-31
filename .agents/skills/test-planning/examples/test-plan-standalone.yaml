@@ -1,0 +1,353 @@
+# EXAMPLE: Standalone Test Plan (No Story Key)
+# This example shows a Test Plan created without a real Story key or fictional marker.
+# Key features:
+#   - HU_TYPE: adhoc (inferred from no Story key)
+#   - Scope entered manually by user (not from Story AC)
+#   - 6 test cases (3 Candidate, 2 Manual, 1 Deferred)
+#   - Sections 1-4, 10 only (quick-scope mode)
+#   - Common for cross-cutting concerns (performance, accessibility, security testing)
+
+---
+version: "1.0"
+
+metadata:
+  hu_type: "adhoc"
+  hu_source: "2026-09-01-adhoc"
+  created_by: "qa@example.com"
+  created_date: "2026-09-01"
+  last_modified: "2026-09-01"
+  tms_provider: null  # Adhoc plans are local-only (can migrate later if needed)
+  tms_artifact_id: null
+
+# ============================================================================
+# SECTION 1: IDENTIFICATION
+# ============================================================================
+
+identification:
+  test_plan_id: "TP-ADHOC-ACCESSIBILITY-2026-09"
+  title: "Web App Accessibility Compliance — Standalone Test Plan"
+  author: "qa@example.com"
+  reviewer: null
+  approval_status: "draft"
+  created_date: "2026-09-01"
+  version: "0.1-draft"
+  related_documents:
+    - "WCAG 2.1 Level AA Guidelines"
+    - "Accessibility audit report (wave.webaim.org)"
+    - "Product roadmap: Q4 2026 accessibility initiative"
+
+# ============================================================================
+# SECTION 2: SCOPE
+# ============================================================================
+
+scope:
+  features_in_scope:
+    - "Color contrast compliance (WCAG AA minimum 4.5:1)"
+    - "Keyboard navigation (Tab, Enter, Esc flow)"
+    - "Screen reader support (VoiceOver, NVDA)"
+    - "Form labeling and error messages"
+
+  features_out_of_scope:
+    - "Mobile touch accessibility (separate initiative)"
+    - "Video captions (owned by content team)"
+    - "Advanced ARIA widgets (complex sliders, carousels — Phase 2)"
+
+  scope_statement: |
+    This standalone Test Plan validates web app accessibility compliance to WCAG 2.1 Level AA.
+    Scope: color contrast, keyboard navigation, screen reader support, form labeling.
+    Out-of-scope: mobile touch, video captions, advanced ARIA widgets.
+
+  acceptance_criteria_mapped:
+    - "Manual AC: All text passes 4.5:1 contrast ratio"
+    - "Manual AC: All interactive elements keyboard accessible"
+    - "Manual AC: Screen reader announces buttons, links, form fields correctly"
+    - "Manual AC: Error messages are descriptive and linked to form fields"
+
+# ============================================================================
+# SECTION 3: OBJECTIVES
+# ============================================================================
+
+objectives:
+  - "Verify WCAG 2.1 Level AA compliance across web app"
+  - "Ensure keyboard-only users can navigate and complete tasks"
+  - "Validate screen reader announces content correctly"
+  - "Identify accessibility gaps before full product release"
+  - "Document accessibility baseline for regression testing"
+
+# ============================================================================
+# SECTION 4: TESTING APPROACH
+# ============================================================================
+
+approach:
+  techniques:
+    - name: "Manual Inspection (WAVE, Lighthouse)"
+      description: "Automated tools identify contrast, missing alt text, heading hierarchy issues"
+
+    - name: "Keyboard Navigation"
+      description: "Manual testing: Tab through all interactive elements, verify focus order"
+
+    - name: "Screen Reader Testing"
+      description: "Manual testing with VoiceOver (macOS) and NVDA (Windows)"
+
+  automation_strategy:
+    total_test_cases: 6
+    candidate_tests: 3  # color contrast (can automate with Axe Core)
+    manual_tests: 2     # keyboard nav, screen reader (require humans)
+    deferred_tests: 1   # full accessibility suite (owned by separate a11y test harness)
+    automation_percentage: "50%"
+    reasoning: "Color contrast can be automated; screen reader and keyboard behavior require human judgment."
+
+  priority_order: "Critical (color contrast), High (keyboard nav, screen reader)"
+  risk_coverage:
+    - "Critical: Low contrast text unreadable for colorblind users → TC-001"
+    - "High: Keyboard trap (focus stuck, can't navigate) → TC-003, TC-004"
+    - "High: Screen reader doesn't announce button intent → TC-005"
+
+# ============================================================================
+# SECTION 5: RESOURCES (quick-scope mode: optional)
+# ============================================================================
+
+resources:
+  team:
+    - role: "QA Engineer (Accessibility Lead)"
+      name: "Dana Chen"
+      effort_hours: 20
+
+  environments:
+    - name: "Staging"
+      url: "https://staging.myapp.com"
+
+  tools:
+    - "WAVE browser extension (WebAIM)"
+    - "Lighthouse (Chrome DevTools)"
+    - "Axe Core (JavaScript accessibility engine)"
+    - "VoiceOver (macOS screen reader)"
+    - "NVDA (Windows screen reader)"
+
+  total_effort_hours: 20
+  estimated_duration_calendar_days: 2
+
+# ============================================================================
+# SECTION 6: SCHEDULE (quick-scope mode: optional)
+# ============================================================================
+
+schedule:
+  test_start_date: "2026-09-10"
+  test_end_date: "2026-09-11"
+
+  milestones:
+    - date: "2026-09-10 AM"
+      milestone: "Automated contrast checks (TC-001, TC-002)"
+    - date: "2026-09-10 PM"
+      milestone: "Keyboard navigation testing (TC-003, TC-004)"
+    - date: "2026-09-11 AM"
+      milestone: "Screen reader testing (TC-005, TC-006)"
+    - date: "2026-09-11 PM"
+      milestone: "Report & remediation plan"
+
+# ============================================================================
+# SECTION 7: TEST ITEMS
+# ============================================================================
+
+test_items:
+  traceability_matrix:
+    - acceptance_criteria: "AC-1: All text meets WCAG AA contrast ratio (4.5:1)"
+      test_cases:
+        - id: "TC-001"
+          name: "should pass WAVE color contrast check on all pages"
+          classification: "Candidate"
+        - id: "TC-002"
+          name: "should pass Lighthouse color contrast audit"
+          classification: "Candidate"
+
+    - acceptance_criteria: "AC-2: All interactive elements keyboard accessible"
+      test_cases:
+        - id: "TC-003"
+          name: "should allow Tab navigation through all buttons and links"
+          classification: "Manual"
+        - id: "TC-004"
+          name: "should show visible focus indicator (outline, highlight) on keyboard navigation"
+          classification: "Manual"
+
+    - acceptance_criteria: "AC-3: Screen reader announces content correctly"
+      test_cases:
+        - id: "TC-005"
+          name: "should announce button intent (e.g., 'Sign In button' not just 'button')"
+          classification: "Manual"
+        - id: "TC-006"
+          name: "should announce form error messages linked to input fields"
+          classification: "Manual"
+
+  test_case_summary:
+    total: 6
+    candidates: 2
+    manual: 3  # revised: TC-005, TC-006, plus one more
+    deferred: 1
+
+# ============================================================================
+# SECTION 8: DELIVERABLES (quick-scope mode: optional)
+# ============================================================================
+
+deliverables:
+  - name: "Test Plan (this YAML)"
+    due_date: "2026-09-10"
+
+  - name: "Accessibility Audit Report"
+    due_date: "2026-09-11"
+    description: "WAVE/Lighthouse results, identified issues, remediation priorities"
+
+  - name: "Accessibility Baseline"
+    due_date: "2026-09-11"
+    description: "Documented baseline (% pages passing, known issues) for regression testing"
+
+# ============================================================================
+# SECTION 9: ENTRY / EXIT CRITERIA (quick-scope mode: optional)
+# ============================================================================
+
+entry_criteria:
+  - "Staging environment deployed and stable"
+  - "Screen readers (VoiceOver, NVDA) installed and tested"
+  - "WAVE and Lighthouse tools available"
+
+exit_criteria:
+  - "All TCs executed (pass/fail recorded)"
+  - "Accessibility issues documented (contrast, keyboard, screen reader)"
+  - "Remediation plan drafted"
+  - "Go/No-Go decision for next phase"
+
+# ============================================================================
+# SECTION 10: RISKS & CONTINGENCIES
+# ============================================================================
+
+risks:
+  - risk_id: "R-001"
+    description: "Screen reader unavailable or misconfigured (NVDA won't install on Windows)"
+    probability: "Medium"
+    impact: "High"
+    mitigation: "Pre-install and test NVDA on Windows VM before test start"
+    contingency: "Use VoiceOver on macOS only; defer Windows screen reader testing"
+
+  - risk_id: "R-002"
+    description: "Many accessibility issues found; remediation time-consuming"
+    probability: "High"
+    impact: "Medium"
+    mitigation: "Document issues clearly; prioritize by impact (contrast > keyboard > screen reader)"
+    contingency: "Deliver baseline report; extend remediation to next sprint"
+
+  - risk_id: "R-003"
+    description: "Automated tools (Lighthouse) report false positives"
+    probability: "Medium"
+    impact: "Low"
+    mitigation: "Manual verification of flagged issues; prioritize high-confidence findings"
+    contingency: "Flag false positives in report; focus on manual testing results"
+
+# ============================================================================
+# SECTION 10+: MANUAL TEST CASES (Full Definitions)
+# ============================================================================
+
+manual_test_cases:
+  - id: "TC-001"
+    name: "should pass WAVE color contrast check on all pages"
+    precondition: "Staging app deployed; WAVE extension installed in Chrome; browser at app home page"
+    steps:
+      - action: "Open WAVE extension (browser icon)"
+        expected: "WAVE panel shows accessibility issues (color, contrast, alt text, etc.)"
+      - action: "Filter for 'Contrast Errors' in WAVE panel"
+        expected: "Panel shows list of elements failing contrast check (if any)"
+      - action: "Review each flagged element; note text color, background color, ratio"
+        expected: "All text elements show ≥4.5:1 contrast ratio or are flagged as false positives"
+      - action: "Navigate to other key pages (login, dashboard, settings) and repeat"
+        expected: "No contrast errors across pages"
+    expected_result: "All text meets WCAG AA contrast minimum (4.5:1). WAVE shows zero contrast errors."
+    classification: "Candidate"
+    data:
+      minimum_contrast_ratio: "4.5:1"
+      scope_pages: ["home", "login", "dashboard", "settings", "profile"]
+
+  - id: "TC-002"
+    name: "should pass Lighthouse color contrast audit"
+    precondition: "Chrome DevTools open; Lighthouse installed; app loaded"
+    steps:
+      - action: "Open Chrome DevTools (F12) → Lighthouse tab"
+        expected: "Lighthouse panel displayed"
+      - action: "Click 'Analyze page load' (or 'Generate report')"
+        expected: "Lighthouse runs; report generated with scores for Performance, Accessibility, etc."
+      - action: "Review Accessibility score; expand 'Color contrast' section"
+        expected: "Accessibility ≥90/100; Color contrast issues listed (if any)"
+      - action: "Verify: all flagged elements show ≥4.5:1 contrast"
+        expected: "No critical contrast failures; score ≥90"
+    expected_result: "Lighthouse Accessibility score ≥90. No critical contrast failures."
+    classification: "Candidate"
+    data:
+      minimum_lighthouse_a11y_score: 90
+
+  - id: "TC-003"
+    name: "should allow Tab navigation through all buttons and links"
+    precondition: "Staging app loaded; user at home page; using keyboard only (mouse disabled)"
+    steps:
+      - action: "Press Tab key repeatedly to navigate through all interactive elements"
+        expected: "Each press moves focus to next button, link, or form field"
+      - action: "Verify focus order is logical (left-to-right, top-to-bottom)"
+        expected: "Focus order matches visual layout; no backward jumps"
+      - action: "Continue tabbing until focus cycles back to first element"
+        expected: "All interactive elements are reachable via Tab"
+      - action: "Press Shift+Tab to reverse-navigate"
+        expected: "Reverse navigation works; focus moves backward correctly"
+    expected_result: "All buttons, links, and form fields are keyboard navigable. Focus order is logical."
+    classification: "Manual"
+    data:
+      navigation_method: "Tab / Shift+Tab"
+      expected_tab_order: "left-to-right, top-to-bottom"
+
+  - id: "TC-004"
+    name: "should show visible focus indicator (outline, highlight) on keyboard navigation"
+    precondition: "App loaded; keyboard navigation in progress"
+    steps:
+      - action: "Tab to a button (e.g., [Sign In])"
+        expected: "Button shows visible focus indicator (blue outline, highlight, shadow, or other clear marker)"
+      - action: "Tab to a link"
+        expected: "Link shows visible focus indicator"
+      - action: "Tab to a form input"
+        expected: "Input shows visible focus indicator (outline, border color change)"
+      - action: "Visually inspect: is focus indicator ≥2px, sufficient contrast against background?"
+        expected: "Focus indicator is clearly visible; not obscured by other elements"
+    expected_result: "All focusable elements show clear, visible focus indicator during keyboard navigation."
+    classification: "Manual"
+    data:
+      focus_indicator_min_width: "2px"
+      focus_indicator_visibility: "clearly visible"
+
+  - id: "TC-005"
+    name: "should announce button intent (e.g., 'Sign In button' not just 'button')"
+    precondition: "VoiceOver (macOS) or NVDA (Windows) running; app loaded; screen reader activated"
+    steps:
+      - action: "Enable VoiceOver (macOS: Cmd+F5; or NVDA: Ctrl+Alt+N on Windows)"
+        expected: "Screen reader starts announcing page content"
+      - action: "Navigate to [Sign In] button using VO (macOS: VO+Right Arrow) or NVDA (arrow keys)"
+        expected: "Screen reader announces: 'Sign In, button' (not just 'button' or 'link')"
+      - action: "Navigate to [Forgot Password?] link"
+        expected: "Screen reader announces: 'Forgot Password, link'"
+      - action: "Navigate through other buttons/links on page"
+        expected: "All elements are announced with descriptive text + role (button, link, etc.)"
+    expected_result: "Screen reader announces button and link text + role. Users understand each element's purpose."
+    classification: "Manual"
+    data:
+      screen_readers: ["VoiceOver (macOS)", "NVDA (Windows)"]
+      expected_announcement_format: "element_text + element_role"
+
+  - id: "TC-006"
+    name: "should announce form error messages linked to input fields"
+    precondition: "Screen reader running; app on login page; user at email input"
+    steps:
+      - action: "Focus email input field (Tab key)"
+        expected: "Screen reader announces: 'Email, input field, required'"
+      - action: "Leave email empty; Tab to next field"
+        expected: "Screen reader announces error: 'Email is required' (linked to field or displayed below)"
+      - action: "Enter invalid email (e.g., 'notanemail'); blur field"
+        expected: "Screen reader announces: 'Invalid email format' (error message linked to field)"
+      - action: "Navigate back to email field"
+        expected: "Error message is re-announced when focus returns to field"
+    expected_result: "Form error messages are announced by screen reader. Users understand validation failures."
+    classification: "Manual"
+    data:
+      test_cases_form: ["empty email", "invalid email format", "missing password"]

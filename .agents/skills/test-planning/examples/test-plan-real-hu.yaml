@@ -1,0 +1,652 @@
+# EXAMPLE: Real HU Test Plan (Story: PROJ-123)
+# This example shows a formal ISQTB Test Plan for a real Jira Story.
+# Key features:
+#   - HU_TYPE: @real (TMS artifact will be created)
+#   - TMS provider: jira-xray (Phase 4 will write to Jira Xray)
+#   - 12 test cases: 8 Candidate (automate), 3 Manual (human), 1 Deferred
+#   - Full 10-section ISQTB structure
+
+---
+version: "1.0"
+
+metadata:
+  hu_type: "real"
+  hu_source: "PROJ-123"
+  created_by: "qa@example.com"
+  created_date: "2026-09-01"
+  last_modified: "2026-09-01"
+  tms_provider: "jira-xray"
+  tms_artifact_id: "XRAY-TP-001"  # populated after Phase 4 TMS write
+
+# ============================================================================
+# SECTION 1: IDENTIFICATION
+# ============================================================================
+
+identification:
+  test_plan_id: "TP-PROJ-2026-09-001"
+  title: "Story PROJ-123: User Authentication — Test Plan"
+  author: "qa@example.com"
+  reviewer: "qa-lead@example.com"
+  approval_status: "approved"
+  created_date: "2026-09-01"
+  version: "1.0"
+  related_documents:
+    - "Story: PROJ-123 (User Login & Password Reset)"
+    - "Risk Register: Q3 2026 Security Review"
+    - "ATP-PROJ-123 (Acceptance Test Plan, created by test-documentation)"
+
+# ============================================================================
+# SECTION 2: SCOPE
+# ============================================================================
+
+scope:
+  features_in_scope:
+    - "Email + password login (standard flow)"
+    - "Password reset via email (forgot password link)"
+    - "Two-factor authentication via authenticator app"
+    - "Session management (timeout, token refresh)"
+    - "Remember me (persistent login)"
+
+  features_out_of_scope:
+    - "OAuth / social login (owned by separate sprint PROJ-245)"
+    - "SAML / SSO (enterprise feature, Phase 2 2027)"
+    - "Biometric authentication (future R&D)"
+    - "Login via SMS OTP (Phase 2, PROJ-246)"
+
+  scope_statement: |
+    This Test Plan verifies user authentication flows for the core product:
+    standard email/password login, password reset via email, 2FA via TOTP,
+    and session lifecycle (timeout, refresh). Out-of-scope: social/enterprise login,
+    biometric auth, and SMS-based flows owned by other initiatives.
+
+  acceptance_criteria_mapped:
+    - "AC-1: User can log in with valid email + password"
+    - "AC-2: Login fails gracefully with invalid credentials"
+    - "AC-3: User can reset forgotten password via email"
+    - "AC-4: 2FA is required for accounts with 2FA enabled"
+
+# ============================================================================
+# SECTION 3: OBJECTIVES
+# ============================================================================
+
+objectives:
+  - "Verify 100% acceptance criteria conformance (AC #1-4)"
+  - "Identify boundary conditions and edge cases (min/max lengths, rate limiting)"
+  - "Assess security posture (password masking, token security, session timeout)"
+  - "Ensure compatibility with modern browsers and mobile viewports"
+  - "Validate error messages are clear and helpful (UX quality)"
+  - "Verify accessibility (WCAG AA contrast, screen reader support)"
+
+# ============================================================================
+# SECTION 4: TESTING APPROACH
+# ============================================================================
+
+approach:
+  techniques:
+    - name: "Equivalence Partitioning"
+      description: "Partition email inputs: valid format / invalid format / empty. Passwords: correct / incorrect / empty."
+      applied_to: ["TC-001", "TC-002", "TC-003", "TC-004"]
+
+    - name: "Boundary Value Analysis"
+      description: "Password length at boundaries: 7 (below min 8), 8 (min), 128 (max), 129 (above max)"
+      applied_to: ["TC-005", "TC-006"]
+
+    - name: "State-Transition"
+      description: "Login state machine: Unauthenticated → Authenticating → Authenticated → Session-Expired → Unauthenticated"
+      applied_to: ["TC-007", "TC-008"]
+
+    - name: "Error Guessing"
+      description: "Common auth pitfalls: SQL injection, XSS, token tampering, session fixation"
+      applied_to: ["TC-009", "TC-010"]
+
+  automation_strategy:
+    total_test_cases: 12
+    candidate_tests: 8  # can automate with UI/API testing
+    manual_tests: 3     # require human judgment (UX, accessibility, visual)
+    deferred_tests: 1   # owned by another suite
+    automation_percentage: "67%"
+    reasoning: "UI happy-path flows are deterministic and repeatable (Candidate). Error message tone, color contrast, screen reader behavior require human verification (Manual). Cross-browser visual regression is owned by the cross-browser regression suite (Deferred)."
+
+  priority_order: "Risk-based: High-risk security items tested first (auth bypass, session hijacking)"
+  risk_coverage:
+    - "Critical: Auth bypass via token manipulation → TC-009, TC-010, TC-011"
+    - "High: Session hijacking via weak timeout → TC-007, TC-008"
+    - "High: Password exposure in logs → TC-012 (Manual)"
+    - "Medium: Rate limiting bypass → TC-006"
+
+# ============================================================================
+# SECTION 5: RESOURCES
+# ============================================================================
+
+resources:
+  team:
+    - role: "QA Engineer (Lead, Manual Tests)"
+      name: "Alice Smith"
+      effort_hours: 20
+
+    - role: "QA Engineer (Automation Support)"
+      name: "Bob Johnson"
+      effort_hours: 12
+
+    - role: "Test Automation Engineer"
+      name: "Charlie Lee"
+      effort_hours: 16
+
+  environments:
+    - name: "Development (Local)"
+      url: "http://localhost:3000"
+      database: "SQLite (in-memory)"
+      reset_capability: "full reset, instant"
+
+    - name: "Staging"
+      url: "https://staging.myapp.com"
+      database: "PostgreSQL staging (snapshot of prod)"
+      reset_capability: "data refresh every 6 hours"
+
+    - name: "Production"
+      url: "https://myapp.com"
+      database: "PostgreSQL production"
+      reset_capability: "no testing; post-release validation only"
+
+  tools:
+    - "Playwright (UI automation)"
+    - "Postman (API testing)"
+    - "Chrome DevTools (network inspection, session analysis)"
+    - "1Password (secure credential management)"
+
+  total_effort_hours: 48
+  contingency_hours: 8  # 17% buffer for discoveries
+  estimated_duration_calendar_days: 4  # assumes 2-3 QAs in parallel
+
+# ============================================================================
+# SECTION 6: SCHEDULE
+# ============================================================================
+
+schedule:
+  test_start_date: "2026-09-08"
+  test_end_date: "2026-09-11"
+
+  milestones:
+    - date: "2026-09-08 morning"
+      milestone: "Smoke test (login happy path TC-001, TC-002) — GREEN gate"
+      dependencies: "Staging env stable, test data loaded"
+
+    - date: "2026-09-09 EOD"
+      milestone: "Candidate test cases automated and passing (TC-001, TC-002, TC-003, TC-005, TC-006, TC-007, TC-008, TC-009)"
+      dependencies: "Playwright setup, test IDs in frontend code"
+
+    - date: "2026-09-10 EOD"
+      milestone: "Manual tests complete (TC-004, TC-011, TC-012)"
+      dependencies: "Candidate tests all passing"
+
+    - date: "2026-09-11 morning"
+      milestone: "Defect triage and critical re-tests"
+      dependencies: "Dev team ready for fixes"
+
+    - date: "2026-09-11 EOD"
+      milestone: "Test report signed off, story ready for release"
+      dependencies: "All Critical/High defects closed"
+
+# ============================================================================
+# SECTION 7: TEST ITEMS
+# ============================================================================
+
+test_items:
+  traceability_matrix:
+    - acceptance_criteria: "AC-1: User can log in with valid email + password"
+      test_cases:
+        - id: "TC-001"
+          name: "should log in successfully with valid email + password given active account"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-1 + EP)"
+        - id: "TC-002"
+          name: "should accept valid email formats (subdomain, plus-addressing)"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-1 + EP)"
+        - id: "TC-004"
+          name: "should display helpful error message when email is empty"
+          classification: "Manual"
+          source: "test-planning (UX quality validation)"
+      related_risks: ["R-001: Auth bypass via invalid input"]
+
+    - acceptance_criteria: "AC-2: Login fails gracefully with invalid credentials"
+      test_cases:
+        - id: "TC-003"
+          name: "should reject login with wrong password"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-2 + EP)"
+        - id: "TC-005"
+          name: "should enforce password minimum 8 characters"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-2 + BVA)"
+        - id: "TC-006"
+          name: "should enforce password maximum 128 characters"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-2 + BVA)"
+      related_risks: ["R-002: Brute force attack", "R-003: Password validation bypass"]
+
+    - acceptance_criteria: "AC-3: User can reset forgotten password via email"
+      test_cases:
+        - id: "TC-007"
+          name: "should send password reset email with valid token"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-3 + State-Transition)"
+        - id: "TC-008"
+          name: "should update password with valid reset token"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-3 + State-Transition)"
+      related_risks: ["R-004: Token expiry not enforced", "R-005: Reset link reusable"]
+
+    - acceptance_criteria: "AC-4: 2FA is required for accounts with 2FA enabled"
+      test_cases:
+        - id: "TC-009"
+          name: "should prompt 2FA after successful password auth"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-4 + Error Guessing)"
+        - id: "TC-010"
+          name: "should accept valid TOTP code from authenticator app"
+          classification: "Candidate"
+          source: "test-planning (derived from AC-4 + State-Transition)"
+        - id: "TC-011"
+          name: "should reject expired or invalid TOTP codes"
+          classification: "Manual"
+          source: "test-planning (security validation, time-sensitive)"
+        - id: "TC-012"
+          name: "should never log passwords or tokens in browser console"
+          classification: "Manual"
+          source: "test-planning (security audit, manual code inspection)"
+      related_risks: ["R-006: 2FA bypass via invalid code", "R-007: Credentials logged"]
+
+  test_case_summary:
+    total: 12
+    reused_from_test_documentation: 0
+    newly_created_in_test_planning: 12
+    candidates: 8
+    manual: 3
+    deferred: 1
+
+# ============================================================================
+# SECTION 8: DELIVERABLES
+# ============================================================================
+
+deliverables:
+  - name: "Test Plan document (this artifact)"
+    description: "Complete ISQTB 10-section Test Plan"
+    owner: "QA Engineer (Alice Smith)"
+    due_date: "2026-09-08 (start of testing)"
+    format: "YAML (stored locally), exported as PDF for stakeholders"
+
+  - name: "Test Execution Report"
+    description: "Test run results per TC, per environment; pass/fail count; defects found"
+    owner: "QA Engineer (Alice Smith)"
+    due_date: "2026-09-11 EOD"
+    format: "HTML dashboard (generated from TMS test runs)"
+
+  - name: "Defect Report"
+    description: "List of bugs found, severity, status, linked TCs"
+    owner: "QA Engineer (Alice Smith)"
+    due_date: "2026-09-11 EOD"
+    format: "Jira defect issues, linked to this Test Plan"
+
+  - name: "Traceability Matrix"
+    description: "AC ↔ TC ↔ Risk ↔ Defect cross-reference"
+    owner: "QA Lead (qa-lead@example.com)"
+    due_date: "2026-09-11 EOD"
+    format: "Markdown table (Section 7 traceability, enriched with defect links)"
+
+  - name: "Coverage Report"
+    description: "% of ACs covered by Candidate/Manual/Deferred TCs; risk coverage"
+    owner: "QA Lead"
+    due_date: "2026-09-11 EOD"
+    format: "HTML or markdown"
+
+# ============================================================================
+# SECTION 9: ENTRY / EXIT CRITERIA
+# ============================================================================
+
+entry_criteria:
+  - "Story status: Ready for QA (not In Progress)"
+  - "Acceptance criteria #1-4 clearly defined and approved by Product"
+  - "Staging environment: stable, no outages in last 24 hours"
+  - "Build deployed to staging (version matches commit hash)"
+  - "Test user accounts created (alice@test.local, bob@test.local, etc.) and stored in 1Password"
+  - "All team members (Alice, Bob, Charlie) available and committed"
+
+exit_criteria:
+  - "All 12 test cases executed (pass/fail recorded in Jira Xray)"
+  - "All 8 Candidate test cases automated and passing in CI/CD"
+  - "All Critical-severity defects closed and re-tested"
+  - "≥90% of High-severity defects closed or approved for backlog"
+  - "Manual test results recorded (TC-004, TC-011, TC-012)"
+  - "Traceability matrix completed (AC ↔ TC ↔ Defect)"
+  - "Test Execution Report and Coverage Report signed off by QA Lead"
+  - "Story transitioned to Test Complete (ready for release)"
+
+suspension_criteria:
+  - "Staging environment down >30 minutes"
+  - "Critical blocker found affecting >50% of TCs"
+  - "Test data lost or corrupted"
+
+resumption_criteria:
+  - "Environment restored and stable (verified with smoke test)"
+  - "Blocker fixed and redeployed to staging"
+  - "QA Lead approves resumption"
+
+# ============================================================================
+# SECTION 10: RISKS & CONTINGENCIES
+# ============================================================================
+
+risks:
+  - risk_id: "R-001"
+    description: "Auth bypass via invalid input handling (SQL injection, XSS)"
+    probability: "High"
+    impact: "Critical"
+    mitigation: "Automated tests include injection payloads; code review of input sanitization"
+    contingency: "If bypass found, story blocked; escalate to security team"
+    test_coverage: "TC-009, TC-010"
+
+  - risk_id: "R-002"
+    description: "Brute force attack not rate-limited"
+    probability: "High"
+    impact: "High"
+    mitigation: "Design rate limiting logic before testing; verify with load testing"
+    contingency: "If rate limiting missing, defer to Phase 2; file Improvement"
+    test_coverage: "TC-006"
+
+  - risk_id: "R-003"
+    description: "Staging environment downtime (history: 1-2 per sprint)"
+    probability: "Medium"
+    impact: "High"
+    mitigation: "Keep dev env as fallback; pre-coordinate with Ops"
+    contingency: "Use dev env; extend test window by 1 day"
+
+  - risk_id: "R-004"
+    description: "Password reset token not expiring (security gap)"
+    probability: "Medium"
+    impact: "High"
+    mitigation: "Code review; verify token TTL before testing"
+    contingency: "If token doesn't expire, story blocked"
+    test_coverage: "TC-007, TC-008"
+
+  - risk_id: "R-005"
+    description: "Critical bug discovered late (day 3 of 4)"
+    probability: "Medium"
+    impact: "Medium"
+    mitigation: "Run smoke tests on day 1 (TC-001); prioritize high-risk TCs"
+    contingency: "Extend by 1 day; accept 1 Critical if root-cause documented"
+
+  - risk_id: "R-006"
+    description: "Browser compatibility issues not caught locally"
+    probability: "Low"
+    impact: "Low"
+    mitigation: "Acknowledge: cross-browser testing owned by regression suite, not this Plan"
+    contingency: "File defect against regression suite; mark TC as Deferred reference"
+
+contingency_plans:
+  - scenario: "If primary QA (Alice) unavailable"
+    action: "Bob takes over; adjust timeline +1 day"
+
+  - scenario: "If Candidate automation reaches 100% (higher than planned 67%)"
+    action: "Celebrate; reduce manual test hours; reallocate to defect analysis"
+
+  - scenario: "If exit criteria not met by EOD Sep 11"
+    action: |
+      Option 1: Extend window to Sep 12 (story release slip 1 day)
+      Option 2: Release with known Medium defects (approved by Product)
+      Option 3: Move story to next sprint (safest, recommended)
+
+# ============================================================================
+# SECTION 10+: MANUAL TEST CASES (Full Definitions)
+# ============================================================================
+
+manual_test_cases:
+  - id: "TC-001"
+    name: "should log in successfully with valid email + password given active account"
+    precondition: "User account exists (email: alice.smith@test.local, password: SecurePass123!); browser at login page (https://staging.myapp.com/login)"
+    steps:
+      - action: "User enters email: alice.smith@test.local in email field"
+        expected: "Email field accepts input; field shows valid state (green border or check); [Next] button becomes enabled"
+
+      - action: "User clicks [Next] button"
+        expected: "Email field is disabled; password field appears and is focused; [Sign In] button is visible but disabled"
+
+      - action: "User enters password: SecurePass123! (8+ characters, mixed case, special char)"
+        expected: "Password field accepts input; password characters masked as dots; [Sign In] button becomes enabled"
+
+      - action: "User clicks [Sign In] button"
+        expected: "Loading spinner appears for 2-3 seconds; POST request sent to /api/auth/login with email + password; browser redirects to /dashboard"
+
+      - action: "User inspects dashboard and localStorage"
+        expected: "Dashboard page displays; user name (Alice Smith) shown in header; localStorage contains authToken (verified with DevTools); session cookie set with HttpOnly flag"
+
+    expected_result: "User successfully authenticated and logged in. Session created with secure token. Dashboard accessible."
+    classification: "Candidate"
+    data:
+      email: "alice.smith@test.local"
+      password: "SecurePass123!"
+      expected_redirect_url: "/dashboard"
+
+  - id: "TC-002"
+    name: "should accept valid email formats (subdomain, plus-addressing)"
+    precondition: "Browser at login page"
+    steps:
+      - action: "User enters email: alice+staging@test.local (plus-addressing format)"
+        expected: "Email field accepts input; [Next] button enabled"
+
+      - action: "User enters password: SecurePass123!"
+        expected: "Password field accepts input; [Sign In] button enabled"
+
+      - action: "User clicks [Sign In]"
+        expected: "Login succeeds; redirects to dashboard"
+
+    expected_result: "Plus-addressing email format is accepted and authenticated correctly."
+    classification: "Candidate"
+    data:
+      email: "alice+staging@test.local"
+      password: "SecurePass123!"
+
+  - id: "TC-003"
+    name: "should reject login with wrong password"
+    precondition: "User account exists (email: alice.smith@test.local); browser at login page"
+    steps:
+      - action: "User enters email: alice.smith@test.local"
+        expected: "Email field accepts input; [Next] button enabled"
+
+      - action: "User clicks [Next]"
+        expected: "Password field shown"
+
+      - action: "User enters password: WrongPassword123!"
+        expected: "Password field accepts input; [Sign In] button enabled"
+
+      - action: "User clicks [Sign In]"
+        expected: "POST request sent to /api/auth/login; response is 401 Unauthorized; page does not redirect"
+
+    expected_result: "Login rejected. User remains on login page. Error message displayed: 'Invalid email or password'."
+    classification: "Candidate"
+    data:
+      email: "alice.smith@test.local"
+      password: "WrongPassword123!"
+      expected_error: "Invalid email or password"
+
+  - id: "TC-004"
+    name: "should display helpful error message when email is empty"
+    precondition: "Browser at login page; email field focused"
+    steps:
+      - action: "User leaves email field empty and moves to password field (Tab key or click)"
+        expected: "Email field shows red border or error indicator; error text appears below or inside field"
+
+      - action: "User reads the error message"
+        expected: "Error message: 'Email is required' (or similar, clear and concise). Message is readable (WCAG AA contrast), positioned near field, no jargon"
+
+    expected_result: "Validation error is clear and helpful. User understands what went wrong and how to fix it."
+    classification: "Manual"
+    data:
+      email: ""
+      expected_error_text: "Email is required"
+
+  - id: "TC-005"
+    name: "should enforce password minimum 8 characters"
+    precondition: "Browser at login page; password field focused"
+    steps:
+      - action: "User enters password: Secret1 (7 characters, below minimum)"
+        expected: "Password field accepts input; [Sign In] button is disabled or shows warning"
+
+      - action: "User attempts to click [Sign In]"
+        expected: "Button is disabled; no request sent. Error: 'Password must be at least 8 characters'"
+
+    expected_result: "Password minimum length enforced. User cannot submit form with 7-char password."
+    classification: "Candidate"
+    data:
+      password_below_min: "Secret1"  # 7 chars
+      expected_error: "Password must be at least 8 characters"
+
+  - id: "TC-006"
+    name: "should enforce password maximum 128 characters"
+    precondition: "Browser at login page"
+    steps:
+      - action: "User enters password of 129 characters (above maximum)"
+        expected: "Password field truncates input at 128 chars or shows warning"
+
+      - action: "User clicks [Sign In]"
+        expected: "Request sent with truncated password (128 chars); login succeeds (if password part matches) or fails (if truncation breaks it)"
+
+    expected_result: "Password maximum length enforced. Field prevents input >128 chars or truncates transparently."
+    classification: "Candidate"
+    data:
+      password_above_max: "SecurePass123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890!"  # 129 chars
+
+  - id: "TC-007"
+    name: "should send password reset email with valid token"
+    precondition: "User account exists (email: alice.smith@test.local); browser at login page"
+    steps:
+      - action: "User clicks [Forgot Password?] link"
+        expected: "Browser redirects to /forgot-password page"
+
+      - action: "User enters email: alice.smith@test.local"
+        expected: "Email field accepts input; [Send Reset Email] button enabled"
+
+      - action: "User clicks [Send Reset Email]"
+        expected: "POST request sent to /api/auth/forgot-password; success message: 'Check your email for reset link'"
+
+      - action: "QA engineer checks test email inbox (alice.smith@test.local)"
+        expected: "Email received from noreply@myapp.com with subject 'Reset Your Password'; email contains reset link with token parameter"
+
+    expected_result: "Password reset email sent successfully with valid token in URL."
+    classification: "Candidate"
+    data:
+      email: "alice.smith@test.local"
+      expected_email_subject: "Reset Your Password"
+
+  - id: "TC-008"
+    name: "should update password with valid reset token"
+    precondition: "Valid password reset email received with token; reset link clicked; user on /reset-password?token={{TOKEN}}"
+    steps:
+      - action: "User enters new password: NewSecurePass456!"
+        expected: "Password field accepts input; [Update Password] button enabled"
+
+      - action: "User clicks [Update Password]"
+        expected: "POST request sent to /api/auth/reset-password with token + new password; success message: 'Password updated successfully'"
+
+      - action: "User is redirected to login page"
+        expected: "Login page displayed; URL is /login"
+
+      - action: "User logs in with new password: NewSecurePass456!"
+        expected: "Login succeeds with new password"
+
+    expected_result: "Password successfully reset. User can log in with new password."
+    classification: "Candidate"
+    data:
+      new_password: "NewSecurePass456!"
+
+  - id: "TC-009"
+    name: "should prompt 2FA after successful password authentication"
+    precondition: "User account has 2FA enabled; browser at login page"
+    steps:
+      - action: "User enters email: bob@test.local"
+        expected: "Email field accepts input; [Next] button enabled"
+
+      - action: "User clicks [Next]; enters password: SecurePass123!"
+        expected: "Password accepted; [Sign In] button enabled"
+
+      - action: "User clicks [Sign In]"
+        expected: "POST request sent to /api/auth/login; response: 200 OK (partial auth); browser redirects to /2fa-verify"
+
+      - action: "2FA verification page displays"
+        expected: "Page shows '2FA Required' heading; input field for authenticator code; message: 'Enter the 6-digit code from your authenticator app'"
+
+    expected_result: "2FA prompt displayed after password auth. User cannot proceed without providing 2FA code."
+    classification: "Candidate"
+    data:
+      email: "bob@test.local"
+      password: "SecurePass123!"
+
+  - id: "TC-010"
+    name: "should accept valid TOTP code from authenticator app"
+    precondition: "User on /2fa-verify page; 2FA authenticator app (Google Authenticator, Authy, etc.) has code for this account"
+    steps:
+      - action: "User opens authenticator app and reads current 6-digit code (e.g., 123456)"
+        expected: "Code is displayed and valid (not expired)"
+
+      - action: "User enters code: 123456 in 2FA input field"
+        expected: "Input field accepts digits; [Verify Code] button enabled"
+
+      - action: "User clicks [Verify Code]"
+        expected: "POST request sent to /api/auth/verify-2fa with code; response: 200 OK (full auth)"
+
+      - action: "Browser redirects to /dashboard"
+        expected: "Dashboard displayed; user fully authenticated; authToken stored in localStorage"
+
+    expected_result: "Valid TOTP code accepted. User fully authenticated and logged in."
+    classification: "Candidate"
+    data:
+      totp_code: "123456"  # example; actual code from authenticator app
+
+  - id: "TC-011"
+    name: "should reject expired or invalid TOTP codes"
+    precondition: "User on /2fa-verify page; have an expired TOTP code (>30 seconds old)"
+    steps:
+      - action: "User enters expired code from authenticator (code that was valid 60+ seconds ago)"
+        expected: "Input field accepts digits"
+
+      - action: "User clicks [Verify Code]"
+        expected: "POST request sent to /api/auth/verify-2fa; response: 401 Unauthorized"
+
+      - action: "Error message displayed"
+        expected: "Error: 'Invalid or expired code. Please try again.' Page remains on /2fa-verify"
+
+      - action: "User enters invalid code (e.g., 000000, all zeros)"
+        expected: "Input accepts digits; [Verify Code] enabled"
+
+      - action: "User clicks [Verify Code]"
+        expected: "Response: 401 Unauthorized; error message displayed"
+
+    expected_result: "Expired and invalid TOTP codes rejected. User remains on 2FA page and can retry."
+    classification: "Manual"
+    data:
+      expired_totp_code: "123456"  # code that is no longer valid
+      invalid_totp_code: "000000"
+      expected_error: "Invalid or expired code"
+
+  - id: "TC-012"
+    name: "should never log passwords or tokens in browser console"
+    precondition: "Browser DevTools open (F12); Console tab active; user logged in (authToken exists)"
+    steps:
+      - action: "User opens browser DevTools (F12) and navigates to Console tab"
+        expected: "Console is open"
+
+      - action: "QA engineer searches console output for keywords: password, authToken, jwt, bearer, token, secret"
+        expected: "No sensitive data (passwords, tokens) appear in console logs"
+
+      - action: "QA engineer inspects localStorage"
+        expected: "localStorage contains authToken (expected); but does not contain password or private key"
+
+      - action: "QA engineer inspects sessionStorage"
+        expected: "sessionStorage does not contain password or token"
+
+      - action: "QA engineer inspects Network tab > login request > Response"
+        expected: "Response body does not echo password (e.g., 200 OK response shows user data, not password)"
+
+    expected_result: "No passwords or authentication tokens logged in console, localStorage, or Network tab. Security best practice followed."
+    classification: "Manual"
+    data:
+      search_keywords: ["password", "authToken", "jwt", "bearer", "token", "secret"]

@@ -12,7 +12,7 @@ tms:
   name: Notion
   id: notion
   description: Test management using Notion workspaces
-  version: "1.0"
+  version: '1.0'
 
 # Field mappings: map abstract slugs to Notion database property names.
 # Notion property types: Text, Number, Select, Multi-select, Date, People, Checkbox, etc.
@@ -233,7 +233,7 @@ notion:
   auth_type: integration_token
 
   # API version
-  api_version: "2022-06-28"
+  api_version: '2022-06-28'
 
   # Database structure
   workspace_id: required

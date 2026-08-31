@@ -2,7 +2,6 @@
 name: judgment-day
 description: "Trigger: judgment day, dual review, adversarial review, juzgar. Run blind dual review, fix confirmed issues, then re-judge."
 license: Apache-2.0
-compatibility: [claude-code, copilot, cursor, codex, opencode]
 complementary_categories: [meta-skill]
 metadata:
   author: gentleman-programming

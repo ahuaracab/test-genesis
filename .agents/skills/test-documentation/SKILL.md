@@ -28,7 +28,7 @@ compact_rules: |
 
 **NEVER invoke `/sdd-*` skills from this workflow.** SDD is an optional
 user-installed ceremony; this skill ships self-contained and does not chain
-SDD under any condition. If you need to refactor Test Component Architecture, fixtures, cli/,
+SDD under any condition. If you need to refactor KATA, fixtures, cli/,
 scripts/, or api/schemas/ pipeline, exit this skill first and invoke
 `/framework-development` — which itself runs Plan → Code → Verify → Archive
 natively (no SDD required).
@@ -125,7 +125,7 @@ This skill is compliant with the doctrine in `AGENTS.md` §"Orchestration Mode (
 | TMS modality + `[TMS_TOOL]` | REQUIRED | The whole Phase 0 gate. jira-xray → `/xray-cli` loaded + `XRAY_*` creds set + Xray issue types present. jira-native → `/acli` covers it. Resolve before Phase 1; ask only if all auto-checks fail. |
 | Source repos readable | OPTIONAL | Phase 1 source-code validation reads backend/frontend code, not a running env — no live-env or DB/API/browser probe needed. |
 
-Active env, test-user creds, DBHub, OpenAPI/`API_TOKEN`, Playwright, `resend` and `test-manifest.json` (an automation-only concern owned by `/test-automation`) are **N/A** — documentation never hits a live system nor writes test code. After the gate clears (all REQUIRED GREEN), continue to Phase -1 below.
+Active env, test-user creds, DBHub, OpenAPI/`API_TOKEN`, Playwright, `resend` and `kata-manifest.json` (an automation-only concern owned by `/test-automation`) are **N/A** — documentation never hits a live system nor writes test code. After the gate clears (all REQUIRED GREEN), continue to Phase -1 below.
 
 ---
 
@@ -546,7 +546,7 @@ Never jump states. If a TC needs rework, use a `back_from_<state>` transition (e
 - `CORE` (expected outcome): verb + object phrased after `should` — the asserted behavior (`grant access`, `reject login`, `cap input length`).
 - `CONDITIONAL`: the optional connector clause (`when …` / `if …`) plus an optional `given <precondition>`. Omit entirely for unconditional behavior.
 - Vocabulary: entity and process names inside `<expected outcome>` / `<condition>` come from `.context/business/domain-glossary.md` when present — canonical terms only; anti-glossary banned terms must not appear in TC titles or bodies.
-- In code (Test Component Architecture): `@atc('PROJ-101')` decorator (the TC's Jira key, string literal only — no template literals) and `should <behavior> when <condition>` in `test()` blocks; the grouping `describe()` uses the `'{US_ID}: Validate <feature>'` form.
+- In code (KATA): `@atc('PROJ-101')` decorator (the TC's Jira key, string literal only — no template literals) and `should <behavior> when <condition>` in `test()` blocks; the grouping `describe()` uses the `'{US_ID}: Validate <feature>'` form.
 
 Anti-patterns to reject: `"Login test"`, `"Login - error"`, `"TC1: Test form"`.
 

@@ -427,6 +427,48 @@ The sprint regression maps to two Jira **items** (items-first by excellence — 
 
 Save to `.context/reports/regression-{env}-{date}.md`. Use `references/failure-classification.md` only if you need the pattern catalogue; the report template itself is inline below.
 
+### Phase 3.5 — Capture Artifact Versions (NEW — Audit Trail Compliance)
+
+After the verdict is emitted and before archiving the session, capture transparent version metadata for ATP/ATS/ATR traceability. This step is **automatic in CI** but **optional for local runs** (still recommended). The metadata layer is **non-intrusive** — it does not change the ATR body, only wraps it in an `artifact_metadata` envelope for regulatory compliance (ISO27001 A.14.3.1, SOC2 CC7.2).
+
+**Full guide**: `references/artifact-versioning-guide.md`
+
+#### Inputs
+
+- `.context/reports/regression-{env}-{date}.md` (verdict report, just written)
+- `package.json` or `.agents/project.yaml` (app version source)
+- `$GITHUB_RUN_ID` (CI context) or `git rev-parse HEAD` (local context)
+
+#### Steps
+
+1. **Extract app version** from `package.json` (e.g., `jq -r .version`) or `version` field in config
+2. **Extract build ID** from CI (GitHub Actions `${{ github.run_id }}`) or git (commit SHA)
+3. **Append `artifact_metadata` envelope** to ATR YAML:
+   - `artifact_type: "ATR"`
+   - `artifact_id: "ATR-{YYYY-MM-DD}-{env}-v{app_version}"`
+   - `created_at: ISO8601` (execution completion timestamp)
+   - `versioning.app_version`, `versioning.app_build_id`, `versioning.environment`
+   - `traceability.source_commit`, `traceability.ci_workflow_run_id`, `traceability.test_suite_execution_id` (Allure ID)
+4. **Link ATR to prior ATP/ATS** in the report's Links section for promotion chain traceability
+5. **Emit audit trail** (log event to compliance system; async operation)
+
+#### CLI
+
+```bash
+# CI (auto-enabled; credentials from GitHub secrets)
+bun run test:execute --env staging --suite regression --capture-version
+
+# Local (optional; defaults to local git state)
+bun run test:execute --env staging --suite regression --capture-version
+```
+
+#### Output
+
+- `.context/artifacts/atr-{env}-{date}-v{version}.yaml` (ATR with versioning envelope)
+- Audit log entry (async; compliance system receives metadata within 60 seconds)
+
+**Example ATR with metadata**: `examples/versioned-atr-example.yaml`
+
 ---
 
 ## Report template

@@ -1,0 +1,229 @@
+# Artifact Test Result (ATR) with Transparent Version Metadata
+# Example: Regression test results for v1.2.4 released from staging to production
+# Generated: 2026-08-31T16:20:30Z via bun run test:execute --capture-version
+
+artifact_metadata:
+  artifact_type: 'ATR'
+  artifact_id: 'ATR-2026-08-31-staging-v1.2.4-rc1'
+  created_at: '2026-08-31T16:20:30Z'
+  created_by: 'gh-actions-runner@company.com'
+
+  versioning:
+    app_version: '1.2.4-rc1' # Release candidate; production will be 1.2.4
+    app_build_id: 'build-b123456' # CI build artifact ID
+    environment: 'staging'
+
+  promotion:
+    promoted_from: null # Created directly for staging; no prior environment
+    promoted_at: null
+    promoted_by: null
+
+  traceability:
+    source_branch: 'release/1.2.4'
+    source_commit: 'a3f7d9e2b1c8e5f3a9d7b2c1e8f5a3d7' # Full SHA
+    ci_workflow_run_id: '12345678' # GitHub Actions run ID
+    test_suite_execution_id: 'allure-exec-67890' # Allure report ID
+
+  compliance:
+    iso27001_mapping: 'A.14.3.1' # Access control audit
+    soc2_mapping: 'CC7.2' # Change management
+    audit_trail_enabled: true
+    immutable: false
+
+# Test execution metadata (Phase 1)
+execution:
+  started_at: '2026-08-31T15:45:00Z'
+  completed_at: '2026-08-31T16:20:30Z'
+  duration_seconds: 2130
+  triggered_by: 'scheduled' # or "manual", "pr-check"
+  test_environment:
+    os: 'Ubuntu 22.04'
+    browser_versions:
+      - 'Chrome 120.0'
+      - 'Firefox 121.0'
+    api_endpoint: 'https://staging-api.example.com'
+    database: 'PostgreSQL 15.2'
+
+# Test results summary (Phase 2: Analyze)
+test_results:
+  total: 50
+  passed: 47
+  failed: 2
+  skipped: 1
+  pass_rate: 0.94 # 47/50
+
+  # Classification metrics (Phase 2: Step 4)
+  classification:
+    regression_count: 1
+    flaky_count: 1
+    known_blocked_count: 0
+    known_issue_count: 0
+    environment_issue_count: 0
+    new_test_count: 0
+
+  # Severity breakdown
+  severity_distribution:
+    critical: 2 # 2 critical tests
+    high: 8
+    medium: 28
+    low: 12
+
+# Detailed failure analysis
+failures:
+  - test_id: 'ATC-checkout-card-decline'
+    test_name: 'Checkout: Handle declined card error'
+    suite: '@regression @critical @e2e'
+    error: "AssertionError: expected error message 'Card declined' but got 'Payment failed'"
+    error_pattern: 'AssertionError'
+    classification: 'REGRESSION' # Passed in last 5 runs, now fails
+    severity: 'HIGH'
+    last_passed: '2026-08-28T14:30:00Z' # 3 days ago
+    failure_screenshot: './analysis/evidence/checkout-card-decline-screenshot.png'
+    failure_trace: './analysis/evidence/checkout-card-decline-trace.zip'
+    probable_cause: 'Payment gateway API response format changed in v1.2.4-rc1'
+    assigned_to: 'platform-team@company.com'
+    issue_key: null # Will be filed as BUG-1234 in Phase 3
+
+  - test_id: 'ATC-profile-avatar-upload'
+    test_name: 'Profile: Upload avatar image'
+    suite: '@regression @e2e'
+    error: "TimeoutError: waiting for locator '.avatar-preview' timed out after 5000ms"
+    error_pattern: 'TimeoutError'
+    classification: 'FLAKY' # Failure rate 15% over last 10 runs
+    severity: 'MEDIUM'
+    last_passed: '2026-08-31T12:00:00Z' # 4 hours ago
+    failure_screenshot: './analysis/evidence/profile-avatar-timeout-screenshot.png'
+    failure_trace: null
+    probable_cause: 'Network latency spike during image upload; intermittent CDN issue'
+    assigned_to: null # FLAKY does not get assigned (stabilization ticket instead)
+    issue_key: null # No Jira issue (schedule stabilization instead)
+
+# Known-blocked tests (excluded from gating pass-rate)
+known_blocked:
+  - test_id: 'ATC-refund-webhook-retry'
+    test_name: 'Refunds: Retry failed webhook delivery'
+    blocked_by: 'BUG-999' # Blocking bug ticket
+    block_reason: 'Webhook retry mechanism not yet implemented in v1.2.4'
+    blocked_since: '2026-08-15'
+
+# Trend data (for GO/CAUTION/NO-GO scoring)
+trend:
+  current_pass_rate: 0.94
+  previous_run_pass_rate: 0.96
+  trend_delta: -0.02
+  last_5_runs:
+    - run_id: '1'
+      date: '2026-08-30'
+      pass_rate: 0.98
+    - run_id: '2'
+      date: '2026-08-29'
+      pass_rate: 0.96
+    - run_id: '3'
+      date: '2026-08-28'
+      pass_rate: 0.96
+    - run_id: '4'
+      date: '2026-08-27'
+      pass_rate: 0.95
+    - run_id: '5'
+      date: '2026-08-26'
+      pass_rate: 0.94
+
+# Release decision (Phase 3: Report & Decide)
+verdict:
+  score: 6 # out of 9
+  decision: 'CAUTION' # GO >= 7 | CAUTION 4-6 | NO-GO < 4
+  rationale: |
+    Pass rate 94% is acceptable but trending down (-2%). One REGRESSION in payment
+    flow (HIGH severity, critical feature) blocks GO. One FLAKY test in avatar upload
+    scheduled for stabilization. One KNOWN-BLOCKED (webhook retry) is tracked separately.
+
+  pass_rate_factor: '+1' # 90-95% range
+  regressions_factor: '-1' # 1 High/Medium severity
+  critical_factor: '+1' # All critical tests passed except the regression
+  flaky_factor: '0' # 1 flaky test; <= 3 threshold
+
+  recommendations:
+    immediate:
+      - 'Review BUG-1234 (payment gateway API response format)'
+      - 'Determine if v1.2.4-rc1 payment change requires product coordination'
+      - 'Run manual smoke test on checkout flow before release'
+
+    short_term:
+      - 'Schedule stabilization spike for avatar upload flakiness (ATC-profile-avatar-upload)'
+      - 'Evaluate CDN/network timeouts in profile upload workflow'
+
+    long_term:
+      - 'Implement webhook retry mechanism (unblocks BUG-999)'
+      - 'Add integration test for payment gateway API compatibility'
+
+# TMS Integration (Phase 3: TMS sync — if configured)
+tms_sync:
+  sprint_key: 'SPRINT-30'
+  sprint_name: 'Sprint 30: Checkout Hardening'
+  test_execution_key: null # Will be created/updated in Jira as STR-123
+  test_plan_key: 'STP-30'
+
+  # Per-ATC result uploads to Xray
+  synced_results:
+    [
+      {
+        atc_id: 'ATC-checkout-card-decline',
+        test_key: 'TC-456',
+        status: 'FAILED',
+        defect_key: 'BUG-1234',
+        comments: 'Payment gateway API response format changed; see trace in evidence',
+      },
+      {
+        atc_id: 'ATC-profile-avatar-upload',
+        test_key: 'TC-789',
+        status: 'FAILED',
+        defect_key: null,
+        comments: 'Intermittent timeout; scheduled for stabilization (ATC flakiness)',
+      },
+    ]
+
+# Promotion path (after release approval)
+promotion_history:
+  - event: 'created'
+    at: '2026-08-31T16:20:30Z'
+    environment: 'staging'
+    version: '1.2.4-rc1'
+
+  - event: 'decision-checkpoint'
+    at: '2026-08-31T18:00:00Z'
+    decision: 'CAUTION'
+    score: 6
+    status: 'awaiting_manual_review'
+    reviewed_by: 'qa-lead@company.com'
+
+  - event: 'approved-for-production'
+    at: '2026-09-01T09:00:00Z'
+    approval_reason: 'Release lead approved; payment team confirmed API compatibility'
+    approved_by: 'release-lead@company.com'
+    approval_ticket: 'RELEASE-789'
+    change_control_id: 'CHG-2026-09-01-042'
+
+  - event: 'promoted'
+    at: '2026-09-01T08:00:00Z'
+    promoted_from: 'staging'
+    promoted_to: 'production'
+    promoted_by: 'release-automation@company.com'
+    promotion_reason: 'production-deployment'
+    version_after: '1.2.4' # Release candidate stripped; final release
+
+# Artifact links (for traceability)
+artifact_links:
+  atp_id: 'ATP-2026-08-31-staging-v1.2.4' # Artifact Test Plan
+  ats_id: 'ATS-2026-08-31-staging-v1.2.4' # Artifact Test Suite
+  allure_report_url: 'https://owner.github.io/repo/staging/regression/'
+  github_workflow_url: 'https://github.com/owner/repo/actions/runs/12345678'
+  playwright_report: './analysis/playwright/index.html'
+  evidence_directory: './analysis/evidence/'
+
+# Audit metadata (for compliance logs)
+audit:
+  logged_events: 4 # created | decision | approved | promoted
+  audit_trail_url: 'https://audit.company.com/artifacts/ATR-2026-08-31-staging-v1.2.4-rc1'
+  compliance_status: 'COMPLIANT' # ISO27001 A.14.3.1, SOC2 CC7.2
+  immutable: false
+  next_review_date: '2026-10-31' # Retention: 90 days

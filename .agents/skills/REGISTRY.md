@@ -1,6 +1,6 @@
 # Skill Registry (auto-generated)
 
-> Generated: `2026-08-24T23:08:25.724Z`
+> Generated: `2026-08-31T20:44:16.601Z`
 > Generator: `bun scripts/build-skill-registry.ts`
 > Protocol: `.agents/skills/agentic-qa-core/references/skill-resolver.md`
 
@@ -8,7 +8,7 @@ This file is the per-session compact-rules cache for the Skill Resolver protocol
 The orchestrator copies one or more `## Skill: <slug>` blocks below into every subagent briefing under `## Project Standards (auto-resolved)`.
 Subagents trust those compact rules and only read the full SKILL.md when explicitly instructed.
 
-Skills indexed: 19
+Skills indexed: 29
 
 ---
 ## Skill: acli
@@ -35,7 +35,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/acli/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\acli\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -49,7 +49,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/adapt-framework/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\adapt-framework\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -71,7 +71,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: you need the full table of hosted references and who cites each one, the deck-hosting details, or the exact `## Dependencies` block shape to add to a skill.
 
-> Source: `.agents/skills/agentic-qa-core/SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\agentic-qa-core\SKILL.md` · phase: `unknown` · extraction strategy: A
 
 ---
 
@@ -99,7 +99,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/agentic-qa-onboard/SKILL.md` · phase: `bootstrap` · extraction strategy: B
+> Source: `.agents\skills\agentic-qa-onboard\SKILL.md` · phase: `bootstrap` · extraction strategy: B
 
 ---
 
@@ -127,7 +127,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/bug-screenshot-annotation/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\bug-screenshot-annotation\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -155,7 +155,73 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/framework-development/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\framework-development\SKILL.md` · phase: `unknown` · extraction strategy: B
+
+---
+
+## Skill: framework-orientation
+
+**Purpose**: The front desk for anyone new to test-genesis — a human or a fresh AI agent session — who needs the whole framework explained in plain la...
+
+**Compact Rules**:
+- **Plain language first, jargon second.** Explain what a skill does in a sentence a non-QA engineer would understand before naming the ISTQB/IEEE term for it. The jargon is real and citable (see `references/lifecycle-primer.md`), not invented — but it's the second sentence, not the first.
+- **Never explain a skill's internal doctrine in place of that skill.** This skill says "sprint-testing plans/executes/reports manual QA for one ticket" — it does not reproduce sprint-testing's own Planning/Execution/Reporting workflow inline. Point at the skill; let it load its own detail (`AGENTS.md` Rule 9).
+- **Answer "which skill do I need" as the primary job.** Most orientation requests are really a routing question in disguise — someone describes a task in plain words and needs to know which of the eleven skills answers it. `references/skill-map.md`'s decision table exists for exactly this.
+- **Distinguish itself from `project-discovery` explicitly, every time the two could be confused.** This skill onboards a *person* to the *framework*. `project-discovery` onboards the *framework* to a *target repository's business/codebase context*. Same verb ("onboard"), opposite direction — get this backwards and the user ends up in the wrong skill.
+- **The lifecycle explanation matches this repo's own stated methodology, never a different or invented one.** README.md and `qa-core/SKILL.md` are the source of truth for what STLC / Shift-Left / Shift-Right / Risk-Based Testing mean *in this repo* — `references/lifecycle-primer.md` explains those same real, ISTQB-recognized concepts in plain language, it does not substitute a different framework.
+
+**Read full SKILL.md when**: a new session needs the full map before its first task, or a user explicitly says they're lost mid-workflow and needs to re-orient.
+
+> Source: `.agents\skills\framework-orientation\SKILL.md` · phase: `meta (no stage — onboards a person to the framework, never a project to be tested)` · extraction strategy: A
+
+---
+
+## Skill: game-testing
+
+**Purpose**: Plan, design, and execute game testing strategies across mechanics, progression, multiplayer, AI, and security.
+
+**Compact Rules**:
+- **Mechanics testing** covers input (keyboard/gamepad/touch), collision detection, physics, animation states, and edge cases (boundary conditions, rapid input, lag).
+- **Progression testing** validates save/load state (persistence, data integrity), unlock systems, level transitions, economy (resources, pricing, balance), and soft-reset scenarios.
+- **Multiplayer testing** probes network lag, synchronization (position, state, animation), cheating (speed hacks, teleporting, duplicate items), and latency tolerance.
+- **AI testing** exercises behavior trees, difficulty tuning, fairness (win rate vs player skill), pattern detection, and difficulty-scaling edge cases.
+- **Performance testing** measures FPS (frames-per-second consistency), memory profiling (heap growth, leaks), battery drain, and thermal throttling.
+- **Security testing** detects save-data tampering, client-side validation bypass, input injection, and unauthorized progression.
+- All acceptance criteria covered (floor).
+- System interactions: mechanics ↔ progression, progression ↔ multiplayer, multiplayer ↔ AI, AI ↔ performance.
+- State transitions: idle → active → pause → resume → exit.
+- Network scenarios: latency (0–500ms), packet loss (0–5%), disconnection + reconnect.
+- Device variety: processor tiers, RAM tiers, GPU variants.
+- Progression state (save files): create via game client → version-control → load as fixture.
+- Multiplayer simulation: use game client + bot/mock server + network throttling.
+- Performance profiling: frame-time histograms (p50/p95/p99), memory snapshots at T0/T-active/T-cleanup.
+- Per game system (mechanics, progression, multiplayer, AI) apply 1:N expansion per `agentic-qa-core/references/test-design-doctrine.md`.
+- (truncated — read full SKILL.md for the rest)
+
+**Read full SKILL.md when**: designing game test architecture, choosing test frameworks per engine, or applying the Phase 3 review checklist.
+
+> Source: `.agents\skills\game-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
+
+---
+
+## Skill: genai-testing
+
+**Purpose**: Plan and implement AI/LLM output evaluation using extended KATA framework.
+
+**Compact Rules**:
+- **9 metrics total**: 4 OWASP (prompt_injection, sensitive_info_disclosure, excessive_agency, unbounded_consumption) + 5 new (hallucination, instruction_following, bias, confidence_score, custom_rubric).
+- **Provider-agnostic**: adapter pattern allows Claude, OpenAI, custom LLM backends. Change LLM via config, not code.
+- **Non-deterministic**: hallucination/bias/instruction scores vary by model temperature + grading run. Use **rubric grading** + **confidence scoring** for reliability gates.
+- **Rubric design**: ISTQB test design patterns (EP, BVA) applied to rubric criteria. Per-criterion 0-5 scale with anchor descriptions. Avoid subjective grading.
+- **Cost model**: Layer 1 (mocked) free → Layer 2 (cheap) → Layer 3 (real LLM calls) → Layer 4 (production sampling). Use Layer 1/2 on PR, Layer 3+ on nightly/manual.
+- **Decorator integration**: `@evalCase('TICKET-ID', [metrics])` extends `@atc`. Backward compatible — existing `@atc` tests unaffected.
+- **Manifest**: `test-manifest.json` must list all custom rubrics + @evalCase IDs (anti-duplication).
+- **LLM config**: `.env` specifies LLM backend + cost layer (GENAI_PROVIDER=claude|openai, GENAI_COST_LAYER=1|2|3|4).
+- **Rubric schemas**: custom rubrics in `tests/data/rubrics/` or inline in test code (prefer stored).
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents\skills\genai-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
 
 ---
 
@@ -183,7 +249,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/git-flow-master/SKILL.md` · phase: `implementation` · extraction strategy: B
+> Source: `.agents\skills\git-flow-master\SKILL.md` · phase: `implementation` · extraction strategy: B
 
 ---
 
@@ -206,7 +272,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the mode is ambiguous, a dry-run diff or migration audit looks wrong, or you need the selected reference's step-by-step phases and verification list.
 
-> Source: `.agents/skills/jira-administration/SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\jira-administration\SKILL.md` · phase: `unknown` · extraction strategy: A
 
 ---
 
@@ -234,7 +300,69 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/judgment-day/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\judgment-day\SKILL.md` · phase: `unknown` · extraction strategy: B
+
+---
+
+## Skill: mobile-testing
+
+**Purpose**: Plan, execute, and validate automated tests for iOS, Android, and cross-platform mobile applications (React Native, Flutter).
+
+**Compact Rules**:
+- "All ACs covered" is the FLOOR, not the success bar. The Test Case set must also cover risk-beyond-AC: permission prompts, orientation changes, network throttling, sensor failures, screen edge interactions, and anomalies the AC is silent on.
+- 1:N is the default: one AC maps to multiple Test Cases. Partition by: device type (iPhone vs iPad vs Android phone), orientation (portrait vs landscape), network condition (WiFi vs 4G vs offline), permission state (granted vs denied).
+- Apply techniques by trigger: EP always; BVA on screen breakpoints and gesture coordinates; State-Transition for permission lifecycle and app backgrounding; Device-Matrix for combinable factors (device type × orientation × network — document reduction).
+- Parametrize for artifact economy: same-behavior data variants → ONE parameterized `@testCase` per partition.
+- An AC is the business assertion; a Test Case is its concrete exploration (Precondition + Action + Assertions).
+- Plan → Code → Review, always in order. Only automate `Candidate` verdicts from `/test-documentation`.
+- Fixture selection: API-only → `{ api }` (no app); UI-only → `{ ui }`; hybrid → `{ test }`.
+- Test Case = atomic mini-flow; NEVER calls another Test Case. Reusable chains → a Steps module.
+- Max 2 positional params (3+ → object param). Locators inline (extract only at 2+ uses).
+- Public methods fail fast; utilities silent-fail (return null).
+- **Mobile-specific**: Every screen-based test must declare target device class (iPhone, Android phone, tablet) and orientation. Network throttling, permission state, and sensor simulation are preconditions, not assertions.
+
+**Read full SKILL.md when**: writing adaptive test scenarios, choosing fixtures for hybrid flows, or applying the Phase 3 review checklist.
+
+> Source: `.agents\skills\mobile-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
+
+---
+
+## Skill: model-based-testing
+
+**Purpose**: Skill for designing and executing model-based testing strategies using state machines, finite state automata (FSM), and graph-based cover...
+
+**Compact Rules**:
+- State-machine modeling is a formal test-design technique (Canon: `agentic-qa-core/references/test-design-doctrine.md`), not a post-hoc documentation step. Build the model BEFORE generating test cases.
+- Coverage in model-based testing = node coverage (all states visited) + edge coverage (all transitions executed) + path coverage (selected sequences); path coverage is optional and risk-driven.
+- State explosion: always identify simplifying strategies (aggregate states, eliminate transient states, separate orthogonal dimensions) before finalizing the model.
+- Guard conditions and actions are part of the transition spec; test them as part of transition coverage, never skip.
+- Apply State-Transition technique when: AC involves state changes, workflows, multi-step processes, or state-dependent behavior. One AC = one or more state machines (1:N default).
+- Never collapse a multi-step AC into a single test case. Explode it per transition type: happy path (guard true), blocked path (guard false), action side-effects, error recovery.
+- Derived test case ≠ AC verification; always include coverage beyond the AC (error states, boundary transitions, invalid state combinations).
+- Document the model (state diagram, transition table, guard/action specs) BEFORE and WITH the test cases — models ARE documentation.
+
+**Read full SKILL.md when**: designing the model from requirements, planning coverage strategy, or scaling to complex multi-dimensional state spaces.
+
+> Source: `.agents\skills\model-based-testing\SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
+
+---
+
+## Skill: performance-testing
+
+**Purpose**: Execute performance testing (load, stress, endurance, spike) across agnóstic providers (K6, Gatling, JMeter).
+
+**Compact Rules**:
+- Execute agnóstic performance testing across K6, Gatling, and JMeter providers. Design load scenarios with configurable virtual user ramps, duration stages, and response-time/error-rate thresholds. Run smoke-tier (PR gate) and full-scale (manual/scheduled) performance tests.
+- Two execution tiers: **Smoke (PR gate: 10 VUs × 10s)** and **Full (manual/scheduled: 100-200 VUs × 2-5 min)**. Measures throughput, latency percentiles (p50/p95/p99), error rates, and compares against ISTQB SLA patterns.
+- Three phases, always in this order: **Resume → Design Scenario → Execute → Report**.
+- ---
+- **NEVER invoke `/sdd-*` skills from this workflow.** Performance testing is self-contained and does not chain SDD. If you need to refactor test data, fixtures, or performance-baseline infrastructure, exit this skill first and invoke `/framework-development`.
+- This boundary is mechanical: `scripts/lint-skills.ts` rejects any `/sdd-` mention outside this section.
+- This skill is scaffolded and ready for Phase 0 — Resume → Phase 1 — Scenario Design → Phase 2 — Execution.
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents\skills\performance-testing\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -262,7 +390,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/pr-review-lead/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\pr-review-lead\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -283,7 +411,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the requested mode is ambiguous, a `refresh-all` chain fails mid-sequence, or you need the selected reference's own analysis steps and validation gate.
 
-> Source: `.agents/skills/project-context/SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\project-context\SKILL.md` · phase: `unknown` · extraction strategy: A
 
 ---
 
@@ -311,7 +439,29 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/project-discovery/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\project-discovery\SKILL.md` · phase: `unknown` · extraction strategy: B
+
+---
+
+## Skill: quality-metrics
+
+**Purpose**: Generates unified quality dashboards and metrics reports by reading pass rates, defect counts, test coverage, and automation ROI from all...
+
+**Compact Rules**:
+- Pass Rate = (passed / total) × 100
+- Defect Density = (critical+major / SLOC) × 1000
+- Escape Rate = (production defects / total discovered) × 100
+- Coverage = (features with TC / total features) × 100
+- Automation ROI = (automated tests / total tests) × 100
+- Health Score = (PR×0.40)+(Cov×0.30)+((100-ER)×0.20)+(ROI×0.10)
+- Pass Rate < 85% → RED
+- Coverage < 60% → RED
+- Escape Rate > 5% → RED
+- Health Score < 70 → RED
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents\skills\quality-metrics\SKILL.md` · phase: `unknown` · extraction strategy: A
 
 ---
 
@@ -339,7 +489,29 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/regression-testing/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\regression-testing\SKILL.md` · phase: `unknown` · extraction strategy: B
+
+---
+
+## Skill: security-testing
+
+**Purpose**: Plan and execute security testing across OWASP Top 10 (web, API, mobile, LLM).
+
+**Compact Rules**:
+- **Scope**: 40 vulnerability classes across 4 OWASP domains (A01-A10 web, API01-API10, M1-M10 mobile, LLM01-LLM10 AI).
+- **Threat model first**: identify assets, threats, mitigations BEFORE designing tests (STRIDE, PASTA, or risk-based selection).
+- **Test design**: apply ISTQB security patterns (boundary value, error guessing, equivalence partitioning) to each OWASP class.
+- **Automated + manual**: Layer 1 (automated code scan) + Layer 2 (dynamic test harness) + Layer 3 (manual pen test). Use Layers 1-2 in CI, Layer 3 on audit gates.
+- **Compliance mapping**: each test case maps to OWASP + ISO 27001 + PCI-DSS/HIPAA/SOC2 if required.
+- **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Adapter pattern allows swapping.
+- **Negative testing**: every OWASP test is adversarial (attacker POV), not just happy-path validation.
+- **Manifest**: `test-manifest.json` lists all security test cases + threat IDs (anti-duplication).
+- **Threat register**: `.threats/register.json` documents assets, threats per asset, severity, test coverage.
+- **OWASP mapping**: every test case tags @owasp(domain, id) for traceability.
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents\skills\security-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
 
 ---
 
@@ -352,7 +524,8 @@ Skills indexed: 19
 - 1:N is the default: a non-trivial AC implies multiple outlines (valid partition + each distinct invalid + boundaries + states). A 1-outline AC requires a written "trivially atomic" justification — never the default.
 - Tag each refinement gap to a technique: ranges/limits → BVA; status/lifecycle fields → State-Transition; 2+ interacting conditions → Decision Table; 3+ combinable factors → Pairwise.
 - A refined AC (Given/When/Then) is the business assertion; the outline (`Should <behavior> <condition>`) is its exploration. Keep them distinct.
-- Stories ONLY (no bugs — nothing to refine upstream). Entry status Backlog / Shift-Left QA / Estimation / Ready For Dev.
+- Stories ONLY (no bugs — nothing to refine upstream). Entry status Backlog / Shift-Left QA / Estimation / Ready For Dev. Fictional HU Stories (@fictional marker) bypass TMS operations but still receive Phase 2 refinement.
+- Fictional HU detection (Pre-Phase-0): if any Story key matches `@fictional('ID')`, verify discovery-manifest.json + fictional-hu-log.md exist. Never mix @fictional + real Stories in one batch.
 - Output = refined ACs + gap/ambiguity questions + the pre-sprint ATP in the `{{tracker.acceptance_test_plan}}` field (outline NAMES + coverage estimate, no test code, no execution, NO Test Plan item — `/sprint-testing` Stage 1 creates the item from the field) + the closed `[QA] Shift-Left Review` subtask + the batch report.
 - Tracking subtask `[QA] Shift-Left Review` per accepted Story: find-or-create in Phase 1 (transition to In Progress), close in Phase 3 handoff (transition to Done). Exhaustive session annotations (long analysis, refinement traces) go on the SUBTASK, keeping the Story clean. Work type + transitions resolved from `.agents/jira-workflows.json`; no subtask work type in the catalog → skip with a warning, never block.
 - The heart of the skill (Phase 2) = edge cases not in story + ambiguities + gaps — feed them to PO/Dev as questions AND as derived outlines.
@@ -361,7 +534,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: running the batch grooming pipeline, writing the per-Story `shift-left-refinement.md`, or handling the PO/Dev handoff.
 
-> Source: `.agents/skills/shift-left-testing/SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\shift-left-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
 
 ---
 
@@ -396,7 +569,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: starting a sprint cold, resuming a session, or handling a bug-triage / batch-sprint flow not covered by the rules above.
 
-> Source: `.agents/skills/sprint-testing/SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
+> Source: `.agents\skills\sprint-testing\SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
 
 ---
 
@@ -412,7 +585,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/sync-ai-context/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\sync-ai-context\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -434,7 +607,7 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: writing KATA component code, choosing fixtures for a hybrid flow, or applying the Phase 3 review checklist.
 
-> Source: `.agents/skills/test-automation/SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\test-automation\SKILL.md` · phase: `unknown` · extraction strategy: A
 
 ---
 
@@ -461,7 +634,52 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: resolving TMS modality, computing ROI, writing Gherkin, or wiring US-ATP-ATR-TC traceability links.
 
-> Source: `.agents/skills/test-documentation/SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
+> Source: `.agents\skills\test-documentation\SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
+
+---
+
+## Skill: test-management
+
+**Purpose**: Orchestrate test-team resource allocation, real-time execution monitoring, issue triage, and escalation workflows per ISTQB CTAL-TM.
+
+**Compact Rules**:
+- ISTQB CTAL-TM aligned: five-phase workflow (Plan → Resource Allocate → Monitor → Escalate → Report) per IEEE 29119-3 testing governance standards.
+- Team modality: homogeneous (single skill pool) or heterogeneous (multi-specialty: UI/API/DB testers, automation engineers, exploratory specialists). Skills matrix drives assignment logic.
+- Capacity forecast: total_available_hours = (team_size × hours_per_person × % utilization) - contingency_buffer (typically 20%). Compare against test_case_count × avg_hours_per_case to flag over/under-allocation.
+- Parallel execution: dependency graph (test DAG) identifies blocks and sequential constraints; tests without dependencies run concurrently. Monitor cycle time per dependency chain.
+- SLA tracking (HARD GATE): real-time dashboards track blocker <2min, bug triage <30min, high-severity fix <4h, critical fix <1h SLAs. Breaches trigger escalation immediately.
+- Issue triage: severity (Critical, High, Medium, Low, Trivial via impact × reproducibility matrix) + priority (business ranking, 1–5) + assignee (skill match + availability). Triage time ≤30min HARD GATE.
+- Defect categorization: NEVER hardcode "Bug". Use defect-management-doctrine (Bug vs Defect vs Improvement per feature lifecycle) — triage severity independently of classification.
+- Blocker detection rules: test execution hangs >2min, integration endpoint unavailable, fixture setup fails, environment instability detected. Auto-escalate immediately; do NOT retry silently.
+- Corrective actions: (1) Retry (flaky test, transient infrastructure), (2) Investigate (trace root cause, file defect if applicable), (3) Skip & Continue (acceptable risk, document reasoning), (4) Escalate (infra outage, blocking defect). Each triggers different rollback/resume logic.
+- Post-execution metrics: pass/fail rate, avg execution time, blocker frequency, defect escape rate (bugs found post-regression vs in-sprint), coverage delta (test count vs risk vs TC count).
+- Load balancing: dynamic reassignment if a tester falls behind. Rebalance when execution progress drops below forecast baseline or >2 blockers accumulate.
+- Team coordination: parallel execution plan lists independent test chains; dependencies are explicitly routed (e.g., Test B waits for Test A's result). A dependency dashboard shows real-time blockage.
+- On subagent failure: STOP, report partial state, surface SLA breach if applicable, offer retry / reassign / escalate. No auto-skip of high-severity cases.
+- Never quote a script name from memory — read package.json and confirm the bun run command exists.
+- Manifest is the source of truth: read test-manifest.json before proposing new test components.
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents\skills\test-management\SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
+
+---
+
+## Skill: test-planning
+
+**Purpose**: Create formal, ISQTB-compliant Test Plans (ISO/IEC/IEEE 29119) for any TMS: Jira Xray, Jira Native, Azure DevOps, or Notion.
+
+**Compact Rules**:
+- ISQTB Foundation Level compliant: Test Plan is a formal 10-section document (Identification, Scope, Objectives, Approach, Resources, Schedule, Test Items, Deliverables, Entry/Exit Criteria, Risks) that GROUPS test cases and establishes strategy, distinct from individual Test Cases (TC) and Acceptance Test Plans (ATP). A Test Plan is REQUIRED for formal QA governance; ATP is OPTIONAL per story.
+- Agnóstic across TMS: same YAML format, same workflow, different export adapters (Jira Xray Test Plan, Jira Native custom issue type, Azure DevOps Test Plan object, Notion database entry). No hardcoded TMS names. Configuration lives in project.yaml tracker.provider.
+- Fictional HU support: Test Plans with @fictional('ID') create NO TMS artifacts, cache locally at .context/business/fictional-test-plans/<hu-id>/, and seamlessly migrate to real TMS when re-run with a real Story key.
+- Manual TC design is baked in (precondition + steps with expected results + data). Derive via test-design-doctrine (EP, BVA, State-Transition per AC or risk assessment). Classification: Candidate (automate), Manual (human-only), Deferred (no test, strategy doc only).
+- Integration: reads existing TC ids from test-documentation (if any), links them to Test Plan; feeds Candidate TCs downstream to test-automation; outputs master traceability matrix (Story AC ↔ Test Cases ↔ Risks).
+- Phase 0 resume check (per agentic-qa-core session-management.md) MANDATORY. HU_TYPE detection before phase 0 (real vs fictional). No TMS operations for fictional HU.
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents\skills\test-planning\SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
 
 ---
 
@@ -489,4 +707,4 @@ Skills indexed: 19
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents/skills/xray-cli/SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\xray-cli\SKILL.md` · phase: `unknown` · extraction strategy: B

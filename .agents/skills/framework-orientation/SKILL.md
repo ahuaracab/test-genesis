@@ -17,7 +17,7 @@ This is explanation, not execution. It never writes test code, never files a def
 
 ## Dependencies
 
-Requires `qa-core` only to describe it accurately (it hosts the shared references every workflow skill cites — see `references/skill-map.md`). This skill does not load any `qa-core/references/*.md` doctrine file itself; it describes what exists and where, then hands off.
+Requires `agentic-qa-core` only to describe it accurately (it hosts the shared references every workflow skill cites — see `references/skill-map.md`). This skill does not load any `agentic-qa-core/references/*.md` doctrine file itself; it describes what exists and where, then hands off.
 
 ## Compact Rules
 
@@ -25,7 +25,7 @@ Requires `qa-core` only to describe it accurately (it hosts the shared reference
 - **Never explain a skill's internal doctrine in place of that skill.** This skill says "sprint-testing plans/executes/reports manual QA for one ticket" — it does not reproduce sprint-testing's own Planning/Execution/Reporting workflow inline. Point at the skill; let it load its own detail (`AGENTS.md` Rule 9).
 - **Answer "which skill do I need" as the primary job.** Most orientation requests are really a routing question in disguise — someone describes a task in plain words and needs to know which of the eleven skills answers it. `references/skill-map.md`'s decision table exists for exactly this.
 - **Distinguish itself from `project-discovery` explicitly, every time the two could be confused.** This skill onboards a *person* to the *framework*. `project-discovery` onboards the *framework* to a *target repository's business/codebase context*. Same verb ("onboard"), opposite direction — get this backwards and the user ends up in the wrong skill.
-- **The lifecycle explanation matches this repo's own stated methodology, never a different or invented one.** README.md and `qa-core/SKILL.md` are the source of truth for what STLC / Shift-Left / Shift-Right / Risk-Based Testing mean *in this repo* — `references/lifecycle-primer.md` explains those same real, ISTQB-recognized concepts in plain language, it does not substitute a different framework.
+- **The lifecycle explanation matches this repo's own stated methodology, never a different or invented one.** README.md and `agentic-qa-core/SKILL.md` are the source of truth for what STLC / Shift-Left / Shift-Right / Risk-Based Testing mean *in this repo* — `references/lifecycle-primer.md` explains those same real, ISTQB-recognized concepts in plain language, it does not substitute a different framework.
 
 **Read full SKILL.md when**: a new session needs the full map before its first task, or a user explicitly says they're lost mid-workflow and needs to re-orient.
 

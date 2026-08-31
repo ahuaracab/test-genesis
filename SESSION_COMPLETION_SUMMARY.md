@@ -61,7 +61,7 @@
 | 0: Shift-Left Testing | ✅ 100% | Pre-Phase-0 HU detection working |
 | 1: Sprint Testing | ✅ 100% | HU Input Router + defect filing |
 | 2: Test Documentation | ✅ 100% | TC creation + ROI scoring |
-| 3: Test Automation | ✅ 100% | KATA/Test Component Architecture |
+| 3: Test Automation | ✅ 100% | KATA |
 | 4: Test Planning (NEW) | ✅ 100% | ISQTB 10-section formal plans |
 | 5: Regression Testing | ⚠️ 85% | Missing formal Test Summary Report |
 | — | Quality Metrics | ❌ 0% | No unified dashboard (missing) |

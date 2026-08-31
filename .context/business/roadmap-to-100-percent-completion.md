@@ -22,7 +22,7 @@ Genesis-final está **funcional y listo para uso en producción al 87%**. El pip
 | 0 | Shift-Left Testing | ✅ DONE | 100% | Pre-Phase-0 fictional HU detection |
 | 1 | Sprint Testing | ✅ DONE | 100% | HU Input Router + defect filing |
 | 2 | Test Documentation | ✅ DONE | 100% | TC creation + ROI scoring |
-| 3 | Test Automation | ✅ DONE | 100% | KATA/Test Component Architecture |
+| 3 | Test Automation | ✅ DONE | 100% | KATA |
 | 4 | **Test Planning (NEW)** | ✅ **BUILT** | **100%** | **Skill /test-planning construido + listo** |
 | 5 | Regression Testing | ⚠️ MOSTLY | 85% | Falta formal Test Summary Report (IEEE) |
 | — | Quality Metrics | ❌ MISSING | 0% | Dashboard unificado de métricas no existe |

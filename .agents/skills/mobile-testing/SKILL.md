@@ -23,14 +23,14 @@ Three phases, always in this order: **Plan → Code → Review**. Never jump str
 
 ## Dependencies
 
-Requires `qa-core`. Loads on demand:
+Requires `agentic-qa-core`. Loads on demand:
 
-- `qa-core/references/test-design-doctrine.md` — **MANDATORY before planning which Test Cases to write from acceptance criteria.** Governs 1:N Test Case derivation, EP-merge rules, BVA triggers, and floor-not-ceiling coverage.
-- `qa-core/references/briefing-template.md`, `qa-core/references/dispatch-patterns.md`, `qa-core/references/orchestration-doctrine.md`, `qa-core/references/session-management.md`, `qa-core/references/preflight-gate.md`, `qa-core/references/adr-doctrine.md` — cited inline by the sections that use them.
+- `agentic-qa-core/references/test-design-doctrine.md` — **MANDATORY before planning which Test Cases to write from acceptance criteria.** Governs 1:N Test Case derivation, EP-merge rules, BVA triggers, and floor-not-ceiling coverage.
+- `agentic-qa-core/references/briefing-template.md`, `agentic-qa-core/references/dispatch-patterns.md`, `agentic-qa-core/references/orchestration-doctrine.md`, `agentic-qa-core/references/session-management.md`, `agentic-qa-core/references/preflight-gate.md`, `agentic-qa-core/references/adr-doctrine.md` — cited inline by the sections that use them.
 
 ## Compact Rules
 
-**Mobile test-design doctrine (binding — full canon: `qa-core/references/test-design-doctrine.md`):**
+**Mobile test-design doctrine (binding — full canon: `agentic-qa-core/references/test-design-doctrine.md`):**
 
 - "All ACs covered" is the FLOOR, not the success bar. The Test Case set must also cover risk-beyond-AC: permission prompts, orientation changes, network throttling, sensor failures, screen edge interactions, and anomalies the AC is silent on.
 - 1:N is the default: one AC maps to multiple Test Cases. Partition by: device type (iPhone vs iPad vs Android phone), orientation (portrait vs landscape), network condition (WiFi vs 4G vs offline), permission state (granted vs denied).
@@ -62,7 +62,7 @@ If the invocation could mean either explanation or implementation, ask which out
 
 ## Subagent Dispatch Strategy
 
-> **Orchestration & Session contracts**: this skill follows `qa-core/references/orchestration-doctrine.md` (mandatory subagent dispatch) AND `qa-core/references/session-management.md` (Phase 0 resume check, plan-first persistence at `.session/<skill-slug>/<scope>/`, archive on completion). Phase 0 and Phase 1 are NOT optional.
+> **Orchestration & Session contracts**: this skill follows `agentic-qa-core/references/orchestration-doctrine.md` (mandatory subagent dispatch) AND `agentic-qa-core/references/session-management.md` (Phase 0 resume check, plan-first persistence at `.session/<skill-slug>/<scope>/`, archive on completion). Phase 0 and Phase 1 are NOT optional.
 
 This skill is **per-scope**: `<scope>` = `<JIRA-KEY>` (ticket-driven) or `<module-slug>` (module-driven). Session state lives at `.session/mobile-testing/<scope>/{plan.md, progress.md}` per session-management contract.
 
@@ -91,7 +91,7 @@ This skill is **per-scope**: `<scope>` = `<JIRA-KEY>` (ticket-driven) or `<modul
 
 ## Readiness Preflight Gate (MANDATORY)
 
-> Full doctrine: `qa-core/references/preflight-gate.md`. Runs FIRST, before resume check and scope picker.
+> Full doctrine: `agentic-qa-core/references/preflight-gate.md`. Runs FIRST, before resume check and scope picker.
 
 | Capability | Need | Why here |
 |---|---|---|

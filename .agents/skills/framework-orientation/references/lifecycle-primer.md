@@ -2,7 +2,7 @@
 
 Cited by: `SKILL.md` Phase 1 and Phase 3.
 
-This is the same methodology README.md and `qa-core/SKILL.md` already point to — nothing here is a different or competing framework. The point of this reference is to say the same real, ISTQB-recognized ideas in plainer words than a standards document uses, so someone new to QA vocabulary (or a fresh AI session that needs the concepts, not just the acronyms) gets the shape of it in one read.
+This is the same methodology README.md and `agentic-qa-core/SKILL.md` already point to — nothing here is a different or competing framework. The point of this reference is to say the same real, ISTQB-recognized ideas in plainer words than a standards document uses, so someone new to QA vocabulary (or a fresh AI session that needs the concepts, not just the acronyms) gets the shape of it in one read.
 
 ---
 
@@ -11,7 +11,7 @@ This is the same methodology README.md and `qa-core/SKILL.md` already point to �
 The plain version: testing isn't one step at the end, it's a sequence of stages that mirrors development itself — requirements get analyzed for testability, a test strategy gets planned, test cases get designed, an environment gets set up, tests get executed, and the cycle closes with reporting. test-genesis's skills map onto these stages directly rather than inventing a parallel process:
 
 - **Test analysis & planning** → `shift-left-testing` (checking requirements are testable before work starts) and the Plan phase inside `test-automation` / `sprint-testing`.
-- **Test design** → the Test Case derivation doctrine in `qa-core/references/test-design-doctrine.md`, applied by `sprint-testing`, `test-automation`, and `test-documentation`.
+- **Test design** → the Test Case derivation doctrine in `agentic-qa-core/references/test-design-doctrine.md`, applied by `sprint-testing`, `test-automation`, and `test-documentation`.
 - **Test execution** → `sprint-testing`'s Execution stage (manual) and `regression-testing`'s Execute phase (automated, via CI).
 - **Test closure / reporting** → `sprint-testing`'s Reporting stage and `regression-testing`'s Test Summary Report.
 

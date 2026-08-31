@@ -20,7 +20,7 @@ compact_rules: |
   - Team coordination: parallel execution plan lists independent test chains; dependencies are explicitly routed (e.g., Test B waits for Test A's result). A dependency dashboard shows real-time blockage.
   - On subagent failure: STOP, report partial state, surface SLA breach if applicable, offer retry / reassign / escalate. No auto-skip of high-severity cases.
   - Never quote a script name from memory — read package.json and confirm the bun run command exists.
-  - Manifest is the source of truth: read test-manifest.json before proposing new test components.
+  - Manifest is the source of truth: read kata-manifest.json before proposing new test components.
 
 ---
 
@@ -99,7 +99,7 @@ Canonical reading order for any AI starting cold on a test-management workflow.
 2. `.agents/jira-required.yaml` — custom-field slugs (qa_severity, qa_priority, qa_assignee) and status catalog.
 3. `.context/master-test-plan.md` — regression epic pointer, test scope, modality (Xray vs native).
 4. `.context/PBI/epics/EPIC-<KEY>-<slug>/` — folder for the sprint or initiative being managed; test artifacts (ATP, ATS, ATR) live here.
-5. `test-manifest.json` — registry of existing test components (ATCs, manual cases). Check before proposing new tests.
+5. `kata-manifest.json` — registry of existing test components (ATCs, manual cases). Check before proposing new tests.
 6. `.env` — `LOCAL_USER_*` / `STAGING_USER_*` credentials for environment login (if running live tests).
 7. Current team roster (provided inline by user or from Jira's team field, if populated): names, specialties, hours available, current capacity %.
 8. Test scope: how many test cases? What types (UI/API/DB/E2E)? What's the risk profile (critical path vs exploratory)?

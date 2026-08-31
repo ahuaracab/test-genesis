@@ -293,7 +293,7 @@ async function main() {
       console.warn("skills:registry generation failed — run `bun run skills:registry` manually in the target directory.");
     }
 
-    console.log("Generating test-manifest.json...");
+    console.log("Generating kata-manifest.json...");
     const manifest = Bun.spawnSync(["bun", "run", "test:manifest"], { cwd: target, stdout: "inherit", stderr: "inherit" });
     if (manifest.exitCode !== 0) {
       console.warn("test:manifest generation failed — run `bun run test:manifest` manually in the target directory.");

@@ -40,7 +40,7 @@ Extends `test-automation` skill. Requires:
 
 **Readiness gates:**
 
-- **Manifest**: `test-manifest.json` must list all custom rubrics + @evalCase IDs (anti-duplication).
+- **Manifest**: `kata-manifest.json` must list all custom rubrics + @evalCase IDs (anti-duplication).
 - **LLM config**: `.env` specifies LLM backend + cost layer (GENAI_PROVIDER=claude|openai, GENAI_COST_LAYER=1|2|3|4).
 - **Rubric schemas**: custom rubrics in `tests/data/rubrics/` or inline in test code (prefer stored).
 

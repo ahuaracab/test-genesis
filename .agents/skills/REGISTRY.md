@@ -215,7 +215,7 @@ Skills indexed: 29
 - **Rubric design**: ISTQB test design patterns (EP, BVA) applied to rubric criteria. Per-criterion 0-5 scale with anchor descriptions. Avoid subjective grading.
 - **Cost model**: Layer 1 (mocked) free → Layer 2 (cheap) → Layer 3 (real LLM calls) → Layer 4 (production sampling). Use Layer 1/2 on PR, Layer 3+ on nightly/manual.
 - **Decorator integration**: `@evalCase('TICKET-ID', [metrics])` extends `@atc`. Backward compatible — existing `@atc` tests unaffected.
-- **Manifest**: `test-manifest.json` must list all custom rubrics + @evalCase IDs (anti-duplication).
+- **Manifest**: `kata-manifest.json` must list all custom rubrics + @evalCase IDs (anti-duplication).
 - **LLM config**: `.env` specifies LLM backend + cost layer (GENAI_PROVIDER=claude|openai, GENAI_COST_LAYER=1|2|3|4).
 - **Rubric schemas**: custom rubrics in `tests/data/rubrics/` or inline in test code (prefer stored).
 
@@ -505,7 +505,7 @@ Skills indexed: 29
 - **Compliance mapping**: each test case maps to OWASP + ISO 27001 + PCI-DSS/HIPAA/SOC2 if required.
 - **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Adapter pattern allows swapping.
 - **Negative testing**: every OWASP test is adversarial (attacker POV), not just happy-path validation.
-- **Manifest**: `test-manifest.json` lists all security test cases + threat IDs (anti-duplication).
+- **Manifest**: `kata-manifest.json` lists all security test cases + threat IDs (anti-duplication).
 - **Threat register**: `.threats/register.json` documents assets, threats per asset, severity, test coverage.
 - **OWASP mapping**: every test case tags @owasp(domain, id) for traceability.
 
@@ -657,7 +657,7 @@ Skills indexed: 29
 - Team coordination: parallel execution plan lists independent test chains; dependencies are explicitly routed (e.g., Test B waits for Test A's result). A dependency dashboard shows real-time blockage.
 - On subagent failure: STOP, report partial state, surface SLA breach if applicable, offer retry / reassign / escalate. No auto-skip of high-severity cases.
 - Never quote a script name from memory — read package.json and confirm the bun run command exists.
-- Manifest is the source of truth: read test-manifest.json before proposing new test components.
+- Manifest is the source of truth: read kata-manifest.json before proposing new test components.
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 

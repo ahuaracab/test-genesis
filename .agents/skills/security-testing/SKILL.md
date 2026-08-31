@@ -42,7 +42,7 @@ Genai-testing already covers OWASP LLM in depth; this skill adds web, API, mobil
 
 **Readiness gates:**
 
-- **Manifest**: `test-manifest.json` lists all security test cases + threat IDs (anti-duplication).
+- **Manifest**: `kata-manifest.json` lists all security test cases + threat IDs (anti-duplication).
 - **Threat register**: `.threats/register.json` documents assets, threats per asset, severity, test coverage.
 - **OWASP mapping**: every test case tags @owasp(domain, id) for traceability.
 

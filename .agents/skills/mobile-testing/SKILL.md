@@ -79,7 +79,7 @@ This skill is **per-scope**: `<scope>` = `<JIRA-KEY>` (ticket-driven) or `<modul
 
 ## Inputs — read these first, in this order
 
-1. `test-manifest.json` (root) — authoritative registry of every Component and `@atc` ID. Anti-duplication gate.
+1. `kata-manifest.json` (root) — authoritative registry of every Component and `@atc` ID. Anti-duplication gate.
 2. `.agents/skills/mobile-testing/references/mobile-test-patterns.md` + `mobile-security-testing.md` + `mobile-performance-testing.md` — full doctrine for adaptive testing, permissions, sensors, security, performance.
 3. `.agents/skills/test-automation/references/automation-standards.md` + `typescript-patterns.md` — architecture layers, Test Case identity, fixture selection, import aliases.
 4. `tests/components/` — existing iOS/Android/cross-platform component shape on disk.
@@ -97,7 +97,7 @@ This skill is **per-scope**: `<scope>` = `<JIRA-KEY>` (ticket-driven) or `<modul
 |---|---|---|
 | Framework adapted (artifacts present) | REQUIRED | Cannot write tests against generic scaffolds. Probe for adapted signals (platform-specific Page/Api classes). |
 | Dev toolchain | REQUIRED | Review gate runs `bun run test`. Resolve Xcode/Android Studio toolchain + simulator/emulator at t=0. |
-| `test-manifest.json` clean | REQUIRED | Anti-duplication gate. `bun run test:manifest:check` clean before proposing components/Test Cases. |
+| `kata-manifest.json` clean | REQUIRED | Anti-duplication gate. `bun run test:manifest:check` clean before proposing components/Test Cases. |
 | Active env + device/simulator config | REQUIRED | Tests run against real device or simulator. Env reachable + `.env` device identifiers. |
 | XCTest/Espresso/Detox setup | REQUIRED for scope | iOS → XCTest installed + `ios:setup` script exists; Android → Espresso + Android SDK; cross-platform → Detox `init`. |
 | Platform-specific SDK | SCOPE | iOS requires Xcode + CLI; Android requires Android Studio + SDK; cross-platform requires Node.js toolchain. |
@@ -148,11 +148,11 @@ Phase 1: Plan         -> Phase 2: Code             -> Phase 3: Review
 
 ### Phase 1 — Plan
 
-**MUST-load before any planning**: `test-manifest.json` (root).
+**MUST-load before any planning**: `kata-manifest.json` (root).
 
 **Pre-flight checklist** (anti-duplication):
 
-- Load `test-manifest.json`. Cross-check every proposed TC ID.
+- Load `kata-manifest.json`. Cross-check every proposed TC ID.
 - Cross-check every proposed Component name (e.g., `LoginPage`, `BookingsApi`).
 - If reuse opportunity exists, adapt the plan to extend rather than rebuild.
 
@@ -326,7 +326,7 @@ bun run test <path>
 bun run types:check
 bun run lint:check
 bun run test:manifest               # regenerate registry if components/Test Cases changed
-git add test-manifest.json
+git add kata-manifest.json
 
 # Device setup
 # iOS: xcode-select --install; xcrun instruments -s devices

@@ -1101,7 +1101,7 @@ async testSSRFViaImageUrlParameter() {
 
 ## Test Manifest Integration
 
-When adding security tests to KATA, register them in `.test-manifest.json`:
+When adding security tests to KATA, register them in `.kata-manifest.json`:
 
 ```json
 {

@@ -1,9 +1,9 @@
 id: azure-devops
 kind: tracker
-label: "Azure DevOps"
-description: "TMS/issue-tracker adapter backed by the Azure DevOps Services REST API (wit + test areas). Uses native Test Plan/Suite/Test Case items — no synthesized schema."
+label: 'Azure DevOps'
+description: 'TMS/issue-tracker adapter backed by the Azure DevOps Services REST API (wit + test areas). Uses native Test Plan/Suite/Test Case items — no synthesized schema.'
 files:
-  - "tests/tracker/providers/azure-devops/**"
+  - 'tests/tracker/providers/azure-devops/**'
 npm_dependencies:
   runtime: {}
 env_vars:

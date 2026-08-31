@@ -12,7 +12,7 @@ tms:
   name: Azure DevOps
   id: azure-devops
   description: Test management via Microsoft Azure DevOps
-  version: "1.0"
+  version: '1.0'
 
 # Field mappings: map abstract slugs to Azure DevOps custom field names.
 # Azure DevOps field names follow the pattern: Custom.<FieldName>
@@ -60,8 +60,8 @@ issue_types:
   bug: Bug
   test_case: Test Case
   epic: Epic
-  defect: Bug  # Azure DevOps uses Bug for defects
-  improvement: User Story  # Improvements are tracked as user stories
+  defect: Bug # Azure DevOps uses Bug for defects
+  improvement: User Story # Improvements are tracked as user stories
   tech_story: Task
   tech_debt: Task
 
@@ -254,7 +254,7 @@ azure_devops:
   test_suite_type: Test Suite
 
   # Query language for work item retrieval
-  query_language: WIQL  # Work Item Query Language
+  query_language: WIQL # Work Item Query Language
 
   # Area and Iteration support
   use_area_path: true
@@ -263,8 +263,8 @@ azure_devops:
 # Sync configuration
 sync:
   # Azure DevOps REST API for field resolution
-  api_version: "7.0"
-  api_endpoint: "{organization}/{project}/_apis"
+  api_version: '7.0'
+  api_endpoint: '{organization}/{project}/_apis'
 
   # How to resolve work item types
   wiql_query_command: workitems:query

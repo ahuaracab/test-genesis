@@ -12,13 +12,13 @@ tms:
   name: Jira Native
   id: jira-native
   description: Test management using native Jira custom fields (without Xray)
-  version: "1.0"
+  version: '1.0'
 
 # Field mappings: map abstract slugs to Jira custom field names.
 field_mapping:
   # Story/User-story fields
   acceptance_criteria: acceptance_criteria
-  acceptance_test_results: acceptance_test_results  # Stored on Story custom field
+  acceptance_test_results: acceptance_test_results # Stored on Story custom field
   business_rules_specification: business_rules_specification
   scope: scope
   out_of_scope: out_of_scope

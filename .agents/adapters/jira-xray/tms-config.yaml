@@ -12,14 +12,14 @@ tms:
   name: Jira Xray
   id: jira-xray
   description: Enterprise test management via Atlassian Xray for Jira
-  version: "1.0"
+  version: '1.0'
 
 # Field mappings: map abstract slugs to Jira custom field names.
 # The sync process resolves these via `.agents/jira-fields.json` (workspace-resolved IDs).
 field_mapping:
   # Story/User-story fields
   acceptance_criteria: acceptance_criteria
-  acceptance_test_results: acceptance_test_results  # Xray-native teams use Test Execution instead
+  acceptance_test_results: acceptance_test_results # Xray-native teams use Test Execution instead
   business_rules_specification: business_rules_specification
   scope: scope
   out_of_scope: out_of_scope
@@ -69,7 +69,7 @@ issue_types:
   re_test_execution: Re-Test Execution
   test_set: Test Set
   precondition: Precondition
-  subtask: Sub-task | Task | Subtarea  # Ordered alternatives; first match wins
+  subtask: Sub-task | Task | Subtarea # Ordered alternatives; first match wins
 
 # Status mappings per work type.
 # Maps abstract status slugs to Jira workflow status names (will be resolved from jira-workflows.json).

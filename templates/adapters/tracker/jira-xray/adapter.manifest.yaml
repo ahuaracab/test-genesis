@@ -1,9 +1,9 @@
 id: jira-xray
 kind: tracker
-label: "Jira + Xray Cloud"
-description: "TMS/issue-tracker adapter backed directly by the Jira Cloud REST API (v3) and the Xray Cloud REST/GraphQL surface. Test, Test Plan, and Test Execution are native Xray-on-Jira issue types (see JIRA_XRAY_SETUP.md)."
+label: 'Jira + Xray Cloud'
+description: 'TMS/issue-tracker adapter backed directly by the Jira Cloud REST API (v3) and the Xray Cloud REST/GraphQL surface. Test, Test Plan, and Test Execution are native Xray-on-Jira issue types (see JIRA_XRAY_SETUP.md).'
 files:
-  - "tests/tracker/providers/jira-xray/**"
+  - 'tests/tracker/providers/jira-xray/**'
 npm_dependencies:
   runtime: {}
   # Deliberately no dependency: this adapter talks to Jira Cloud REST and Xray Cloud GraphQL

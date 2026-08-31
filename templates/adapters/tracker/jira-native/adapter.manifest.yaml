@@ -1,9 +1,9 @@
 id: jira-native
 kind: tracker
-label: "Jira (native, no Xray)"
-description: "TMS/issue-tracker adapter for a Jira Cloud site with no Xray plugin, backed by the stock REST v3 API (no SDK dependency). Test Cases live as a custom issue type; Test Plan/Test Execution degrade to Story-level fields per tracker-required.yaml (see JIRA_NATIVE_SETUP.md)."
+label: 'Jira (native, no Xray)'
+description: 'TMS/issue-tracker adapter for a Jira Cloud site with no Xray plugin, backed by the stock REST v3 API (no SDK dependency). Test Cases live as a custom issue type; Test Plan/Test Execution degrade to Story-level fields per tracker-required.yaml (see JIRA_NATIVE_SETUP.md).'
 files:
-  - "tests/tracker/providers/jira-native/**"
+  - 'tests/tracker/providers/jira-native/**'
 npm_dependencies:
   runtime: {}
 env_vars:

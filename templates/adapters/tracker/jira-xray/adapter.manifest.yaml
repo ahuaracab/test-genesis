@@ -1,0 +1,23 @@
+id: jira-xray
+kind: tracker
+label: "Jira + Xray Cloud"
+description: "TMS/issue-tracker adapter backed directly by the Jira Cloud REST API (v3) and the Xray Cloud REST/GraphQL surface. Test, Test Plan, and Test Execution are native Xray-on-Jira issue types (see JIRA_XRAY_SETUP.md)."
+files:
+  - "tests/tracker/providers/jira-xray/**"
+npm_dependencies:
+  runtime: {}
+  # Deliberately no dependency: this adapter talks to Jira Cloud REST and Xray Cloud GraphQL
+  # with native `fetch` only, mirroring `tests/drivers/api/FetchApiClient.ts`'s "no external
+  # HTTP dependency" approach rather than pulling in an unofficial/third-party Jira SDK. See
+  # the "WHY NO SDK" section of JiraXrayAdapter.ts's header comment.
+env_vars:
+  - JIRA_BASE_URL
+  - JIRA_EMAIL
+  - JIRA_API_TOKEN
+  - JIRA_PROJECT_KEY
+  - XRAY_CLIENT_ID
+  - XRAY_CLIENT_SECRET
+mutually_exclusive_with: [jira-native, azure-devops, notion]
+post_copy_script: null
+merge_fragments:
+  package_json_scripts: {}

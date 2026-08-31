@@ -1,0 +1,21 @@
+id: notion
+kind: tracker
+label: "Notion"
+description: "TMS/issue-tracker adapter backed by the official Notion SDK. Assumes 4 related databases already exist in the workspace (see NOTION_SETUP.md)."
+files:
+  - "tests/tracker/providers/notion/**"
+  - "scripts/sync-tracker-issues.ts"
+npm_dependencies:
+  runtime:
+    "@notionhq/client": "^2.2.15"
+env_vars:
+  - NOTION_API_KEY
+  - NOTION_DB_USER_STORIES
+  - NOTION_DB_TEST_PLANS
+  - NOTION_DB_TEST_CASES
+  - NOTION_DB_TEST_EXECUTIONS
+mutually_exclusive_with: [jira-xray, jira-native, azure-devops]
+post_copy_script: null
+merge_fragments:
+  package_json_scripts:
+    tracker:sync: "bun scripts/sync-tracker-issues.ts get-all"

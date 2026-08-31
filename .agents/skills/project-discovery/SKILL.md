@@ -196,6 +196,36 @@ Show outputs to the human and wait for "Phase 4 complete" before emitting the `p
 
 Read `references/phase-4-specification.md` when running Phase 4. Contains issue-tracker connection recipes, query conventions, and the `ACCESS.md` structure.
 
+### Phase 4.5 — Fictional HU Generation (Optional, when real TMS unavailable)
+
+**Purpose**: When `.context/PBI/ACCESS.md` reveals no tracker access (or the backlog is empty), generate synthetic User Story records from business-feature-map.md so that brownfield repos with existing code but no TMS tickets can still flow through the full automation pipeline.
+
+**When to run**: Only when Phase 4 finds either:
+1. Tracker configured but backlog is empty (new project, code predates TMS setup), OR
+2. No tracker access possible (isolated repo, no Jira/Azure/Notion, etc.)
+
+**One sub-step**:
+
+1. **Synthetic HU Generation** — Read the already-produced `business-feature-map.md` from Phase 3. For every feature row, generate a synthetic HU record:
+   - **ID**: `@fictional('RO-NNN')` where NNN is a zero-padded counter per repo
+   - **Title**: Feature name from business-feature-map
+   - **AC (Acceptance Criteria)**: Synthesized from the feature description + the `critical-flows.md` trace that touches it; treated as derived from code, not negotiated
+   - **Metadata**: Mark with `HU_TYPE: @fictional` so downstream `sprint-testing` can distinguish it from real TMS tickets
+   - **Storage**: Append to new file `.context/business/fictional-hu-log.md` (cross-repo register, not per-repo)
+
+Output: `.context/business/fictional-hu-log.md` contains the full register:
+```
+| HU_ID | Title | AC (Code-Derived) | Source Feature | Status |
+|-------|-------|------------------|----------------|--------|
+| @fictional('RO-001') | Feature Name | Auto-synthesized from code | business-feature-map row 2 | draft |
+```
+
+Also update `.context/discovery-manifest.json`: add field `fictional_hu_mode: true` (or `false` if real tracker was available).
+
+**Completion gate**: If Phase 4.5 runs, `.context/business/fictional-hu-log.md` exists with at least one `@fictional()` entry. If real TMS was found in Phase 4, skip Phase 4.5 entirely and set `fictional_hu_mode: false` in the manifest.
+
+**Downstream effect**: `sprint-testing` will detect `fictional_hu_mode: true` in the manifest and, when a story is missing from Jira, look for `@fictional('ID')` matches in `.context/business/fictional-hu-log.md` instead. Both real and fictional HU flow through identical test-planning + test-automation logic; only the **data source** differs.
+
 ### Business-context handoff
 
 Business maps and the master test plan are not generated here. After Phase 4, open a clean session and invoke `project-context` mode `refresh-all`. It owns the deterministic sequence `data -> features -> api -> test-plan`, including every CREATE/UPDATE approval gate. Exact OpenAPI types remain owned by `bun run api:sync`.

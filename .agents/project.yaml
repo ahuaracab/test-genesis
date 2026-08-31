@@ -38,6 +38,16 @@ testing:
   default_env: null # TODO: Default testing environment — must match a key under `environments:` (e.g. staging)
   tms_cli: null # TODO: Test management CLI command (e.g. bun xray)
 
+automation:
+  ui_framework: null # TODO: UI automation framework (one of: playwright | cypress | selenium)
+  api_client: null # TODO: API testing client (one of: curl | postman | insomnia | null for built-in)
+  db_client: null # TODO: Database client (one of: dbhub MCP | native driver | null)
+
+tracker:
+  provider: null # TODO: TMS provider (one of: jira-xray | jira-native | azure-devops | notion)
+  tracker_cli: null # TODO: Tracker CLI command (e.g. acli, az, notion-cli)
+  base_url: null # TODO: Tracker instance base URL (e.g. https://company.atlassian.net)
+
 qa:
   formal_blocked_gate: true # When true and the substrate exposes a `blocked` story status, FAILED stories dispatch `defect_reported` (in_test -> blocked). When false (or no `blocked` slug), the skill leaves the story in `in_test` with the linked bug — non-strict fallback. See sprint-testing/references/sprint-orchestration.md Briefing 4 Step 5.
   # Jira LABEL that marks an Epic as a QA-artifact bucket rather than a product Epic.

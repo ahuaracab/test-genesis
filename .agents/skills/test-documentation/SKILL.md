@@ -145,6 +145,31 @@ Critical resume case: Phase 3 parallel bulk create interrupted mid-batch. The `p
 
 ---
 
+## HU Type Detection (Pre-Phase-0, MANDATORY)
+
+**Purpose**: Before resolving TMS modality, detect whether the incoming ATP/ATS/ATR carries `HU_TYPE: @real` or `HU_TYPE: @fictional`. This determines whether ANY TMS operations are valid.
+
+**Gate logic** (runs inline, before Phase 0):
+
+1. **Read incoming ATP/ATS/ATR metadata** (provided by `sprint-testing`):
+   - If `HU_TYPE: @real` → Proceed to Phase 0 (normal TMS path)
+   - If `HU_TYPE: @fictional` → SKIP Phase 0, proceed directly to Phase 1 with local-only behavior
+
+2. **If HU_TYPE is missing** → STOP and surface: "ATP/ATS/ATR missing HU_TYPE metadata. Verify sprint-testing added it (should be @real or @fictional)."
+
+3. **If HU_TYPE = @fictional**:
+   - AC is authoritative (code-derived, not negotiable)
+   - Skip ALL TMS operations: no transitions, no comments, no Jira links
+   - Defect filing → `.context/business/fictional-defects.md` (local register, NOT Jira)
+   - Results storage → `.context/business/fictional-test-results.md` (local register, NOT TMS)
+   - Persist `HU_TYPE: @fictional` through every Phase 1 / Phase 2 / Phase 3 output
+
+**Persist the decision**: Save `HU_TYPE` into `.session/test-documentation/<scope>/plan.md` §Inputs (canonical session record). Treat as immutable for this run.
+
+**Reference**: Full integration guide lives in `.context/business/fictional-hu-integration-guide.md`.
+
+---
+
 ## Phase 0 — Resolve TMS modality (mandatory gate)
 
 Every project runs in one of two modalities. Resolve it **before** Phase 1. The same ATP/ATR/TC concepts have **different containers** in each mode.
@@ -360,6 +385,25 @@ Every scenario ends in exactly one of these buckets. There is no fourth.
 ---
 
 ## Phase 3 — Document in TMS
+
+**GATE: HU_TYPE Detection (Fictional HU bypass)**
+
+Before proceeding with any TMS operations below:
+
+- **If `HU_TYPE: @fictional`** (from ATP/ATS metadata):
+  - SKIP this entire Phase 3 (no Jira creation, no TMS write-back)
+  - Write results locally instead:
+    - Append to `.context/business/fictional-test-results.md`: execution summary (planned, executed, pass rate, defects)
+    - If defects found: append to `.context/business/fictional-defects.md` (local register, NOT Jira)
+  - Mark output: "Results stored locally (fictional HU — no TMS sync)"
+  - **End of Phase 3 for fictional HU**
+
+- **If `HU_TYPE: @real`** (or if HU_TYPE is missing, escalate):
+  - Proceed normally with all sections below (TMS documentation, TC creation in Jira)
+
+Full integration guide: `.context/business/fictional-hu-integration-guide.md` §Phase 3.
+
+---
 
 ### Preflight: Regression Epic
 

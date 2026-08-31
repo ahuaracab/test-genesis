@@ -1,0 +1,17 @@
+id: azure-devops
+kind: tracker
+label: "Azure DevOps"
+description: "TMS/issue-tracker adapter backed by the Azure DevOps Services REST API (wit + test areas). Uses native Test Plan/Suite/Test Case items — no synthesized schema."
+files:
+  - "tests/tracker/providers/azure-devops/**"
+npm_dependencies:
+  runtime: {}
+env_vars:
+  - AZURE_DEVOPS_ORG
+  - AZURE_DEVOPS_PROJECT
+  - AZURE_DEVOPS_PAT
+  - AZURE_DEVOPS_DEFAULT_TEST_PLAN_ID
+mutually_exclusive_with: [jira-xray, jira-native, notion]
+post_copy_script: null
+merge_fragments:
+  package_json_scripts: {}

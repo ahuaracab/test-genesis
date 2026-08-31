@@ -93,6 +93,40 @@ Requires `agentic-qa-core`. Loads on demand:
 
 ---
 
+## HU Input Router — Dual-Source HU Detection (Real vs. Fictional)
+
+**Purpose**: Before Stage 1 Planning touches a Story, detect whether the incoming HU is a **real TMS ticket** or a **synthetic code-derived (fictional) HU**. Route accordingly and label all ATP/ATS/ATR outputs with `HU_TYPE` metadata so downstream `test-documentation` knows whether to sync results back to the TMS.
+
+**Pre-Stage-1 decision tree** (runs inline, before Stage 1 dispatch):
+
+1. **Is the Story KEY in `.context/discovery-manifest.json` under `fictional_hu_mode: true`?**
+   - YES → Check `.context/business/fictional-hu-log.md` for a matching `@fictional('ID')` entry
+     - Found → **FICTIONAL path**: Use the synthetic AC from the log, treat as AC-derived (not negotiable)
+     - Not found → STOP and surface: "Story KEY not in fictional HU register; verify Phase 4.5 ran correctly"
+   - NO → **REAL path**: Story came from the actual TMS (proceed normally)
+
+2. **Add `HU_TYPE` metadata to every ATP/ATS/ATR** produced in this sprint:
+   ```
+   HU_TYPE: @real        (if routed to REAL path)
+   HU_TYPE: @fictional    (if routed to FICTIONAL path)
+   HU_ID: JIRA-123 | @fictional('RO-001')
+   ```
+   This metadata propagates through Stage 2 → Stage 3 and into every ATP/ATS/ATR artifact, where `test-documentation` consumes it.
+
+3. **Fictional-path behaviors** (different from real):
+   - AC refinement: SKIP the "refine AC with product owner" step — fictional AC is derived from code, treat as authoritative
+   - TMS transitions: SKIP — cannot transition a ticket that doesn't exist
+   - When filing defects: FILE against the fictional HU's source **feature** (link to `business-feature-map.md` row instead of a Jira Story key)
+
+**Downstream contract (test-documentation)**:
+- Reads `HU_TYPE: @fictional` in ATP/ATS/ATR
+- If `@fictional` → Does NOT attempt to update the TMS ticket (no transitions, no comment posts)
+- If `@real` → Normal TMS sync (transitions, comments, defect filing)
+
+**Completion gate**: Every ATP/ATS/ATR written in this skill must carry an `HU_TYPE` tag. Defect filing must route based on `HU_TYPE` (JIRA Story link for `@real`, business-feature-map reference for `@fictional`).
+
+---
+
 ## Inputs — read these first, in this order
 
 Canonical reading order for any AI starting cold on a sprint-testing workflow. Read in order; stop earlier when the ticket is small enough that later inputs add no signal.

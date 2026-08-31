@@ -1,0 +1,10 @@
+{
+  "extends": "../../../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@tracker/*": ["../../../base/tests/tracker/*"]
+    }
+  },
+  "include": ["tests/**/*.ts"]
+}

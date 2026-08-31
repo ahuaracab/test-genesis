@@ -50,6 +50,31 @@ Requires `agentic-qa-core`. Loads on demand:
 
 ## Workflow: Plan → Design → Execute → Report
 
+## Preflight Checklist (Before Starting Phase 1)
+
+Before diving into modeling, confirm:
+
+- [ ] **System is stateful**: Does behavior depend on prior events or system state?
+  - YES → MBT is applicable
+  - NO → Use EP, BVA, or Decision Table instead
+  
+- [ ] **Requirements are clear**: Do acceptance criteria describe state transitions or workflows?
+  - YES → Proceed with Phase 1
+  - NO → Escalate to product owner for clarification (incomplete AC)
+
+- [ ] **Stakeholders are aligned**: Are all parties (dev, QA, product) in agreement on the workflow?
+  - YES → Proceed
+  - NO → Schedule alignment meeting before modeling
+
+- [ ] **Tool/framework decision**: Will you model in ASCII (lightweight) or UML (if using tooling)?
+  - ASCII: Good for simple models (< 20 states), easy to version-control
+  - UML: Good for complex models, hierarchical, but requires tool access
+
+- [ ] **Coverage expectations**: Are node/edge/path coverage targets set?
+  - Set them now (usually: node 95%, edge 85%, path optional)
+
+---
+
 ### Phase 1: Plan (Model Scope & Strategy)
 
 **Input**: Acceptance criteria or system requirements describing stateful behavior.
@@ -242,10 +267,218 @@ See `references/fsm-modeling-patterns.md` for:
 
 ---
 
+## Integration with Other Workflow Skills
+
+### Upstream: Shift-Left Testing & Sprint Testing
+
+`model-based-testing` is invoked by `shift-left-testing` or `sprint-testing` when:
+- An acceptance criterion describes multi-step workflows or state-dependent behavior
+- Stateful systems (orders, payments, authentication, workflows) are being tested
+- Coverage beyond happy-path is required
+
+These skills read `test-design-doctrine.md` and detect the State-Transition trigger; they dispatch to `model-based-testing` with the AC and context.
+
+### Downstream: Test Automation & Test Documentation
+
+`model-based-testing` outputs:
+- **Model artifacts** (state diagrams, transition tables): stored in ATP/ATR
+- **Test cases** (@testCase comments): imported into `test-automation` for coding
+- **Coverage metrics** (node/edge/path %): rolled up into `test-documentation` coverage reports
+
+`test-automation` consumes the derived test cases and implements them in the target framework (Playwright, REST API, etc.). `test-documentation` archives the models and metrics for regression and ROI.
+
+### Parallel: Test Design Doctrine
+
+Always load `agentic-qa-core/references/test-design-doctrine.md` before applying MBT. The doctrine governs:
+- When to apply State-Transition (the trigger)
+- The floor-not-ceiling coverage model (ACs are floor, not ceiling)
+- 1:N explosion rule (one AC → multiple test cases)
+- Interaction with other techniques (EP, BVA, Decision Table, Pairwise)
+
+---
+
+## Scaling to Complex Systems
+
+### Hierarchical Models
+
+For large systems, use hierarchical state machines:
+
+1. **Top-level FSM**: super-states only (e.g., `Setup`, `Running`, `Cleanup`)
+2. **Sub-FSMs**: nested transitions within each super-state
+3. **Test strategy**: top-level edge coverage + sub-level edge coverage (not Cartesian product)
+
+Example:
+```
+FSM-1: Order Processing
+  ├─ New → Pending → [SubFSM: Payment] → Shipped → Delivered
+  └─ [SubFSM: Payment]: Unpaid → Authorized → Captured → Completed
+
+Coverage: FSM-1 edges + Payment sub-FSM edges = 8 transitions, not 3×3 = 9 combinations
+```
+
+### Orthogonal Dimensions
+
+When multiple independent state dimensions exist, test them separately, not as Cartesian product:
+
+1. **Identify orthogonal FSMs**: List independent state dimensions
+2. **Test each FSM** for 100% edge coverage independently
+3. **Test critical interactions** (e.g., Order=Shipped AND Payment=Pending is impossible)
+
+Example: E-commerce Order
+```
+FSM-1: OrderStatus (New, Pending, Shipped, Delivered)
+FSM-2: PaymentStatus (Unpaid, Authorized, Captured, Refunded)
+FSM-3: NotificationStatus (Unsent, Sent, Acknowledged)
+
+Coverage approach:
+  - OrderStatus: 100% edge coverage (3 transitions)
+  - PaymentStatus: 100% edge coverage (3 transitions)
+  - NotificationStatus: 100% edge coverage (2 transitions)
+  - Interactions: test critical pairs (Order=Shipped + Payment=Captured, Order=Delivered + Notification=Acknowledged, etc.)
+  - Avoid: all 4×4×3 = 48 combinations
+```
+
+---
+
+## Subagent Dispatch Strategy
+
+**When to dispatch**: Only when the model is complex (> 20 states or > 30 transitions) or when coordinating across multiple teams.
+
+**When to keep inline**: Most cases. MBT is lightweight design work, not expensive computation. Keep it in the conversation loop.
+
+**Dispatch pattern** (if needed):
+- Skill: `model-based-testing`
+- Goal: "Design state machine model for [system], measure coverage, derive test cases"
+- Input: Acceptance criteria, system requirements
+- Output: State diagram, transition table, @testCase list, coverage metrics
+
+---
+
+## Anti-Patterns to Avoid
+
+1. **State diagram after tests**: Build the model upfront, not after coding. Models are design tools.
+2. **Ignoring guards**: Every transition has a guard (even if guard = "always true"). Test both guard-true and guard-false paths.
+3. **Skipping error paths**: Error states are high-risk. Always test recovery transitions.
+4. **Cartesian explosion**: Don't test all state combinations; use orthogonal dimensions and critical-pair selection.
+5. **Model without actions**: Guards and states are not enough; verify that actions (side-effects) occur.
+
+---
+
 ## References
 
 - **ISTQB Advanced - Formal Techniques**: State-Transition Testing (glossary: guard condition, action, trigger)
 - **ISO 29119-2**: Test Design Techniques (section on State Machines)
 - **Harel Statecharts** & **UML State Machines**: graphical notations for complex state models
 - **Graph Coverage**: node, edge, path coverage criteria (Ammann & Offutt, *Introduction to Software Testing*)
+- **Mealy vs. Moore Machines**: output/action on transitions (Mealy) vs. on states (Moore)
+
+---
+
+## Quick Checklist: Before Finalizing the Model
+
+- [ ] All states identified and described
+- [ ] All transitions defined with source, target, trigger, guard, action
+- [ ] Guards are explicit (can a guard fail? Always document negation)
+- [ ] Actions are observable and testable
+- [ ] No implicit states hiding in edge cases
+- [ ] State explosion risk assessed (< 50 states is manageable)
+- [ ] Simplification strategies applied (aggregation, separation, hierarchy)
+- [ ] Model fits on one page (or hierarchically decomposed)
+- [ ] Model validated against requirements
+- [ ] Coverage target set (node/edge/path percentages)
+
+---
+
+---
+
+## Session Management & Hand-Off Protocol
+
+### Output Artifacts (Phase 4)
+
+After `model-based-testing` completes, archive:
+
+1. **State Diagram** (ASCII or image)
+   - Location: `.context/pbi/{PBI_ID}/state-model.md` or `.context/pbi/{PBI_ID}/state-model.png`
+   - Format: ASCII (preferred, version-controllable) or PNG/SVG
+
+2. **Transition Table** (markdown table)
+   - Columns: Source, Event, Guard, Action, Target
+   - Location: included in model diagram file
+
+3. **Test Case List** (@testCase comments)
+   - Format: TypeScript/TSX file with @testCase JSDoc
+   - Location: `.context/pbi/{PBI_ID}/model-based-test-cases.ts`
+   - Can be imported directly into `test-automation` skill
+
+4. **Coverage Metrics** (summary)
+   ```
+   Node Coverage: 95% (19/20 states)
+   Edge Coverage: 88% (22/25 transitions)
+   Path Coverage: 100% (all critical paths)
+   ```
+   - Location: `.context/pbi/{PBI_ID}/ATP.md` or ATR (per TMS integration)
+
+### Hand-Off to Test Automation
+
+When handing off to `test-automation`:
+
+1. Include the @testCase-annotated file
+2. Attach the state diagram image (for reference)
+3. Note any assumptions or simplifications made (e.g., "orthogonal Payment FSM tested separately")
+4. Flag high-risk transitions for priority automation
+
+### Integration with TMS (Jira Xray)
+
+If using Jira Xray:
+
+1. Create **ATS (Acceptance Test Set)** with name pattern: `ATS: {US_ID}: {Model Name}`
+   - Example: `ATS: CART-123: Order Workflow FSM`
+   - Parent: QA Test Artifacts epic
+   - Link: Story `is tested by` ATS
+
+2. For each derived test case, create a **Test** issue
+   - Summary: `TC-{N}: {Transition}` or `TC-{N}: {State Coverage}`
+   - Description: Include model diagram snippet, guard conditions, expected state
+   - Folder: Put all TCs in the ATS
+
+3. Create or link **ATP (Acceptance Test Plan)**
+   - Summarize model scope and coverage targets
+   - Reference the ATS
+
+4. Create **ATR (Acceptance Test Result)** Execution with environment
+   - Derive TC list from ATS (never manually maintained)
+
+---
+
+## When to Escalate
+
+Contact the framework maintainer if:
+- The system has > 100 states (consider breaking into orthogonal FSMs)
+- Guard conditions are not boolean-testable (e.g., probabilistic or time-dependent)
+- Transitions are triggered by external events (non-deterministic ordering)
+- History-dependent behavior is required (previous sequence affects future transitions)
+- Timing is critical (race conditions, concurrency); MBT may not be sufficient on its own
+
+---
+
+## References & Further Reading
+
+### ISTQB & ISO Standards
+
+- **ISTQB Advanced - Formal Techniques**: State-Transition Testing chapter, 20 pages of detailed procedures
+- **ISO 29119-2**: Test Design Techniques, section 5 (state machines, coverage)
+- **EN 61508-3**: Functional Safety, requires formal methods including state machine verification
+
+### Textbooks
+
+- **Ammann & Offutt** (2008), *Introduction to Software Testing*, Chapter 2 (coverage criteria), Chapter 7 (state machines)
+- **Beizer** (1990), *Software Testing Techniques*, Chapter 4 (state machine testing, dead states)
+- **Craig & Jaskiel** (2002), *Systematic Software Testing*, FSM chapters
+
+### Tools
+
+- **PlantUML**: Free, open-source state diagram generation (ASCII → SVG)
+- **Lucidchart**: Online diagramming with FSM templates (paid)
+- **UML editors**: ArgoUML, Astah, Enterprise Architect (vary by license)
+- **Test generators**: Model-based test generation tools (e.g., GraphWalker, Uppaal, TorX) — not required for manual MBT
 

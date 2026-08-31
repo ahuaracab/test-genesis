@@ -255,3 +255,98 @@ ACs are the **floor**, not the ceiling. Always add risk-driven cases:
 4. **Guard ignoring**: Testing transitions without testing the guards (half-coverage)
 5. **Path explosion without justification**: Testing all 2^N possible paths instead of risk-driven critical paths
 
+---
+
+## Advanced Topics
+
+### Mealy vs. Moore Models
+
+- **Mealy**: Output/action is on the **transition** (output depends on current state AND input)
+- **Moore**: Output/action is on the **state** (output depends only on current state)
+
+Example:
+```
+Mealy: Pending --(charge, action: send_email)--> Completed
+Moore: Completed (entry: send_email)
+```
+
+For MBT, Mealy is more explicit and easier to test; Moore requires careful entry/exit action specification.
+
+### Non-Deterministic FSMs
+
+**Problem**: Same transition event can lead to different target states (randomness or concurrency).
+
+**Example**:
+```
+Processing --(timeout)--> Completed OR Timeout (non-deterministic)
+```
+
+**Approach for MBT**:
+- Avoid non-determinism in the model (it breaks deterministic testing)
+- If unavoidable, separate into two deterministic transitions with explicit conditions:
+  ```
+  Processing --(timeout, success=true)--> Completed
+  Processing --(timeout, success=false)--> Timeout
+  ```
+
+### Timed Transitions (Timeout-Based)
+
+**Pattern**: A state automatically transitions after a time period.
+
+**Example**:
+```
+OTP Sent --[after 5 minutes]--> OTP Expired
+```
+
+**Testing challenges**:
+- Cannot test actual time delays (too slow)
+- Use mock time / time-travel libraries in test code
+- Coverage: test that the timer is set correctly and fires on expiration
+
+---
+
+## Relationship to Other Test-Design Techniques
+
+| Technique | State Machines? | Best For | Interaction with MBT |
+|-----------|-----------------|----------|---------------------|
+| **Equivalence Partitioning** | No | Input classification | MBT transitions can trigger different EPs |
+| **Boundary Value Analysis** | No | Range/limit testing | Combine with MBT: boundary transitions + EP partitions |
+| **Decision Table** | Limited | 2-4 condition interactions | MBT guards are binary predicates; DT for complex guards |
+| **Pairwise/Orthogonal** | No | Combinatorial reduction | MBT on state dimension; Pairwise on orthogonal factors |
+| **State-Transition (MBT)** | **YES** | Workflows, multi-step | — |
+| **Error Guessing** | Yes | Experience-based risk | MBT error states + guessing for uncovered risks |
+
+**Integration**: Combine techniques per AC. Example:
+- AC: "User can change password in account settings; system sends confirmation email"
+  - MBT: State-Transition for account settings workflow (Locked → Unlocked → PasswordChanged)
+  - EP: Old password input (correct, incorrect, empty)
+  - BVA: New password length (0, 1, min-1, min, min+1, max, max+1)
+  - Error Guessing: special characters, SQL injection attempts
+
+---
+
+## Practical Sizing
+
+| System Complexity | State Count | Transition Count | Test Cases | Effort |
+|-------------------|------------|-----------------|------------|--------|
+| **Simple** | 3-5 | 5-10 | 5-15 | 2-4 hours |
+| **Moderate** | 5-15 | 10-30 | 15-50 | 4-8 hours |
+| **Complex** | 15-50 | 30-100 | 50-200 | 8-16 hours |
+| **Very Complex** | 50+ | 100+ | 200+ | Separate by orthogonal dimension |
+
+**Rule of thumb**: For every state, expect 2-3 transitions (average). For every transition, derive 2-4 test cases (happy path, guard-false, action verification, error recovery).
+
+---
+
+## Closure: Model-Based Testing is Auditable Testing
+
+MBT transforms a specification into a formal, machine-readable model. The model is:
+
+- **Auditable**: Every state, transition, and guard is explicit and documented
+- **Measurable**: Coverage is quantified (node %, edge %, path %)
+- **Traceable**: Each test case maps to a transition or state; each transition maps to a requirement
+- **Maintainable**: Model changes propagate to test cases (model is source of truth)
+- **Scalable**: Orthogonal models and hierarchical decomposition keep complexity bounded
+
+This is the opposite of unstructured, ad-hoc testing. It is repeatable, objective, and defensible.
+

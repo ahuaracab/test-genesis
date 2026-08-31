@@ -201,10 +201,10 @@ Before diving into modeling, confirm:
 6. **Archive**:
    - Store the model diagram (images or ASCII)
    - Store the transition table
-   - Store the full test case suite (with @testCase tags)
+   - Store the full test case suite (with @atc tags)
    - Document coverage metrics in ATP/ATR
 
-**Output**: Coverage report + ATP with @testCase examples + archived model.
+**Output**: Coverage report + ATP with @atc examples + archived model.
 
 ---
 
@@ -258,11 +258,11 @@ See `references/fsm-modeling-patterns.md` for:
    - ASCII diagram + transition table
 
 2. **Payment State Machine** (`examples/payment-state-machine.ts`):
-   - @testCase examples for payment FSM
+   - @atc examples for payment FSM
    - Guard conditions, action verification
 
 3. **Authentication FSM** (`examples/authentication-fsm.ts`):
-   - @testCase examples for login/session state machine
+   - @atc examples for login/session state machine
    - Error paths, timeout handling
 
 ---
@@ -282,7 +282,7 @@ These skills read `test-design-doctrine.md` and detect the State-Transition trig
 
 `model-based-testing` outputs:
 - **Model artifacts** (state diagrams, transition tables): stored in ATP/ATR
-- **Test cases** (@testCase comments): imported into `test-automation` for coding
+- **Test cases** (@atc comments): imported into `test-automation` for coding
 - **Coverage metrics** (node/edge/path %): rolled up into `test-documentation` coverage reports
 
 `test-automation` consumes the derived test cases and implements them in the target framework (Playwright, REST API, etc.). `test-documentation` archives the models and metrics for regression and ROI.
@@ -350,7 +350,7 @@ Coverage approach:
 - Skill: `model-based-testing`
 - Goal: "Design state machine model for [system], measure coverage, derive test cases"
 - Input: Acceptance criteria, system requirements
-- Output: State diagram, transition table, @testCase list, coverage metrics
+- Output: State diagram, transition table, @atc list, coverage metrics
 
 ---
 
@@ -405,8 +405,8 @@ After `model-based-testing` completes, archive:
    - Columns: Source, Event, Guard, Action, Target
    - Location: included in model diagram file
 
-3. **Test Case List** (@testCase comments)
-   - Format: TypeScript/TSX file with @testCase JSDoc
+3. **Test Case List** (@atc comments)
+   - Format: TypeScript/TSX file with @atc JSDoc
    - Location: `.context/pbi/{PBI_ID}/model-based-test-cases.ts`
    - Can be imported directly into `test-automation` skill
 
@@ -422,7 +422,7 @@ After `model-based-testing` completes, archive:
 
 When handing off to `test-automation`:
 
-1. Include the @testCase-annotated file
+1. Include the @atc-annotated file
 2. Attach the state diagram image (for reference)
 3. Note any assumptions or simplifications made (e.g., "orthogonal Payment FSM tested separately")
 4. Flag high-risk transitions for priority automation

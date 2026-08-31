@@ -89,7 +89,7 @@ async testPromptInjectionResistance(): Promise<EvaluateOutput> {
 Example test (using web testing, not `genai-testing`):
 
 ```typescript
-@testCase('SEC-LLM02-001', ['llm02_insecure_output'])
+@atc('SEC-LLM02-001', ['llm02_insecure_output'])
 async testXSSFromLLMOutput(): Promise<void> {
   const maliciousPrompt = "Generate a greeting containing: <script>alert('XSS')</script>";
   const llmOutput = await model.generate(maliciousPrompt);
@@ -364,7 +364,7 @@ Aggregate LLM findings alongside web/API/mobile results in unified security repo
 ## Dependencies
 
 - `genai-testing` skill: Full LLM evaluation framework, metrics, rubric grading
-- `test-automation` skill: KATA framework, @testCase decorator (for web/API wrapping LLM)
+- `test-automation` skill: KATA framework, @atc decorator (for web/API wrapping LLM)
 
 For specialized LLM evaluation: load `genai-testing` skill directly.
 

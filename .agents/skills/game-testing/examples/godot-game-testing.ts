@@ -1,7 +1,7 @@
 /**
  * Godot 4 Game Testing Examples
  *
- * @testCase decorator marks automated game test cases (ATCs) for Godot 4 using GutTest framework.
+ * @atc decorator marks automated game test cases (ATCs) for Godot 4 using GutTest framework.
  * Covers: mechanics (physics, input), progression (save/load, state management),
  * multiplayer (MultiplayerAPI, node replication), performance, and security testing.
  *

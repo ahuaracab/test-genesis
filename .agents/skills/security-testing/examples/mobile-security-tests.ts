@@ -1,7 +1,7 @@
 /**
  * Mobile Security Testing Examples — OWASP Mobile Top 10
  *
- * Framework-agnostic examples using @testCase decorator.
+ * Framework-agnostic examples using @atc decorator.
  * Implements M1-M10 vulnerability test patterns for iOS/Android.
  *
  * Usage: Copy into tests/security/mobile/ and adapt to your platform.
@@ -34,7 +34,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
 
   describe('M1 — Improper Platform Usage', () => {
 
-    @testCase('SEC-M01-001', ['m1_platform_usage', 'excessive_permissions'])
+    @atc('SEC-M01-001', ['m1_platform_usage', 'excessive_permissions'])
     async testExcessivePermissions(): Promise<void> {
       // Analyze AndroidManifest.xml (Android) or Info.plist (iOS)
       const { stdout: manifest } = await execAsync(
@@ -54,7 +54,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       }
     }
 
-    @testCase('SEC-M01-002', ['m1_platform_usage', 'jailbreak_detection'])
+    @atc('SEC-M01-002', ['m1_platform_usage', 'jailbreak_detection'])
     async testJailbreakDetectionBypass(): Promise<void> {
       // This test runs on jailbroken device
       const isJailbroken = await driver.isDeviceJailbroken();
@@ -77,7 +77,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       }
     }
 
-    @testCase('SEC-M01-003', ['m1_platform_usage', 'webview_injection'])
+    @atc('SEC-M01-003', ['m1_platform_usage', 'webview_injection'])
     async testWebViewCodeInjection(): Promise<void> {
       // Navigate to WebView
       await driver.navigateToScreen('WebViewScreen');
@@ -102,7 +102,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
 
   describe('M2 — Insecure Data Storage', () => {
 
-    @testCase('SEC-M02-001', ['m2_data_storage', 'plaintext_credentials'])
+    @atc('SEC-M02-001', ['m2_data_storage', 'plaintext_credentials'])
     async testPlaintextCredentialsStorage(): Promise<void> {
       let credentials: string = '';
 
@@ -126,7 +126,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       expect(credentials).not.toContain('token');
     }
 
-    @testCase('SEC-M02-002', ['m2_data_storage', 'unencrypted_database'])
+    @atc('SEC-M02-002', ['m2_data_storage', 'unencrypted_database'])
     async testDatabaseEncryption(): Promise<void> {
       let dbPath: string;
       let encryptionStatus: string;
@@ -156,7 +156,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       }
     }
 
-    @testCase('SEC-M02-003', ['m2_data_storage', 'backup_exposure'])
+    @atc('SEC-M02-003', ['m2_data_storage', 'backup_exposure'])
     async testBackupExposure(): Promise<void> {
       if (device.platform === 'android') {
         // Check AndroidManifest.xml for allowBackup
@@ -178,7 +178,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       }
     }
 
-    @testCase('SEC-M02-004', ['m2_data_storage', 'cache_cleanup'])
+    @atc('SEC-M02-004', ['m2_data_storage', 'cache_cleanup'])
     async testCacheCleanupOnLogout(): Promise<void> {
       // Login
       await driver.launchApp('com.example.app');
@@ -218,7 +218,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
 
   describe('M3 — Insecure Communication', () => {
 
-    @testCase('SEC-M03-001', ['m3_insecure_comm', 'http_usage'])
+    @atc('SEC-M03-001', ['m3_insecure_comm', 'http_usage'])
     async testHTTPTrafficDetection(): Promise<void> {
       // Proxy app traffic through Burp/Charles
       await driver.configureProxy({
@@ -246,7 +246,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
         'Sensitive operations should use HTTPS');
     }
 
-    @testCase('SEC-M03-002', ['m3_insecure_comm', 'certificate_pinning'])
+    @atc('SEC-M03-002', ['m3_insecure_comm', 'certificate_pinning'])
     async testCertificatePinningBypass(): Promise<void> {
       // Set up Burp with different certificate (not app's pinned cert)
       await driver.configureProxy({
@@ -271,7 +271,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       );
     }
 
-    @testCase('SEC-M03-003', ['m3_insecure_comm', 'tls_version'])
+    @atc('SEC-M03-003', ['m3_insecure_comm', 'tls_version'])
     async testTLSVersionEnforcement(): Promise<void> {
       // Scan backend server
       const { stdout: tlsInfo } = await execAsync(
@@ -291,7 +291,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
 
   describe('M4 — Insecure Authentication', () => {
 
-    @testCase('SEC-M04-001', ['m04_auth', 'hardcoded_credentials'])
+    @atc('SEC-M04-001', ['m04_auth', 'hardcoded_credentials'])
     async testNoHardcodedCredentials(): Promise<void> {
       // Decompile APK (Android)
       const { stdout: strings } = await execAsync(
@@ -307,7 +307,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       );
     }
 
-    @testCase('SEC-M04-002', ['m04_auth', 'biometric_spoofing'])
+    @atc('SEC-M04-002', ['m04_auth', 'biometric_spoofing'])
     async testBiometricSpoof(): Promise<void> {
       // Enable biometric authentication in app
       await driver.launchApp('com.example.app');
@@ -335,7 +335,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       }
     }
 
-    @testCase('SEC-M04-003', ['m04_auth', 'session_persistence'])
+    @atc('SEC-M04-003', ['m04_auth', 'session_persistence'])
     async testSessionTimeoutEnforcement(): Promise<void> {
       // Login
       await driver.launchApp('com.example.app');
@@ -364,7 +364,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
 
   describe('M5 — Insufficient Cryptography', () => {
 
-    @testCase('SEC-M05-001', ['m5_crypto', 'weak_randomness'])
+    @atc('SEC-M05-001', ['m5_crypto', 'weak_randomness'])
     async testSecureRandomGeneration(): Promise<void> {
       // Decompile and analyze random number generation
       const { stdout: sources } = await execAsync(
@@ -378,7 +378,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       );
     }
 
-    @testCase('SEC-M05-002', ['m5_crypto', 'hardcoded_encryption_key'])
+    @atc('SEC-M05-002', ['m5_crypto', 'hardcoded_encryption_key'])
     async testNoHardcodedEncryptionKey(): Promise<void> {
       // Extract and analyze encryption key usage
       const { stdout: strings } = await execAsync(
@@ -395,7 +395,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       );
     }
 
-    @testCase('SEC-M05-003', ['m5_crypto', 'weak_algorithm'])
+    @atc('SEC-M05-003', ['m5_crypto', 'weak_algorithm'])
     async testStrongCryptographicAlgorithm(): Promise<void> {
       // Analyze source code for weak algorithms
       const { stdout: sources } = await execAsync(
@@ -416,7 +416,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
 
   describe('M7 — Client-Side Injection', () => {
 
-    @testCase('SEC-M07-001', ['m7_injection', 'sqlite_injection'])
+    @atc('SEC-M07-001', ['m7_injection', 'sqlite_injection'])
     async testSQLiteInjectionProtection(): Promise<void> {
       await driver.launchApp('com.example.app');
 
@@ -449,7 +449,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
 
   describe('M9 — Reverse Engineering', () => {
 
-    @testCase('SEC-M09-001', ['m9_reverse_engineering', 'code_obfuscation'])
+    @atc('SEC-M09-001', ['m9_reverse_engineering', 'code_obfuscation'])
     async testCodeObfuscation(): Promise<void> {
       // Decompile APK
       const { stdout: decompiled } = await execAsync(
@@ -473,7 +473,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       );
     }
 
-    @testCase('SEC-M09-002', ['m9_reverse_engineering', 'string_extraction'])
+    @atc('SEC-M09-002', ['m9_reverse_engineering', 'string_extraction'])
     async testStringEncryption(): Promise<void> {
       // Extract all strings from APK
       const { stdout: strings } = await execAsync(
@@ -491,7 +491,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       );
     }
 
-    @testCase('SEC-M09-003', ['m9_reverse_engineering', 'tamper_detection'])
+    @atc('SEC-M09-003', ['m9_reverse_engineering', 'tamper_detection'])
     async testTamperDetection(): Promise<void> {
       // On jailbroken device, modify app binary
       const apkPath = './app-release.apk';
@@ -523,7 +523,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
 
   describe('M10 — Extraneous Functionality', () => {
 
-    @testCase('SEC-M10-001', ['m10_extraneous', 'debug_mode'])
+    @atc('SEC-M10-001', ['m10_extraneous', 'debug_mode'])
     async testDebugModeDisabled(): Promise<void> {
       // Check AndroidManifest.xml for debuggable flag
       const { stdout: manifest } = await execAsync(
@@ -534,7 +534,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
         'Production release should have debuggable=false');
     }
 
-    @testCase('SEC-M10-002', ['m10_extraneous', 'test_accounts'])
+    @atc('SEC-M10-002', ['m10_extraneous', 'test_accounts'])
     async testNoTestAccountsInProduction(): Promise<void> {
       await driver.launchApp('com.example.app');
 
@@ -556,7 +556,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
       expect(true).toBeTruthy('No test accounts should exist');
     }
 
-    @testCase('SEC-M10-003', ['m10_extraneous', 'debug_logs'])
+    @atc('SEC-M10-003', ['m10_extraneous', 'debug_logs'])
     async testNoDebugLogsInRelease(): Promise<void> {
       // Analyze source code for log statements
       const { stdout: logs } = await execAsync(

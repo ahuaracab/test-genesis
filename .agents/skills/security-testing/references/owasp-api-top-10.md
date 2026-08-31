@@ -479,5 +479,5 @@ tests/security/api/
     └── api-endpoints.fixtures.ts
 ```
 
-Each test file uses `@testCase('SEC-API0X-NNN', ['apiXX_vulnerability_name'])` decorator for traceability.
+Each test file uses `@atc('SEC-API0X-NNN', ['apiXX_vulnerability_name'])` decorator for traceability.
 

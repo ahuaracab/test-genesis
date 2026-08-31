@@ -312,7 +312,7 @@ Skills indexed: 29
 - "All ACs covered" is the FLOOR, not the success bar. The Test Case set must also cover risk-beyond-AC: permission prompts, orientation changes, network throttling, sensor failures, screen edge interactions, and anomalies the AC is silent on.
 - 1:N is the default: one AC maps to multiple Test Cases. Partition by: device type (iPhone vs iPad vs Android phone), orientation (portrait vs landscape), network condition (WiFi vs 4G vs offline), permission state (granted vs denied).
 - Apply techniques by trigger: EP always; BVA on screen breakpoints and gesture coordinates; State-Transition for permission lifecycle and app backgrounding; Device-Matrix for combinable factors (device type × orientation × network — document reduction).
-- Parametrize for artifact economy: same-behavior data variants → ONE parameterized `@testCase` per partition.
+- Parametrize for artifact economy: same-behavior data variants → ONE parameterized `@atc` per partition.
 - An AC is the business assertion; a Test Case is its concrete exploration (Precondition + Action + Assertions).
 - Plan → Code → Review, always in order. Only automate `Candidate` verdicts from `/test-documentation`.
 - Fixture selection: API-only → `{ api }` (no app); UI-only → `{ ui }`; hybrid → `{ test }`.

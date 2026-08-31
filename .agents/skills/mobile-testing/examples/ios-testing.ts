@@ -1,5 +1,5 @@
 /**
- * iOS Mobile Testing Example — XCTest + @testCase Pattern
+ * iOS Mobile Testing Example — XCTest + @atc Pattern
  *
  * Platform: iOS (XCTest framework)
  * Device: iPhone 14 Pro, portrait & landscape orientations
@@ -56,7 +56,7 @@ export class iOSLoginPage extends UiBase {
   }
 
   // Test Case: successful login
-  @testCase('iOS-LOGIN-101')
+  @atc('iOS-LOGIN-101')
   async loginWithValidCredentials(data: LoginData): Promise<void> {
     // Precondition: screen = iPhone 14 Pro, portrait
     await this.setDeviceOrientation('portrait');
@@ -79,7 +79,7 @@ export class iOSLoginPage extends UiBase {
   }
 
   // Test Case: responsive layout changes on orientation
-  @testCase('iOS-LOGIN-102')
+  @atc('iOS-LOGIN-102')
   async loginFormResponsiveOnLandscape(data: LoginData): Promise<void> {
     // Precondition: landscape orientation
     await this.setDeviceOrientation('landscape');
@@ -106,7 +106,7 @@ export class iOSLoginPage extends UiBase {
   }
 
   // Test Case: invalid credentials rejection
-  @testCase('iOS-LOGIN-103')
+  @atc('iOS-LOGIN-103')
   async loginWithInvalidCredentials(): Promise<void> {
     await this.navigateTo('/login');
     await this.waitForLoginPage();
@@ -136,7 +136,7 @@ export class iOSCameraPage extends UiBase {
   }
 
   // Test Case: access camera with permission granted
-  @testCase('iOS-CAM-201')
+  @atc('iOS-CAM-201')
   async accessCameraWithPermissionGranted(): Promise<void> {
     // Precondition: grant camera permission
     await this.grantIOSPermission('camera');
@@ -153,7 +153,7 @@ export class iOSCameraPage extends UiBase {
   }
 
   // Test Case: camera permission denied flow
-  @testCase('iOS-CAM-202')
+  @atc('iOS-CAM-202')
   async handleCameraDenied(): Promise<void> {
     // Precondition: deny camera permission
     await this.denyIOSPermission('camera');
@@ -180,7 +180,7 @@ export class iOSMapPage extends UiBase {
   }
 
   // Test Case: GPS location simulation
-  @testCase('iOS-MAP-301')
+  @atc('iOS-MAP-301')
   async simulateLocationChange(initialLoc: LocationData, newLoc: LocationData): Promise<void> {
     // Precondition: grant location permission
     await this.grantIOSPermission('location');
@@ -215,7 +215,7 @@ export class iOSMapPage extends UiBase {
   }
 
   // Test Case: zoom in/out via pinch gesture
-  @testCase('iOS-MAP-302')
+  @atc('iOS-MAP-302')
   async pinchToZoomMap(): Promise<void> {
     await this.grantIOSPermission('location');
     await this.navigateTo('/map');
@@ -256,7 +256,7 @@ export class iOSNetworkPage extends UiBase {
   }
 
   // Test Case: loading on slow network
-  @testCase('iOS-NET-401')
+  @atc('iOS-NET-401')
   async loadImageOnSlowNetwork(): Promise<void> {
     // Precondition: simulate 3G network
     await this.setNetworkCondition('3g');
@@ -275,7 +275,7 @@ export class iOSNetworkPage extends UiBase {
   }
 
   // Test Case: recover from offline to online
-  @testCase('iOS-NET-402')
+  @atc('iOS-NET-402')
   async offlineToOnlineTransition(): Promise<void> {
     // Precondition: go offline
     await this.setNetworkCondition('offline');
@@ -299,7 +299,7 @@ export class iOSNetworkPage extends UiBase {
   }
 
   // Test Case: SSL pinning verification
-  @testCase('iOS-NET-403')
+  @atc('iOS-NET-403')
   async verifySSLPinningBlocked(): Promise<void> {
     // Attempt MITM with intercepted certificate
     const mitMResponse = await this.attemptConnectionWithInterceptCert({
@@ -320,7 +320,7 @@ export class iOSPerformancePage extends UiBase {
   }
 
   // Test Case: memory leak detection on navigation
-  @testCase('iOS-PERF-501')
+  @atc('iOS-PERF-501')
   async detectMemoryLeakOnViewNavigation(): Promise<void> {
     // Capture baseline memory
     const baselineMemory = await this.getMemoryUsage();
@@ -345,7 +345,7 @@ export class iOSPerformancePage extends UiBase {
   }
 
   // Test Case: battery drain during video
-  @testCase('iOS-PERF-502')
+  @atc('iOS-PERF-502')
   async measureBatteryDrainOnVideo(): Promise<void> {
     // Precondition: 100% battery
     const initialBattery = await this.getBatteryLevel();
@@ -368,7 +368,7 @@ export class iOSPerformancePage extends UiBase {
   }
 
   // Test Case: startup time measurement
-  @testCase('iOS-PERF-503')
+  @atc('iOS-PERF-503')
   async measureColdStartTime(): Promise<void> {
     // Terminate app and clear from memory
     await this.terminateAppForce();

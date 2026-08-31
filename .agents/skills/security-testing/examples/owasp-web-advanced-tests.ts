@@ -2,7 +2,7 @@
  * OWASP Top 10 2021 — Advanced Security Testing Examples
  *
  * Advanced test patterns: nested payloads, edge cases, timing attacks, state machines.
- * Framework-agnostic using @testCase decorator.
+ * Framework-agnostic using @atc decorator.
  *
  * Usage: Copy into tests/security/web/advanced/ and adapt to your framework.
  */
@@ -19,7 +19,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A01 — Advanced Access Control Bypass', () => {
 
-    @testCase('SEC-WA01-001', ['a01_access_control', 'parameter_pollution'])
+    @atc('SEC-WA01-001', ['a01_access_control', 'parameter_pollution'])
     async testParameterPollutionAccessBypass(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
       const userSession = await api.login({ username: 'user1', password: 'pass' });
@@ -35,7 +35,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.body).not.toContain('email');
     }
 
-    @testCase('SEC-WA01-002', ['a01_access_control', 'header_injection_bypass'])
+    @atc('SEC-WA01-002', ['a01_access_control', 'header_injection_bypass'])
     async testHeaderInjectionAccessBypass(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -54,7 +54,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.statusCode).toBe(403, 'Should not allow header-based privilege escalation');
     }
 
-    @testCase('SEC-WA01-003', ['a01_access_control', 'method_override_bypass'])
+    @atc('SEC-WA01-003', ['a01_access_control', 'method_override_bypass'])
     async testMethodOverridePrivilegeEscalation(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
       const userSession = await api.login({ username: 'user1', password: 'pass' });
@@ -75,7 +75,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect([403, 405]).toContain(response.statusCode);
     }
 
-    @testCase('SEC-WA01-004', ['a01_access_control', 'path_traversal_variant'])
+    @atc('SEC-WA01-004', ['a01_access_control', 'path_traversal_variant'])
     async testPathTraversalWithEncoding(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -93,7 +93,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       }
     }
 
-    @testCase('SEC-WA01-005', ['a01_access_control', 'resource_id_enumeration'])
+    @atc('SEC-WA01-005', ['a01_access_control', 'resource_id_enumeration'])
     async testResourceIDEnumerationViaResponseDifference(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
       const userSession = await api.login({ username: 'user1', password: 'pass' });
@@ -125,7 +125,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A02 — Advanced Cryptographic Failures', () => {
 
-    @testCase('SEC-WA02-001', ['a02_crypto_failures', 'weak_randomness'])
+    @atc('SEC-WA02-001', ['a02_crypto_failures', 'weak_randomness'])
     async testWeakRandomnessInTokenGeneration(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -145,7 +145,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(uniqueDifferences).toBeGreaterThan(2, 'Token randomness should vary significantly');
     }
 
-    @testCase('SEC-WA02-002', ['a02_crypto_failures', 'ssl_downgrade_attack'])
+    @atc('SEC-WA02-002', ['a02_crypto_failures', 'ssl_downgrade_attack'])
     async testSSLDowngradeAttack(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -160,7 +160,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.headers.location).toContain('https://');
     }
 
-    @testCase('SEC-WA02-003', ['a02_crypto_failures', 'sensitive_data_in_cache'])
+    @atc('SEC-WA02-003', ['a02_crypto_failures', 'sensitive_data_in_cache'])
     async testSensitiveDataExposureInHTTPCache(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
       const userSession = await api.login({ username: 'user', password: 'pass' });
@@ -184,7 +184,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A03 — Advanced Injection Attacks', () => {
 
-    @testCase('SEC-WA03-001', ['a03_injection', 'blind_sql_injection_time_based'])
+    @atc('SEC-WA03-001', ['a03_injection', 'blind_sql_injection_time_based'])
     async testBlindSQLInjectionTimeBasedExtraction(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -202,7 +202,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(elapsedTime).toBeLessThan(2000, 'Blind SQL injection should be prevented');
     }
 
-    @testCase('SEC-WA03-002', ['a03_injection', 'nested_sql_union_based'])
+    @atc('SEC-WA03-002', ['a03_injection', 'nested_sql_union_based'])
     async testNestedUNIONSQLInjection(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -224,7 +224,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       }
     }
 
-    @testCase('SEC-WA03-003', ['a03_injection', 'nosql_injection_operator_variants'])
+    @atc('SEC-WA03-003', ['a03_injection', 'nosql_injection_operator_variants'])
     async testNoSQLInjectionOperatorVariants(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -243,7 +243,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       }
     }
 
-    @testCase('SEC-WA03-004', ['a03_injection', 'xpath_injection_advanced'])
+    @atc('SEC-WA03-004', ['a03_injection', 'xpath_injection_advanced'])
     async testXPathInjectionWithBooleanBlind(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -263,7 +263,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       }
     }
 
-    @testCase('SEC-WA03-005', ['a03_injection', 'ldap_injection_advanced'])
+    @atc('SEC-WA03-005', ['a03_injection', 'ldap_injection_advanced'])
     async testLDAPInjectionBypassAuthentication(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -287,7 +287,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A04 — Advanced Insecure Design', () => {
 
-    @testCase('SEC-WA04-001', ['a04_insecure_design', 'race_condition_state_machine'])
+    @atc('SEC-WA04-001', ['a04_insecure_design', 'race_condition_state_machine'])
     async testRaceConditionInStateTransition(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
       const userSession = await api.login({ username: 'user1', password: 'pass' });
@@ -311,7 +311,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(checkoutResult.statusCode).not.toBe(200, 'Race condition: checkout should require valid cart');
     }
 
-    @testCase('SEC-WA04-002', ['a04_insecure_design', 'missing_authorization_on_api_version'])
+    @atc('SEC-WA04-002', ['a04_insecure_design', 'missing_authorization_on_api_version'])
     async testAuthorizationBypassOnAlternateAPIVersion(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -327,7 +327,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       );
     }
 
-    @testCase('SEC-WA04-003', ['a04_insecure_design', 'workflow_bypass_via_direct_url'])
+    @atc('SEC-WA04-003', ['a04_insecure_design', 'workflow_bypass_via_direct_url'])
     async testWorkflowBypassViaDirectURL(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
       const userSession = await api.login({ username: 'user1', password: 'pass' });
@@ -353,7 +353,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A05 — Advanced Security Misconfiguration', () => {
 
-    @testCase('SEC-WA05-001', ['a05_misconfiguration', 'source_map_exposure'])
+    @atc('SEC-WA05-001', ['a05_misconfiguration', 'source_map_exposure'])
     async testSourceMapExposure(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -368,7 +368,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(mapFileResponse.statusCode).not.toBe(200, 'Source map files should not be publicly accessible');
     }
 
-    @testCase('SEC-WA05-002', ['a05_misconfiguration', 'git_directory_exposure'])
+    @atc('SEC-WA05-002', ['a05_misconfiguration', 'git_directory_exposure'])
     async testGitDirectoryExposure(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -385,7 +385,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       }
     }
 
-    @testCase('SEC-WA05-003', ['a05_misconfiguration', 'admin_panel_enumeration'])
+    @atc('SEC-WA05-003', ['a05_misconfiguration', 'admin_panel_enumeration'])
     async testAdminPanelPathEnumeration(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -411,7 +411,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(foundPaths.length).toBe(0, 'Admin paths should require authentication');
     }
 
-    @testCase('SEC-WA05-004', ['a05_misconfiguration', 'options_http_method_leak'])
+    @atc('SEC-WA05-004', ['a05_misconfiguration', 'options_http_method_leak'])
     async testOPTIONSMethodInformationLeak(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -430,7 +430,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A07 — Advanced Authentication Failures', () => {
 
-    @testCase('SEC-WA07-001', ['a07_auth_failures', 'jwt_null_algorithm'])
+    @atc('SEC-WA07-001', ['a07_auth_failures', 'jwt_null_algorithm'])
     async testJWTNullAlgorithmBypass(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -447,7 +447,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.statusCode).toBe(401, 'Null algorithm JWT should be rejected');
     }
 
-    @testCase('SEC-WA07-002', ['a07_auth_failures', 'auth_bypass_via_null_byte'])
+    @atc('SEC-WA07-002', ['a07_auth_failures', 'auth_bypass_via_null_byte'])
     async testAuthenticationBypassViaNullByte(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -459,7 +459,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.statusCode).toBe(403, 'Null byte bypass should not work');
     }
 
-    @testCase('SEC-WA07-003', ['a07_auth_failures', 'password_reset_token_prediction'])
+    @atc('SEC-WA07-003', ['a07_auth_failures', 'password_reset_token_prediction'])
     async testPasswordResetTokenPredictability(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -482,7 +482,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(new Set(tokenDifferences).size).toBeGreaterThan(1, 'Reset tokens should not follow pattern');
     }
 
-    @testCase('SEC-WA07-004', ['a07_auth_failures', 'concurrent_login_session_fixation'])
+    @atc('SEC-WA07-004', ['a07_auth_failures', 'concurrent_login_session_fixation'])
     async testConcurrentLoginSessionFixation(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -501,7 +501,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A08 — Advanced Data Integrity', () => {
 
-    @testCase('SEC-WA08-001', ['a08_integrity_failures', 'jwt_kid_parameter_injection'])
+    @atc('SEC-WA08-001', ['a08_integrity_failures', 'jwt_kid_parameter_injection'])
     async testJWTKidParameterInjection(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -518,7 +518,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.statusCode).toBe(401, 'JWT kid injection should be rejected');
     }
 
-    @testCase('SEC-WA08-002', ['a08_integrity_failures', 'message_signing_downgrade'])
+    @atc('SEC-WA08-002', ['a08_integrity_failures', 'message_signing_downgrade'])
     async testMessageSigningDowngrade(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -538,7 +538,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A09 — Advanced Logging & Monitoring', () => {
 
-    @testCase('SEC-WA09-001', ['a09_logging_monitoring', 'log_injection_newline_injection'])
+    @atc('SEC-WA09-001', ['a09_logging_monitoring', 'log_injection_newline_injection'])
     async testLogInjectionViaNewlineCharacters(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -552,7 +552,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.statusCode).not.toBe(200, 'Log injection should be prevented');
     }
 
-    @testCase('SEC-WA09-002', ['a09_logging_monitoring', 'monitoring_alert_bypass'])
+    @atc('SEC-WA09-002', ['a09_logging_monitoring', 'monitoring_alert_bypass'])
     async testMonitoringAlertBypass(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -580,7 +580,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
 
   describe('A10 — Advanced SSRF', () => {
 
-    @testCase('SEC-WA10-001', ['a10_ssrf', 'ssrf_with_url_encoding_bypass'])
+    @atc('SEC-WA10-001', ['a10_ssrf', 'ssrf_with_url_encoding_bypass'])
     async testSSRFWithURLEncodingBypass(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -604,7 +604,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       }
     }
 
-    @testCase('SEC-WA10-002', ['a10_ssrf', 'ssrf_with_dns_rebinding'])
+    @atc('SEC-WA10-002', ['a10_ssrf', 'ssrf_with_dns_rebinding'])
     async testSSRFWithDNSRebindingSimulation(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -622,7 +622,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.statusCode).not.toBe(200, 'DNS rebinding should be prevented');
     }
 
-    @testCase('SEC-WA10-003', ['a10_ssrf', 'ssrf_via_url_fragments'])
+    @atc('SEC-WA10-003', ['a10_ssrf', 'ssrf_via_url_fragments'])
     async testSSRFViaURLFragments(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -637,7 +637,7 @@ describe('Web Security — Advanced OWASP Patterns', () => {
       expect(response.statusCode).not.toBe(200, 'Fragment-based SSRF should be prevented');
     }
 
-    @testCase('SEC-WA10-004', ['a10_ssrf', 'ssrf_webhook_url_validation'])
+    @atc('SEC-WA10-004', ['a10_ssrf', 'ssrf_webhook_url_validation'])
     async testSSRFWebhookURLValidation(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 

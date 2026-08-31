@@ -52,11 +52,11 @@ interface Payment {
 }
 
 // ============================================================================
-// TEST CASES: @testCase definitions
+// TEST CASES: @atc definitions
 // ============================================================================
 
 /**
- * @testCase TC-001: Node Coverage — Visit Unpaid State
+ * @atc TC-001: Node Coverage — Visit Unpaid State
  *
  * Scenario: Create a payment order before any attempt
  *
@@ -78,7 +78,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-002: Node Coverage — Visit Authorized State
+ * @atc TC-002: Node Coverage — Visit Authorized State
  *
  * Scenario: Card authorization succeeds
  *
@@ -100,7 +100,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-003: Node Coverage — Visit Captured State
+ * @atc TC-003: Node Coverage — Visit Captured State
  *
  * Scenario: Capture authorized funds (settlement)
  *
@@ -122,7 +122,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-004: Node Coverage — Visit Completed State
+ * @atc TC-004: Node Coverage — Visit Completed State
  *
  * Scenario: Settlement confirmation (terminal state)
  *
@@ -142,7 +142,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-005: Node Coverage — Visit Failed State
+ * @atc TC-005: Node Coverage — Visit Failed State
  *
  * Scenario: Authorization/capture fails permanently
  *
@@ -164,7 +164,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-006: Node Coverage — Visit Refunding State
+ * @atc TC-006: Node Coverage — Visit Refunding State
  *
  * Scenario: Refund initiated after successful capture
  *
@@ -186,7 +186,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-007: Node Coverage — Visit Refunded State
+ * @atc TC-007: Node Coverage — Visit Refunded State
  *
  * Scenario: Refund confirmation from bank
  *
@@ -211,7 +211,7 @@ interface Payment {
 // ============================================================================
 
 /**
- * @testCase TC-008: Happy Path — Unpaid → Authorized → Captured → Completed
+ * @atc TC-008: Happy Path — Unpaid → Authorized → Captured → Completed
  *
  * Scenario: Successful payment flow end-to-end
  *
@@ -229,7 +229,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-009: Guard-False — Authorization Blocked by Insufficient Funds
+ * @atc TC-009: Guard-False — Authorization Blocked by Insufficient Funds
  *
  * Scenario: Card authorization fails; guard condition blocks transition
  *
@@ -253,7 +253,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-010: Guard-False — Capture Blocked by Missing Authorization
+ * @atc TC-010: Guard-False — Capture Blocked by Missing Authorization
  *
  * Scenario: Attempt to capture without prior authorization
  *
@@ -275,7 +275,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-011: Retry Transition — Unpaid → Unpaid (after failure)
+ * @atc TC-011: Retry Transition — Unpaid → Unpaid (after failure)
  *
  * Scenario: First authorization fails; customer retries
  *
@@ -298,7 +298,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-012: Max Retries Exhausted — Transition to Failed
+ * @atc TC-012: Max Retries Exhausted — Transition to Failed
  *
  * Scenario: Authorization fails 3 times (max retries exceeded)
  *
@@ -321,7 +321,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-013: Refund After Capture — Captured → Refunding → Refunded
+ * @atc TC-013: Refund After Capture — Captured → Refunding → Refunded
  *
  * Scenario: Customer requests refund post-purchase
  *
@@ -345,7 +345,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-014: Block Refund from Unauthorized State
+ * @atc TC-014: Block Refund from Unauthorized State
  *
  * Scenario: Attempt refund on order that was never captured
  *
@@ -367,7 +367,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-015: Action Verification — Notifications Sent on Each Transition
+ * @atc TC-015: Action Verification — Notifications Sent on Each Transition
  *
  * Scenario: Verify side-effects (actions) occur with every transition
  *
@@ -392,7 +392,7 @@ interface Payment {
  */
 
 /**
- * @testCase TC-016: Guard Condition — Expired Card Blocks Authorization
+ * @atc TC-016: Guard Condition — Expired Card Blocks Authorization
  *
  * Scenario: Card is expired; authorization blocked by guard
  *

@@ -248,7 +248,7 @@
 ### Test Engine Agnósticidad
 
 - [x] KATA manifest is framework-independent
-- [x] Test Case identity (@testCase) is framework-agnostic
+- [x] Test Case identity (@atc) is framework-agnostic
 - [x] Assertions use framework-agnostic patterns
 - [x] Playwright chosen for boilerplate; not required
 

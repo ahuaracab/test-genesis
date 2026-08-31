@@ -40,11 +40,11 @@ interface AuthSession {
 }
 
 // ============================================================================
-// TEST CASES: @testCase definitions
+// TEST CASES: @atc definitions
 // ============================================================================
 
 /**
- * @testCase TC-001: Node Coverage — Visit LoggedOut State
+ * @atc TC-001: Node Coverage — Visit LoggedOut State
  *
  * Scenario: User opens app; no session exists
  *
@@ -67,7 +67,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-002: Node Coverage — Visit LoginStarted State
+ * @atc TC-002: Node Coverage — Visit LoginStarted State
  *
  * Scenario: User enters username and password
  *
@@ -91,7 +91,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-003: Node Coverage — Visit OtpSent State
+ * @atc TC-003: Node Coverage — Visit OtpSent State
  *
  * Scenario: Credentials valid; OTP sent to user's device
  *
@@ -114,7 +114,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-004: Node Coverage — Visit Authenticated State
+ * @atc TC-004: Node Coverage — Visit Authenticated State
  *
  * Scenario: OTP verified; user is logged in
  *
@@ -138,7 +138,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-005: Node Coverage — Visit LoginFailed State
+ * @atc TC-005: Node Coverage — Visit LoginFailed State
  *
  * Scenario: Credentials are incorrect
  *
@@ -161,7 +161,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-006: Node Coverage — Visit LockedOut State
+ * @atc TC-006: Node Coverage — Visit LockedOut State
  *
  * Scenario: Too many failed login attempts
  *
@@ -184,7 +184,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-007: Node Coverage — Visit OtpExpired State
+ * @atc TC-007: Node Coverage — Visit OtpExpired State
  *
  * Scenario: OTP code timeout; user didn't enter code in time
  *
@@ -210,7 +210,7 @@ interface AuthSession {
 // ============================================================================
 
 /**
- * @testCase TC-008: Happy Path — LoggedOut → LoginStarted → OtpSent → Authenticated
+ * @atc TC-008: Happy Path — LoggedOut → LoginStarted → OtpSent → Authenticated
  *
  * Scenario: Successful login end-to-end
  *
@@ -228,7 +228,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-009: Guard-False — LoginStarted Blocked by Empty Password
+ * @atc TC-009: Guard-False — LoginStarted Blocked by Empty Password
  *
  * Scenario: User submits empty password; guard blocks transition
  *
@@ -252,7 +252,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-010: Guard-False — OtpSent Blocked by Invalid Email
+ * @atc TC-010: Guard-False — OtpSent Blocked by Invalid Email
  *
  * Scenario: Email does not exist in system; OTP cannot be sent
  *
@@ -276,7 +276,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-011: Retry Transition — LoginFailed → LoginStarted (after failure)
+ * @atc TC-011: Retry Transition — LoginFailed → LoginStarted (after failure)
  *
  * Scenario: User tries again after incorrect password
  *
@@ -299,7 +299,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-012: Max Failed Attempts — LoginFailed → LockedOut
+ * @atc TC-012: Max Failed Attempts — LoginFailed → LockedOut
  *
  * Scenario: User exhausts max login attempts (3 failed tries)
  *
@@ -323,7 +323,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-013: OTP Verification — OtpSent → Authenticated
+ * @atc TC-013: OTP Verification — OtpSent → Authenticated
  *
  * Scenario: User enters correct OTP code
  *
@@ -347,7 +347,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-014: Block OTP Verification with Wrong Code
+ * @atc TC-014: Block OTP Verification with Wrong Code
  *
  * Scenario: User enters incorrect OTP code
  *
@@ -371,7 +371,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-015: OTP Expiration — OtpSent → OtpExpired
+ * @atc TC-015: OTP Expiration — OtpSent → OtpExpired
  *
  * Scenario: OTP code times out (validity period exceeded)
  *
@@ -396,7 +396,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-016: Logout — Authenticated → LoggedOut
+ * @atc TC-016: Logout — Authenticated → LoggedOut
  *
  * Scenario: User clicks logout; session ends
  *
@@ -420,7 +420,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-017: Action Verification — Notifications Sent
+ * @atc TC-017: Action Verification — Notifications Sent
  *
  * Scenario: Verify side-effects (notifications) on critical transitions
  *
@@ -440,7 +440,7 @@ interface AuthSession {
  */
 
 /**
- * @testCase TC-018: Guard Condition — Session Timeout After Inactivity
+ * @atc TC-018: Guard Condition — Session Timeout After Inactivity
  *
  * Scenario: User inactive for 30+ minutes; session expires
  *

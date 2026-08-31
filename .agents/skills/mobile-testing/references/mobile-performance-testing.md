@@ -11,7 +11,7 @@ Battery drain is a critical metric on mobile. Measure drain rate under various c
 ### Battery Drain Rate Measurement
 
 ```typescript
-@testCase('MOBILE-PERF-101')
+@atc('MOBILE-PERF-101')
 async measureBatteryDrainDuringVideoPlayback(): Promise<void> {
   // Precondition: device on 100% battery
   const initialBatteryLevel = await this.getBatteryLevel();
@@ -33,7 +33,7 @@ async measureBatteryDrainDuringVideoPlayback(): Promise<void> {
   expect(drainPercentage).toBeLessThanOrEqual(8);
 }
 
-@testCase('MOBILE-PERF-102')
+@atc('MOBILE-PERF-102')
 async measureBatteryDrainWithScreenOff(): Promise<void> {
   // Precondition: measure baseline with screen on
   const screenOnDrain = await this.measureBatteryDrain({
@@ -63,7 +63,7 @@ Detect memory leaks and measure memory footprint.
 ### Memory Leak Detection
 
 ```typescript
-@testCase('MOBILE-PERF-201')
+@atc('MOBILE-PERF-201')
 async detectMemoryLeakOnViewNavigation(): Promise<void> {
   // Precondition: capture baseline memory
   const baselineMemory = await this.getMemoryUsage();
@@ -85,7 +85,7 @@ async detectMemoryLeakOnViewNavigation(): Promise<void> {
   expect(memoryGrowth).toBeLessThan(5 * 1024 * 1024); // 5MB in bytes
 }
 
-@testCase('MOBILE-PERF-202')
+@atc('MOBILE-PERF-202')
 async detectMemoryLeakOnImageLoading(): Promise<void> {
   // Precondition: capture baseline
   const baselineMemory = await this.getMemoryUsage();
@@ -108,7 +108,7 @@ async detectMemoryLeakOnImageLoading(): Promise<void> {
   expect(memoryGrowth).toBeLessThan(50 * 1024 * 1024);
 }
 
-@testCase('MOBILE-PERF-203')
+@atc('MOBILE-PERF-203')
 async verifyMemoryFootprintWithinSLA(): Promise<void> {
   // Precondition: app fresh launch
   await this.launchApp();
@@ -131,7 +131,7 @@ Measure CPU usage and detect excessive frame drops.
 ### CPU Throttling Detection
 
 ```typescript
-@testCase('MOBILE-PERF-301')
+@atc('MOBILE-PERF-301')
 async measureCPUUsageDuringScrolling(): Promise<void> {
   // Precondition: disable thermal throttling (or measure with it)
   const throttlingEnabled = await this.isThermalThrottlingEnabled();
@@ -151,7 +151,7 @@ async measureCPUUsageDuringScrolling(): Promise<void> {
   expect(avgCPUUsage).toBeLessThan(50);
 }
 
-@testCase('MOBILE-PERF-302')
+@atc('MOBILE-PERF-302')
 async verifyNoFrameDropsDuringAnimation(): Promise<void> {
   // Precondition: trigger animation (e.g., transition, video)
   await this.navigateTo('/animation-demo');
@@ -179,7 +179,7 @@ Measure app launch time and cold start performance.
 ### Cold Start Measurement
 
 ```typescript
-@testCase('MOBILE-PERF-401')
+@atc('MOBILE-PERF-401')
 async measureColdStartTime(): Promise<void> {
   // Precondition: force close app, clear from RAM
   await this.terminateAppForce();
@@ -200,7 +200,7 @@ async measureColdStartTime(): Promise<void> {
   expect(launchTime).toBeLessThan(2000); // 2 seconds
 }
 
-@testCase('MOBILE-PERF-402')
+@atc('MOBILE-PERF-402')
 async measureWarmStartTime(): Promise<void> {
   // Precondition: app in background (warm)
   await this.launchApp();
@@ -230,7 +230,7 @@ Measure bandwidth usage and request count.
 ### Data Usage Measurement
 
 ```typescript
-@testCase('MOBILE-PERF-501')
+@atc('MOBILE-PERF-501')
 async measureDataUsageOnImageGalleryLoad(): Promise<void> {
   // Precondition: enable network monitoring
   await this.startNetworkMonitoring();
@@ -247,7 +247,7 @@ async measureDataUsageOnImageGalleryLoad(): Promise<void> {
   expect(dataTransferred).toBeLessThan(10 * 1024 * 1024);
 }
 
-@testCase('MOBILE-PERF-502')
+@atc('MOBILE-PERF-502')
 async countAPIRequestsOnPageLoad(): Promise<void> {
   // Precondition: enable network monitoring
   await this.startNetworkMonitoring();
@@ -264,7 +264,7 @@ async countAPIRequestsOnPageLoad(): Promise<void> {
   expect(requestCount).toBeLessThan(10);
 }
 
-@testCase('MOBILE-PERF-503')
+@atc('MOBILE-PERF-503')
 async verifyImageCompressionApplied(): Promise<void> {
   // Precondition: monitor network
   await this.startNetworkMonitoring();
@@ -293,7 +293,7 @@ Measure UI responsiveness to user input.
 ### Input-to-Display Latency
 
 ```typescript
-@testCase('MOBILE-PERF-601')
+@atc('MOBILE-PERF-601')
 async measureInputToDisplayLatency(): Promise<void> {
   // Precondition: navigate to input field
   await this.navigateTo('/search');
@@ -314,7 +314,7 @@ async measureInputToDisplayLatency(): Promise<void> {
   expect(latency).toBeLessThan(500);
 }
 
-@testCase('MOBILE-PERF-602')
+@atc('MOBILE-PERF-602')
 async measureScrollResponsiveness(): Promise<void> {
   // Action: swipe up (start scroll at time T)
   const scrollStartTime = Date.now();
@@ -351,7 +351,7 @@ async measureScrollResponsiveness(): Promise<void> {
 Break down battery usage by component (CPU, screen, network, GPS).
 
 ```typescript
-@testCase('MOBILE-PERF-701')
+@atc('MOBILE-PERF-701')
 async measureBatteryDrainByComponent(): Promise<void> {
   // Precondition: start with 100% battery
   const initialBattery = 100;
@@ -384,7 +384,7 @@ async measureBatteryDrainByComponent(): Promise<void> {
 Measure app behavior under high-latency conditions.
 
 ```typescript
-@testCase('MOBILE-PERF-801')
+@atc('MOBILE-PERF-801')
 async testUIUnderHighLatency(): Promise<void> {
   // Precondition: set network latency to 500ms (intercontinental)
   await this.setNetworkLatency(500);
@@ -414,7 +414,7 @@ async testUIUnderHighLatency(): Promise<void> {
 Monitor thermal state and detect excessive heat.
 
 ```typescript
-@testCase('MOBILE-PERF-901')
+@atc('MOBILE-PERF-901')
 async detectThermalThrottling(): Promise<void> {
   // Precondition: monitor thermal state
   const thermalMonitor = await this.startThermalMonitoring();

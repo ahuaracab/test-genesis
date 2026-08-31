@@ -1,7 +1,7 @@
 /**
  * Unreal Engine 5 Game Testing Examples
  *
- * @testCase decorator marks automated game test cases (ATCs) for Unreal using Gauntlet + Automation Framework.
+ * @atc decorator marks automated game test cases (ATCs) for Unreal using Gauntlet + Automation Framework.
  * Covers: mechanics (character movement, combat), progression (save/load, progression system),
  * multiplayer (network replication, player synchronization), AI behavior, and performance profiling.
  *

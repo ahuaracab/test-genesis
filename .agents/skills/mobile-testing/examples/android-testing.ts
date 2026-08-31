@@ -1,5 +1,5 @@
 /**
- * Android Mobile Testing Example — Espresso + @testCase Pattern
+ * Android Mobile Testing Example — Espresso + @atc Pattern
  *
  * Platform: Android (Espresso framework)
  * Device: Pixel 6 Pro, portrait & landscape orientations
@@ -56,7 +56,7 @@ export class AndroidLoginPage extends UiBase {
   }
 
   // Test Case: login with valid credentials
-  @testCase('AND-LOGIN-101')
+  @atc('AND-LOGIN-101')
   async loginWithValidCredentials(data: LoginData): Promise<void> {
     // Precondition: Pixel 6 Pro, portrait
     await this.setDeviceOrientation('portrait');
@@ -79,7 +79,7 @@ export class AndroidLoginPage extends UiBase {
   }
 
   // Test Case: responsive layout on landscape
-  @testCase('AND-LOGIN-102')
+  @atc('AND-LOGIN-102')
   async loginFormResponsiveOnLandscape(data: LoginData): Promise<void> {
     // Precondition: landscape orientation
     await this.setDeviceOrientation('landscape');
@@ -101,7 +101,7 @@ export class AndroidLoginPage extends UiBase {
   }
 
   // Test Case: invalid credentials
-  @testCase('AND-LOGIN-103')
+  @atc('AND-LOGIN-103')
   async loginWithInvalidCredentials(): Promise<void> {
     await this.navigateTo('/login');
     await this.waitForLoginPage();
@@ -125,7 +125,7 @@ export class AndroidContactsPage extends UiBase {
   }
 
   // Test Case: access contacts with permission granted
-  @testCase('AND-CONTACT-201')
+  @atc('AND-CONTACT-201')
   async accessContactsWithPermissionGranted(): Promise<void> {
     // Precondition: grant contacts permission at runtime
     await this.grantAndroidPermission('android.permission.READ_CONTACTS');
@@ -143,7 +143,7 @@ export class AndroidContactsPage extends UiBase {
   }
 
   // Test Case: handle contacts permission denied
-  @testCase('AND-CONTACT-202')
+  @atc('AND-CONTACT-202')
   async handleContactsPermissionDenied(): Promise<void> {
     // Precondition: deny contacts permission
     await this.denyAndroidPermission('android.permission.READ_CONTACTS');
@@ -160,7 +160,7 @@ export class AndroidContactsPage extends UiBase {
   }
 
   // Test Case: add new contact
-  @testCase('AND-CONTACT-203')
+  @atc('AND-CONTACT-203')
   async addNewContact(contact: ContactData): Promise<void> {
     // Precondition: grant write contacts permission
     await this.grantAndroidPermission('android.permission.WRITE_CONTACTS');
@@ -190,7 +190,7 @@ export class AndroidMotionPage extends UiBase {
   }
 
   // Test Case: accelerometer shake detection
-  @testCase('AND-SENSOR-301')
+  @atc('AND-SENSOR-301')
   async detectAccelerometerShake(): Promise<void> {
     // Navigate to gesture control page
     await this.navigateTo('/settings/gesture-control');
@@ -214,7 +214,7 @@ export class AndroidMotionPage extends UiBase {
   }
 
   // Test Case: orientation sensor (device rotation)
-  @testCase('AND-SENSOR-302')
+  @atc('AND-SENSOR-302')
   async orientationChangeDuringUse(): Promise<void> {
     // Navigate to form
     await this.navigateTo('/form');
@@ -247,7 +247,7 @@ export class AndroidLocationPage extends UiBase {
   }
 
   // Test Case: access location with permission granted
-  @testCase('AND-LOC-401')
+  @atc('AND-LOC-401')
   async accessLocationWithPermissionGranted(): Promise<void> {
     // Precondition: grant location permission
     await this.grantAndroidPermission('android.permission.ACCESS_FINE_LOCATION');
@@ -271,7 +271,7 @@ export class AndroidLocationPage extends UiBase {
   }
 
   // Test Case: handle location permission denied
-  @testCase('AND-LOC-402')
+  @atc('AND-LOC-402')
   async handleLocationPermissionDenied(): Promise<void> {
     // Precondition: deny location permission
     await this.denyAndroidPermission('android.permission.ACCESS_FINE_LOCATION');
@@ -296,7 +296,7 @@ export class AndroidNetworkPage extends UiBase {
   }
 
   // Test Case: loading on slow network
-  @testCase('AND-NET-501')
+  @atc('AND-NET-501')
   async loadImageOnSlowNetwork(): Promise<void> {
     // Precondition: simulate 3G network
     await this.setNetworkCondition('3g');
@@ -315,7 +315,7 @@ export class AndroidNetworkPage extends UiBase {
   }
 
   // Test Case: network offline recovery
-  @testCase('AND-NET-502')
+  @atc('AND-NET-502')
   async offlineToOnlineRecovery(): Promise<void> {
     // Precondition: offline
     await this.setNetworkCondition('offline');
@@ -339,7 +339,7 @@ export class AndroidNetworkPage extends UiBase {
   }
 
   // Test Case: certificate validation
-  @testCase('AND-NET-503')
+  @atc('AND-NET-503')
   async verifyCertificateValidation(): Promise<void> {
     // Attempt connection with expired certificate
     const response = await this.attemptConnectionWithCertificate({
@@ -360,7 +360,7 @@ export class AndroidPerformancePage extends UiBase {
   }
 
   // Test Case: memory leak on list scrolling
-  @testCase('AND-PERF-601')
+  @atc('AND-PERF-601')
   async detectMemoryLeakOnListScroll(): Promise<void> {
     // Capture baseline memory
     const baselineMemory = await this.getMemoryUsage();
@@ -390,7 +390,7 @@ export class AndroidPerformancePage extends UiBase {
   }
 
   // Test Case: battery drain on background sync
-  @testCase('AND-PERF-602')
+  @atc('AND-PERF-602')
   async measureBatteryDrainBackgroundSync(): Promise<void> {
     // Precondition: 100% battery
     const initialBattery = await this.getBatteryLevel();
@@ -416,7 +416,7 @@ export class AndroidPerformancePage extends UiBase {
   }
 
   // Test Case: cold start performance
-  @testCase('AND-PERF-603')
+  @atc('AND-PERF-603')
   async measureColdStartTime(): Promise<void> {
     // Terminate app
     await this.terminateAppForce();
@@ -435,7 +435,7 @@ export class AndroidPerformancePage extends UiBase {
   }
 
   // Test Case: responsiveness on input
-  @testCase('AND-PERF-604')
+  @atc('AND-PERF-604')
   async measureInputLatency(): Promise<void> {
     // Navigate to search
     await this.navigateTo('/search');

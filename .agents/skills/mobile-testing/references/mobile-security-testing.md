@@ -11,7 +11,7 @@ Explicit security testing patterns for iOS and Android applications. Covers OWAS
 ### Test Case Pattern: Credentials in Logs
 
 ```typescript
-@testCase('MOBILE-SEC-101')
+@atc('MOBILE-SEC-101')
 async verifyNoCredentialsInAppLogs(): Promise<void> {
   // Precondition: app with credential handling
   await this.clearLogs();
@@ -33,7 +33,7 @@ async verifyNoCredentialsInAppLogs(): Promise<void> {
   expect(logs).not.toContain(testEmail);
 }
 
-@testCase('MOBILE-SEC-102')
+@atc('MOBILE-SEC-102')
 async verifyNoCredentialsInMemory(): Promise<void> {
   // iOS-specific: verify memory doesn't contain plaintext credentials
   // Android-specific: verify memory doesn't contain plaintext credentials
@@ -58,7 +58,7 @@ async verifyNoCredentialsInMemory(): Promise<void> {
 ### Test Case Pattern: Hardcoded Secrets Detection
 
 ```typescript
-@testCase('MOBILE-SEC-103')
+@atc('MOBILE-SEC-103')
 async scanForHardcodedSecrets(): Promise<void> {
   // Perform binary analysis for embedded secrets
   const binaryPath = await this.getAppBinaryPath();
@@ -79,7 +79,7 @@ async scanForHardcodedSecrets(): Promise<void> {
 Dependency scanning and binary integrity verification.
 
 ```typescript
-@testCase('MOBILE-SEC-201')
+@atc('MOBILE-SEC-201')
 async verifyDependencySecurityNoVulnerabilities(): Promise<void> {
   // Scan dependencies for known vulnerabilities
   const vulnReport = await this.scanDependenciesForVulnerabilities();
@@ -92,7 +92,7 @@ async verifyDependencySecurityNoVulnerabilities(): Promise<void> {
   expect(criticalVulns).toHaveLength(0);
 }
 
-@testCase('MOBILE-SEC-202')
+@atc('MOBILE-SEC-202')
 async verifyBinarySignatureIntegrity(): Promise<void> {
   // iOS: verify app signature
   if (this.isIOS) {
@@ -115,7 +115,7 @@ async verifyBinarySignatureIntegrity(): Promise<void> {
 ### Test Case Pattern: Weak Authentication
 
 ```typescript
-@testCase('MOBILE-SEC-301')
+@atc('MOBILE-SEC-301')
 async rejectWeakPassword(): Promise<void> {
   // Precondition: registration page
   await this.navigateTo('/register');
@@ -130,7 +130,7 @@ async rejectWeakPassword(): Promise<void> {
   expect(errorMsg).toContain('at least 8 characters');
 }
 
-@testCase('MOBILE-SEC-302')
+@atc('MOBILE-SEC-302')
 async enforceMFARequirement(): Promise<void> {
   // Precondition: MFA-protected account
   // Action: login
@@ -144,7 +144,7 @@ async enforceMFARequirement(): Promise<void> {
     .toBe(true);
 }
 
-@testCase('MOBILE-SEC-303')
+@atc('MOBILE-SEC-303')
 async sessionTimeoutAfterInactivity(): Promise<void> {
   // Precondition: user logged in
   await this.login('validuser@example.com', 'Password123!');
@@ -166,7 +166,7 @@ async sessionTimeoutAfterInactivity(): Promise<void> {
 ### Test Case Pattern: Authorization Bypass
 
 ```typescript
-@testCase('MOBILE-SEC-304')
+@atc('MOBILE-SEC-304')
 async preventUnauthorizedAccessToUserData(): Promise<void> {
   // Precondition: two different users (A and B)
   const userAToken = await this.loginAndGetToken('userA@example.com', 'pass123');
@@ -181,7 +181,7 @@ async preventUnauthorizedAccessToUserData(): Promise<void> {
   expect(response.status()).toBe(403);
 }
 
-@testCase('MOBILE-SEC-305')
+@atc('MOBILE-SEC-305')
 async preventPrivilegeEscalation(): Promise<void> {
   // Precondition: standard user logged in
   await this.login('regularuser@example.com', 'Password123!');
@@ -210,7 +210,7 @@ async preventPrivilegeEscalation(): Promise<void> {
 ### Test Case Pattern: SSL Pinning Validation
 
 ```typescript
-@testCase('MOBILE-SEC-401')
+@atc('MOBILE-SEC-401')
 async verifySSLPinningEnabled(): Promise<void> {
   // Precondition: app configured with SSL pinning
   // Action: attempt MITM attack (man-in-the-middle with proxy cert)
@@ -224,7 +224,7 @@ async verifySSLPinningEnabled(): Promise<void> {
   expect(mitMResponse.status).toBe('ERR_SSL_PINNING_FAILURE');
 }
 
-@testCase('MOBILE-SEC-402')
+@atc('MOBILE-SEC-402')
 async verifyHTTPSEnforcement(): Promise<void> {
   // Attempt to connect via HTTP (not HTTPS)
   const httpResponse = await this.attemptConnectionToEndpoint({
@@ -238,7 +238,7 @@ async verifyHTTPSEnforcement(): Promise<void> {
   expect(httpResponse.headers['location']).toContain('https://');
 }
 
-@testCase('MOBILE-SEC-403')
+@atc('MOBILE-SEC-403')
 async rejectExpiredCertificate(): Promise<void> {
   // Precondition: server with expired certificate
   const response = await this.attemptConnectionToEndpoint({
@@ -254,7 +254,7 @@ async rejectExpiredCertificate(): Promise<void> {
 ### Test Case Pattern: Data Encryption in Transit
 
 ```typescript
-@testCase('MOBILE-SEC-404')
+@atc('MOBILE-SEC-404')
 async captureAndVerifyDataEncryption(): Promise<void> {
   // Intercept network traffic
   const networkTraffic = await this.captureNetworkTraffic();
@@ -281,7 +281,7 @@ async captureAndVerifyDataEncryption(): Promise<void> {
 ### Test Case Pattern: Data Encryption at Rest
 
 ```typescript
-@testCase('MOBILE-SEC-501')
+@atc('MOBILE-SEC-501')
 async verifyLocalDataEncryption(): Promise<void> {
   // Action: store sensitive data
   await this.navigateTo('/settings');
@@ -307,7 +307,7 @@ async verifyLocalDataEncryption(): Promise<void> {
   }
 }
 
-@testCase('MOBILE-SEC-502')
+@atc('MOBILE-SEC-502')
 async verifyWeakEncryptionNotUsed(): Promise<void> {
   // Scan binary for weak crypto algorithms (DES, MD5, SHA1)
   const cryptoUsage = await this.scanBinaryForCryptoAlgorithms();
@@ -327,7 +327,7 @@ async verifyWeakEncryptionNotUsed(): Promise<void> {
 ### Test Case Pattern: Sensitive Data Logging
 
 ```typescript
-@testCase('MOBILE-SEC-601')
+@atc('MOBILE-SEC-601')
 async verifySensitiveDataNotLogged(): Promise<void> {
   // Precondition: enable verbose logging
   await this.enableVerboseLogging();
@@ -358,7 +358,7 @@ async verifySensitiveDataNotLogged(): Promise<void> {
 ### Test Case Pattern: Input Validation (Injection Prevention)
 
 ```typescript
-@testCase('MOBILE-SEC-701')
+@atc('MOBILE-SEC-701')
 async preventSQLInjectionViaInput(): Promise<void> {
   // Action: attempt SQL injection in search field
   await this.navigateTo('/products');
@@ -377,7 +377,7 @@ async preventSQLInjectionViaInput(): Promise<void> {
   expect(userCount).toBeGreaterThan(0);
 }
 
-@testCase('MOBILE-SEC-702')
+@atc('MOBILE-SEC-702')
 async preventXSSViaUserInput(): Promise<void> {
   // iOS/Android don't have traditional XSS, but can have injection in WebViews
   // Action: inject JavaScript in WebView
@@ -404,7 +404,7 @@ async preventXSSViaUserInput(): Promise<void> {
 ### Test Case Pattern: Insecure Configuration Detection
 
 ```typescript
-@testCase('MOBILE-SEC-801')
+@atc('MOBILE-SEC-801')
 async verifySensitiveDebugFlagsDisabledInRelease(): Promise<void> {
   // Precondition: release build
   if (!this.isReleaseBuild) {
@@ -420,7 +420,7 @@ async verifySensitiveDebugFlagsDisabledInRelease(): Promise<void> {
   expect(appInfo.jailbreakDetectionEnabled).toBe(true);
 }
 
-@testCase('MOBILE-SEC-802')
+@atc('MOBILE-SEC-802')
 async verifyNoUnusedPermissionsRequested(): Promise<void> {
   // iOS: check Info.plist for unused permissions
   // Android: check AndroidManifest.xml for unused permissions
@@ -442,7 +442,7 @@ async verifyNoUnusedPermissionsRequested(): Promise<void> {
 ### Test Case Pattern: Keychain/Keystore Usage
 
 ```typescript
-@testCase('MOBILE-SEC-901')
+@atc('MOBILE-SEC-901')
 async verifyTokensStoredInSecureKeychain(): Promise<void> {
   // Precondition: user logged in
   await this.login('test@example.com', 'Password123!');
@@ -465,7 +465,7 @@ async verifyTokensStoredInSecureKeychain(): Promise<void> {
   }
 }
 
-@testCase('MOBILE-SEC-902')
+@atc('MOBILE-SEC-902')
 async preventAccessToKeystoreWithoutBiometrics(): Promise<void> {
   // Precondition: app requires biometric to access sensitive data
   // Action: attempt to access without fingerprint
@@ -490,7 +490,7 @@ async preventAccessToKeystoreWithoutBiometrics(): Promise<void> {
 ### Test Case Pattern: Inter-App Communication Security
 
 ```typescript
-@testCase('MOBILE-SEC-1001')
+@atc('MOBILE-SEC-1001')
 async preventExportedIntentDataLeakage(): Promise<void> {
   // Android: test unexported content providers and intents
   
@@ -502,7 +502,7 @@ async preventExportedIntentDataLeakage(): Promise<void> {
   expect(queryResult.status).toBe('PERMISSION_DENIED');
 }
 
-@testCase('MOBILE-SEC-1002')
+@atc('MOBILE-SEC-1002')
 async preventUnintendedDeepLinkingToSensitiveScreens(): Promise<void> {
   // Action: attempt to deep link to admin settings (requires authentication)
   const deepLink = 'myapp://admin/settings';
@@ -513,7 +513,7 @@ async preventUnintendedDeepLinkingToSensitiveScreens(): Promise<void> {
     .toBe(true);
 }
 
-@testCase('MOBILE-SEC-1003')
+@atc('MOBILE-SEC-1003')
 async verifyClipboardDataNotExposed(): Promise<void> {
   // Action: copy sensitive data to clipboard
   await this.navigateTo('/settings');
@@ -542,7 +542,7 @@ async verifyClipboardDataNotExposed(): Promise<void> {
 Test that the app detects and reacts to jailbroken (iOS) or rooted (Android) devices.
 
 ```typescript
-@testCase('MOBILE-SEC-JB-001')
+@atc('MOBILE-SEC-JB-001')
 async detectJailbrokenDevice(): Promise<void> {
   // Precondition: real or simulated jailbroken device
   const isJailbroken = await this.isDeviceJailbroken();
@@ -562,7 +562,7 @@ async detectJailbrokenDevice(): Promise<void> {
   expect(warningVisible || !canContinue).toBe(true); // some protective measure
 }
 
-@testCase('MOBILE-SEC-ROOT-001')
+@atc('MOBILE-SEC-ROOT-001')
 async detectRootedDevice(): Promise<void> {
   // Precondition: real or simulated rooted Android device
   const isRooted = await this.isDeviceRooted();

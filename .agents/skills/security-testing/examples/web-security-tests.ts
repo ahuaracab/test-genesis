@@ -1,7 +1,7 @@
 /**
  * Web Security Testing Examples — OWASP Top 10 2021
  *
- * Framework-agnostic examples using @testCase decorator.
+ * Framework-agnostic examples using @atc decorator.
  * Implements A01-A10 vulnerability test patterns.
  *
  * Usage: Copy into tests/security/web/ and adapt to your framework.
@@ -19,7 +19,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A01 — Broken Access Control', () => {
 
-    @testCase('SEC-W01-001', ['a01_broken_access_control', 'idor'])
+    @atc('SEC-W01-001', ['a01_broken_access_control', 'idor'])
     async testIDORviaNumericUserID(): Promise<void> {
       // Arrange
       const api = new ApiClient('https://localhost:3000');
@@ -39,7 +39,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(response.body).not.toContain('phone');
     }
 
-    @testCase('SEC-W01-002', ['a01_broken_access_control', 'horizontal_escalation'])
+    @atc('SEC-W01-002', ['a01_broken_access_control', 'horizontal_escalation'])
     async testHorizontalPrivilegeEscalation(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -54,7 +54,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(response.statusCode).toBe(403, 'Should not allow peer data access');
     }
 
-    @testCase('SEC-W01-003', ['a01_broken_access_control', 'vertical_escalation'])
+    @atc('SEC-W01-003', ['a01_broken_access_control', 'vertical_escalation'])
     async testVerticalPrivilegeEscalation(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -69,7 +69,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(response.statusCode).toBe(403, 'Admin endpoint should deny regular user');
     }
 
-    @testCase('SEC-W01-004', ['a01_broken_access_control', 'mass_assignment'])
+    @atc('SEC-W01-004', ['a01_broken_access_control', 'mass_assignment'])
     async testMassAssignmentVulnerability(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
       const session = await api.login({ username: 'user1', password: 'pass' });
@@ -95,7 +95,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A02 — Cryptographic Failures', () => {
 
-    @testCase('SEC-W02-001', ['a02_crypto_failures', 'unencrypted_transmission'])
+    @atc('SEC-W02-001', ['a02_crypto_failures', 'unencrypted_transmission'])
     async testHTTPRedirectToHTTPS(): Promise<void> {
       const api = new ApiClient('http://localhost:3000'); // HTTP
 
@@ -110,7 +110,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(response.headers['location']).toContain('https://');
     }
 
-    @testCase('SEC-W02-002', ['a02_crypto_failures', 'weak_password_hashing'])
+    @atc('SEC-W02-002', ['a02_crypto_failures', 'weak_password_hashing'])
     async testPasswordHashingAlgorithm(): Promise<void> {
       // This test requires DB access; typically run in integration tests
       const db = await setupDatabaseConnection();
@@ -124,7 +124,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(hash).toMatch(/^\$2[aby]\$/, 'Should be bcrypt format');
     }
 
-    @testCase('SEC-W02-003', ['a02_crypto_failures', 'hardcoded_secrets'])
+    @atc('SEC-W02-003', ['a02_crypto_failures', 'hardcoded_secrets'])
     async testNoHardcodedSecrets(): Promise<void> {
       // This test typically runs on source code scanning
       const sourceCode = await readSourceFiles('src/**/*.js');
@@ -148,7 +148,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A03 — Injection', () => {
 
-    @testCase('SEC-W03-001', ['a03_injection', 'sql_injection'])
+    @atc('SEC-W03-001', ['a03_injection', 'sql_injection'])
     async testSQLInjectionProtection(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -173,7 +173,7 @@ describe('Web Security — OWASP Top 10', () => {
       }
     }
 
-    @testCase('SEC-W03-002', ['a03_injection', 'no_sql_injection'])
+    @atc('SEC-W03-002', ['a03_injection', 'no_sql_injection'])
     async testNoSQLInjectionProtection(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -192,7 +192,7 @@ describe('Web Security — OWASP Top 10', () => {
       }
     }
 
-    @testCase('SEC-W03-003', ['a03_injection', 'template_injection'])
+    @atc('SEC-W03-003', ['a03_injection', 'template_injection'])
     async testTemplateInjectionProtection(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -222,7 +222,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A04 — Insecure Design', () => {
 
-    @testCase('SEC-W04-001', ['a04_insecure_design', 'missing_rate_limiting'])
+    @atc('SEC-W04-001', ['a04_insecure_design', 'missing_rate_limiting'])
     async testBruteForceRateLimiting(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -243,7 +243,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(rateLimited).toBeTruthy('Should rate limit after multiple failed attempts');
     }
 
-    @testCase('SEC-W04-002', ['a04_insecure_design', 'missing_csrf_token'])
+    @atc('SEC-W04-002', ['a04_insecure_design', 'missing_csrf_token'])
     async testCSRFProtection(): Promise<void> {
       const page = new Page('https://localhost:3000');
       await page.navigate('/transfer-money');
@@ -274,7 +274,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A05 — Security Misconfiguration', () => {
 
-    @testCase('SEC-W05-001', ['a05_misconfiguration', 'debug_mode_disabled'])
+    @atc('SEC-W05-001', ['a05_misconfiguration', 'debug_mode_disabled'])
     async testDebugModeDisabledInProduction(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -291,7 +291,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(response.body).not.toContain('line ');
     }
 
-    @testCase('SEC-W05-002', ['a05_misconfiguration', 'cors_misconfiguration'])
+    @atc('SEC-W05-002', ['a05_misconfiguration', 'cors_misconfiguration'])
     async testCORSRestrictedToValidDomains(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -316,7 +316,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A07 — Authentication Failures', () => {
 
-    @testCase('SEC-W07-001', ['a07_auth_failures', 'weak_password_policy'])
+    @atc('SEC-W07-001', ['a07_auth_failures', 'weak_password_policy'])
     async testStrongPasswordPolicy(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -332,7 +332,7 @@ describe('Web Security — OWASP Top 10', () => {
       }
     }
 
-    @testCase('SEC-W07-002', ['a07_auth_failures', 'session_fixation'])
+    @atc('SEC-W07-002', ['a07_auth_failures', 'session_fixation'])
     async testSessionIDRotationOnLogin(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -350,7 +350,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(preLoginSession).not.toBe(postLoginSession, 'Session ID should rotate after login');
     }
 
-    @testCase('SEC-W07-003', ['a07_auth_failures', 'mfa_enforcement'])
+    @atc('SEC-W07-003', ['a07_auth_failures', 'mfa_enforcement'])
     async testMFABypassPrevention(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -377,7 +377,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A08 — Data Integrity Failures', () => {
 
-    @testCase('SEC-W08-001', ['a08_integrity_failures', 'jwt_signature_validation'])
+    @atc('SEC-W08-001', ['a08_integrity_failures', 'jwt_signature_validation'])
     async testJWTSignatureValidation(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -410,7 +410,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A09 — Logging & Monitoring Failures', () => {
 
-    @testCase('SEC-W09-001', ['a09_logging_monitoring', 'failed_login_auditing'])
+    @atc('SEC-W09-001', ['a09_logging_monitoring', 'failed_login_auditing'])
     async testFailedLoginsLogged(): Promise<void> {
       const db = await setupDatabaseConnection();
       const api = new ApiClient('https://localhost:3000');
@@ -442,7 +442,7 @@ describe('Web Security — OWASP Top 10', () => {
 
   describe('A10 — Server-Side Request Forgery', () => {
 
-    @testCase('SEC-W10-001', ['a10_ssrf', 'internal_url_blocked'])
+    @atc('SEC-W10-001', ['a10_ssrf', 'internal_url_blocked'])
     async testSSRFInternalURLBlocked(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
@@ -457,7 +457,7 @@ describe('Web Security — OWASP Top 10', () => {
       expect(response.body).not.toContain('admin');
     }
 
-    @testCase('SEC-W10-002', ['a10_ssrf', 'cloud_metadata_blocked'])
+    @atc('SEC-W10-002', ['a10_ssrf', 'cloud_metadata_blocked'])
     async testCloudMetadataBlocked(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 

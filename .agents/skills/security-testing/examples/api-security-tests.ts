@@ -1,7 +1,7 @@
 /**
  * API Security Testing Examples — OWASP API Top 10
  *
- * Framework-agnostic examples using @testCase decorator.
+ * Framework-agnostic examples using @atc decorator.
  * Implements API01-API10 vulnerability test patterns.
  *
  * Usage: Copy into tests/security/api/ and adapt to your framework.
@@ -19,7 +19,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API01 — Broken Object Level Authorization (BOLA)', () => {
 
-    @testCase('SEC-API01-001', ['api01_bola', 'idor_numeric_id'])
+    @atc('SEC-API01-001', ['api01_bola', 'idor_numeric_id'])
     async testIDORViaNumericalUserID(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
 
@@ -37,7 +37,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(user2Response.statusCode).toBe(403, 'BOLA: Should deny access to other user');
     }
 
-    @testCase('SEC-API01-002', ['api01_bola', 'uuid_enumeration'])
+    @atc('SEC-API01-002', ['api01_bola', 'uuid_enumeration'])
     async testUUIDEnumeration(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -71,7 +71,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API02 — Broken Authentication', () => {
 
-    @testCase('SEC-API02-001', ['api02_broken_auth', 'unauthenticated_access'])
+    @atc('SEC-API02-001', ['api02_broken_auth', 'unauthenticated_access'])
     async testUnprotectedEndpoint(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
 
@@ -84,7 +84,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(response.body.error).toContain('Unauthorized');
     }
 
-    @testCase('SEC-API02-002', ['api02_broken_auth', 'jwt_signature_bypass'])
+    @atc('SEC-API02-002', ['api02_broken_auth', 'jwt_signature_bypass'])
     async testJWTSignatureValidation(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
 
@@ -110,7 +110,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(response.statusCode).toBe(401, 'Should reject unsigned token');
     }
 
-    @testCase('SEC-API02-003', ['api02_broken_auth', 'token_expiry_bypass'])
+    @atc('SEC-API02-003', ['api02_broken_auth', 'token_expiry_bypass'])
     async testTokenExpiryEnforcement(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
 
@@ -139,7 +139,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API03 — Broken Object Property Level Authorization', () => {
 
-    @testCase('SEC-API03-001', ['api03_bopla', 'property_level_read'])
+    @atc('SEC-API03-001', ['api03_bopla', 'property_level_read'])
     async testUnauthorizedPropertyExposure(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -158,7 +158,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(response.body).not.toHaveProperty('ssn');
     }
 
-    @testCase('SEC-API03-002', ['api03_bopla', 'property_level_write'])
+    @atc('SEC-API03-002', ['api03_bopla', 'property_level_write'])
     async testUnauthorizedPropertyModification(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -192,7 +192,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API04 — Unrestricted Resource Consumption', () => {
 
-    @testCase('SEC-API04-001', ['api04_consumption', 'rate_limiting'])
+    @atc('SEC-API04-001', ['api04_consumption', 'rate_limiting'])
     async testRateLimitingEnforcement(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -217,7 +217,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(rateLimited).toBeTruthy('Should rate limit after threshold');
     }
 
-    @testCase('SEC-API04-002', ['api04_consumption', 'pagination_abuse'])
+    @atc('SEC-API04-002', ['api04_consumption', 'pagination_abuse'])
     async testPaginationLimitEnforcement(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -236,7 +236,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(response.headers['x-ratelimit-remaining']).toBeDefined();
     }
 
-    @testCase('SEC-API04-003', ['api04_consumption', 'file_upload_bomb'])
+    @atc('SEC-API04-003', ['api04_consumption', 'file_upload_bomb'])
     async testFileUploadSizeLimit(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -257,7 +257,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(response.statusCode).toBe(413, 'Should reject oversized file');
     }
 
-    @testCase('SEC-API04-004', ['api04_consumption', 'batch_operation_limit'])
+    @atc('SEC-API04-004', ['api04_consumption', 'batch_operation_limit'])
     async testBatchOperationSizeLimit(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -290,7 +290,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API05 — Broken Function Level Authorization', () => {
 
-    @testCase('SEC-API05-001', ['api05_bfla', 'admin_endpoint_access'])
+    @atc('SEC-API05-001', ['api05_bfla', 'admin_endpoint_access'])
     async testAdminEndpointAccess(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
 
@@ -307,7 +307,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(response.statusCode).toBe(403, 'Regular user should not access admin endpoints');
     }
 
-    @testCase('SEC-API05-002', ['api05_bfla', 'http_method_override'])
+    @atc('SEC-API05-002', ['api05_bfla', 'http_method_override'])
     async testHTTPMethodOverrideBypass(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -330,7 +330,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect([405, 403]).toContain(response.statusCode, 'Should reject method override');
     }
 
-    @testCase('SEC-API05-003', ['api05_bfla', 'undocumented_endpoints'])
+    @atc('SEC-API05-003', ['api05_bfla', 'undocumented_endpoints'])
     async testNoShadowAPIs(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -362,7 +362,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API06 — Unrestricted Access to Sensitive Business Logic', () => {
 
-    @testCase('SEC-API06-001', ['api06_business_logic', 'workflow_bypass'])
+    @atc('SEC-API06-001', ['api06_business_logic', 'workflow_bypass'])
     async testOrderApprovalWorkflow(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -383,7 +383,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect([400, 403]).toContain(response.statusCode, 'Should enforce workflow');
     }
 
-    @testCase('SEC-API06-002', ['api06_business_logic', 'race_condition'])
+    @atc('SEC-API06-002', ['api06_business_logic', 'race_condition'])
     async testConcurrentBookingRaceCondition(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -405,7 +405,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect(successCount).toBeLessThanOrEqual(1, 'Should not allow overbooking');
     }
 
-    @testCase('SEC-API06-003', ['api06_business_logic', 'coupon_stacking'])
+    @atc('SEC-API06-003', ['api06_business_logic', 'coupon_stacking'])
     async testCouponStackingPrevention(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -440,7 +440,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API07 — Server-Side Request Forgery', () => {
 
-    @testCase('SEC-API07-001', ['api07_ssrf', 'webhook_ssrf'])
+    @atc('SEC-API07-001', ['api07_ssrf', 'webhook_ssrf'])
     async testWebhookSSRFProtection(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -459,7 +459,7 @@ describe('API Security — OWASP API Top 10', () => {
       expect([400, 403]).toContain(response.statusCode, 'Should block internal webhook URLs');
     }
 
-    @testCase('SEC-API07-002', ['api07_ssrf', 'cloud_metadata_access'])
+    @atc('SEC-API07-002', ['api07_ssrf', 'cloud_metadata_access'])
     async testCloudMetadataSSRFProtection(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -486,7 +486,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API08 — Lack of Protection from Automated Attacks', () => {
 
-    @testCase('SEC-API08-001', ['api08_automated_attacks', 'credential_stuffing'])
+    @atc('SEC-API08-001', ['api08_automated_attacks', 'credential_stuffing'])
     async testCredentialStuffingProtection(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
 
@@ -508,7 +508,7 @@ describe('API Security — OWASP API Top 10', () => {
       throw new Error('Should rate limit credential stuffing');
     }
 
-    @testCase('SEC-API08-002', ['api08_automated_attacks', 'account_enumeration'])
+    @atc('SEC-API08-002', ['api08_automated_attacks', 'account_enumeration'])
     async testAccountEnumerationPrevention(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
 
@@ -542,7 +542,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API09 — Improper Inventory Management', () => {
 
-    @testCase('SEC-API09-001', ['api09_inventory', 'versioning_bypass'])
+    @atc('SEC-API09-001', ['api09_inventory', 'versioning_bypass'])
     async testAPIVersioningBypass(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
@@ -561,7 +561,7 @@ describe('API Security — OWASP API Top 10', () => {
       }
     }
 
-    @testCase('SEC-API09-002', ['api09_inventory', 'openapi_exposure'])
+    @atc('SEC-API09-002', ['api09_inventory', 'openapi_exposure'])
     async testOpenAPIDocumentationExposure(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
 
@@ -591,7 +591,7 @@ describe('API Security — OWASP API Top 10', () => {
 
   describe('API10 — Unsafe Consumption of APIs', () => {
 
-    @testCase('SEC-API10-001', ['api10_unsafe_consumption', 'xxe_via_external_api'])
+    @atc('SEC-API10-001', ['api10_unsafe_consumption', 'xxe_via_external_api'])
     async testXXEViaExternalAPI(): Promise<void> {
       // This test would require a controlled external API endpoint
       // demonstrating XXE injection via response parsing

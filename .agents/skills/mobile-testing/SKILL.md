@@ -35,7 +35,7 @@ Requires `qa-core`. Loads on demand:
 - "All ACs covered" is the FLOOR, not the success bar. The Test Case set must also cover risk-beyond-AC: permission prompts, orientation changes, network throttling, sensor failures, screen edge interactions, and anomalies the AC is silent on.
 - 1:N is the default: one AC maps to multiple Test Cases. Partition by: device type (iPhone vs iPad vs Android phone), orientation (portrait vs landscape), network condition (WiFi vs 4G vs offline), permission state (granted vs denied).
 - Apply techniques by trigger: EP always; BVA on screen breakpoints and gesture coordinates; State-Transition for permission lifecycle and app backgrounding; Device-Matrix for combinable factors (device type × orientation × network — document reduction).
-- Parametrize for artifact economy: same-behavior data variants → ONE parameterized `@testCase` per partition.
+- Parametrize for artifact economy: same-behavior data variants → ONE parameterized `@atc` per partition.
 - An AC is the business assertion; a Test Case is its concrete exploration (Precondition + Action + Assertions).
 
 **Mobile-automation operational rules:**
@@ -79,7 +79,7 @@ This skill is **per-scope**: `<scope>` = `<JIRA-KEY>` (ticket-driven) or `<modul
 
 ## Inputs — read these first, in this order
 
-1. `test-manifest.json` (root) — authoritative registry of every Component and `@testCase` ID. Anti-duplication gate.
+1. `test-manifest.json` (root) — authoritative registry of every Component and `@atc` ID. Anti-duplication gate.
 2. `.agents/skills/mobile-testing/references/mobile-test-patterns.md` + `mobile-security-testing.md` + `mobile-performance-testing.md` — full doctrine for adaptive testing, permissions, sensors, security, performance.
 3. `.agents/skills/test-automation/references/automation-standards.md` + `typescript-patterns.md` — architecture layers, Test Case identity, fixture selection, import aliases.
 4. `tests/components/` — existing iOS/Android/cross-platform component shape on disk.
@@ -186,7 +186,7 @@ Use dispatch: **Sequential** (one subagent per scope unit). Subagent loads:
 Implement in this order:
 
 1. **Types** at top of component file (payloads, responses, domain DTOs, device config).
-2. **Component class** extending `ApiBase` or `UiBase` (or platform-specific base). Helpers first, Test Cases second (`@testCase('TICKET-ID')`).
+2. **Component class** extending `ApiBase` or `UiBase` (or platform-specific base). Helpers first, Test Cases second (`@atc('TICKET-ID')`).
 3. **Register** the component in the appropriate Fixture.
 4. **Test file** under `tests/ios/`, `tests/android/`, or `tests/cross-platform/` using the correct fixture.
 5. **Run + verify**, in this exact order:

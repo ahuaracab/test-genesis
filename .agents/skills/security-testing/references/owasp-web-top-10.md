@@ -465,5 +465,5 @@ tests/security/web/
     └── sensitive-data.fixtures.ts
 ```
 
-Each test file uses `@testCase('SEC-WXX-NNN', ['aXX_vulnerability_name'])` decorator for traceability.
+Each test file uses `@atc('SEC-WXX-NNN', ['aXX_vulnerability_name'])` decorator for traceability.
 

@@ -464,7 +464,7 @@ tests/security/mobile/
     └── device-states/
 ```
 
-Each test file uses `@testCase('SEC-M0X-NNN', ['mX_vulnerability_name'])` decorator for traceability.
+Each test file uses `@atc('SEC-M0X-NNN', ['mX_vulnerability_name'])` decorator for traceability.
 
 Complementary to mobile-testing skill; this provides security-specific patterns while mobile-testing covers functional/UI automation.
 

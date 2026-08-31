@@ -1,5 +1,5 @@
 /**
- * Cross-Platform Mobile Testing Example — Detox + @testCase Pattern
+ * Cross-Platform Mobile Testing Example — Detox + @atc Pattern
  *
  * Framework: Detox (React Native, Flutter)
  * Platforms: iOS & Android via unified API
@@ -80,7 +80,7 @@ export class CrossPlatformLoginPage extends UiBase {
   }
 
   // Test Case: login with valid credentials
-  @testCase('CROSS-AUTH-101')
+  @atc('CROSS-AUTH-101')
   async loginWithValidCredentials(user: UserData): Promise<void> {
     // Precondition: portrait orientation on both platforms
     await this.setDeviceOrientation('portrait');
@@ -102,7 +102,7 @@ export class CrossPlatformLoginPage extends UiBase {
   }
 
   // Test Case: responsive behavior on both portrait and landscape
-  @testCase('CROSS-AUTH-102')
+  @atc('CROSS-AUTH-102')
   async loginFormResponsiveAcrossOrientations(user: UserData): Promise<void> {
     const device = this.getDeviceConfig();
 
@@ -136,7 +136,7 @@ export class CrossPlatformLoginPage extends UiBase {
   }
 
   // Test Case: invalid credentials (cross-platform)
-  @testCase('CROSS-AUTH-103')
+  @atc('CROSS-AUTH-103')
   async loginWithInvalidCredentials(): Promise<void> {
     await this.navigateTo('/login');
     await this.waitForLoginScreen();
@@ -160,7 +160,7 @@ export class CrossPlatformPermissionsPage extends UiBase {
   }
 
   // Test Case: camera permission unified API
-  @testCase('CROSS-PERM-201')
+  @atc('CROSS-PERM-201')
   async accessCameraWithPermissionGranted(): Promise<void> {
     // Detox unified permission API (platform-agnostic)
     await this.grantPermissions(['camera']);
@@ -177,7 +177,7 @@ export class CrossPlatformPermissionsPage extends UiBase {
   }
 
   // Test Case: handle permission denied (unified)
-  @testCase('CROSS-PERM-202')
+  @atc('CROSS-PERM-202')
   async handleCameraPermissionDenied(): Promise<void> {
     // Detox denies permission at platform level
     await this.denyPermissions(['camera']);
@@ -193,7 +193,7 @@ export class CrossPlatformPermissionsPage extends UiBase {
   }
 
   // Test Case: location permission (unified)
-  @testCase('CROSS-PERM-203')
+  @atc('CROSS-PERM-203')
   async accessLocationWithPermissionGranted(location: LocationData): Promise<void> {
     // Grant location permission (works on both platforms)
     await this.grantPermissions(['location']);
@@ -215,7 +215,7 @@ export class CrossPlatformPermissionsPage extends UiBase {
   }
 
   // Test Case: multi-permission request (unified)
-  @testCase('CROSS-PERM-204')
+  @atc('CROSS-PERM-204')
   async grantMultiplePermissions(): Promise<void> {
     // Detox supports batch permission granting
     await this.grantPermissions(['camera', 'microphone', 'contacts']);
@@ -243,7 +243,7 @@ export class CrossPlatformGesturesPage extends UiBase {
   }
 
   // Test Case: basic tap (unified)
-  @testCase('CROSS-GESTURE-301')
+  @atc('CROSS-GESTURE-301')
   async tapButton(): Promise<void> {
     await this.navigateTo('/gestures-demo');
 
@@ -255,7 +255,7 @@ export class CrossPlatformGesturesPage extends UiBase {
   }
 
   // Test Case: multi-tap (double-tap)
-  @testCase('CROSS-GESTURE-302')
+  @atc('CROSS-GESTURE-302')
   async multiTapToZoom(): Promise<void> {
     await this.navigateTo('/image-viewer');
 
@@ -272,7 +272,7 @@ export class CrossPlatformGesturesPage extends UiBase {
   }
 
   // Test Case: swipe gesture (unified)
-  @testCase('CROSS-GESTURE-303')
+  @atc('CROSS-GESTURE-303')
   async swipeToScrollList(): Promise<void> {
     await this.navigateTo('/product-list');
 
@@ -289,7 +289,7 @@ export class CrossPlatformGesturesPage extends UiBase {
   }
 
   // Test Case: long-press (unified)
-  @testCase('CROSS-GESTURE-304')
+  @atc('CROSS-GESTURE-304')
   async longPressToShowMenu(): Promise<void> {
     await this.navigateTo('/list-items');
 
@@ -305,7 +305,7 @@ export class CrossPlatformGesturesPage extends UiBase {
   }
 
   // Test Case: pinch gesture (unified)
-  @testCase('CROSS-GESTURE-305')
+  @atc('CROSS-GESTURE-305')
   async pinchToZoomMap(): Promise<void> {
     await this.navigateTo('/map');
     await this.waitForElement({ testID: 'map-view' });
@@ -333,7 +333,7 @@ export class CrossPlatformNetworkPage extends UiBase {
   }
 
   // Test Case: loading on slow network
-  @testCase('CROSS-NET-401')
+  @atc('CROSS-NET-401')
   async loadImageOnSlowNetwork(): Promise<void> {
     // Unified network simulation (works on both platforms)
     await this.setNetworkCondition('3g');
@@ -352,7 +352,7 @@ export class CrossPlatformNetworkPage extends UiBase {
   }
 
   // Test Case: network transition (offline → online)
-  @testCase('CROSS-NET-402')
+  @atc('CROSS-NET-402')
   async offlineToOnlineTransition(): Promise<void> {
     // Go offline
     await this.setNetworkCondition('offline');
@@ -376,7 +376,7 @@ export class CrossPlatformNetworkPage extends UiBase {
   }
 
   // Test Case: API response interception (cross-platform)
-  @testCase('CROSS-NET-403')
+  @atc('CROSS-NET-403')
   async simulateAPITimeout(): Promise<void> {
     // Intercept API call with timeout (works on both platforms)
     await this.interceptAPI({
@@ -403,7 +403,7 @@ export class CrossPlatformCheckoutPage extends UiBase {
   }
 
   // Test Case: secure payment flow
-  @testCase('CROSS-CHECKOUT-501')
+  @atc('CROSS-CHECKOUT-501')
   async completeSecureCheckout(checkout: CheckoutData): Promise<void> {
     // Precondition: logged in
     await this.navigateTo('/products');
@@ -429,7 +429,7 @@ export class CrossPlatformCheckoutPage extends UiBase {
   }
 
   // Test Case: payment form responsive (cross-platform)
-  @testCase('CROSS-CHECKOUT-502')
+  @atc('CROSS-CHECKOUT-502')
   async checkoutFormResponsivePortraitAndLandscape(checkout: CheckoutData): Promise<void> {
     // Start in portrait
     await this.setDeviceOrientation('portrait');

@@ -1,7 +1,7 @@
 /**
  * Unity Game Testing Examples
  *
- * @testCase decorator marks automated game test cases (ATCs) for Unity using NUnit + UnityEngine.TestTools.
+ * @atc decorator marks automated game test cases (ATCs) for Unity using NUnit + UnityEngine.TestTools.
  * Covers: mechanics (input, physics), progression (save/load), multiplayer (network),
  * AI behavior, and performance profiling.
  *

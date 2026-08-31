@@ -27,7 +27,7 @@ interface MobileTestContext {
 **Precondition pattern**:
 
 ```typescript
-@testCase('MOBILE-101')
+@atc('MOBILE-101')
 async validateResponsiveLayoutPortrait(context: MobileTestContext): Promise<void> {
   // Precondition: iPhone 12, portrait orientation
   await this.setDeviceOrientation('portrait');
@@ -41,7 +41,7 @@ async validateResponsiveLayoutPortrait(context: MobileTestContext): Promise<void
   expect(cards.length).toBeLessThanOrEqual(2); // 2-column layout on iPhone
 }
 
-@testCase('MOBILE-102')
+@atc('MOBILE-102')
 async validateResponsiveLayoutLandscape(context: MobileTestContext): Promise<void> {
   // Precondition: iPhone 12, landscape orientation
   await this.setDeviceOrientation('landscape');
@@ -59,7 +59,7 @@ async validateResponsiveLayoutLandscape(context: MobileTestContext): Promise<voi
 **Orientation change during test**:
 
 ```typescript
-@testCase('MOBILE-103')
+@atc('MOBILE-103')
 async preserveStateOnOrientationChange(): Promise<void> {
   // Start in portrait
   await this.setDeviceOrientation('portrait');
@@ -85,7 +85,7 @@ Mobile-specific touch interactions (tap, swipe, long-press, pinch) are explicit 
 ### Single Tap
 
 ```typescript
-@testCase('MOBILE-201')
+@atc('MOBILE-201')
 async tapButtonByAccessibilityID(data: { buttonID: string }): Promise<void> {
   // iOS: XCTest uses accessibilityIdentifier
   // Android: Espresso uses withContentDescription or withId
@@ -98,7 +98,7 @@ async tapButtonByAccessibilityID(data: { buttonID: string }): Promise<void> {
     .toBe(true);
 }
 
-@testCase('MOBILE-202')
+@atc('MOBILE-202')
 async tapScreenCoordinate(data: { x: number; y: number }): Promise<void> {
   // When an element lacks an accessibility ID, use relative coordinates
   // (e.g., chart area, canvas, custom views)
@@ -111,7 +111,7 @@ async tapScreenCoordinate(data: { x: number; y: number }): Promise<void> {
 ### Swipe (Scroll, Dismiss)
 
 ```typescript
-@testCase('MOBILE-203')
+@atc('MOBILE-203')
 async swipeToScrollProductList(): Promise<void> {
   // Precondition: product list loaded with 20+ items
   
@@ -127,7 +127,7 @@ async swipeToScrollProductList(): Promise<void> {
   expect(lastVisibleProduct).toContain('Product 15'); // scrolled past initial view
 }
 
-@testCase('MOBILE-204')
+@atc('MOBILE-204')
 async swipeToDismissCard(): Promise<void> {
   // Precondition: card is visible
   
@@ -147,7 +147,7 @@ async swipeToDismissCard(): Promise<void> {
 ### Long Press (Gesture Recognition, Context Menu)
 
 ```typescript
-@testCase('MOBILE-205')
+@atc('MOBILE-205')
 async longPressToShowContextMenu(): Promise<void> {
   // Precondition: list item visible
   
@@ -165,7 +165,7 @@ async longPressToShowContextMenu(): Promise<void> {
   await this.tap({ accessibilityID: 'menu-delete' });
 }
 
-@testCase('MOBILE-206')
+@atc('MOBILE-206')
 async longPressToSelectMultiple(): Promise<void> {
   // Precondition: item list, no selection
   
@@ -188,7 +188,7 @@ async longPressToSelectMultiple(): Promise<void> {
 ### Pinch (Zoom In/Out)
 
 ```typescript
-@testCase('MOBILE-207')
+@atc('MOBILE-207')
 async pinchToZoomMap(): Promise<void> {
   // Precondition: map view loaded
   
@@ -225,7 +225,7 @@ Permission state is a **precondition**, never a mid-test assertion. Every permis
 ### iOS Permission Pattern (XCTest)
 
 ```typescript
-@testCase('MOBILE-301')
+@atc('MOBILE-301')
 async accessCameraWithPermissionGranted(): Promise<void> {
   // Precondition: camera permission is granted
   await this.grantIOSPermission('camera');
@@ -238,7 +238,7 @@ async accessCameraWithPermissionGranted(): Promise<void> {
     .toBe(true);
 }
 
-@testCase('MOBILE-302')
+@atc('MOBILE-302')
 async accessCameraWithPermissionDenied(): Promise<void> {
   // Precondition: camera permission is denied
   await this.denyIOSPermission('camera');
@@ -262,7 +262,7 @@ async accessCameraWithPermissionDenied(): Promise<void> {
 ### Android Permission Pattern (Espresso)
 
 ```typescript
-@testCase('MOBILE-303')
+@atc('MOBILE-303')
 async accessLocationWithPermissionGranted(): Promise<void> {
   // Precondition: location permission granted at runtime
   // GrantPermissionRule handles the permission grant; test does not dismiss alert
@@ -276,7 +276,7 @@ async accessLocationWithPermissionGranted(): Promise<void> {
   expect(items).toBeGreaterThan(0);
 }
 
-@testCase('MOBILE-304')
+@atc('MOBILE-304')
 async accessLocationWithPermissionDenied(): Promise<void> {
   // Precondition: location permission denied
   await this.denyAndroidPermission('android.permission.ACCESS_FINE_LOCATION');
@@ -293,7 +293,7 @@ async accessLocationWithPermissionDenied(): Promise<void> {
 ### Cross-Platform (Detox) Permission Pattern
 
 ```typescript
-@testCase('MOBILE-305')
+@atc('MOBILE-305')
 async requestMicrophonePermissionCrossPlatform(): Promise<void> {
   // Precondition: microphone permission not yet granted
   await this.revokePermission('microphone');
@@ -325,7 +325,7 @@ Sensors are simulated in test environments. Precondition setup is explicit.
 ### GPS (Location Simulation)
 
 ```typescript
-@testCase('MOBILE-401')
+@atc('MOBILE-401')
 async simulateGPSLocationChange(): Promise<void> {
   // Precondition: app is in location-tracking mode
   await this.navigateToMapView();
@@ -349,7 +349,7 @@ async simulateGPSLocationChange(): Promise<void> {
 ### Accelerometer (Motion Detection)
 
 ```typescript
-@testCase('MOBILE-402')
+@atc('MOBILE-402')
 async simulateAccelerometerShake(): Promise<void> {
   // Precondition: app is listening for device shake
   await this.navigateTo('/settings/gesture-control');
@@ -369,7 +369,7 @@ async simulateAccelerometerShake(): Promise<void> {
 ### Gyroscope (Rotation Detection)
 
 ```typescript
-@testCase('MOBILE-403')
+@atc('MOBILE-403')
 async simulateGyroscopeRotation(): Promise<void> {
   // Precondition: AR view loaded, expects gyroscope data
   await this.navigateTo('/ar-camera');
@@ -397,7 +397,7 @@ Network state is a precondition. Tests explicitly set WiFi, 4G, or offline befor
 ### Network Throttling Patterns
 
 ```typescript
-@testCase('MOBILE-501')
+@atc('MOBILE-501')
 async loadImageOnSlowNetwork(): Promise<void> {
   // Precondition: network set to 3G (slow download)
   await this.setNetworkCondition('3g');
@@ -415,7 +415,7 @@ async loadImageOnSlowNetwork(): Promise<void> {
   await this.waitForElement({ id: 'first-image-loaded' }, { timeout: 5000 });
 }
 
-@testCase('MOBILE-502')
+@atc('MOBILE-502')
 async maintainConnectivityOnOfflineThenOnline(): Promise<void> {
   // Precondition: network offline
   await this.setNetworkCondition('offline');
@@ -439,7 +439,7 @@ async maintainConnectivityOnOfflineThenOnline(): Promise<void> {
 ### Request/Response Interception (Testing Error Paths)
 
 ```typescript
-@testCase('MOBILE-503')
+@atc('MOBILE-503')
 async handleSlowAPIResponse(): Promise<void> {
   // Precondition: intercept API calls, simulate 5-second delay
   await this.interceptAPI({
@@ -458,7 +458,7 @@ async handleSlowAPIResponse(): Promise<void> {
   await this.waitForElement({ id: 'products-loaded' }, { timeout: 6000 });
 }
 
-@testCase('MOBILE-504')
+@atc('MOBILE-504')
 async handleAPITimeoutError(): Promise<void> {
   // Precondition: API timeout (no response after 30s)
   await this.interceptAPI({
@@ -486,7 +486,7 @@ Storage is typically verified via API or through app-internal inspection. Never 
 ### Local Storage Verification
 
 ```typescript
-@testCase('MOBILE-601')
+@atc('MOBILE-601')
 async persistUserPreferencesToStorage(): Promise<void> {
   // Action: set user preferences
   await this.navigateTo('/settings');
@@ -516,7 +516,7 @@ async persistUserPreferencesToStorage(): Promise<void> {
 ### Cache Invalidation
 
 ```typescript
-@testCase('MOBILE-602')
+@atc('MOBILE-602')
 async refreshCacheOnDataUpdate(): Promise<void> {
   // Precondition: cached product list loaded
   await this.navigateTo('/products');
@@ -541,7 +541,7 @@ async refreshCacheOnDataUpdate(): Promise<void> {
 App lifecycle events (backgrounding, foregrounding, termination) affect state and connectivity.
 
 ```typescript
-@testCase('MOBILE-701')
+@atc('MOBILE-701')
 async preserveStateOnBackground(): Promise<void> {
   // Precondition: user is in the middle of a form
   await this.navigateTo('/checkout');
@@ -565,7 +565,7 @@ async preserveStateOnBackground(): Promise<void> {
   expect(emailValue).toBe('john@example.com');
 }
 
-@testCase('MOBILE-702')
+@atc('MOBILE-702')
 async reestablishConnectionOnRelaunch(): Promise<void> {
   // Precondition: app loading data
   await this.navigateTo('/data');

@@ -175,13 +175,13 @@ Design threat-driven test cases for selected OWASP classes.
 
 ## Phase 2 — Execute Tests (subagent-dispatched, multi-file editing)
 
-Code security test cases (@testCase or @evalCase) for each OWASP class.
+Code security test cases (@atc or @evalCase) for each OWASP class.
 
 **What to code:**
 
-1. **@testCase decorator** (web, API, mobile)
+1. **@atc decorator** (web, API, mobile)
    ```typescript
-   @testCase('SEC-W01-IDOR', ['A01_broken_access_control'])
+   @atc('SEC-W01-IDOR', ['A01_broken_access_control'])
    async testIDORviaUserID(): Promise<void> {
      // Login as user1
      const session1 = await api.login({ username: 'user1', password: 'pass1' });
@@ -291,9 +291,9 @@ Example test suites:
 
 | File | Domain | Examples |
 |------|--------|----------|
-| `examples/web-security-tests.ts` | Web | A01-A10 @testCase examples |
-| `examples/api-security-tests.ts` | API | API01-API10 @testCase examples |
-| `examples/mobile-security-tests.ts` | Mobile | M1-M10 @testCase examples |
+| `examples/web-security-tests.ts` | Web | A01-A10 @atc examples |
+| `examples/api-security-tests.ts` | API | API01-API10 @atc examples |
+| `examples/mobile-security-tests.ts` | Mobile | M1-M10 @atc examples |
 
 ---
 
@@ -303,14 +303,14 @@ Example test suites:
 
 1. Run Phase 0: Create threat register (assets = user data, auth, db)
 2. Run Phase 1: Design tests for A01, A03 (high risk per threat register)
-3. Run Phase 2: Code @testCase for IDOR (A01), SQL injection (A03)
+3. Run Phase 2: Code @atc for IDOR (A01), SQL injection (A03)
 4. Run Phase 3: Report findings + fix tracking
 
 ### Workflow 2: Audit API Against API Top 10 + Rate Limiting
 
 1. Run Phase 0: Identify assets (user endpoints, admin endpoints, webhooks)
 2. Run Phase 1: Select API01-API05 (auth + consumption)
-3. Run Phase 2: Code @testCase for token bypass, pagination abuse, rate limit bypass
+3. Run Phase 2: Code @atc for token bypass, pagination abuse, rate limit bypass
 4. Run Phase 3: Generate API-audit report
 
 ### Workflow 3: Compliance Audit (PCI-DSS + ISO 27001)

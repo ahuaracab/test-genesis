@@ -16,7 +16,7 @@ This boundary is mechanical, not advisory: `scripts/lint-skills.ts` rejects any 
 
 Generate unified quality dashboards that aggregate metrics from all testing phases (sprint-testing, test-documentation, regression-testing, test-automation) and produce actionable quality reports.
 
-Four phases, always in this order: **Resume → Collect → Calculate → Export**. All reads are non-destructive (no modifications to any test artifacts).
+Five phases, always in this order: **Resume → Collect → Calculate → Export → Audit**. All reads are non-destructive (no modifications to any test artifacts).
 
 ---
 
@@ -97,6 +97,26 @@ Generate and output:
 
 Choose export format per user request. Save to `.context/PBI/<epic>/<scope>/quality-metrics/`.
 
+### Phase 4 — Compliance Audit Reporting
+
+*New in v4.3: Automated ISTQB compliance audit report generation.*
+
+Generate audit-ready compliance reports mapping test artifacts against 28 core ISTQB documentation standards (Foundation, Advanced, Standards & Compliance). Produces:
+
+- **Compliance Score Calculation**: Map all test artifacts → 28 ISTQB PDFs → 4 items per PDF (112 total items)
+- **Aggregate Compliance %**: Foundation (35%) + Advanced (35%) + Standards (30%) = 0-100%
+- **Red Flags**: Items below 95% compliance per PDF, with remediation recommendations
+- **Audit Trail**: Immutable metadata (auditor, date, version, sign-off section)
+- **Report Formats**: JSON snapshot, Markdown (archive-friendly), HTML (auditor-ready with signature blocks)
+- **Trend Analysis**: Compliance % over prior 5 audits, slope classification (improving/stable/declining)
+
+Supports compliance frameworks:
+- **ISTQB Foundation Level** — 8 PDFs (test fundamentals, planning, execution)
+- **ISTQB Advanced Level** — 8 PDFs (automation, specialized testing, DevOps)
+- **Standards & Compliance** — 12 PDFs (ISO/IEEE 29119, SOC2 Type 2, ISO 27001, GDPR)
+
+**CLI**: `bun run quality:audit-report [--project <name>] [--format json|markdown|html]`
+
 ---
 
 ## Use Cases
@@ -108,6 +128,7 @@ Choose export format per user request. Save to `.context/PBI/<epic>/<scope>/qual
 | **Release Decision** | "quality gate assessment" | GO/NO-GO decision + risk summary |
 | **Trend Analysis** | "pass rate trend" | 10-run trend chart + slope analysis |
 | **ROI Reporting** | "automation ROI" | Automation % + time saved + investment payoff |
+| **Compliance Audit** | "compliance audit report" or "ISTQB compliance" | Audit-ready report (28 PDFs, compliance %, sign-off section) |
 
 ---
 
@@ -133,6 +154,7 @@ Choose export format per user request. Save to `.context/PBI/<epic>/<scope>/qual
 - `.agents/skills/quality-metrics/references/quality-dashboard-template.md` — HTML/Markdown templates
 - `.agents/skills/quality-metrics/references/metrics-calculation-guide.md` — IEEE 29119-2 formulas
 - `.agents/skills/quality-metrics/references/trend-analysis-guide.md` — Trend interpretation
+- `.agents/skills/quality-metrics/references/compliance-audit-report-generator.md` — ISTQB compliance mapping, 28 PDFs, scoring algorithm, audit trail
 
 ---
 
@@ -150,6 +172,12 @@ Use it for post-sprint reporting, quality gates, or executive dashboards. Ignore
 ## Standards
 
 - IEEE 29119-2:2013 (Test Metrics)
-- ISQTB Foundation Level (Quality Reporting)
-- ISO/IEC/IEEE 29119-1 (Test Processes)
+- ISTQB Foundation Level (Quality Reporting)
+- ISTQB Advanced Level (Test Automation, Specialized Testing)
+- ISO/IEC/IEEE 29119-1:2013 (Test Concepts & Definitions)
+- ISO/IEC/IEEE 29119-3:2013 (Test Documentation)
+- IEEE 829-2008 (Software Test Documentation)
+- SOC 2 Type 2 Trust Service Criteria (Compliance Testing)
+- ISO 27001:2022 (Information Security Management)
+- GDPR (EU 2016/679) (Data Protection & Privacy Testing)
 

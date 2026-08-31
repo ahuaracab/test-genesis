@@ -1,0 +1,212 @@
+# IEEE 29119-1:2013 Test Summary Report Template
+# Use with regression-testing Phase 3.5 to generate formal quality documentation
+
+version: "1.0"
+test_summary_report:
+  # SECTION 1: Test Phase Summary
+  test_phase_summary:
+    phase_name: "Regression Testing — Sprint {{sprint_number}}"
+    phase_start_date: "{{test_start_date}}"
+    phase_end_date: "{{test_end_date}}"
+    total_duration_hours: "{{duration_hours}}"
+    testing_scope: |
+      {{testing_scope_description}}
+      Features tested: {{feature_count}}
+      Test cases executed: {{test_case_count}}
+      Platforms/browsers: {{platforms}}
+
+  # SECTION 2: Test Environment
+  test_environment:
+    environment_name: "{{env_name}}"  # e.g., staging, production
+    os_versions: "{{os_list}}"  # e.g., Windows 11, macOS 13, Ubuntu 22.04
+    browser_versions: "{{browser_list}}"  # e.g., Chrome 120, Firefox 121
+    test_tools: "{{test_tools}}"  # e.g., Playwright 1.40, Allure 2.25
+    databases: "{{database_versions}}"
+    api_servers: "{{api_versions}}"
+    test_data_source: "{{data_source}}"  # synthetic, production copy, masked
+    network_conditions: "{{network_conditions}}"  # bandwidth, latency if simulated
+
+  # SECTION 3: Test Activities
+  test_activities:
+    planned_activities: |
+      - Smoke testing (quick validation)
+      - Functional regression (full suite)
+      - Compatibility testing (browser/OS combinations)
+      - Performance baseline check
+      - Security regression (auth, data protection)
+    executed_activities: |
+      {{actual_activities_executed}}
+    activities_deferred: |
+      {{deferred_activities_with_reasons}}
+
+  # SECTION 4: Test Results
+  test_results:
+    summary:
+      total_tests_planned: {{total_tests_planned}}
+      total_tests_executed: {{total_tests_executed}}
+      tests_passed: {{tests_passed}}
+      tests_failed: {{tests_failed}}
+      tests_skipped: {{tests_skipped}}
+      pass_rate_percent: {{pass_rate}}
+
+    defects_found:
+      critical_severity: {{critical_count}}
+      major_severity: {{major_count}}
+      minor_severity: {{minor_count}}
+      trivial_severity: {{trivial_count}}
+      total_defects: {{total_defects}}
+
+    defect_classification:
+      regression_defects: {{regression_count}}
+      flaky_tests: {{flaky_count}}
+      known_issues: {{known_count}}
+      new_issues: {{new_count}}
+      environment_issues: {{env_issues}}
+
+    failure_breakdown:
+      by_feature: |
+        - Feature A: 2 failures (Login flow broken)
+        - Feature B: 1 failure (Performance degradation)
+        - Feature C: 0 failures (Stable)
+      by_test_type: |
+        - UI Tests: 2 failures
+        - API Tests: 1 failure
+        - Database Tests: 0 failures
+      by_platform: |
+        - Chrome: 2 failures
+        - Firefox: 1 failure
+        - Safari: 0 failures
+
+  # SECTION 5: Compliance Summary
+  compliance_summary:
+    ac_coverage: "{{ac_coverage_percent}}%"
+    ac_coverage_by_risk:
+      high_risk_features: "{{high_coverage}}%"
+      medium_risk_features: "{{medium_coverage}}%"
+      low_risk_features: "{{low_coverage}}%"
+    acceptance_criteria_pass: "{{all_ac_pass}}"  # true/false
+    requirements_traceability: "{{feature_to_tc_mapping}}"  # complete/partial/gaps
+    quality_attributes_tested:
+      - Functionality: ✓ Verified
+      - Usability: ✓ Sampled
+      - Reliability: ✓ Tested
+      - Performance: ✓ Baselined
+      - Security: ✓ Verified
+
+  # SECTION 6: Incidents & Issues
+  incidents:
+    environment_issues: |
+      {{environment_incidents}}
+      (e.g., test environment downtime, data issues, network failures)
+    test_tool_issues: |
+      {{tool_incidents}}
+      (e.g., flaky driver, slow CI, artifact upload failures)
+    blocking_issues: |
+      {{blocking_issues}}
+      (e.g., untestable feature, data unavailable, external API down)
+    mitigation_actions: |
+      {{mitigation_taken}}
+
+  # SECTION 7: Quality Assessment
+  quality_assessment:
+    defect_density: "{{defect_density}} defects per 1000 LOC"
+    escape_rate: "{{escape_rate}}% (defects found in production / total defects)"
+    test_effectiveness_score: "{{effectiveness_score}}/100"
+    quality_trend: "{{trend_direction}}"  # improving/stable/declining
+    quality_confidence_level: "{{confidence}}"  # high/medium/low
+    risk_areas_remaining: |
+      - {{high_risk_area_1}}
+      - {{high_risk_area_2}}
+    technical_debt_identified: |
+      {{technical_debt_items}}
+
+  # SECTION 8: Recommendations & GO/NO-GO Decision
+  recommendations:
+    go_nogo_recommendation: "{{decision}}"  # GO / CONDITIONAL-GO / NO-GO
+    decision_justification: |
+      {{justification_text}}
+
+      Factors supporting decision:
+      - Pass rate: {{pass_rate}}% (threshold: {{pass_threshold}}%)
+      - Critical defects: {{critical_count}} (threshold: {{critical_threshold}})
+      - Escape rate: {{escape_rate}}% (threshold: {{escape_threshold}}%)
+      - Coverage: {{coverage}}% (threshold: {{coverage_threshold}}%)
+
+    conditions_for_go: |
+      {{conditions_if_conditional}}
+      (e.g., "GO after fixing PROJ-123 critical defect", "GO with known issue workaround")
+
+    risks_accepted: |
+      {{risks_accepted_text}}
+      (e.g., "UI flakiness on Safari — acceptable for desktop-first product")
+
+    follow_up_actions: |
+      - {{ action_1 }}
+      - {{ action_2 }}
+      - {{ action_3 }}
+
+  # SECTION 9: Sign-Off & Approval
+  sign_off:
+    qa_lead_name: "{{qa_lead_name}}"
+    qa_lead_title: "QA Lead / Test Manager"
+    qa_lead_date: "{{sign_off_date}}"
+    qa_lead_signature: "_____________________"
+
+    development_lead_name: "{{dev_lead_name}}"
+    development_lead_title: "Development Manager"
+    development_lead_date: "{{sign_off_date}}"
+    development_lead_signature: "_____________________"
+
+    product_owner_name: "{{po_name}}"
+    product_owner_title: "Product Owner"
+    product_owner_date: "{{sign_off_date}}"
+    product_owner_signature: "_____________________"
+
+    sign_off_statement: |
+      I certify that the testing activities described in this report were conducted
+      according to the approved test plan and that the results accurately reflect
+      the quality of the software as of the test execution date.
+
+  # SECTION 10: Appendices
+  appendices:
+    appendix_a_detailed_metrics:
+      description: "Complete test execution metrics and defect registry"
+      location: "{{allure_report_url}}"
+
+    appendix_b_evidence:
+      test_logs: "{{log_location}}"
+      screenshots: "{{screenshot_location}}"
+      video_recordings: "{{video_location}}"
+      test_artifacts: "{{artifacts_location}}"
+
+    appendix_c_test_cases:
+      passed_tc_list: "{{passed_tc_location}}"
+      failed_tc_list: "{{failed_tc_location}}"
+      deferred_tc_list: "{{deferred_tc_location}}"
+
+    appendix_d_defect_summary:
+      critical_defect_details: "{{defect_tracker_link}}"
+      major_defect_details: "{{defect_tracker_link}}"
+      known_limitations: |
+        {{known_issues_description}}
+
+    appendix_e_traceability_matrix:
+      ac_to_tc_mapping: "{{traceability_matrix_url}}"
+      risk_to_test_mapping: "{{risk_coverage_url}}"
+
+# USAGE INSTRUCTIONS
+# 1. In regression-testing Phase 3 (Analyze & Report), extract data from:
+#    - Allure JSON report (test results, pass/fail counts)
+#    - Defect log (defects filed, severity, classification)
+#    - Metrics (pass rate, defect density, escape rate)
+#    - Evidence artifacts (screenshots, logs, videos)
+# 2. Replace all {{variables}} with actual values
+# 3. Generate Markdown document (render YAML → .md)
+# 4. Save to: .context/PBI/<epic>/<scope>/test-summary-report.md
+# 5. Require QA sign-off (name, date, signature)
+# 6. Archive in project repository for audit/compliance
+
+# STANDARDS REFERENCE
+# IEEE 29119-1:2013 — Software and systems engineering — Lifecycle profiles for test processes
+# ISO/IEC/IEEE 29119-1 — Test processes and documentation (overview)
+# ISQTB Foundation Level — Quality metrics, test reporting

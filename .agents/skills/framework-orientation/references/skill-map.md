@@ -21,7 +21,7 @@ test-genesis ships eight skills in this repo today, plus three more that complet
 
 | Skill | What it does, in one sentence | Reach for it when |
 |---|---|---|
-| `qa-core` | The shared reference library every workflow skill above cites — test-design doctrine, defect-management doctrine, ADR doctrine, dispatch patterns, briefing template. | Never invoked directly for a task; loaded automatically by the skill that needs one of its references. |
+| `agentic-qa-core` | The shared reference library every workflow skill above cites — test-design doctrine, defect-management doctrine, ADR doctrine, dispatch patterns, briefing template. | Never invoked directly for a task; loaded automatically by the skill that needs one of its references. |
 | `judgment-day` | A blind, adversarial dual-review pass — two independent judges, synthesis, re-judge after fixes. | Someone explicitly asks for "judgment day", a dual/adversarial review, or `juzgar`. |
 | `framework-orientation` | This skill — explains the framework itself to a new human or a fresh AI session. | "Onboard me", "explain this repo", "I'm lost". |
 

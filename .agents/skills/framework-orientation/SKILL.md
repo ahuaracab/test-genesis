@@ -51,7 +51,7 @@ Figure out which of three shapes the request actually is:
 
 ### Phase 2 — Map
 
-Place the request against `references/skill-map.md`'s table: the eleven skills (the 8 that ship in this repo today — `qa-core`, `test-automation`, `shift-left-testing`, `sprint-testing`, `test-documentation`, `regression-testing`, `project-discovery`, `judgment-day` — plus `git-flow-master`, `pr-review-lead`, and `bug-screenshot-annotation`), each with a one-line "what it does" and the trigger phrases that summon it. For a "which skill" question, this phase and Phase 3 are effectively the same step.
+Place the request against `references/skill-map.md`'s table: the eleven skills (the 8 that ship in this repo today — `agentic-qa-core`, `test-automation`, `shift-left-testing`, `sprint-testing`, `test-documentation`, `regression-testing`, `project-discovery`, `judgment-day` — plus `git-flow-master`, `pr-review-lead`, and `bug-screenshot-annotation`), each with a one-line "what it does" and the trigger phrases that summon it. For a "which skill" question, this phase and Phase 3 are effectively the same step.
 
 ### Phase 3 — Route
 
@@ -66,7 +66,7 @@ Tell the person (or, for an AI session, state directly) to load the routed skill
 ## Do NOT use for
 
 - **Onboarding a target repository into the QA framework.** That's `project-discovery` — it reads a *project's* source code and produces the PRD/SRS/glossary/feature-catalog every other workflow skill depends on. This skill never reads a target project's code; it only explains test-genesis's own skills, MCPs, and lifecycle. The two are easy to confuse because both use the word "onboard" — this skill onboards a *person* to the *framework*; `project-discovery` onboards the *framework* to a *project*.
-- **Answering a deep doctrine question a specific skill already owns** (e.g. "how exactly does Equivalence Partitioning merge work" — that's `qa-core/references/test-design-doctrine.md`, loaded via whichever workflow skill cites it). This skill routes to the doctrine; it doesn't restate it.
+- **Answering a deep doctrine question a specific skill already owns** (e.g. "how exactly does Equivalence Partitioning merge work" — that's `agentic-qa-core/references/test-design-doctrine.md`, loaded via whichever workflow skill cites it). This skill routes to the doctrine; it doesn't restate it.
 - **Making the actual QA decision** (which strictness to review at, which verdict a regression run gets, which Test Cases a story needs). Those all belong to the routed skill once handoff happens.
 
 ---

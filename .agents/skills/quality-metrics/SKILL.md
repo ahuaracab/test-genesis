@@ -24,8 +24,8 @@ Four phases, always in this order: **Resume → Collect → Calculate → Export
 
 Requires `agentic-qa-core`. Loads on demand:
 
-- `agentic-qa-core/references/behavioral-communication.md` — metrics reporting style
-- `agentic-qa-core/references/session-checkpoint-doctrine.md` — Phase 0 resume check
+- `agentic-qa-core/references/behavioral-layer.md` — metrics reporting style
+- `agentic-qa-core/references/session-management.md` — Phase 0 resume check
 - Optional: visualization library (for chart rendering)
 
 ## Compact Rules
@@ -130,9 +130,9 @@ Choose export format per user request. Save to `.context/PBI/<epic>/<scope>/qual
 
 ## References
 
-- `.claude/skills/quality-metrics/references/quality-dashboard-template.md` — HTML/Markdown templates
-- `.claude/skills/quality-metrics/references/metrics-calculation-guide.md` — IEEE 29119-2 formulas
-- `.claude/skills/quality-metrics/references/trend-analysis-guide.md` — Trend interpretation
+- `.agents/skills/quality-metrics/references/quality-dashboard-template.md` — HTML/Markdown templates
+- `.agents/skills/quality-metrics/references/metrics-calculation-guide.md` — IEEE 29119-2 formulas
+- `.agents/skills/quality-metrics/references/trend-analysis-guide.md` — Trend interpretation
 
 ---
 

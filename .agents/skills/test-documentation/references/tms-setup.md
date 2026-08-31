@@ -1,10 +1,10 @@
 # TMS Setup — Finding, Configuring, and Verifying the Active Tracker
 
 Everything upstream of this file assumes `[TRACKER_TOOL]` is a live, reachable
-adapter: `references/traceability-model.md` assumes a working `resolveField`/
+adapter: `agentic-qa-core/references/traceability-linking.md` assumes a working `resolveField`/
 `readField` round trip to place the User Story -> Test Plan -> Test Execution
--> Test Case chain, and `references/automation-priority-score.md` assumes the
-verdict can actually be written back once computed. This file is the earlier,
+-> Test Case chain, and other workflow skills assume the verdict can actually 
+be written back once computed. This file is the earlier,
 narrower concern those two skip past: *is there a tracker connection at all,
 and does it actually work* — before any scoring or filing begins.
 
@@ -57,7 +57,7 @@ at. The table below is sourced directly from each adapter's
 | Adapter (`tracker.provider`) | Env vars (from `adapter.manifest.yaml`) | What they need to point at |
 |---|---|---|
 | `jira-xray` | `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_PROJECT_KEY`, `XRAY_CLIENT_ID`, `XRAY_CLIENT_SECRET` | A Jira Cloud site with the Xray Cloud app installed on it. Test, Test Plan, and Test Execution are native Xray-on-Jira issue types — no synthesized fallback schema. `XRAY_CLIENT_ID`/`XRAY_CLIENT_SECRET` are Xray's own API key pair (separate from the Jira account credentials), used to mint a bearer token against Xray's GraphQL surface. See `tests/tracker/providers/jira-xray/JIRA_XRAY_SETUP.md`. |
-| `jira-native` | `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_PROJECT_KEY` | A plain Jira Cloud site with no Xray plugin. Test Cases live as a custom issue type you create yourself; Test Plan/Test Execution degrade to the Story-level fallback fields per `.agents/tracker-required.yaml` (see `references/traceability-model.md`'s "items over fields" section). See `tests/tracker/providers/jira-native/JIRA_NATIVE_SETUP.md`. |
+| `jira-native` | `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_PROJECT_KEY` | A plain Jira Cloud site with no Xray plugin. Test Cases live as a custom issue type you create yourself; Test Plan/Test Execution degrade to the Story-level fallback fields per `.agents/adapters/jira-native/tms-config.yaml` (see `references/tms-conventions.md`'s "items over fields" section). See `tests/tracker/providers/jira-native/JIRA_NATIVE_SETUP.md`. |
 | `azure-devops` | `AZURE_DEVOPS_ORG`, `AZURE_DEVOPS_PROJECT`, `AZURE_DEVOPS_PAT`, `AZURE_DEVOPS_DEFAULT_TEST_PLAN_ID` | An Azure DevOps organization/project pair, with a Personal Access Token scoped to Work Items (read/write) and Test Management. Test Plan/Suite/Test Case are real, first-class ADO item kinds — no synthesized schema here either. See `tests/tracker/providers/azure-devops/AZURE_DEVOPS_SETUP.md`. |
 | `notion` | `NOTION_API_KEY`, `NOTION_DB_USER_STORIES`, `NOTION_DB_TEST_PLANS`, `NOTION_DB_TEST_CASES`, `NOTION_DB_TEST_EXECUTIONS` | A Notion workspace with an internal integration, and 4 databases (User Stories, Test Plans, Test Cases, Test Executions) that already exist and are shared with that integration. See §3 below and `tests/tracker/providers/notion/NOTION_SETUP.md`. |
 
@@ -114,7 +114,7 @@ from `.env`.
 
 ## 4. Verifying the connection is real, not just configured
 
-`qa-core/references/preflight-gate-doctrine.md` states the general rule this
+`agentic-qa-core/references/preflight-gate.md` states the general rule this
 section applies specifically to tracker connections: **"a configured
 capability isn't a working one until it's been exercised."** All four env-var
 rows in §2 being non-empty means the tracker is *configured*. It does not
@@ -178,7 +178,7 @@ When this file's guidance is reached and no tracker is configured:
 
 - Do not block Step 4 (Record) indefinitely waiting for one to appear.
 - Document the gap explicitly wherever the run's output normally goes (the
-  session-close footer per `qa-core/references/session-close-contract.md`,
+  session-close footer per `agentic-qa-core/references/session-footer-contract.md`,
   or a note alongside the scored Test Cases) — "no tracker configured;
   scoring completed, filing deferred" — rather than silently dropping the
   filing step. This mirrors the same rule `SKILL.md`'s Compact Rules already
@@ -192,8 +192,8 @@ When this file's guidance is reached and no tracker is configured:
 ## 6. Rich content beyond declared fields — `getRichContext()`
 
 Everything in §1–§5 concerns `resolveField`/`readField`/`writeField` — the
-narrow, *declared*-field model driven by `.agents/tracker-required.yaml`
-(`acceptance_criteria`, `test_status`, `severity`, and the rest of that
+narrow, *declared*-field model defined by each adapter's `tms-config.yaml`
+in `.agents/adapters/*/tms-config.yaml` (`acceptance_criteria`, `test_status`, `severity`, and the rest of that
 table). `TrackerAdapter` also exposes `getRichContext(itemId)`, which reads a
 ticket's FULL content the way a human opening it in the tracker's UI would:
 its comment thread, its file/image/video attachments, and every URL embedded
@@ -369,7 +369,7 @@ best-effort wires a per-Story Test Set (`findOrCreateTestSet()` + the Xray Graph
 `addTestsToSet` mutation + a Test Set -> Story `"Tests"` link) — the second half is what
 actually lights up the coverage panel. This is Xray-specific plumbing that lives entirely
 inside `JiraXrayAdapter.ts`; it is not part of the shared `TrackerAdapter` interface and
-`references/traceability-model.md`'s four-entity chain is unchanged by it — Notion,
+`agentic-qa-core/references/traceability-linking.md`'s four-entity chain is unchanged by it — Notion,
 jira-native, and azure-devops have no Test Set concept and none of their traceability chains
 need one. If a story still shows "Not Covered" after `linkTestToStory()` has run, check the
 console for a `[JiraXrayAdapter] linkTestToStory: could not wire Xray Test Set coverage` warning
@@ -379,15 +379,14 @@ so a warning there is the signal to investigate rather than assume coverage land
 ## 10. Rate limits, pagination, and retry doctrine
 
 Every provider has real, per-instance limits, and every list/search call in every adapter has a
-pagination shape that can silently truncate instead of erroring — see
-`references/tracker-rate-limits.md` for the per-provider table (Jira ~10 req/s plus 2026
-point-based limits, Xray GraphQL's own budget and 20MB/request cap, Notion's ~3 req/s, Azure
-DevOps's point-based throttling) and the retry/backoff doctrine (exponential backoff on `429`s,
-capped retries on `5xx`, **never retry a `401`/`403`** — the same "hard stop, not a retry loop"
-posture `AGENTS.md` rule 10 already states for MCP auth failures, extended one layer down to the
-tracker adapters' own HTTP/GraphQL calls). None of the four adapters wrap calls in retry logic
-today — a caller (a batch script, a workflow skill driving a large filing pass) is responsible
-for applying that doctrine at the call site, not inside `TrackerAdapter` itself.
+pagination shape that can silently truncate instead of erroring. The retry/backoff doctrine:
+exponential backoff on `429`s, capped retries on `5xx`, **never retry a `401`/`403`** — the 
+same "hard stop, not a retry loop" posture `AGENTS.md` rule 10 already states for MCP auth 
+failures, extended one layer down to the tracker adapters' own HTTP/GraphQL calls. None of the 
+four adapters wrap calls in retry logic today — a caller (a batch script, a workflow skill 
+driving a large filing pass) is responsible for applying that doctrine at the call site, not 
+inside `TrackerAdapter` itself. See each adapter's implementation for per-provider limits 
+(`tests/tracker/providers/*/`).
 
 ## 11. Instance / workspace migration — repointing a live project
 
@@ -427,8 +426,8 @@ that still resolves to *something* on the new instance, just not the right thing
    type config, or re-run the equivalent REST/GraphQL discovery call) rather than assuming the old
    file's values still apply — they usually look plausible and are usually wrong.
 3. **Regenerate any adapter-level field map** (`fieldMap` for `jira-native`/`jira-xray`,
-   `.fieldMap` for `notion`/`azure-devops` where applicable) the same way — a `customfield_10047`
-   id from the old Jira site is not guaranteed to be absent on the new one; it is far more
+   `.fieldMap` for `notion`/`azure-devops` where applicable) the same way — a custom field
+   id (e.g. `customfield_NNNNN` for your old Jira site) is not guaranteed to be absent on the new one; it is far more
    dangerous if it silently resolves to an unrelated field there.
 4. **Verify, don't assume.** Per §4's "a configured capability isn't a working one until it's
    been exercised," run one `readField()` against a known real item on the NEW instance and
@@ -439,8 +438,8 @@ that still resolves to *something* on the new instance, just not the right thing
 
 **A changed id is not proof of a correct id.** Two field/status/link-type ids can each remain
 individually valid on the new instance while having effectively swapped meaning — the old
-`customfield_10047` (was "Root Cause") now resolves to what the new site calls "Test
-Environment," and vice versa. Every check above (repoint, regenerate, re-verify) can pass while
+custom field (e.g. was "Root Cause") now resolves to what the new site calls a different field (e.g. "Test
+Environment"), and vice versa. Every check above (repoint, regenerate, re-verify) can pass while
 this specific failure mode survives undetected, because nothing throws — every write is a
 successful write, just into the wrong field. The only reliable defense is the explicit
 name-vs-id cross-check: for each cached id, fetch what the *live* instance says that id's display
@@ -459,15 +458,15 @@ here across all four providers rather than restated as Jira-specific.
   the equivalent `<PROVIDER>_SETUP.md` next to any other adapter's
   implementation for the other three.
 - **Confirming the connection actually works before relying on it** -> this
-  file, §4, and `qa-core/references/preflight-gate-doctrine.md` for the
+  file, §4, and `agentic-qa-core/references/preflight-gate.md` for the
   general probe/classify/batch mechanism this section applies.
 - **The four-entity traceability chain once the tracker is confirmed live**
-  -> `references/traceability-model.md`.
+  -> `agentic-qa-core/references/traceability-linking.md`.
 - **Reading a ticket's comments/attachments/embedded links beyond its
   declared fields** -> this file, §6.
 - **The abstract field contract (`resolveField`/`writeField` targets) an
-  adapter must honor** -> `tests/tracker/TrackerAdapter.ts` and
-  `.agents/tracker-required.yaml`.
+  adapter must honor** -> `tests/tracker/TrackerAdapter.ts` and each adapter's
+  configuration in `.agents/adapters/*/tms-config.yaml`.
 - **Discovering the real status/state names for your workspace, so
   `transition()` doesn't have to guess** -> this file, §7.
 - **Notion's two separate connections (code-level `.env` vs. the agent's own
@@ -476,10 +475,11 @@ here across all four providers rather than restated as Jira-specific.
 - **Why Xray's own coverage panel needs a Test Set link, not just a direct
   Test -> Story link** -> this file, §9.
 - **Per-provider rate limits, pagination gotchas, and the retry/backoff
-  doctrine** -> this file, §10, and `references/tracker-rate-limits.md`.
+  doctrine** -> this file, §10, and each adapter's implementation under `tests/tracker/providers/`.
 - **Repointing this project at a new tracker instance/workspace after a
   migration, and the stale-id reassignment risk that follows** -> this file,
   §11.
 - **How to format rich-text field content well once its destination is
   decided (tables, panels, the Jira ADF mark-collision gotcha), per provider**
-  -> `references/rich-text-formatting.md`.
+  -> `agentic-qa-core/references/jira-publishing-gotchas.md` (Jira-specific gotchas) and 
+  `acli/references/adf-authoring-style.md` (ADF rendering best practices).

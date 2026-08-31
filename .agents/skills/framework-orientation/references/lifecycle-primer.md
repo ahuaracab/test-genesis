@@ -44,4 +44,4 @@ Risk-Based Testing isn't a separate stage in that timeline — it's the lens app
 
 ## Where the exact citations live
 
-This primer is deliberately light on citation mechanics — it's meant to be read once for orientation, not treated as the doctrine itself. For the actual binding rules (formal test-design techniques and their triggers, the RAG verdict thresholds, the defect classification rules), go to the workflow skill that owns them: `qa-core/references/test-design-doctrine.md`, `regression-testing/references/verdict-criteria.md`, and `qa-core/references/defect-management-doctrine.md`, respectively.
+This primer is deliberately light on citation mechanics — it's meant to be read once for orientation, not treated as the doctrine itself. For the actual binding rules (formal test-design techniques and their triggers, the RAG verdict thresholds, the defect classification rules), go to the workflow skill that owns them: `agentic-qa-core/references/test-design-doctrine.md`, `agentic-qa-core/references/test-design-doctrine.md` (verdict criteria), and `agentic-qa-core/references/defect-management-doctrine.md`, respectively.

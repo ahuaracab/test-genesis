@@ -183,7 +183,7 @@ Related naming — the unified planning-ladder grammar `{ACRONYM}: {scope-id}: {
 
 ## 6. Workflow — states and transitions
 
-> **Substrate reference**: state and transition names below match the canonical UPEX Jira workflow declared in `.agents/jira-workflows.json` (see `.agents/jira-required.yaml` `work_types.test_case`). Skills resolve names via `{{jira.status.test_case.<slug>}}` and `{{jira.transition.test_case.<slug>}}`. Refresh with `bun run jira:sync-workflows` if your project renames any state.
+> **Substrate reference**: state and transition names below match the canonical UPEX Jira workflow declared in `.agents/jira-workflows.json` (see `.agents/jira-required.yaml` `work_types.test_case`). Skills resolve names via `{{tracker.status.test_case.<slug>}}` and `{{tracker.transition.test_case.<slug>}}`. Refresh with `bun run jira:sync-workflows` if your project renames any state.
 
 Both modes use the same state machine. Xray does not impose its own workflow; it respects the Jira workflow attached to the Test issue type.
 
@@ -319,13 +319,13 @@ Notes:
 [ISSUE_TRACKER_TOOL] Link Issues:
   from: {TEST_KEY}
   to:   {ATS_KEY}
-  linkType: {{jira.link_types.test.name}}   # ATS is tested by Test (TC -> ATS membership)
+  linkType: {{tracker.link_types.test.name}}   # ATS is tested by Test (TC -> ATS membership)
 
 # Without a Test Set work type (no ATS): direct Story link — cascade last resort
 [ISSUE_TRACKER_TOOL] Link Issues:
   from: {TEST_KEY}
   to:   {STORY_KEY}
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test
 
 [ISSUE_TRACKER_TOOL] Update Issue:
   issue: {TEST_KEY}
@@ -371,11 +371,11 @@ Notes:
 [ISSUE_TRACKER_TOOL] Link Issues:
   from: {ATP_KEY}
   to:   {TEST_KEY}
-  linkType: {{jira.link_types.test_design.name}}    # ATP designs TC / TC is designed by ATP
+  linkType: {{tracker.link_types.test_design.name}}    # ATP designs TC / TC is designed by ATP
 [ISSUE_TRACKER_TOOL] Link Issues:
   from: {ATR_KEY}
   to:   {TEST_KEY}
-  linkType: {{jira.link_types.test_execute.name}}   # ATR executes TC / TC is executed by ATR
+  linkType: {{tracker.link_types.test_execute.name}}   # ATR executes TC / TC is executed by ATR
 
 [ISSUE_TRACKER_TOOL] Transition Issue:
   issue: {TEST_KEY}
@@ -436,11 +436,11 @@ When `/test-documentation` Stage 4 promotes a sprint Xray Test into regression, 
 [ISSUE_TRACKER_TOOL] Link Issues:
   from: {ATP_KEY}
   to:   {TEST_KEY}
-  linkType: {{jira.link_types.test_design.name}}    # ATP designs TC
+  linkType: {{tracker.link_types.test_design.name}}    # ATP designs TC
 [ISSUE_TRACKER_TOOL] Link Issues:
   from: {ATR_KEY}
   to:   {TEST_KEY}
-  linkType: {{jira.link_types.test_execute.name}}   # ATR executes TC
+  linkType: {{tracker.link_types.test_execute.name}}   # ATR executes TC
 ```
 
 The two-call pattern (Xray + Update Issue) is mandatory in Xray mode. Skipping the Update Issue call leaves a TC with no readable documentation in Jira — only the bare Xray Steps field. Manual-step gotcha: Xray Cloud drops any steps passed on `Create Test`; always create the Test without steps, then add each step via `[TMS_TOOL] Add Step` (one call per step).
@@ -490,7 +490,7 @@ Two Set altitudes. The **ATS** (`ATS: {US_ID}: {story title}`) is **mandatory pe
 [ISSUE_TRACKER_TOOL] Link Issues:
   from: {ATS_KEY}
   to:   {STORY_KEY}
-  linkType: {{jira.link_types.test.name}}   # Story is tested by ATS — THE coverage-panel link
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by ATS — THE coverage-panel link
 
 # TS — OPTIONAL feature-level grouping
 [ISSUE_TRACKER_TOOL] Create Issue:

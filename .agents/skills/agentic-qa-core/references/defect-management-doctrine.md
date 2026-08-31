@@ -92,7 +92,7 @@ classifying correctly **up front** — the transitions are a fallback, not the p
 
 ## Part 2 — QA Assignee (the quality owner of the issue)
 
-`qa_assignee` (`{{jira.qa_assignee}}`, single User Picker) names the QA who owns
+`qa_assignee` (`{{tracker.qa_assignee}}`, single User Picker) names the QA who owns
 testing for an issue. It is the QA-lane parallel of the native `assignee` (the
 dev owner) and is **distinct from `reporter`** — the person who *raised* an issue
 is often not the person who *retests* it. That gap is exactly why this field
@@ -136,7 +136,7 @@ issue has its own QA owner; clobbering it destroys accountability and metrics.
 ## Part 3 — Components (the affected product area)
 
 `components` is a **native Jira field** (not a custom field — it is set directly,
-not via `{{jira.*}}`). It is **mandatory** on every Bug / Defect / Improvement
+not via `{{tracker.*}}`). It is **mandatory** on every Bug / Defect / Improvement
 **and on every `Test`**, and is the primary grouping axis for quality metrics,
 JQL filters, and dashboards.
 
@@ -264,7 +264,7 @@ reports when it does, so a run that mentions the fallback is asking for this lab
 ```
 [ISSUE_TRACKER_TOOL] Create Issue:
   type: Epic
-  summary: {{jira.qa_epics.<slug>.name}}
+  summary: {{tracker.qa_epics.<slug>.name}}
   labels: [{{QA_ARTIFACT_LABEL}}]
 ```
 
@@ -297,20 +297,20 @@ A report that skips them is incomplete.
 |---|---|---|---|
 | Summary | `summary` | ✅ | `<EPIC>: <COMPONENT>: <what failed>` |
 | Description (steps to repro) | `description` | ✅ | authored |
-| Actual result | `{{jira.actual_result}}` | ✅ | observed |
-| Expected result | `{{jira.expected_result}}` | ✅ | per AC / correct behavior |
-| Severity | `{{jira.severity}}` | ✅ | impact-based (Part 5.1) |
+| Actual result | `{{tracker.actual_result}}` | ✅ | observed |
+| Expected result | `{{tracker.expected_result}}` | ✅ | per AC / correct behavior |
+| Severity | `{{tracker.severity}}` | ✅ | impact-based (Part 5.1) |
 | Priority | native `priority` | ✅ | auto-derived from Severity (Part 5.1) |
 | Components | native `components` | ✅ | affected product module (Part 3) |
-| Root cause | `{{jira.root_cause}}` | ✅* | set after diagnosis (*at-fix if unknown at filing) |
-| Error type | `{{jira.error_type}}` | ✅ | functional/visual/.../security |
-| Test environment | `{{jira.test_environment}}` | ✅ | where reproduced |
-| QA Assignee | `{{jira.qa_assignee}}` | ✅ | self, never-overwrite (Part 2) |
-| Evidence | `{{jira.evidence}}` | ✅ | screenshots / traces / logs |
-| Workaround | `{{jira.workaround}}` | ➖ | if a mitigation exists |
-| Fix (bugfix/hotfix) | `{{jira.fix}}` | ➖ | set at fix time |
+| Root cause | `{{tracker.root_cause}}` | ✅* | set after diagnosis (*at-fix if unknown at filing) |
+| Error type | `{{tracker.error_type}}` | ✅ | functional/visual/.../security |
+| Test environment | `{{tracker.test_environment}}` | ✅ | where reproduced |
+| QA Assignee | `{{tracker.qa_assignee}}` | ✅ | self, never-overwrite (Part 2) |
+| Evidence | `{{tracker.evidence}}` | ✅ | screenshots / traces / logs |
+| Workaround | `{{tracker.workaround}}` | ➖ | if a mitigation exists |
+| Fix (bugfix/hotfix) | `{{tracker.fix}}` | ➖ | set at fix time |
 | Parent | native `parent` | ✅ | QA process epic (Part 4) |
-| Source link | `{{jira.link_types.problem_incident}}` etc. | ✅ | originating Story (Part 4) |
+| Source link | `{{tracker.link_types.problem_incident}}` etc. | ✅ | originating Story (Part 4) |
 
 Any required field absent from the instance falls back to a structured comment
 per its `fallback:` in `.agents/jira-required.yaml` — never block on a missing
@@ -322,7 +322,7 @@ field.
 one-line justification when business urgency diverges from technical severity
 (e.g. a `trivial`-severity typo in the landing hero may warrant `High` priority).
 
-| Severity (`{{jira.severity}}`) | Priority (native) |
+| Severity (`{{tracker.severity}}`) | Priority (native) |
 |---|---|
 | `critica` | Highest |
 | `mayor` | High |
@@ -339,7 +339,7 @@ Load `/acli` first — it owns the syntax, auth, and the REST-PUT pattern below.
 
 - **Create** the issue with acli `workitem create --from-json`, passing create-time
   custom fields under `additionalAttributes.{customfield_NNNNN}` (reference each by
-  its `{{jira.<slug>}}` token, e.g. `{{jira.qa_assignee}}`) and the native
+  its `{{tracker.<slug>}}` token, e.g. `{{tracker.qa_assignee}}`) and the native
   `components: [{ "name": "<pre-existing>" }]` array. Round-trip-validate the
   components key on first use.
 - **acli `workitem edit` cannot set custom fields or `components`** (exit 1). To set

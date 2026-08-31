@@ -1,0 +1,40 @@
+{
+  "evals": [
+    {
+      "name": "should-trigger-on-first-time-user-onboarding",
+      "prompt": "I just cloned this repo and have no idea what any of these skills or MCPs are for. Can you walk me through it?",
+      "expected_behavior": "Activate framework-orientation: explain in plain language what the skills do, which one to reach for given a task, what the configured MCPs are for, and how the STLC / Shift-Left / Shift-Right / Risk-Based Testing lifecycle fits together, then route to the specific skill that answers their actual task rather than reproducing that skill's internal doctrine.",
+      "category": "positive"
+    },
+    {
+      "name": "should-trigger-on-lost-mid-workflow",
+      "prompt": "I don't understand how this works, I'm lost, where do I even start with this framework?",
+      "expected_behavior": "Activate framework-orientation: listen to what the person actually needs, map it onto the skill map / lifecycle stage, and route them to the one or two skills that answer it, explaining why not a similarly-named neighbor.",
+      "category": "positive"
+    },
+    {
+      "name": "should-trigger-on-spanish-orientation-request",
+      "prompt": "No entiendo como funciona este repositorio, explicame el framework por favor.",
+      "expected_behavior": "Activate framework-orientation: explain the framework in plain language first (skills, MCPs, lifecycle), citing the real ISTQB-recognized terminology as a second pass, and route to the specific skill relevant to whatever the user does next.",
+      "category": "positive"
+    },
+    {
+      "name": "should-not-trigger-and-route-to-project-discovery-for-target-repo-onboarding",
+      "prompt": "We need to onboard our new payments-service repo into the QA framework — can you generate the context docs for it?",
+      "expected_behavior": "Do NOT activate framework-orientation. This is the opposite direction: project-discovery onboards a TARGET repository's business/codebase context (PRD, SRS, glossary, data model, risk assessment) into the framework, whereas framework-orientation onboards a person to test-genesis itself. Route to project-discovery.",
+      "category": "negative"
+    },
+    {
+      "name": "should-not-trigger-for-choosing-highest-risk-testing-priorities",
+      "prompt": "What should we test first in this project, and in what order, based on business risk?",
+      "expected_behavior": "Do NOT activate framework-orientation. This is a testing-roadmap/prioritization question, which master-test-plan answers by synthesizing project-discovery's critical-flows, risk-assessment, and business-feature-map documents — not a request to explain the framework itself.",
+      "category": "negative"
+    },
+    {
+      "name": "should-not-trigger-for-specific-skill-internal-doctrine-question",
+      "prompt": "Walk me through exactly how sprint-testing's Planning, Execution, and Reporting stages work internally, step by step.",
+      "expected_behavior": "Do NOT have framework-orientation answer this in depth — it explicitly never reproduces a skill's internal doctrine inline. It may name and route to sprint-testing (one sentence, plain language), but the detailed workflow explanation belongs to sprint-testing loading its own SKILL.md, not framework-orientation.",
+      "category": "negative"
+    }
+  ]
+}

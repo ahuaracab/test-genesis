@@ -1,5 +1,7 @@
 # `acli` repo integration — agentic-qa-boilerplate
 
+> **DEPRECATED**: This document is now superseded by generic TMS documentation at `.context/business/tms-operations-guide.md` and adapter-specific field mappings in `.agents/adapters/<tms>/tms-config.yaml`. This file is kept for historical reference only and will not be updated for new features.
+
 > **Purpose**: Plug the tool-agnostic `acli` skill (`.agents/skills/acli/SKILL.md`) into the QA boilerplate's workflow doctrine, TMS modality model, slug catalog, and anti-patterns. The `acli/SKILL.md` itself is byte-identical between the QA and DEV boilerplates; everything QA-specific lives here so the tool surface stays single-source-of-truth.
 > **Use when**: Any QA workflow skill (`shift-left-testing`, `sprint-testing`, `test-documentation`, `test-automation`, `regression-testing`, `project-discovery`, `framework-development`) calls `[ISSUE_TRACKER_TOOL]` or `[TMS_TOOL]` and resolves it to `/acli`. Load this BEFORE invoking the tool — it answers *which slug, which status, which custom field, which modality* before `acli/SKILL.md` answers *how the binary works*.
 > **Companion references**: `acli/SKILL.md` (tool surface), `acli/references/*.md` (per-command deep refs), `agentic-qa-core/references/jira-publishing-gotchas.md` (ADF / MD converter edges — what breaks), `acli/references/adf-authoring-style.md` (ADF visual-formatting style — what reads well), `test-documentation/references/jira-setup.md` (TMS modality bootstrap), `.agents/jira-fields.json` + `.agents/jira-required.yaml` + `.agents/jira-workflows.json` (slug catalogs).
@@ -29,7 +31,7 @@ Workflow skills MUST NOT invoke `acli` directly. They invoke the pseudocode tag,
 | **Trivial lookup** (just summary / status / a key list — no custom fields) | `/acli` `workitem view`/`search` is fine | No materialization needed; cheaper than a sync. |
 | **Traceability** (link graph Story↔ATP↔ATR↔TC, Xray run status) | `/acli` / `/xray-cli` | The sync mirrors `issuelinks` but NOT Xray run/coverage state — read the live source. |
 
-Rule: **if you need the content of a custom field, NEVER `acli view` — sync it.** The synced files live under `.context/PBI/` per `AGENTS.md` §9 (Jira is source of truth; local `.md` is a read-only cache). When a custom field is absent from the instance, the sync emits a pointer stub and the content lives in the issue's comments/description per `.agents/jira-required.yaml` → `fallback:`.
+Rule: **if you need the content of a custom field, NEVER `acli view` — sync it.** The synced files live under `.context/PBI/` per `AGENTS.md` §9 (TMS is source of truth; local `.md` is a read-only cache). When a custom field is absent from the instance, the sync emits a pointer stub and the content lives in the issue's comments/description per `.agents/jira-required.yaml` → `fallback:`.
 
 ### Role in TMS Modality `jira-native` (no Xray)
 
@@ -54,11 +56,11 @@ The command shapes live in `acli/SKILL.md` §Quick Start. The QA flow uses the s
 | Auth | `jira auth login` | `--site "$(bun run --silent jira:url --slug)"` (host from `.agents/project.yaml`, NOT an env var), `--email "$ATLASSIAN_EMAIL"`, token piped from `$ATLASSIAN_API_TOKEN` (both from `.env`) |
 | Verify auth | `jira auth status` | None (same as generic). MUST run before any bulk mutation — see Q6 below. |
 | Fetch a story DETAIL (input for `/sprint-testing` Phase 1) | **NOT acli** → `bun run jira:sync-issues get <KEY> --include-comments` | `<KEY>` = `{{PROJECT_KEY}}-NNN`. Reads ACs / scope / ATP / comments from the synced `.md` files — `acli view` returns null for custom fields. See "Reads vs writes" above. |
-| Transition Ready For QA → In Test | `jira workitem transition --key <KEY> --status <STATUS>` | `<STATUS>` = `{{jira.status.story.in_test}}` |
+| Transition Ready For QA → In Test | `jira workitem transition --key <KEY> --status <STATUS>` | `<STATUS>` = `{{tracker.status.story.in_test}}` |
 | Search QA work in flight (sprint dashboard) | `jira workitem search --jql <JQL> --paginate --json` | `<JQL>` = `project = {{PROJECT_KEY}} AND assignee = currentUser() AND status in ('Ready For QA','In Test','QA Approved')` |
 | File a bug found mid-session | `jira workitem create --project <P> --type Bug --summary <S> --parent <PARENT>` | `<P>` = `{{PROJECT_KEY}}`; `<PARENT>` = parent Story key (`{{PROJECT_KEY}}-NNN`) |
 
-Slug resolution rule: anything wrapped in `{{jira.<slug>}}` MUST be resolved against `.agents/jira-fields.json` (custom-field IDs) or `.agents/jira-workflows.json` (status / transition names) before the command runs. Never substitute literal `customfield_` IDs or literal status names — see anti-patterns below.
+Slug resolution rule: anything wrapped in `{{tracker.<slug>}}` MUST be resolved against `.agents/jira-fields.json` (custom-field IDs) or `.agents/jira-workflows.json` (status / transition names) before the command runs. Never substitute literal `customfield_` IDs or literal status names — see anti-patterns below.
 
 ---
 
@@ -69,7 +71,7 @@ These are repo-flavored companions to the tool-level anti-patterns T1-T4 in `acl
 - **Q1. NEVER invoke `acli` directly from workflow skills** (`shift-left-testing`, `sprint-testing`, `test-documentation`, `test-automation`, `regression-testing`, `project-discovery`, `framework-development`). Workflow skills cite `[ISSUE_TRACKER_TOOL]` / `[TMS_TOOL]` pseudo-code and load THIS file + `acli/SKILL.md` instead — methodology survives tool rotation only if the HOW lives behind the tag.
 - **Q2. NEVER hardcode project keys** (`UPEX`, `MYM`, `SQ`, etc.) in commands, JQL, or docs. Resolve via `{{PROJECT_KEY}}` from `.agents/project.yaml`. Hardcoding breaks portability across downstream consumers and re-installs of the boilerplate.
 - **Q3. NEVER mix Modality `jira-xray` and Modality `jira-native` operations on the same TMS entity.** `acli` owns generic Jira (`[ISSUE_TRACKER_TOOL]`) plus Modality `jira-native` TMS (Jira-native Test issues; ATP/ATR as **Test Plan / Test Execution items** by excellence, Story custom fields only as fallback). Modality `jira-xray` routes Test / Test Plan / Test Execution through `/xray-cli` — never via `acli workitem` against Xray-owned issue types.
-- **Q4. NEVER hardcode Jira `customfield_NNNNN` IDs** in skills, scripts, prompts, or AI output. Resolve via the slug catalog (`{{jira.<slug>}}` against `.agents/jira-required.yaml` + `.agents/jira-fields.json`). IDs differ per workspace; slugs travel. Regenerate the catalog with `bun run jira:sync-fields` if a field is missing.
+- **Q4. NEVER hardcode Jira `customfield_NNNNN` IDs** in skills, scripts, prompts, or AI output. Resolve via the slug catalog (`{{tracker.<slug>}}` against `.agents/jira-required.yaml` + `.agents/jira-fields.json`). IDs differ per workspace; slugs travel. Regenerate the catalog with `bun run jira:sync-fields` if a field is missing.
 - **Q5. NEVER publish ADF rich text to Jira without first reading `agentic-qa-core/references/jira-publishing-gotchas.md`.** The MD→ADF converter at `acli/scripts/md-to-adf.ts` has one known mark-combination edge (inline `code` + `strong`/`em`), and the MCP variant of `[ISSUE_TRACKER_TOOL]` silently drops ADF conversion on batched custom-field updates. Both surface as HTTP 400 only at publish time. Pre-empt both. AND for any field whose content is naturally mappable (test steps → expected, results → status, multi-level preconditions), format it per `acli/references/adf-authoring-style.md` (tables / panels / nested lists) instead of flat prose — richness with purpose, never decoration; the field's hard-rule wins (mandated Gherkin stays fenced).
 - **Q6. NEVER read a custom field via `acli workitem view`.** `acli view` returns `null` for `customfield_*` (ACs, ATP, ATR, scope, business rules, bug fields). For ANY detailed read use `bun run jira:sync-issues get <KEY> [--include-comments]` / `jql "<query>"` and read the synced `.md` under `.context/PBI/`. `acli view`/`search` is allowed ONLY for trivial summary/status/key-list lookups. See "Reads vs writes" above.
 - **Q7. NEVER hand-write a Jira-mirrored file in `.context/PBI/`** (`story.md`, `epic.md`, `acceptance-*.md`, `implementation-plan.md`, `feature-*.md`, per-field files). Generate content → push to the Jira field (or `fallback:` comment) → run the sync → read the materialized file. Only NON-Jira files (`context.md`, `evidence/`, `test-specs/`, etc.) are hand-authored. The sync OVERWRITES `[SYNC]` files on every run (NO files are hard-protected — Jira is the source of truth; the sync overwrites every `[SYNC]` file every run).
@@ -86,10 +88,10 @@ These are repo-flavored companions to the tool-level anti-patterns T1-T4 in `acl
 
 Slug syntax (per `AGENTS.md` §7):
 
-- `{{jira.<slug>}}` — custom field ID (e.g. `{{jira.acceptance_criteria}}` → numeric workspace-specific ID)
-- `{{jira.status.<work_type>.<slug>}}` — status name (`{{jira.status.story.in_test}}` → `"In Test"`)
-- `{{jira.transition.<work_type>.<slug>}}` — transition name (`{{jira.transition.story.start_testing}}` → `"Start Testing"`)
-- `{{jira.work_type.<slug>}}` — Jira issue-type name (e.g. `{{jira.work_type.story}}` → `"Story"`)
+- `{{tracker.<slug>}}` — custom field ID (e.g. `{{tracker.acceptance_criteria}}` → numeric workspace-specific ID)
+- `{{tracker.status.<work_type>.<slug>}}` — status name (`{{tracker.status.story.in_test}}` → `"In Test"`)
+- `{{tracker.transition.<work_type>.<slug>}}` — transition name (`{{tracker.transition.story.start_testing}}` → `"Start Testing"`)
+- `{{tracker.work_type.<slug>}}` — Jira issue-type name (e.g. `{{tracker.work_type.story}}` → `"Story"`)
 
 If a slug fails to resolve at runtime, STOP — do not fall back to a literal. Report the missing entry and re-run the matching sync script.
 

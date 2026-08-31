@@ -46,7 +46,7 @@ agentic-qa-boilerplate/
 | Directory | Contains | When Loaded |
 |-----------|----------|-------------|
 | `AGENTS.md` | Operational rules + project state | Every session automatically |
-| `.agents/project.yaml` + Jira catalogs | Tool-agnostic project config (`project.yaml`, `jira-fields.json`, `jira-required.yaml`) | When the AI needs to resolve `{{VAR}}` or `{{jira.<slug>}}` |
+| `.agents/project.yaml` + Jira catalogs | Tool-agnostic project config (`project.yaml`, `jira-fields.json`, `jira-required.yaml`) | When the AI needs to resolve `{{VAR}}` or `{{tracker.<slug>}}` |
 | `.agents/skills/` | Task instructions + references (what to do, step by step) | When AI loads a skill for a specific task |
 | `.context/` | Facts about the system (what exists, how it works) | When AI needs to understand the system |
 | `docs/` | Learning material for humans | When humans need to learn |
@@ -98,7 +98,7 @@ Skills, commands, templates and docs reference dynamic values through three dist
 |------|------|-----------|------------------|
 | `.agents/project.yaml` | Per-project static config: name, repo paths, URLs (per environment), MCP server names, issue-tracker metadata, default env. | Project owner (one-time) | `bun run agents:setup` (interactive) or by hand |
 | `.agents/jira-fields.json` | Auto-generated catalog of every custom field in your Jira workspace, keyed by canonical slug. | Generated only — never edit by hand | `bun run jira:sync-fields` |
-| `.agents/jira-required.yaml` | Declarative manifest of the Jira custom fields the methodology requires (with expected types, option lists, consumers). | Methodology maintainers | Updated when a skill adds or drops a `{{jira.<slug>}}` reference |
+| `.agents/jira-required.yaml` | Declarative manifest of the Jira custom fields the methodology requires (with expected types, option lists, consumers). | Methodology maintainers | Updated when a skill adds or drops a `{{tracker.<slug>}}` reference |
 | `.agents/README.md` | The contract: explains the three variable syntaxes and how the resolver, linter and `jira:check` cooperate. | Methodology maintainers | — |
 
 ### The three variable syntaxes
@@ -107,7 +107,7 @@ Skills, commands, templates and docs reference dynamic values through three dist
 |--------|---------|---------------|
 | `{{VAR_NAME}}` | **Project variable** — static per-repo value. Two flavours: **flat** (top-level section, e.g. `{{PROJECT_KEY}}` -> `project.project_key`) and **env-scoped** (`{{WEB_URL}}`, `{{API_URL}}`, `{{DB_MCP}}`, `{{API_MCP}}`) which resolve to the active environment's value. | `.agents/project.yaml` |
 | `<<VAR_NAME>>` | **Session variable** — computed at runtime by the calling skill or command (e.g. `<<ISSUE_KEY>>` extracted from a git branch name). Never persisted, never declared. | The skill / command's runtime context |
-| `{{jira.<slug>}}` | **Jira custom field reference** — portable pointer to a Jira custom field. Skills never hardcode `customfield_XXXXX`. | `.agents/jira-required.yaml` (canonical declaration) AND `.agents/jira-fields.json` (workspace-resolved IDs) |
+| `{{tracker.<slug>}}` | **Jira custom field reference** — portable pointer to a Jira custom field. Skills never hardcode `customfield_XXXXX`. | `.agents/jira-required.yaml` (canonical declaration) AND `.agents/jira-fields.json` (workspace-resolved IDs) |
 
 For explicit cross-env references in multi-env documents (rare), the form `{{environments.<env>.<var>}}` (e.g. `{{environments.local.web_url}}`) bypasses active-env resolution. See `.agents/README.md` for the complete contract.
 
@@ -243,7 +243,7 @@ These files have stable names and locations. Reference them confidently:
 | `.agents/hooks/personality-reinject.mjs` | Shared hook emitter; the three harness adapters call into it |
 | `.agents/project.yaml` | Tool-agnostic project variables (`{{VAR}}` source of truth) |
 | `.agents/jira-required.yaml` | Manifest of Jira custom fields the methodology requires |
-| `.agents/jira-fields.json` | Auto-generated catalog of the workspace's Jira fields (`{{jira.<slug>}}` resolution) |
+| `.agents/jira-fields.json` | Auto-generated catalog of the workspace's Jira fields (`{{tracker.<slug>}}` resolution) |
 | `agentic-qa-core/SKILL.md` | Foundation skill: bootstrap + shared references for every workflow skill |
 | `.context/ADR/README.md` | Test-architecture decision log — when to write one, status lifecycle, index (append-only) |
 | `/test-automation` skill | Entry point for writing tests (KATA) |
@@ -260,7 +260,7 @@ These files have stable names and locations. Reference them confidently:
 Phase 0: Foundation      → bun run agents:setup   (interactive walkthrough of .agents/project.yaml)
                           bun run jira:sync-fields (catalog Jira workspace fields)
                           bun run jira:check     (validate against jira-required.yaml manifest)
-                          bun run vars:check     (verify every {{VAR}} and {{jira.<slug>}} resolves)
+                          bun run vars:check     (verify every {{VAR}} and {{tracker.<slug>}} resolves)
 Phase 1: Constitution    → Understand the business
 Phase 2: Architecture    → Document PRD + SRS
 Phase 3: Infrastructure  → Map technical stack
@@ -289,7 +289,7 @@ bun run api:sync            → api/schemas/ (TypeScript types from OpenAPI)
 
 | Stage | Activity | Skill |
 |-------|----------|-------|
-| **Stage 0** | Pre-sprint Shift-Left: AC refinement on backlog Stories, gap-spotting, pre-sprint ATP (outline maturity, authored into the `{{jira.acceptance_test_plan}}` field; the Test Plan item is created by `/sprint-testing` Stage 1), batch grooming | `/shift-left-testing` |
+| **Stage 0** | Pre-sprint Shift-Left: AC refinement on backlog Stories, gap-spotting, pre-sprint ATP (outline maturity, authored into the `{{tracker.acceptance_test_plan}}` field; the Test Plan item is created by `/sprint-testing` Stage 1), batch grooming | `/shift-left-testing` |
 | **Stage 1** | Planning (in-sprint, AC validation, full ATP; short-circuits Phases 1-3 if Stage 0 ran <30 days ago) | `/sprint-testing` |
 | **Stage 2** | Execution (exploratory + smoke + trifuerza) | `/sprint-testing` |
 | **Stage 3** | Reporting (ATR, QA comment, bug reports) | `/sprint-testing` |
@@ -396,7 +396,7 @@ Never write the update into `CLAUDE.md`: it is a generated one-line shim, and `/
 
 - **AGENTS.md** - Operational context (project root), loaded by all three harnesses
 - **README.md** - Project overview for humans
-- `.agents/README.md` - Variable resolution contract (`{{VAR}}`, `<<VAR>>`, `{{jira.<slug>}}`)
+- `.agents/README.md` - Variable resolution contract (`{{VAR}}`, `<<VAR>>`, `{{tracker.<slug>}}`)
 - `.context/ADR/README.md` - Test-architecture decision records (when to write one, status lifecycle, index)
 - `/test-automation` skill - KATA Architecture entry point
 - `.agents/skills/` - Workflow skills (each one self-describes via its SKILL.md)

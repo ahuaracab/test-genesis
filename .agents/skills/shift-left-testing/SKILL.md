@@ -14,8 +14,8 @@ Read in order; stop earlier when the batch is small enough that later inputs add
 2. `.context/master-test-plan.md` — regression Epic + in-scope modules. Tells the refinement whether the Story falls inside an already-prioritized area.
 3. The Story's Acceptance Criteria + `**Source spec:**` reference on Jira. Detailed read via `bun run jira:sync-issues get <STORY_KEY> --include-comments`, then read the synced `acceptance-criteria.md` (+ description). NEVER `acli view` for custom fields. Canonical input — every refined AC must trace back here.
 4. `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` if a PBI folder already exists for this Story (created by a prior `/sprint-testing` cycle). Carries earlier session notes worth honoring.
-5. `.agents/jira-workflows.json` — Story workflow + valid transitions (`backlog -> shift_left_qa -> estimation`). Source of `{{jira.transition.story.*}}` slugs used in Phase 3. ALSO the resolver for the `[QA] Shift-Left Review` tracking subtask: read it to confirm a subtask work type exists (+ its transitions) before Phase 1 creates any subtask; if the catalog has no subtask work type, the subtask steps are skipped with a warning — never blocked on.
-6. `.agents/jira-required.yaml` — canonical slug catalog. Source of `{{jira.acceptance_test_plan}}` and other Jira field slugs touched in handoff.
+5. `.agents/jira-workflows.json` — Story workflow + valid transitions (`backlog -> shift_left_qa -> estimation`). Source of `{{tracker.transition.story.*}}` slugs used in Phase 3. ALSO the resolver for the `[QA] Shift-Left Review` tracking subtask: read it to confirm a subtask work type exists (+ its transitions) before Phase 1 creates any subtask; if the catalog has no subtask work type, the subtask steps are skipped with a warning — never blocked on.
+6. `.agents/jira-required.yaml` — canonical slug catalog. Source of `{{tracker.acceptance_test_plan}}` and other Jira field slugs touched in handoff.
 
 ---
 
@@ -45,8 +45,8 @@ The skill is **batch-by-design**: one session refines N Stories from the backlog
 | Eje | `/sprint-testing` | `/shift-left-testing` |
 |-----|-------------------|----------------------|
 | Cadence | In-sprint, ticket-by-ticket loop | Pre-sprint, batch grooming of N Stories |
-| Entry status | `{{jira.status.story.ready_for_qa}}` | `{{jira.status.story.backlog}}` / `shift_left_qa` / `estimation` / `ready_for_dev` |
-| Exit status | `{{jira.status.story.qa_approved}}` (full execution) | `{{jira.status.story.estimation}}` (refined, awaiting estimate by PO + Dev) |
+| Entry status | `{{tracker.status.story.ready_for_qa}}` | `{{tracker.status.story.backlog}}` / `shift_left_qa` / `estimation` / `ready_for_dev` |
+| Exit status | `{{tracker.status.story.qa_approved}}` (full execution) | `{{tracker.status.story.estimation}}` (refined, awaiting estimate by PO + Dev) |
 | Audience | Dev + tester | PO / BA + tester (Dev lead optional) |
 | Output | ATP + ATR + bugs + execution evidence | Refined ACs + risk map + pre-sprint ATP in the Story field (outlines only) + `[QA] Shift-Left Review` subtask + batch report |
 | Execution | Smoke + UI / API / DB exploration | NONE — feature does not exist yet |
@@ -66,6 +66,39 @@ Requires `agentic-qa-core`. Loads on demand:
 - `agentic-qa-core/references/defect-management-doctrine.md` — **MANDATORY for the QA-Assignee hook (Part 2).** This skill is the EARLIEST QA pickup of a backlog Story: when a QA takes a Story into Shift-Left refinement, set `qa_assignee` to the authenticated session user (self) — read-before-write, NEVER overwrite an existing owner except on explicit, justified handover. This skill still files NO Bug/Defect/Improvement (Phase 1 rejects non-Story types); only the QA-Assignee semantics of Part 2 apply here.
 - `agentic-qa-core/references/briefing-template.md`, `agentic-qa-core/references/dispatch-patterns.md`, `agentic-qa-core/references/orchestration-doctrine.md`, `agentic-qa-core/references/session-management.md`, `agentic-qa-core/references/preflight-gate.md` — cited inline by the sections that use them.
 
+## Pre-Phase-0 — Fictional HU Detection (MANDATORY)
+
+**Purpose**: Before Phase 0 resolve TMS modality, detect whether the incoming Story key carries `@fictional` marker or is sourced from code (fictional HU). This determines whether ANY TMS operations are valid.
+
+**Gate logic** (runs inline, before Phase 0):
+
+1. **Read the candidate Story list**:
+   - If any key matches `@fictional('ID')` pattern → Fictional HU detected
+   - If all keys are real (Jira/Azure/Notion format) → Real HU path (proceed to Phase 0)
+
+2. **Verify fictional HU prerequisite** (if @fictional detected):
+   - Check `.context/discovery-manifest.json` exists and contains `fictional_hu_mode: true`
+   - STOP if file missing or `fictional_hu_mode: false` — cannot refine synthetic stories without the manifest
+
+3. **Look up AC in fictional-hu-log.md** (if @fictional detected):
+   - Each `@fictional('ID')` must exist in `.context/business/fictional-hu-log.md` with AC (Code-Derived)
+   - AC is authoritative (code-derived, not negotiable with PO)
+   - Surface any missing entries: "The following fictional HUs not found in register: [list]"
+
+4. **If mix of @fictional + real keys**:
+   - STOP — Phase 1 cannot refine both types in one batch (separation of concerns)
+   - Ask user: "Batch contains both @fictional and real Stories. Please run separate refinement batches."
+
+5. **If HU_TYPE discovered**:
+   - Fictional Stories: Skip ALL TMS operations in Phase 3 (no Jira writes, no transitions, no comments). AC lives in `.context/business/fictional-hu-log.md` only.
+   - Real Stories: Proceed normally to Phase 0 + Phase 3.
+
+**Persist the decision**: Save `HU_TYPE` into `.session/shift-left-testing/<batch-id>/plan.md` §Inputs (canonical session record). Treat as immutable for this run. Mark each Story in the accepted list with its type: `Story-Key (HU_TYPE: @real | @fictional)`.
+
+**Reference**: Full integration guide lives in `.context/business/fictional-hu-integration-guide.md`.
+
+---
+
 ## Compact Rules
 
 **Test-design doctrine (binding — full canon: `agentic-qa-core/references/test-design-doctrine.md`):**
@@ -77,8 +110,9 @@ Requires `agentic-qa-core`. Loads on demand:
 
 **Shift-left operational rules:**
 
-- Stories ONLY (no bugs — nothing to refine upstream). Entry status Backlog / Shift-Left QA / Estimation / Ready For Dev.
-- Output = refined ACs + gap/ambiguity questions + the pre-sprint ATP in the `{{jira.acceptance_test_plan}}` field (outline NAMES + coverage estimate, no test code, no execution, NO Test Plan item — `/sprint-testing` Stage 1 creates the item from the field) + the closed `[QA] Shift-Left Review` subtask + the batch report.
+- Stories ONLY (no bugs — nothing to refine upstream). Entry status Backlog / Shift-Left QA / Estimation / Ready For Dev. Fictional HU Stories (@fictional marker) bypass TMS operations but still receive Phase 2 refinement.
+- Fictional HU detection (Pre-Phase-0): if any Story key matches `@fictional('ID')`, verify discovery-manifest.json + fictional-hu-log.md exist. Never mix @fictional + real Stories in one batch.
+- Output = refined ACs + gap/ambiguity questions + the pre-sprint ATP in the `{{tracker.acceptance_test_plan}}` field (outline NAMES + coverage estimate, no test code, no execution, NO Test Plan item — `/sprint-testing` Stage 1 creates the item from the field) + the closed `[QA] Shift-Left Review` subtask + the batch report.
 - Tracking subtask `[QA] Shift-Left Review` per accepted Story: find-or-create in Phase 1 (transition to In Progress), close in Phase 3 handoff (transition to Done). Exhaustive session annotations (long analysis, refinement traces) go on the SUBTASK, keeping the Story clean. Work type + transitions resolved from `.agents/jira-workflows.json`; no subtask work type in the catalog → skip with a warning, never block.
 - The heart of the skill (Phase 2) = edge cases not in story + ambiguities + gaps — feed them to PO/Dev as questions AND as derived outlines.
 - On taking a Story into refinement (first QA pickup), set `qa_assignee` to self — read-before-write, never overwrite an existing owner (`agentic-qa-core/references/defect-management-doctrine.md` Part 2). This skill files NO Bug/Defect/Improvement; only the QA-Assignee hook applies.
@@ -100,7 +134,7 @@ This skill is compliant with the doctrine in `AGENTS.md` §"Orchestration Mode (
 |-------|---------|---------------|
 | Phase 1 — Selection | Single | Backlog Selection subagent: pull candidate Stories via `[ISSUE_TRACKER_TOOL]`, apply veto + risk-score triage, return ranked candidate table. After user OK: find-or-create the `[QA] Shift-Left Review` subtask under each accepted Story + transition it to In Progress (skip with warning if the catalog has no subtask work type) |
 | Phase 2 — Refinement (per Story) | Sequential — looped per Story | Refinement subagent: load `acceptance-test-planning.md` Phases 1-3 + outline-only Phase 4, write `shift-left-refinement.md`, append PO/Dev questions, return summary block. ONE subagent per Story. NEVER parallel across Stories (each subagent writes a different PBI file but the orchestrator must present each summary to the user sequentially before the next dispatch) |
-| Phase 3 — Handoff (per Story) | Sequential — looped per Story | Handoff subagent: update Jira description + `{{jira.acceptance_test_plan}}` custom field (both modalities — no Test Plan item pre-sprint) + handoff comment + labels + subtask annotations + subtask transition to Done + Story transition `backlog -> shift_left_qa -> estimation`. Returns transition log + trace verification |
+| Phase 3 — Handoff (per Story) | Sequential — looped per Story | Handoff subagent: update Jira description + `{{tracker.acceptance_test_plan}}` custom field (both modalities — no Test Plan item pre-sprint) + handoff comment + labels + subtask annotations + subtask transition to Done + Story transition `backlog -> shift_left_qa -> estimation`. Returns transition log + trace verification |
 | Phase 3 — Batch report | Single | Batch Report subagent: aggregate per-Story summaries into `.session/shift-left-testing/<batch-id>/batch-report.md` + post to parent epic if Stories share one |
 
 > **Sequential by design**. Phase 2 refinement looks parallelizable (each Story is independent in Jira), but the orchestrator must present each Story's refinement summary to the user before moving on. This keeps the user in the loop, lets them veto a Story mid-batch, and matches the team-grooming cadence the skill is designed for. Parallelism would burn the user's attention budget.
@@ -141,7 +175,7 @@ Phase 2 — Refinement (loop per accepted Story)
 Phase 3 — Handoff
     -> Per Story sequentially:
          - Update Jira description with "QA Refinements (Shift-Left Analysis)"
-         - Populate the ATP field {{jira.acceptance_test_plan}} (both modalities;
+         - Populate the ATP field {{tracker.acceptance_test_plan}} (both modalities;
            fallback: "## Acceptance Test Plan (ATP)" comment when the field is absent.
            NO Test Plan item — /sprint-testing Stage 1 creates it from the field)
          - Labels: shift-left-reviewed + shift-left-{YYYY-MM-DD}
@@ -159,7 +193,7 @@ Phase 3 — Handoff
          /sprint-testing reads label `shift-left-reviewed` and short-circuits
          Phases 1-3 to validation-only (sprint-testing/references/acceptance-test-planning.md §Phase 0).
          Stage 1 ALSO creates the Test Plan item (`ATP: {STORY-KEY}: {title}`)
-         FROM the {{jira.acceptance_test_plan}} field content — the item is
+         FROM the {{tracker.acceptance_test_plan}} field content — the item is
          in-sprint work, never pre-sprint.
 ```
 
@@ -173,7 +207,7 @@ Phase 3 — Handoff
 |---|---|---|
 | Issue-tracker (`[ISSUE_TRACKER_TOOL]`) | REQUIRED | All refinement output lands on Jira (description, ATP field, comment, labels, transitions). Load `/acli`; validate setup via `bun run jira:check`. |
 | TMS modality resolved | REQUIRED | Recorded in `plan.md` and carried into the handoff so `/sprint-testing` Stage 1 knows which engine will materialize the Test Plan item later. The pre-sprint ATP write itself is modality-independent — field-first in both. 4-step probe; ask only if all auto-checks fail. |
-| `/xray-cli` + `XRAY_*` creds | NOT NEEDED | Shift-Left creates no TMS items in either modality. The pre-sprint ATP lives in the `{{jira.acceptance_test_plan}}` field (fallback: comment); the Test Plan item is created by `/sprint-testing` Stage 1 from the field content. |
+| `/xray-cli` + `XRAY_*` creds | NOT NEEDED | Shift-Left creates no TMS items in either modality. The pre-sprint ATP lives in the `{{tracker.acceptance_test_plan}}` field (fallback: comment); the Test Plan item is created by `/sprint-testing` Stage 1 from the field content. |
 | Business context files | REQUIRED | `.context/business/*` + `.context/master-test-plan.md` — refinement without them produces low-value questions. Missing → hand off to `/project-discovery`. |
 | Candidate Story list | REQUIRED | Explicit IDs (args) or a backlog JQL. Confirm size with the user before Phase 1. |
 
@@ -189,7 +223,7 @@ Env reachability, test-user creds, DBHub, OpenAPI/`API_TOKEN`, Playwright and `r
 
 0.2 **Load required tool skills**:
    - Always load `/acli` (custom-field update, comment, transition, label, subtask create — all writes; plus the trivial key+summary+status candidate search). Story DETAIL reads (description, ACs, scope, comments, parent epic) go through `bun run jira:sync-issues get/jql` — NOT `acli view`.
-   - `/xray-cli` is NOT loaded by this skill. Shift-Left creates no TMS items in either modality: the pre-sprint ATP lives in the `{{jira.acceptance_test_plan}}` custom field (fallback: the `## Acceptance Test Plan (ATP)` comment when the field is absent). The Test Plan ITEM is created by `/sprint-testing` Stage 1 from the field content, once PO has estimated and the Story enters the sprint.
+   - `/xray-cli` is NOT loaded by this skill. Shift-Left creates no TMS items in either modality: the pre-sprint ATP lives in the `{{tracker.acceptance_test_plan}}` custom field (fallback: the `## Acceptance Test Plan (ATP)` comment when the field is absent). The Test Plan ITEM is created by `/sprint-testing` Stage 1 from the field content, once PO has estimated and the Story enters the sprint.
    - Both modalities: `/acli` alone covers every write this skill performs.
 
    This step is **mandatory before any pseudocode block below executes**. The skills carry the concrete syntax, flags, and JSON payloads this skill intentionally omits.
@@ -208,7 +242,7 @@ Env reachability, test-user creds, DBHub, OpenAPI/`API_TOKEN`, Playwright and `r
    - **Backlog JQL** — user says "groom the backlog" with no IDs. Build a JQL via `[ISSUE_TRACKER_TOOL]` filtering on:
      - `project = {{PROJECT_KEY}}`
      - `issueType = Story`
-     - `status in ({{jira.status.story.backlog}}, {{jira.status.story.shift_left_qa}}, {{jira.status.story.estimation}}, {{jira.status.story.ready_for_dev}})`
+     - `status in ({{tracker.status.story.backlog}}, {{tracker.status.story.shift_left_qa}}, {{tracker.status.story.estimation}}, {{tracker.status.story.ready_for_dev}})`
      - Optionally `sprint in openSprints()` if the user says "next sprint candidates"
      - Sort by Priority DESC, then Created DESC
    - Confirm the resolved list size with the user before Phase 1 starts. A batch of 1-12 Stories is the practical sweet spot; >12 should be split into multiple sessions.
@@ -279,7 +313,7 @@ For each accepted Story, dispatch ONE Refinement subagent. The subagent loads th
 Two consequences that are easy to get wrong:
 
 - **Nothing downstream may depend on the staging file being on disk.** `/sprint-testing` Stage 1 short-circuits off the SYNCED `acceptance-test-plan.md`, never off `shift-left-refinement.md` — otherwise the short-circuit silently degrades to a full re-run on any other machine.
-- **There is ONE ATP per Story.** This skill authors it early into the `{{jira.acceptance_test_plan}}` field; `/sprint-testing` Stage 1 creates the Test Plan ITEM from that field content and refines the same ATP into the executable superset. No `(Shift-Left DRAFT)` variant, no second Test Plan to reconcile, no pre-sprint Test Plan issue at all.
+- **There is ONE ATP per Story.** This skill authors it early into the `{{tracker.acceptance_test_plan}}` field; `/sprint-testing` Stage 1 creates the Test Plan ITEM from that field content and refines the same ATP into the executable superset. No `(Shift-Left DRAFT)` variant, no second Test Plan to reconcile, no pre-sprint Test Plan issue at all.
 
 **Folder bootstrap**: if `.context/PBI/epics/EPIC-<EPIC_KEY>-<slug>/stories/STORY-<STORY_KEY>-<slug>/` does not exist yet (Story has not been through sprint-testing), the refinement subagent creates it. Jira-mirrored content (story.md, acceptance-criteria.md, parent epic, comments) comes from `bun run jira:sync-issues get <STORY_KEY> --include-comments` — NEVER hand-write those files. The only hand-authored files here are the NON-Jira working artifacts (`shift-left-refinement.md`, `context.md` with local session notes). This mirrors `sprint-testing/references/session-entry-points.md` §Step 7. The `evidence/` subfolder is NOT created — there is nothing to capture yet.
 
@@ -295,18 +329,28 @@ After Phase 2 finishes the full accepted list, the per-Story summaries feed Phas
 
 For each refined Story, dispatch a Handoff subagent. Sequential, one Story at a time, so the user can review the post-handoff Jira state before the next mutation.
 
+**SPECIAL CASE — Fictional HU Stories**: If the batch contains fictional Stories (detected in Pre-Phase-0), skip ALL TMS operations for those Stories. Perform Phase 2 refinement (analysis + outline generation) but do NOT execute handoff mutations. Instead:
+- Write refined analysis to `.context/business/fictional-analysis-log.md` (append-only local register)
+- Record: Story ID (@fictional), title, gaps found, derived outlines, open questions
+- Do NOT transition in Jira, do NOT update fields, do NOT add labels/comments
+- Treat fictional Stories as complete after Phase 2 summary review by user
+
 ### Per-Story handoff sequence
 
 > **Prerequisite**: Phase 0.2 already loaded `/acli`. Pseudocode below uses `[ISSUE_TRACKER_TOOL]` only — this skill creates no TMS items, so `[TMS_TOOL]` never fires pre-sprint.
 
+> **FICTIONAL HU GATE**: Before any Jira operation, check the Story's HU_TYPE from plan.md. If `HU_TYPE: @fictional`, SKIP all steps below and append to `.context/business/fictional-analysis-log.md` instead (local only, no Jira mutations).
+
 ```
-1. Write the refined ACs to the Jira acceptance_criteria field, then append the
-   supporting analysis. Jira is source of truth — local Jira-mirrored .md files are
+1. [FICTIONAL HU CHECK] If HU_TYPE: @fictional, SKIP to Step 7 (append to local log only)
+
+2. Write the refined ACs to the Jira acceptance_criteria field, then append the
+   supporting analysis. TMS is source of truth — local Jira-mirrored .md files are
    read-only caches generated by the sync, never hand-written.
      [ISSUE_TRACKER_TOOL] Update Issue:
        issue: {STORY_KEY}
        fields:
-         {{jira.acceptance_criteria}}: <refined ACs from Phase 2>
+         {{tracker.acceptance_criteria}}: <refined ACs from Phase 2>
      # FALLBACK (field absent): post as a structured comment headed
      #   "## Acceptance Criteria" per .agents/jira-required.yaml fallback: key. Never block.
    Then append the "QA Refinements (Shift-Left Analysis)" supporting section to the
@@ -317,9 +361,9 @@ For each refined Story, dispatch a Handoff subagent. Sequential, one Story at a 
    After writing, run `bun run jira:sync-issues get {STORY_KEY} --include-comments`
    and read back the synced `acceptance-criteria.md` to confirm the field landed.
 
-2. Populate the ATP — field-first, IDENTICAL in both modalities. ONE ATP per Story,
+3. Populate the ATP — field-first, IDENTICAL in both modalities. ONE ATP per Story,
    authored early: there is no separate DRAFT item and no `(Shift-Left DRAFT)` title.
-   Pre-sprint the ATP's home is the `{{jira.acceptance_test_plan}}` custom field;
+   Pre-sprint the ATP's home is the `{{tracker.acceptance_test_plan}}` custom field;
    the Test Plan ITEM is created by `/sprint-testing` Stage 1 FROM this field content
    once the Story enters the sprint. Full rationale + mutation sequence:
    `references/handoff-protocol.md` Step 2.
@@ -327,39 +371,39 @@ For each refined Story, dispatch a Handoff subagent. Sequential, one Story at a 
      [ISSUE_TRACKER_TOOL] Update Issue:
        issue: {STORY_KEY}
        fields:
-         {{jira.acceptance_test_plan}}: <full shift-left-refinement.md body>
-     # FALLBACK (field absent on this instance): skip this write — step 3's comment
+         {{tracker.acceptance_test_plan}}: <full shift-left-refinement.md body>
+     # FALLBACK (field absent on this instance): skip this write — step 4's comment
      #   carries the full body inline per .agents/jira-required.yaml fallback. Never block.
 
-3. Handoff notification on the Story (the ATP lives in {{jira.acceptance_test_plan}} — do NOT mirror it; inline the full body as a `## Acceptance Test Plan (ATP)` comment ONLY if that field is absent — fallback per jira-required.yaml):
+4. Handoff notification on the Story (the ATP lives in {{tracker.acceptance_test_plan}} — do NOT mirror it; inline the full body as a `## Acceptance Test Plan (ATP)` comment ONLY if that field is absent — fallback per jira-required.yaml):
      [ISSUE_TRACKER_TOOL] Add Comment:
        issue: {STORY_KEY}
        body: |
          ## Acceptance Test Plan (ATP) — ready for pre-sprint review
-         The ATP lives in the {{jira.acceptance_test_plan}} field.
+         The ATP lives in the {{tracker.acceptance_test_plan}} field.
          # FALLBACK ONLY (field absent): replace the pointer line above with the full staged refinement body.
 
-4. Labels:
+5. Labels:
      [ISSUE_TRACKER_TOOL] Update Issue:
        issue: {STORY_KEY}
        labels: +shift-left-reviewed, +shift-left-{{YYYY-MM-DD}}
 
-5. Set QA Assignee + Transition (Story must be currently in backlog / shift_left_qa / estimation):
+6. Set QA Assignee + Transition (Story must be currently in backlog / shift_left_qa / estimation):
      # First QA pickup of the Story — set qa_assignee to the authenticated session
      # user (self), the same moment the QA pulls it into Shift-Left refinement
      # (backlog -> shift_left_qa, the earliest pickup). Read-before-write:
      # set ONLY when empty; NEVER overwrite an existing QA owner except on explicit,
      # justified handover. Per defect-management-doctrine.md Part 2. NOTE: acli
      # `workitem edit` CANNOT set customfields → use REST PUT /rest/api/3/issue/{KEY}
-     # with { fields: { {{jira.qa_assignee}}: { accountId } } } (doctrine Part 6).
+     # with { fields: { {{tracker.qa_assignee}}: { accountId } } } (doctrine Part 6).
      [ISSUE_TRACKER_TOOL] Set qa_assignee = <authenticated session user>   # read-before-write; skip if already owned
      # If currently in backlog:
-     [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.analyze}}      # backlog -> shift_left_qa
-     [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.estimate}}     # shift_left_qa -> estimation
+     [ISSUE_TRACKER_TOOL] Transition: {{tracker.transition.story.analyze}}      # backlog -> shift_left_qa
+     [ISSUE_TRACKER_TOOL] Transition: {{tracker.transition.story.estimate}}     # shift_left_qa -> estimation
      # If already in shift_left_qa or estimation, advance only the missing leg.
      # NEVER advance beyond estimation — PO/Dev lead estimates and moves to ready_for_dev.
 
-6. Close the tracking subtask (created in Phase 1; skip with warning if it was skipped there):
+7. Close the tracking subtask (created in Phase 1; skip with warning if it was skipped there):
      # Exhaustive session annotations (long analysis, refinement traces — anything too
      # verbose for the Story) go on the SUBTASK, keeping the Story clean.
      [ISSUE_TRACKER_TOOL] Add Comment / Update description:
@@ -367,12 +411,22 @@ For each refined Story, dispatch a Handoff subagent. Sequential, one Story at a 
        body: <exhaustive session annotations>
      [ISSUE_TRACKER_TOOL] Transition: <subtask done transition from .agents/jira-workflows.json>
 
-7. Verify trace (both modalities — field-first, no Test Plan item to trace pre-sprint):
+8. Verify trace (both modalities — field-first, no Test Plan item to trace pre-sprint):
      `bun run jira:sync-issues get {STORY_KEY} --include-comments`,
                   then read back the synced acceptance-test-plan field file + handoff comment;
                   confirm the field is populated and the comment points to it
                   (full body in the comment ONLY in fallback mode — field absent);
                   confirm the subtask (when created) is Done.
+
+9. [FICTIONAL HU ONLY] Append to local analysis log (executed ONLY if HU_TYPE: @fictional
+   from Pre-Phase-0; Steps 2-8 are skipped for fictional Stories):
+     Append to `.context/business/fictional-analysis-log.md`:
+       - Story ID (@fictional)
+       - Title
+       - Gaps identified in Phase 2
+       - Derived outlines (with coverage estimate)
+       - Open questions for future reference
+       - Status: "refined (code-derived, no TMS sync)"
 ```
 
 The Handoff subagent returns a per-Story log: `{story: KEY, atp_container: <field|fallback_comment>, subtask: <done|skipped>, labels_added: [...], transitions: [...], trace_status: ok|warning|fail}`.
@@ -411,9 +465,9 @@ After the batch report lands, append the final progress entry `## Phase 3 — Ha
 6. **NEEDS PO/DEV CONFIRMATION**. Any AC or edge case the refinement infers (not literally in the original story) is flagged with this marker. The flag appears verbatim in the Jira description + comment + custom field, so PO sees it during sprint planning.
 7. **No execution.** This skill does not run smoke, does not query DBs for data presence, does not run the app. Feasibility is established by READING code + APIs + DB schema only.
 8. **Sequential Phase 2.** One refinement subagent at a time, even if the user is impatient. Parallelism would prevent per-Story user OK and break the grooming cadence.
-9. **Transition guardrail.** Never advance beyond `{{jira.status.story.estimation}}`. PO/Dev lead owns `estimate -> ready_for_dev`. If a Story is already past `estimation` when the session starts, log a warning and SKIP the transition step — refinement still lands on Jira, but the workflow stays untouched.
+9. **Transition guardrail.** Never advance beyond `{{tracker.status.story.estimation}}`. PO/Dev lead owns `estimate -> ready_for_dev`. If a Story is already past `estimation` when the session starts, log a warning and SKIP the transition step — refinement still lands on Jira, but the workflow stays untouched.
 10. **Label hygiene.** Always add BOTH `shift-left-reviewed` AND `shift-left-{{YYYY-MM-DD}}`. The dated label lets `/sprint-testing` decide whether the refinement is still fresh (<30 days) and short-circuit, or whether to redo Phases 1-3.
-11. **Jira is canonical.** No git commit, no test branch. Local `shift-left-refinement.md` is a working artifact — gitignored under `.context/PBI/**`. The populated `{{jira.acceptance_test_plan}}` field (or its `## Acceptance Test Plan (ATP)` fallback comment when the field is absent) is the contract `fix-traceability` checks later.
+11. **Jira is canonical.** No git commit, no test branch. Local `shift-left-refinement.md` is a working artifact — gitignored under `.context/PBI/**`. The populated `{{tracker.acceptance_test_plan}}` field (or its `## Acceptance Test Plan (ATP)` fallback comment when the field is absent) is the contract `fix-traceability` checks later.
 12. **Language**: artifacts + Jira content always English. Mirror the user's language only in conversation (per AGENTS.md §1 Rule #14).
 13. **Session-footer contract (mandatory at close).** The final phase is not done until the two chat-facing blocks from `../agentic-qa-core/references/session-footer-contract.md` are printed: (1) consolidated screenshot list — repo-relative paths, verified on disk, bug annotations first — plus in-flow surfacing of every capture's path the instant it lands; (2) Session Footer listing skills/MCPs/CLIs actually used + testing levels touched, with explicit "none" entries for expected-but-untouched levels. Framing for this skill: execution. Multi-subagent sessions: each stage report carries the five footer fields (`skills_loaded`, `mcps_used`, `clis_used`, `testing_levels_touched`, `screenshots_captured`); the orchestrator compiles the footer ONCE at close. Chat only — never in a Jira comment or ATR body.
 14. **Subtask tracking is best-effort.** The `[QA] Shift-Left Review` subtask makes QA's pre-sprint work visible on the board and holds the exhaustive session annotations that would otherwise clutter the Story. If `.agents/jira-workflows.json` has no subtask work type (or the project disallows subtasks), warn once in the batch report and proceed — never block a refinement on subtask support.
@@ -430,9 +484,9 @@ After the batch report lands, append the final progress entry `## Phase 3 — Ha
 
 **L4.** NEVER hand-write the ATP body as raw ADF JSON. Author the body in Markdown locally (`shift-left-refinement.md`) and let `[ISSUE_TRACKER_TOOL]` convert via its md-to-ADF path on update. Hand-rolled ADF drifts from the field content that `fix-traceability` later validates.
 
-**L5.** NEVER transition a Story to `estimation` without a populated ATP (the `{{jira.acceptance_test_plan}}` custom field in BOTH modalities; the `## Acceptance Test Plan (ATP)` fallback comment when the field is absent). The pre-sprint ATP is what makes the Story estimable — without it, Dev and PO guess scope and the shift-left effort delivers no signal.
+**L5.** NEVER transition a Story to `estimation` without a populated ATP (the `{{tracker.acceptance_test_plan}}` custom field in BOTH modalities; the `## Acceptance Test Plan (ATP)` fallback comment when the field is absent). The pre-sprint ATP is what makes the Story estimable — without it, Dev and PO guess scope and the shift-left effort delivers no signal.
 
-**L8.** NEVER create the Test Plan item pre-sprint. The pre-sprint ATP's only home is the `{{jira.acceptance_test_plan}}` field (or its fallback comment); `/sprint-testing` Stage 1 creates the Test Plan issue FROM that field content once the Story enters the sprint. A pre-sprint item wastes an artifact on a Story whose scope may still shrink and creates a second copy Stage 1 must reconcile.
+**L8.** NEVER create the Test Plan item pre-sprint. The pre-sprint ATP's only home is the `{{tracker.acceptance_test_plan}}` field (or its fallback comment); `/sprint-testing` Stage 1 creates the Test Plan issue FROM that field content once the Story enters the sprint. A pre-sprint item wastes an artifact on a Story whose scope may still shrink and creates a second copy Stage 1 must reconcile.
 
 **L6.** NEVER refine more than ~10-12 Stories in a single batch. Refinement quality degrades past that — user attention budget collapses, summaries blur, the batch report loses signal. Split larger groomings into multiple sessions with distinct `<descriptor>` values.
 
@@ -444,8 +498,8 @@ After the batch report lands, append the final progress entry `## Phase 3 — Ha
 
 | After Phase 3 you need... | Load this skill / command | Reason |
 |---------------------------|---------------------------|--------|
-| Wait for Dev to estimate + commit the Story into a sprint | (manual / PO) | This skill stops at `{{jira.status.story.estimation}}`. PO + Dev lead drive `estimate -> ready_for_dev` and sprint commitment. |
-| In-sprint manual QA once the Story reaches `Ready For QA` | `/sprint-testing` | Will detect label `shift-left-reviewed`, validate the refinement is still fresh, short-circuit Phases 1-3, and run Phases 4-8 + Stages 2 + 3 normally. Stage 1 also creates the Test Plan ITEM from the `{{jira.acceptance_test_plan}}` field this skill populated. |
+| Wait for Dev to estimate + commit the Story into a sprint | (manual / PO) | This skill stops at `{{tracker.status.story.estimation}}`. PO + Dev lead drive `estimate -> ready_for_dev` and sprint commitment. |
+| In-sprint manual QA once the Story reaches `Ready For QA` | `/sprint-testing` | Will detect label `shift-left-reviewed`, validate the refinement is still fresh, short-circuit Phases 1-3, and run Phases 4-8 + Stages 2 + 3 normally. Stage 1 also creates the Test Plan ITEM from the `{{tracker.acceptance_test_plan}}` field this skill populated. |
 | Formal TC creation + ROI scoring after Story ships | `/test-documentation` | Stage 4 turns the outlines + refined ACs into formal Xray TCs (Modality jira-xray) or Jira Test issues (Modality jira-native) with ROI scoring. |
 | Automated test code | `/test-automation` | Stage 5. |
 | Regression suite execution | `/regression-testing` | Stage 6. |
@@ -460,14 +514,13 @@ If Phase 0.3 reports any project-wide context file missing, STOP and hand off �
 
 | Tag | Resolves to | Defined in |
 |-----|-------------|------------|
-| `[ISSUE_TRACKER_TOOL]` | `acli`, Atlassian MCP, or `{{ISSUE_TRACKER_CLI}}` | `AGENTS.md` Tool Resolution |
-| `[TMS_TOOL]` | xray-cli skill (Modality jira-xray) OR `acli` (Modality jira-native) | `AGENTS.md` Tool Resolution |
+| `[TRACKER_TOOL]` | TMS adapter (jira-xray / jira-native / azure-devops / notion) | `.context/business/tms-operations-guide.md` |
 
-> **Reads vs writes split** (per `agentic-qa-core/references/acli-integration.md` §"Reads vs writes"): detailed reads (description, ACs, scope, comments, parent epic) → `bun run jira:sync-issues get/jql`, then read the synced `.md`. Writes (custom-field update, comment, transition, label, link) + the trivial key+summary+status candidate list → `acli`. NEVER `acli view` for a custom field.
+> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed reads (description, ACs, scope, comments, parent epic) use `bun run <tms>:sync-workitems get/jql` cached `.md` files, then read the synced `.md`. Writes (custom-field update, comment, transition, label, link) go through `[TRACKER_TOOL]` which adapts to the active TMS. Rich-text publishing (Markdown) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
 | `[DB_TOOL]` | DBHub MCP or Supabase MCP | `AGENTS.md` Tool Resolution |
 | `[API_TOOL]` | OpenAPI MCP, Postman, or curl | `AGENTS.md` Tool Resolution |
 
-Concrete tools (`bun`, `git`, `gh`) used literally. Project variables resolve from `.agents/project.yaml` (env-scoped vars resolve to the active environment). Jira variables (`{{jira.status.story.*}}`, `{{jira.transition.story.*}}`, `{{jira.acceptance_test_plan}}`) resolve from `.agents/jira-workflows.json` + `.agents/jira-fields.json`.
+Concrete tools (`bun`, `git`, `gh`) used literally. Project variables resolve from `.agents/project.yaml` (env-scoped vars resolve to the active environment). Jira variables (`{{tracker.status.story.*}}`, `{{tracker.transition.story.*}}`, `{{tracker.acceptance_test_plan}}`) resolve from `.agents/jira-workflows.json` + `.agents/jira-fields.json`.
 
 ---
 
@@ -488,8 +541,11 @@ All references are self-contained. Load one at a time.
 
 ## Pre-flight checklist
 
+- [ ] Pre-Phase-0 fictional HU detection ran; discovery-manifest.json checked for `fictional_hu_mode: true`; all @fictional entries verified in fictional-hu-log.md
+- [ ] No mixing of @fictional + real Stories in same batch (or user confirmed separate runs requested)
+- [ ] HU_TYPE persisted to `plan.md` §Inputs for each Story
 - [ ] Session resume check ran (Phase 0.0); user chose resume / restart / abort if prior state existed
-- [ ] TMS modality resolved + persisted to `plan.md` §Inputs
+- [ ] TMS modality resolved + persisted to `plan.md` §Inputs (N/A for @fictional Stories)
 - [ ] `/acli` loaded (no `/xray-cli` — this skill creates no TMS items)
 - [ ] Project-wide context files present (else handed off to `/project-discovery`)
 - [ ] Candidate Story list resolved (explicit IDs or backlog JQL) + confirmed with user
@@ -498,7 +554,7 @@ All references are self-contained. Load one at a time.
 - [ ] Phase 1 found-or-created the `[QA] Shift-Left Review` subtask per accepted Story → In Progress (or skipped with warning — no subtask work type)
 - [ ] Phase 2 ran ONE refinement subagent per accepted Story, user OK'd each summary
 - [ ] Per-Story `shift-left-refinement.md` written under each Story's PBI folder
-- [ ] Phase 3 handoff applied per Story: Jira description + ATP field (`{{jira.acceptance_test_plan}}`, both modalities) + handoff comment + labels + transition (stops at `estimation`) — NO Test Plan item created
+- [ ] Phase 3 handoff applied per Story: Jira description + ATP field (`{{tracker.acceptance_test_plan}}`, both modalities) + handoff comment + labels + transition (stops at `estimation`) — NO Test Plan item created
 - [ ] Subtask closed per Story: session annotations posted on it + transitioned to Done (or skipped with warning)
 - [ ] Trace verified per Story (both modalities: field populated + pointer comment; full body in comment only in fallback mode)
 - [ ] Batch report written + posted to parent epic (if applicable)

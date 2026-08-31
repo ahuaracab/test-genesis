@@ -44,7 +44,7 @@ Take already-validated tests and formalize them in the TMS (Jira, Xray, or equiv
 
 Three phases, always in this order: **Analyze -> Prioritize (ROI) -> Document**. Never skip prioritization: most scenarios should end up Deferred, not automated.
 
-One hard prerequisite: the tests being documented must describe behavior that was **already validated** ({{jira.status.story.qa_approved}} story, closed bug, or finished exploratory session). The TMS is a documentation and regression-protection tool, not an exploration tool.
+One hard prerequisite: the tests being documented must describe behavior that was **already validated** ({{tracker.status.story.qa_approved}} story, closed bug, or finished exploratory session). The TMS is a documentation and regression-protection tool, not an exploration tool.
 
 ---
 
@@ -193,8 +193,8 @@ Does this project have Xray installed and licensed on Jira?
 
 | Artifact | Modality jira-xray | Modality jira-native |
 |----------|---------------------------|---------------------------|
-| **ATP** (Acceptance Test Plan) | `Test Plan` issue titled `ATP: {STORY-KEY}: {story title}`, parented to the **QA Master Test Plan** epic, linked to the US | Same `Test Plan` issue **by excellence** (native Jira work type, Xray-independent); falls back to the Story `{{jira.acceptance_test_plan}}` field (then a `## Acceptance Test Plan (ATP)` comment) **only when the Test Plan work type is absent** from the instance. |
-| **ATR** (Acceptance Test Results) | `Test Execution` issue with Test Runs per TC, Environment, Begin/End Date, titled `ATR: {STORY-KEY}: Story Testing`, parented to the **QA Test Artifacts** epic | Same `Test Execution` issue **by excellence**; falls back to the Story `{{jira.acceptance_test_results}}` field (then a `## Acceptance Test Results (ATR)` comment) **only when the Test Execution work type is absent** from the instance. |
+| **ATP** (Acceptance Test Plan) | `Test Plan` issue titled `ATP: {STORY-KEY}: {story title}`, parented to the **QA Master Test Plan** epic, linked to the US | Same `Test Plan` issue **by excellence** (native Jira work type, Xray-independent); falls back to the Story `{{tracker.acceptance_test_plan}}` field (then a `## Acceptance Test Plan (ATP)` comment) **only when the Test Plan work type is absent** from the instance. |
+| **ATR** (Acceptance Test Results) | `Test Execution` issue with Test Runs per TC, Environment, Begin/End Date, titled `ATR: {STORY-KEY}: Story Testing`, parented to the **QA Test Artifacts** epic | Same `Test Execution` issue **by excellence**; falls back to the Story `{{tracker.acceptance_test_results}}` field (then a `## Acceptance Test Results (ATR)` comment) **only when the Test Execution work type is absent** from the instance. |
 | **TC** (Test Case) | Xray `Test` issue (type Manual / Cucumber / Generic) | Jira-native `Test` issue type (or `Task` with custom type), Description carries the full TC template |
 | **ATS** (Acceptance Test Set) | `Test Set` issue titled `ATS: {US_ID}: {story title}`, mandatory per Story — holds ALL the Story's TCs (membership Xray-internal), linked to the US (`is tested by` — the coverage-panel link) | Same `Test Set` issue **when the work type is present** — membership expressed as **TC→ATS issue links** (the "membership is never a link" rule is xray-only). Work type absent → **no ATS**: direct TC→Story links (cascade last resort) |
 | **TS / Precondition / Test Plan** | First-class Xray issue types (`TS:` feature Set is optional grouping) | Same native work types when present in the instance; absent → use labels + Epic grouping |
@@ -259,8 +259,8 @@ After scope confirmation, **write `.session/test-documentation/<scope>/plan.md`*
 | User Story / Epic | Description, ACs, comments, linked issues | Scenario identification, risk signals |
 | Closed bugs linked to the story | Summary, root cause, fix area | Prior-bug prioritization rule |
 | Exploratory session notes | Validated scenarios, observations | Reuse nomenclature already used |
-| Existing ATP (if present) — **modality-aware** (see §Phase 0) | **jira-native**: Story field `{{jira.acceptance_test_plan}}` → synced `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/acceptance-test-plan.md` (read-only Jira cache — sync via `bun run jira:sync-issues get <STORY> --include-comments`). **jira-xray**: Test Plan issue `description` → `bun run jira:sync-issues get <ATP_KEY>` → `test-plans/TESTPLAN-<KEY>-<slug>.md`; per-TC run state via `[TMS_TOOL]` (xray-cli) | Scenarios may already exist — do not reinvent |
-| Existing ATR (if present) — **modality-aware** (see §Phase 0) | **jira-native**: Story field `{{jira.acceptance_test_results}}` → synced `acceptance-test-results.md` (same `jira:sync-issues get <STORY> --include-comments`). **jira-xray**: Test Execution issue `description` → `bun run jira:sync-issues get <ATR_KEY>` → `test-executions/TESTEXEC-<KEY>-<slug>.md` (sync supports these types); per-TC run results via `[TMS_TOOL]` (xray-cli) | Prior run results — do not re-execute what is already recorded |
+| Existing ATP (if present) — **modality-aware** (see §Phase 0) | **jira-native**: Story field `{{tracker.acceptance_test_plan}}` → synced `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/acceptance-test-plan.md` (read-only Jira cache — sync via `bun run jira:sync-issues get <STORY> --include-comments`). **jira-xray**: Test Plan issue `description` → `bun run jira:sync-issues get <ATP_KEY>` → `test-plans/TESTPLAN-<KEY>-<slug>.md`; per-TC run state via `[TMS_TOOL]` (xray-cli) | Scenarios may already exist — do not reinvent |
+| Existing ATR (if present) — **modality-aware** (see §Phase 0) | **jira-native**: Story field `{{tracker.acceptance_test_results}}` → synced `acceptance-test-results.md` (same `jira:sync-issues get <STORY> --include-comments`). **jira-xray**: Test Execution issue `description` → `bun run jira:sync-issues get <ATR_KEY>` → `test-executions/TESTEXEC-<KEY>-<slug>.md` (sync supports these types); per-TC run results via `[TMS_TOOL]` (xray-cli) | Prior run results — do not re-execute what is already recorded |
 | Implementation plan / source code | Actual files, APIs, test IDs | Validate design matches implementation before documenting |
 | `.context/business/domain-glossary.md` (if present) | Canonical entity + process names, anti-glossary banned terms | Vocabulary reference for TC names, steps, and preconditions — terms must match the glossary |
 
@@ -440,7 +440,7 @@ Five entities. **Traceability model:** the **Story links to its ATS, ATP and ATR
 | Entity | Created | Naming | Main content |
 |--------|---------|--------|--------------|
 | **US** (Story) | Pre-existing | `{{PROJECT_KEY}}-{n}` | The requirement |
-| **ATP** | Content pre-sprint in `{{jira.acceptance_test_plan}}` (shift-left); the Test Plan ITEM by `/sprint-testing` Stage 1 from that field — or by this phase (find-or-create) when running module-driven and no Story ATP item exists | `ATP: {STORY-KEY}: {story title}` | Test Analysis + AC-to-TC coverage |
+| **ATP** | Content pre-sprint in `{{tracker.acceptance_test_plan}}` (shift-left); the Test Plan ITEM by `/sprint-testing` Stage 1 from that field — or by this phase (find-or-create) when running module-driven and no Story ATP item exists | `ATP: {STORY-KEY}: {story title}` | Test Analysis + AC-to-TC coverage |
 | **ATR** | Stage 1 (or now, if missing) | `ATR: {STORY-KEY}: Story Testing` | Test Report + execution results |
 | **TC** | Stage 4 (this phase) | `{US_ID}: TC#: should <expected outcome> [<connector> <condition>] [given <precondition>]` | Precondition + Action + Expected |
 | **ATS** | Stage 1 (or now, find-or-create — MANDATORY per Story) | `ATS: {US_ID}: {story title}` | ALL the Story's TCs (even one). Coverage anchor: ATS→Story `is tested by` fills the coverage panel. Components inherited from the Story (mandatory). Parent: QA Test Artifacts. |
@@ -452,7 +452,7 @@ Read `references/tms-architecture.md` when creating ATP/ATR/TC for a ticket, che
 
 ```
 1. Find-or-create the Story's ATS -> link to US (Story "is tested by" ATS — the coverage-panel link)
-2. Find-or-create ATP (pre-sprint content lives in {{jira.acceptance_test_plan}}; the item usually
+2. Find-or-create ATP (pre-sprint content lives in {{tracker.acceptance_test_plan}}; the item usually
    exists from /sprint-testing Stage 1 — create here only when module-driven and no ATP item exists)
    -> link to US (Story "is tested by" ATP — administrative, no coverage)
 3. Create ATR -> link to US (Story "is tested by" ATR — administrative, no coverage)
@@ -525,7 +525,7 @@ Rules that always apply:
 
 ### Workflow transitions
 
-> **Substrate reference**: state and transition names below resolve from `.agents/jira-workflows.json` (manifest at `.agents/jira-required.yaml` `work_types.test_case`). Use `{{jira.status.test_case.<slug>}}` and `{{jira.transition.test_case.<slug>}}` in skill code; the substrate maps the slug to the literal Jira name. See `references/tms-conventions.md` §5 for the full state machine.
+> **Substrate reference**: state and transition names below resolve from `.agents/jira-workflows.json` (manifest at `.agents/jira-required.yaml` `work_types.test_case`). Use `{{tracker.status.test_case.<slug>}}` and `{{tracker.transition.test_case.<slug>}}` in skill code; the substrate maps the slug to the literal Jira name. See `references/tms-conventions.md` §5 for the full state machine.
 
 ```
 Draft --start_design--> In Design --ready_to_run--> Ready --+-- for_manual                  --> Manual    (terminal manual)
@@ -599,8 +599,8 @@ On Phase 3 partial failure (some chunks 429-rate-limited, some succeeded), archi
 - **Working in Jira native or Jira+Xray mode, creating tests via the right tool, or producing the full Description template** -> read `references/jira-test-management.md` (mode comparison, Xray issue types, Description template, local cache template, CI/CD sync).
 - **Fixing broken traceability (TC not linked to US/ATP/ATR, name wrong)** -> use the procedure in the Linking Order section above, backed by `references/tms-architecture.md` §Traceability Rules.
 - **Deciding if a bug deserves a regression TC** -> run the **Bug-driven decision** (§"When to use each scope"): Phase 0 Q2 (prior bug = prioritize) + ROI → if regression-worthy, **reuse the existing failed Test or create a new one** (golden rule); if not, treat as a failed test → Deferred, no new Test.
-- **TMS operations** -> load `/xray-cli` skill for concrete CLI syntax. Issue-tracker operations resolve via `[ISSUE_TRACKER_TOOL]` per AGENTS.md Tool Resolution.
-  - **Reads vs writes split** (per `agentic-qa-core/references/acli-integration.md` §"Reads vs writes"): detailed READS (custom fields, ACs, ATP/ATR, description, comments, linked bugs) -> `bun run jira:sync-issues get <KEY> --include-comments` (or `jql "<query>"`), then read the synced `.md` — NEVER `acli workitem view` for custom fields. TMS WRITES (create Test / Test Plan / Test Execution / link / transition / comment / import) + traceability/List-Tests link-graph reads -> `[TMS_TOOL]` (acli/xray). Trivial metadata + list/search lookups (issue types, key lists) -> acli `view`/`search`.
+- **TMS operations** -> load agnóstic TMS adapter (`jira-xray`, `jira-native`, `azure-devops`, `notion`) per `.agents/project.yaml` `tracker.provider`.
+  - **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed READS (custom fields, ACs, ATP/ATR, description, comments, linked issues) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (cached markdown), never direct TMS API reads. TMS WRITES (create Test Plan / Test Execution / link / transition / comment) go through `[TRACKER_TOOL]` which adapts to the active TMS. Rich-text publishing (Markdown → ADF/HTML/Notion blocks) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
 - **Session contract (Phase -1 resume, plan.md/progress.md schemas, per-chunk checkpoint for Parallel TC creation, archive policy, Engram per-phase checkpoint)** -> read `../agentic-qa-core/references/session-management.md`. This skill is a producer of `session/test-documentation/<scope>/...` topic keys.
 
 ---
@@ -611,7 +611,7 @@ Canonical reading order for any AI starting cold on a test-documentation workflo
 
 > **TMS modality** (A: Xray vs B: Jira-native) is resolved live by Phase 0 from `.agents/project.yaml` `testing.tms_cli` and sticky in `plan.md`. **Regression Epic** is resolved live by Phase 3 §Preflight via JQL by the configured name (`type = Epic AND summary ~ "QA Test Repository"` — the value of `qa.qa_epics.test_repository_epic.name`; identity label `QA-Artifact`). **Label taxonomy** defaults are hardcoded in `references/tms-conventions.md`. No external TMS config file is read.
 
-1. `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` — ticket-local context (module = Epic, 1:1). The detailed read materializes the **FULL synced Story folder**; read **ALL of it** — every per-field `.md` (`story.md`, `acceptance-criteria.md`, scope, business rules, etc.) **plus `comments.md`** — not just one field, so ACs / scope / business rules / comment context are never omitted. Existing ATP and ATR are **modality-aware reads** (see §Phase 0): **jira-native** → Story-folder `acceptance-test-plan.md` / `acceptance-test-results.md` (synced from Story fields `{{jira.acceptance_test_plan}}` / `{{jira.acceptance_test_results}}`); **jira-xray** → `test-plans/TESTPLAN-<KEY>-<slug>.md` (Test Plan `description`) / `test-executions/TESTEXEC-<KEY>-<slug>.md` (Test Execution `description`, sync supports these types), with per-TC run results via `[TMS_TOOL]` (xray-cli).
+1. `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` — ticket-local context (module = Epic, 1:1). The detailed read materializes the **FULL synced Story folder**; read **ALL of it** — every per-field `.md` (`story.md`, `acceptance-criteria.md`, scope, business rules, etc.) **plus `comments.md`** — not just one field, so ACs / scope / business rules / comment context are never omitted. Existing ATP and ATR are **modality-aware reads** (see §Phase 0): **jira-native** → Story-folder `acceptance-test-plan.md` / `acceptance-test-results.md` (synced from Story fields `{{tracker.acceptance_test_plan}}` / `{{tracker.acceptance_test_results}}`); **jira-xray** → `test-plans/TESTPLAN-<KEY>-<slug>.md` (Test Plan `description`) / `test-executions/TESTEXEC-<KEY>-<slug>.md` (Test Execution `description`, sync supports these types), with per-TC run results via `[TMS_TOOL]` (xray-cli).
 2. `.agents/jira-required.yaml` — canonical slug catalog for fields, statuses, link types.
 3. `.agents/jira-fields.json` — slug → numeric custom-field-ID mapping for ADF / API calls.
 4. `.agents/jira-workflows.json` — `test_case` workflow + transition catalog (Draft → In Design → Ready → …).
@@ -627,7 +627,7 @@ Canonical reading order for any AI starting cold on a test-documentation workflo
 - **D3.** NEVER over-detail Test Case steps. The spec / KATA ATC is the source of truth; the TC step list is a pointer, not a duplicate.
 - **D4.** NEVER skip ROI scoring. Every TC ends with a Candidate / Manual / Deferred verdict before handoff to `/test-automation`.
 - **D5.** NEVER mix Modality jira-xray and Modality jira-native inside the same Story's ATP. Modality is one-shot per project and Phase 0 resolves it.
-- **D6.** NEVER fabricate Jira field IDs. Run `bun run jira:sync-fields --force` and resolve via `{{jira.<slug>}}` — hardcoded `customfield_NNNNN` drifts silently.
+- **D6.** NEVER fabricate Jira field IDs. Run `bun run jira:sync-fields --force` and resolve via `{{tracker.<slug>}}` — hardcoded `customfield_NNNNN` drifts silently.
 - **D7.** NEVER link an ATR to multiple ATPs. The relationship is 1:1 (one plan, one results record); multiple ATRs per ATP is fine, the inverse is not.
 - **D8.** NEVER reopen a Closed bug to attach a regression TC. File a new TC and link to the bug via `tests / is tested by` — bug history stays immutable.
 
@@ -668,14 +668,14 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   tests: []                       # filled as TCs are created; holds ALL the Story's TCs (even one)
 
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test Set (ATS) — THE coverage-panel link
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Set (ATS) — THE coverage-panel link
   outward: {ATS_KEY}
   inward:  {STORY_KEY}
 # Coverage truth (live-verified): only this ATS->Story link fills the Xray coverage
 # panel. The ATP->Story / ATR->Story links below are administrative traceability only.
 
 # ATP = Xray Test Plan issue — find-or-create. Pre-sprint the ATP lives in the Story
-# field {{jira.acceptance_test_plan}} (written by /shift-left-testing); the ITEM is
+# field {{tracker.acceptance_test_plan}} (written by /shift-left-testing); the ITEM is
 # created by /sprint-testing Stage 1 from that field. Create here ONLY when running
 # module-driven and no Story ATP item exists.
 # Parent Epic: QA Master Test Plan
@@ -686,7 +686,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   tests: []                       # derived from the ATS membership (Set-first)
 
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test Plan (resolve by slug + verify direction per agentic-qa-core/references/traceability-linking.md §2/§4)
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Plan (resolve by slug + verify direction per agentic-qa-core/references/traceability-linking.md §2/§4)
   outward: {ATP_KEY}
   inward:  {STORY_KEY}
 
@@ -701,7 +701,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   tests: []                       # derived from the ATS membership (Set-first); filled at Stage 3 or via CI import
 
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test Execution
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Execution
   outward: {ATR_KEY}
   inward:  {STORY_KEY}
 
@@ -771,7 +771,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   # Parent Epic: QA Test Artifacts
 
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test Set (ATS)
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Set (ATS)
   outward: {ATS_KEY}
   inward:  {STORY_KEY}
 
@@ -779,10 +779,10 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
 [ISSUE_TRACKER_TOOL] Update Issue:
   issue: {STORY_KEY}
   fields:
-    {{jira.acceptance_test_plan}}: {Test Analysis body}
+    {{tracker.acceptance_test_plan}}: {Test Analysis body}
   labels: +shift-left-reviewed
 
-# FALLBACK only if {{jira.acceptance_test_plan}} is absent in .agents/jira-fields.json:
+# FALLBACK only if {{tracker.acceptance_test_plan}} is absent in .agents/jira-fields.json:
 [ISSUE_TRACKER_TOOL] Add Comment:
   issue: {STORY_KEY}
   body: |
@@ -793,9 +793,9 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
 [ISSUE_TRACKER_TOOL] Update Issue:
   issue: {STORY_KEY}
   fields:
-    {{jira.acceptance_test_results}}: {Test Report body}
+    {{tracker.acceptance_test_results}}: {Test Report body}
 
-# FALLBACK only if {{jira.acceptance_test_results}} is absent in .agents/jira-fields.json:
+# FALLBACK only if {{tracker.acceptance_test_results}} is absent in .agents/jira-fields.json:
 [ISSUE_TRACKER_TOOL] Add Comment:
   issue: {STORY_KEY}
   body: |
@@ -821,7 +821,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
 # Membership: with a Test Set work type present, add the TC to the ATS via an issue link
 # (jira-native carve-out — membership IS a link here, unlike jira-xray):
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # ATS is tested by Test (TC -> ATS membership link)
+  linkType: {{tracker.link_types.test.name}}   # ATS is tested by Test (TC -> ATS membership link)
   outward: {TEST_KEY}
   inward:  {ATS_KEY}
 
@@ -831,7 +831,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
 # TC with NO path to its Story, not this direct link.
 # This does NOT apply to jira-xray, where the ATS carries coverage and TCs link to the ATP (designed-by) + ATR (executed-by).
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test (last-resort traceability edge)
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test (last-resort traceability edge)
   outward: {TEST_KEY}
   inward:  {STORY_KEY}
 
@@ -853,9 +853,9 @@ for each {TEST_KEY} in run:
 ```
 [ISSUE_TRACKER_TOOL] Transition Issue:
   issue: {TEST_KEY}
-  transition: {{jira.transition.test_case.start_design}}   # Draft -> In Design
-  # later: {{jira.transition.test_case.ready_to_run}}              # In Design -> Ready
-  # later: {{jira.transition.test_case.automation_review_from_ready}}  # Ready -> In Review
-  # later: {{jira.transition.test_case.approve_to_automate}}      # In Review -> Candidate
-  # OR:    {{jira.transition.test_case.for_manual}}               # Ready -> Manual
+  transition: {{tracker.transition.test_case.start_design}}   # Draft -> In Design
+  # later: {{tracker.transition.test_case.ready_to_run}}              # In Design -> Ready
+  # later: {{tracker.transition.test_case.automation_review_from_ready}}  # Ready -> In Review
+  # later: {{tracker.transition.test_case.approve_to_automate}}      # In Review -> Candidate
+  # OR:    {{tracker.transition.test_case.for_manual}}               # Ready -> Manual
 ```

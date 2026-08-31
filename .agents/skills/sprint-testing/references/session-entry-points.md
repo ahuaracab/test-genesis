@@ -335,7 +335,7 @@ After Session Start, run Stages 1 -> 2 -> 3 for the story. Then hand off to Stag
 ### Prerequisites
 
 - [ ] Session Start executed.
-- [ ] Story is "{{jira.status.story.ready_for_qa}}".
+- [ ] Story is "{{tracker.status.story.ready_for_qa}}".
 - [ ] Feature deployed to the active env (`{{WEB_URL}}` / `{{API_URL}}`).
 - [ ] Project context files loaded.
 
@@ -353,7 +353,7 @@ Actions:
 1. Read the story (ACs, business rules, dependencies) from the synced `.md` (materialized by `bun run jira:sync-issues get <KEY> --include-comments`).
 2. Triage (veto or risk score) — outputs: Full Plan vs Quick Plan vs Skip.
 3. Discover test data via `[DB_TOOL]` on `{{DB_MCP}}` (and/or `[API_TOOL]`).
-4. **ATP item from the field (find-or-create)**: find-or-create the Test Plan item `ATP: {STORY-KEY}: {story title}` FROM the Story's `{{jira.acceptance_test_plan}}` field content — pre-sprint the ATP lives ONLY in the field (shift-left is field-first); author fresh (item + field) when the field is empty. Modality jira-native: write `{{jira.acceptance_test_plan}}` / fallback comment instead.
+4. **ATP item from the field (find-or-create)**: find-or-create the Test Plan item `ATP: {STORY-KEY}: {story title}` FROM the Story's `{{tracker.acceptance_test_plan}}` field content — pre-sprint the ATP lives ONLY in the field (shift-left is field-first); author fresh (item + field) when the field is empty. Modality jira-native: write `{{tracker.acceptance_test_plan}}` / fallback comment instead.
 5. Create the TCs per SKILL.md §"TC creation timing" (jira-xray: sprint `Test` issues at executable detail; jira-native: outlines only, no `Test` work items).
 6. **ATS (jira-xray)**: create/update the Story's `ATS: {US_ID}: {story title}` (parent **QA Test Artifacts**, components inherited from the Story — mandatory) holding ALL the Story's TCs (Xray-internal membership); link **ATS→Story** via the `test` slug — THE coverage link (fills the coverage panel).
 7. **ATR with environment**: create the ATR Execution (`ATR: {STORY-KEY}: Story Testing`) ALWAYS carrying the Test Environment from `active_env` (**no ATR without environment** — hard gate). Derive the ATP's and the ATR's test lists FROM the ATS membership — never three independent id lists. Link ATP→Story and ATR→Story (administrative traceability; zero coverage). Link ATP -> ATR.
@@ -379,7 +379,7 @@ Reference: `references/exploration-patterns.md`.
 
 Actions:
 
-0. **Mark ticket as actively testing** (substrate-driven, idempotent, non-blocking): resolve `{{jira.transition.<work_type>.start_testing}}` and `{{jira.status.<work_type>.in_test}}` from `.agents/jira-workflows.json`; transition `<TICKET_KEY>` to the in-test state if it is not already there. Skip cleanly when the substrate has no in-test state for the work type (e.g. Bugs in this boilerplate's default substrate). Detail in `sprint-orchestration.md` Briefing 3 Step 1.
+0. **Mark ticket as actively testing** (substrate-driven, idempotent, non-blocking): resolve `{{tracker.transition.<work_type>.start_testing}}` and `{{tracker.status.<work_type>.in_test}}` from `.agents/jira-workflows.json`; transition `<TICKET_KEY>` to the in-test state if it is not already there. Skip cleanly when the substrate has no in-test state for the work type (e.g. Bugs in this boilerplate's default substrate). Detail in `sprint-orchestration.md` Briefing 3 Step 1.
 1. **Smoke test (5-10 min, ALWAYS FIRST)**: verify basic functionality works, no blocking errors. Go (proceed) or No-Go (STOP and report).
 2. **Deep exploration** as applicable:
    - UI on `{{WEB_URL}}` via `[AUTOMATION_TOOL]`.
@@ -409,10 +409,10 @@ Reference: `references/reporting-templates.md`.
 Actions:
 
 1. Compile TC summary (total, PASSED, FAILED, pass rate).
-2. Fill the ATR Test Report via `[TMS_TOOL] atr update {ATR-ID} --report "..."` (or write `{{jira.acceptance_test_results}}` / fallback comment in Modality jira-native). Mark ATR complete.
+2. Fill the ATR Test Report via `[TMS_TOOL] atr update {ATR-ID} --report "..."` (or write `{{tracker.acceptance_test_results}}` / fallback comment in Modality jira-native). Mark ATR complete.
 3. Materialize the read-only cache (never hand-written) per modality: jira-native -> `bun run jira:sync-issues get <KEY> --include-comments` -> `acceptance-test-results.md` in the STORY folder; jira-xray -> `bun run jira:sync-issues get <ATR_KEY>` -> `.context/PBI/test-executions/TESTEXEC-<ATR_KEY>-<slug>.md`.
 4. Post the QA comment to the ticket via `[ISSUE_TRACKER_TOOL]`. Use the user-story templates (PASSED / FAILED) from `reporting-templates.md`.
-5. Transition the ticket via substrate. Decision tree: Story PASSED -> `{{jira.transition.story.qa_sign_off}}`; Bug PASSED -> `{{jira.transition.bug.retest_passed}}`; Story FAILED with `{{FORMAL_BLOCKED_GATE}}=true` -> `{{jira.transition.story.defect_reported}}` (`in_test` -> `blocked`); Story FAILED non-strict (flag false or no `blocked` slug) -> leave in `{{jira.status.story.in_test}}` with linked bug; Bug FAILED -> leave in `{{jira.status.bug.ready_for_qa}}` (or `back` / `re_open` if previously closed). See `sprint-orchestration.md` Briefing 4 Step 5 for the full decision tree.
+5. Transition the ticket via substrate. Decision tree: Story PASSED -> `{{tracker.transition.story.qa_sign_off}}`; Bug PASSED -> `{{tracker.transition.bug.retest_passed}}`; Story FAILED with `{{FORMAL_BLOCKED_GATE}}=true` -> `{{tracker.transition.story.defect_reported}}` (`in_test` -> `blocked`); Story FAILED non-strict (flag false or no `blocked` slug) -> leave in `{{tracker.status.story.in_test}}` with linked bug; Bug FAILED -> leave in `{{tracker.status.bug.ready_for_qa}}` (or `back` / `re_open` if previously closed). See `sprint-orchestration.md` Briefing 4 Step 5 for the full decision tree.
 6. Attach evidence screenshot paths for the user.
 
 Output checkpoint:
@@ -453,7 +453,7 @@ All artifacts are created in Stage 1 with complete links; the ATS membership is 
 
 | Situation | Action |
 |-----------|--------|
-| US not ready | Verify status, wait for "{{jira.status.story.ready_for_qa}}" |
+| US not ready | Verify status, wait for "{{tracker.status.story.ready_for_qa}}" |
 | Staging down | Check deployment, escalate to DevOps |
 | Blocking bug found (smoke/env down, data integrity, security-exploitable) | Stop exploration, surface, wait for fix |
 | Non-blocking finding (cosmetic, minor validation, edge-case on non-critical TC) | Log it, mark TC FAILED, continue the pass; surface at Stage 2 close |
@@ -475,7 +475,7 @@ After Session Start, run Phase 1 -> Phase 2 -> Phase 3. Bugs use the same PBI fo
 | Ticket Status | Use this workflow? |
 |---------------|-------------------|
 | Deployed to staging | Yes — ready to retest |
-| In Progress / Dev Complete (not yet {{jira.status.story.ready_for_qa}}) | No — wait for deployment |
+| In Progress / Dev Complete (not yet {{tracker.status.story.ready_for_qa}}) | No — wait for deployment |
 | Already tested | No — already verified |
 
 ### Phase 1 — Triage + Planning
@@ -550,7 +550,7 @@ If triage is Code Review, skip Phases 2-3:
    - [x] No residual problematic code found
    RESULT: Verified
    No ATP/ATR created (low risk fix).
-   Ready for {{jira.status.bug.closed}} status.
+   Ready for {{tracker.status.bug.closed}} status.
    ```
 4. Post via `[ISSUE_TRACKER_TOOL]`. END of Code Review workflow.
 
@@ -562,7 +562,7 @@ For bugs that need Full Retesting:
 - ATR: the retest Execution `ReTest: {BUG_KEY}: {summary}` — ALWAYS created with the Test Environment from `active_env` (**no ATR without environment** — hard gate, `agentic-qa-core/references/stage-gates.md` §Stage 1)
 - Link ATP to ATR
 
-**Repro Test (Modality jira-xray, in-sprint)**: plan ONE repro `Test` by default — 1:N only when the bug's scope genuinely covers distinct conditions (justify per `agentic-qa-core/references/test-design-doctrine.md`). It is CREATED at fix-verification time (Phase 2), linked **Bug↔Test** via the `test` slug (`{{jira.link_types.test}}`, Bug `is tested by` Test — bugs are coverable), executed in the retest Execution, and its run recorded PASSED/FAILED (Phase 3).
+**Repro Test (Modality jira-xray, in-sprint)**: plan ONE repro `Test` by default — 1:N only when the bug's scope genuinely covers distinct conditions (justify per `agentic-qa-core/references/test-design-doctrine.md`). It is CREATED at fix-verification time (Phase 2), linked **Bug↔Test** via the `test` slug (`{{tracker.link_types.test}}`, Bug `is tested by` Test — bugs are coverable), executed in the retest Execution, and its run recorded PASSED/FAILED (Phase 3).
 
 **Modality jira-native — unchanged**: no TCs in-sprint. The bug ticket is the implicit *immediate* retest case. Reproduction steps = test steps. Expected vs Actual = pass/fail criteria. **Regression follow-up (golden rule, both modalities)**: if the bug is regression-worthy, Stage 4 (`test-documentation` bug-driven decision) ensures a persistent Test covers it — reuse the existing failed Test (or the in-sprint repro Test) or create one. Not every bug qualifies (a one-time typo in a stable area is treated like a failed test).
 
@@ -627,7 +627,7 @@ Templates (ATR body, QA comment Template C PASSED / Template D FAILED, evidence-
 
 1. **Automation opportunity assessment** — rate 0-2 each: Reproducibility, Stability, Risk, Frequency, Complexity. Totals: 8-10 HIGH / 5-7 MEDIUM / 0-4 LOW. Record suggested test type (E2E / API / DB) and effort (Low / Medium / High). The `test-documentation` skill will use this for the formal ROI decision.
 2. **Update ATR** — if none exists, create the retest Execution `ReTest: {BUG_KEY}: {summary}` (ALWAYS with the Test Environment from `active_env`). Fill with: ticket, environment, result (PASSED/FAILED), step-by-step verification, regression check, automation assessment. **Modality jira-xray**: record the repro Test's run in the retest Execution as PASSED/FAILED. Mark complete.
-3. **Ticket status + comment** — PASSED: add verification summary via Template C, transition via `{{jira.transition.bug.retest_passed}}` (`ready_for_qa` -> `closed`). FAILED: add failure details via Template D, leave the bug in `{{jira.status.bug.ready_for_qa}}` and tag the developer; if the bug was already `{{jira.status.bug.closed}}` (regression caught after sign-off), use `{{jira.transition.bug.back}}` (`closed` -> `ready_for_qa`) or `{{jira.transition.bug.re_open}}` (any -> `open`) per project policy. ALWAYS prepare the comment BEFORE transitioning.
+3. **Ticket status + comment** — PASSED: add verification summary via Template C, transition via `{{tracker.transition.bug.retest_passed}}` (`ready_for_qa` -> `closed`). FAILED: add failure details via Template D, leave the bug in `{{tracker.status.bug.ready_for_qa}}` and tag the developer; if the bug was already `{{tracker.status.bug.closed}}` (regression caught after sign-off), use `{{tracker.transition.bug.back}}` (`closed` -> `ready_for_qa`) or `{{tracker.transition.bug.re_open}}` (any -> `open`) per project policy. ALWAYS prepare the comment BEFORE transitioning.
 4. **Evidence paths for the user** — after posting, tell them the 1-2 most important screenshot paths to attach (pick bug-showing-fix for PASSED; before/after for regressions; skip navigation screenshots).
 5. **Update local PBI `context.md`** — Type: Bug, Status VERIFIED/FAILED, Verified date, Bug Summary (Was/Now), Verification Result + evidence path, Automation Assessment (Candidate/Priority/Reason), Notes.
 6. **Report to user** — `Bug Verification Complete` block with: bug, dev, result, verification summary table, evidence path, automation assessment, TMS artifacts (ATR id), next steps (ready for prod / add to automation backlog / return to dev).

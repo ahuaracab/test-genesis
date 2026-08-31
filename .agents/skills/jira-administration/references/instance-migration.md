@@ -273,7 +273,7 @@ jq -r 'to_entries[] | select(.value.options != null and (.value.options|length)=
   | "\(.key)\t\(.value.id)\t\(.value.type)\tOPTIONS EMPTY"' .agents/jira-fields.json
 ```
 
-Report each one. It is only harmless if no skill resolves `{{jira.<slug>.<option>}}` for that field — confirm rather than assume.
+Report each one. It is only harmless if no skill resolves `{{tracker.<slug>.<option>}}` for that field — confirm rather than assume.
 
 Then confirm no ID escaped the catalog:
 
@@ -284,7 +284,7 @@ grep -rnE "customfield_[0-9]{4,}" --include="*.ts" --include="*.md" --include="*
 
 **Match on digits, not on the `customfield_` prefix alone.** A bare-prefix grep also hits every legitimate mention: prose about `customfield_XXXXX`, the `customfield_*` wildcard, `customfield_<slug>` markers for unmapped fields, and `customfield_NNNNN` placeholders. In a mature repo that is dozens of false positives, and an operator told to "expect nothing" will either panic or learn to ignore the check.
 
-Expect only hits you can justify. A literal ID in a script, skill, or doc is a latent bug — it must resolve by slug against `.agents/jira-fields.json`. Two exemptions are legitimate: a tool-owner skill demonstrating syntax (`[ISSUE_TRACKER_TOOL] Update Field: id={{jira.<slug>}}`), where the dynamic slug resolves through the catalog, and any file the repo's own linter allowlists for this. Report every hit and classify it; do not silently rewrite.
+Expect only hits you can justify. A literal ID in a script, skill, or doc is a latent bug — it must resolve by slug against `.agents/jira-fields.json`. Two exemptions are legitimate: a tool-owner skill demonstrating syntax (`[ISSUE_TRACKER_TOOL] Update Field: id={{tracker.<slug>}}`), where the dynamic slug resolves through the catalog, and any file the repo's own linter allowlists for this. Report every hit and classify it; do not silently rewrite.
 
 **Custom fields are not the only per-instance IDs.** Statuses, transitions and link types are reassigned by the same migration and hide in the same places — env examples, docs, commented reference implementations:
 
@@ -294,7 +294,7 @@ grep -rnE '(TRANSITION|STATUS|LINK_?TYPE)[A-Z_]*\s*[=:]\s*"?[0-9]{2,}' \
   | grep -v node_modules | grep -v "^\./\.agents/"
 ```
 
-These resolve through `.agents/jira-workflows.json` (`{{jira.transition.<work_type>.<slug>}}`, `{{jira.<work_type>.<status>}}`) and `.agents/jira-link-types.json`. A literal number is the same latent bug wearing different clothes.
+These resolve through `.agents/jira-workflows.json` (`{{tracker.transition.<work_type>.<slug>}}`, `{{tracker.<work_type>.<status>}}`) and `.agents/jira-link-types.json`. A literal number is the same latent bug wearing different clothes.
 
 **Also sweep the override channel.** Projects often expose an env var or config constant that PINS a field ID, as an escape hatch over the catalog (`*_FIELD`, `*_FIELD_ID`, `*_CUSTOM_FIELD`). A pinned value survives the catalog regeneration untouched and keeps pointing at the old instance — the exact silent-write bug this command exists to prevent, reintroduced through the back door:
 

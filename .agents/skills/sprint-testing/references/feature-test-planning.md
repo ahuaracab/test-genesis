@@ -242,7 +242,7 @@ Feed this section into each child ATP so per-story planning only has to say "use
 3. **Materialize the local cache**: run `bun run jira:sync-issues get <EPIC-KEY> --include-comments`, which writes `.context/PBI/epics/EPIC-<KEY>-<slug>/feature-test-plan.md`. Read it back to confirm.
 4. **Report to the user**: executive summary covering complexity, top 3 risks, open PO/Dev questions, and the estimated total test count.
 
-Mirror-order is Jira → local. The local `feature-test-plan.md` is a read-only cache emitted by the sync; Jira is source of truth.
+Mirror-order is Jira → local. The local `feature-test-plan.md` is a read-only cache emitted by the sync; TMS is source of truth.
 
 ---
 
@@ -261,7 +261,7 @@ Else:
     title: FTP: <EPIC-KEY>: {feature}
     parentEpic: QA Master Test Plan
   [ISSUE_TRACKER_TOOL] Update Issue: issue=<FTP_KEY>, description={the 7-section plan}
-  [ISSUE_TRACKER_TOOL] Link Issues: linkType={{jira.link_types.test.name}}, outward=<FTP_KEY>, inward=<EPIC-KEY>   # FTP tests the feature Epic
+  [ISSUE_TRACKER_TOOL] Link Issues: linkType={{tracker.link_types.test.name}}, outward=<FTP_KEY>, inward=<EPIC-KEY>   # FTP tests the feature Epic
   # Fallback ONLY when the Test Plan work type is unavailable:
   #   [ISSUE_TRACKER_TOOL] write feature-test-plan content to the epic field (or `## Feature Test Plan` fallback comment)
   [ISSUE_TRACKER_TOOL] update epic description + label `test-plan-ready`

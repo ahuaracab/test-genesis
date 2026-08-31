@@ -20,8 +20,8 @@ This reference defines:
 | Current Story status | `bun run jira:sync-issues get {STORY_KEY}`, then read synced status (or `acli search` for the trivial status-only lookup) |
 | Current Story labels | Same synced read — labels list |
 | Modality | From the session's `progress.md` (`.session/shift-left-testing/<batch-id>/`, resolved in shift-left-testing Phase 0.1). Informational here — the ATP write is field-first in both modalities |
-| TMS field map | `.agents/jira-fields.json` → `{{jira.acceptance_criteria}}`, `{{jira.acceptance_test_plan}}` |
-| Workflow transitions | `.agents/jira-workflows.json` → `{{jira.transition.story.analyze}}`, `{{jira.transition.story.estimate}}` |
+| TMS field map | `.agents/jira-fields.json` → `{{tracker.acceptance_criteria}}`, `{{tracker.acceptance_test_plan}}` |
+| Workflow transitions | `.agents/jira-workflows.json` → `{{tracker.transition.story.analyze}}`, `{{tracker.transition.story.estimate}}` |
 | Tracking subtask | The `[QA] Shift-Left Review` subtask created in Phase 1 (In Progress). Work type + Done transition from `.agents/jira-workflows.json`; if the catalog has no subtask work type, Phase 1 skipped it — Step 5b then skips with a warning too |
 
 ---
@@ -32,13 +32,13 @@ This reference defines:
 
 ### Step 1a — Write refined ACs to the Jira `acceptance_criteria` field
 
-The refined Acceptance Criteria are CANONICAL and belong in the dedicated Jira field — Jira is source of truth; the local `acceptance-criteria.md` is a read-only cache produced by the sync. NEVER hand-write that file.
+The refined Acceptance Criteria are CANONICAL and belong in the dedicated Jira field — TMS is source of truth; the local `acceptance-criteria.md` is a read-only cache produced by the sync. NEVER hand-write that file.
 
 ```
 [ISSUE_TRACKER_TOOL] Update Issue:
   issue: {STORY_KEY}
   fields:
-    {{jira.acceptance_criteria}}: <Refined ACs — Phase 3 of shift-left-refinement.md verbatim>
+    {{tracker.acceptance_criteria}}: <Refined ACs — Phase 3 of shift-left-refinement.md verbatim>
 ```
 
 FALLBACK (field absent on this instance): post the refined ACs as a structured comment headed `## Acceptance Criteria`, per `.agents/jira-required.yaml` → `acceptance_criteria.fallback` (`{ target: comment, label: "Acceptance Criteria" }`). Never block.
@@ -70,7 +70,7 @@ Description section template:
 ### Technical Questions for Dev
 {Numbered list — copy verbatim from §Technical Questions for Dev.}
 
-> Full refinement (Phases 1-5, coverage outlines, risk + data feasibility) lives in the ATP — the `{{jira.acceptance_test_plan}}` field (Step 2; `/sprint-testing` Stage 1 later materializes it as the Test Plan issue).
+> Full refinement (Phases 1-5, coverage outlines, risk + data feasibility) lives in the ATP — the `{{tracker.acceptance_test_plan}}` field (Step 2; `/sprint-testing` Stage 1 later materializes it as the Test Plan issue).
 ```
 
 ```
@@ -83,7 +83,7 @@ The Handoff subagent must read the current description FIRST (from the synced `.
 
 ### Step 2 — Populate the ATP (field-first — both modalities)
 
-> **ONE ATP per Story, authored early — as FIELD content, never as an item.** Shift-Left does not create a separate DRAFT artifact, and it does not create the Test Plan issue either. Pre-sprint, the ATP's home is the `{{jira.acceptance_test_plan}}` custom field on the Story. `/sprint-testing` Stage 1 creates the real **Test Plan** issue (titled `ATP: {STORY-KEY}: {story title}`, parented to the **QA Master Test Plan** epic, linked to the Story) FROM this field content, and refines the same ATP into the executable superset. There is no `(Shift-Left DRAFT)` title variant and no second Test Plan to reconcile later.
+> **ONE ATP per Story, authored early — as FIELD content, never as an item.** Shift-Left does not create a separate DRAFT artifact, and it does not create the Test Plan issue either. Pre-sprint, the ATP's home is the `{{tracker.acceptance_test_plan}}` custom field on the Story. `/sprint-testing` Stage 1 creates the real **Test Plan** issue (titled `ATP: {STORY-KEY}: {story title}`, parented to the **QA Master Test Plan** epic, linked to the Story) FROM this field content, and refines the same ATP into the executable superset. There is no `(Shift-Left DRAFT)` title variant and no second Test Plan to reconcile later.
 >
 > **Why field-first pre-sprint**: PO has not estimated yet and scope may shrink — creating the item this early wastes an artifact and leaves a second copy for Stage 1 to reconcile. The field IS the only pre-sprint ATP write, in BOTH modalities; modality only decides which engine Stage 1 uses later.
 >
@@ -95,17 +95,17 @@ The write is identical in Modality jira-xray and Modality jira-native:
 [ISSUE_TRACKER_TOOL] Update Issue:
   issue: {STORY_KEY}
   fields:
-    {{jira.acceptance_test_plan}}: <full shift-left-refinement.md body>
+    {{tracker.acceptance_test_plan}}: <full shift-left-refinement.md body>
 ```
 
-FALLBACK (the instance has not provisioned `{{jira.acceptance_test_plan}}`): skip the field write and switch Step 3 to fallback mode — the `## Acceptance Test Plan (ATP)` comment carries the full body inline, per `.agents/jira-required.yaml` → `acceptance_test_plan.fallback` (`{ target: comment, label: "Acceptance Test Plan (ATP)" }`). Warn the user in the per-Story summary. Never block.
+FALLBACK (the instance has not provisioned `{{tracker.acceptance_test_plan}}`): skip the field write and switch Step 3 to fallback mode — the `## Acceptance Test Plan (ATP)` comment carries the full body inline, per `.agents/jira-required.yaml` → `acceptance_test_plan.fallback` (`{ target: comment, label: "Acceptance Test Plan (ATP)" }`). Warn the user in the per-Story summary. Never block.
 
 ### Step 3 — Handoff notification + fallback comment
 
-Jira is the source of truth: the ATP lives in the `{{jira.acceptance_test_plan}}` field (Step 2) — do NOT mirror it into a comment when the field exists. Post ONE handoff comment on the Story:
+Jira is the source of truth: the ATP lives in the `{{tracker.acceptance_test_plan}}` field (Step 2) — do NOT mirror it into a comment when the field exists. Post ONE handoff comment on the Story:
 
-- **Field present (default)**: a SHORT notification — the pre-sprint ATP is ready for review in the `{{jira.acceptance_test_plan}}` field. Do NOT paste the full body.
-- **FALLBACK — only if `{{jira.acceptance_test_plan}}` is absent on this instance** (per `.agents/jira-required.yaml` → `acceptance_test_plan.fallback`, `{ target: comment, label: "Acceptance Test Plan (ATP)" }`): inline the full body under a `## Acceptance Test Plan (ATP)` heading so the content still lands somewhere readable.
+- **Field present (default)**: a SHORT notification — the pre-sprint ATP is ready for review in the `{{tracker.acceptance_test_plan}}` field. Do NOT paste the full body.
+- **FALLBACK — only if `{{tracker.acceptance_test_plan}}` is absent on this instance** (per `.agents/jira-required.yaml` → `acceptance_test_plan.fallback`, `{ target: comment, label: "Acceptance Test Plan (ATP)" }`): inline the full body under a `## Acceptance Test Plan (ATP)` heading so the content still lands somewhere readable.
 
 ```
 [ISSUE_TRACKER_TOOL] Add Comment:
@@ -113,7 +113,7 @@ Jira is the source of truth: the ATP lives in the `{{jira.acceptance_test_plan}}
   body: |
     ## Acceptance Test Plan (ATP) — ready for pre-sprint review
     {@PO_HANDLE} {@DEV_LEAD_HANDLE}
-    The ATP lives in the {{jira.acceptance_test_plan}} field.
+    The ATP lives in the {{tracker.acceptance_test_plan}} field.
     # FALLBACK ONLY (field absent): replace the pointer line above with the full staged refinement body.
 
     Action Required: review ambiguities, answer critical questions, confirm edge-case behavior, validate parametrization.
@@ -122,7 +122,7 @@ Jira is the source of truth: the ATP lives in the `{{jira.acceptance_test_plan}}
     Test Plan issue from this field and refines it into the executable superset.
 ```
 
-`fix-traceability` checks the `{{jira.acceptance_test_plan}}` field, or this `## Acceptance Test Plan (ATP)` fallback comment when the field is absent.
+`fix-traceability` checks the `{{tracker.acceptance_test_plan}}` field, or this `## Acceptance Test Plan (ATP)` fallback comment when the field is absent.
 
 Mention rule: include `@PO_HANDLE` and `@DEV_LEAD_HANDLE` in the comment IF those handles are available in `.agents/project.yaml`. Otherwise omit — mention-spam is worse than no mention.
 
@@ -141,27 +141,27 @@ Both labels are appended (never replaced). If the Story already carries an older
 
 ### Step 5 — Transition
 
-> **Guardrail**: NEVER advance beyond `{{jira.status.story.estimation}}`. PO + Dev lead own `estimate -> ready_for_dev`.
+> **Guardrail**: NEVER advance beyond `{{tracker.status.story.estimation}}`. PO + Dev lead own `estimate -> ready_for_dev`.
 
 Read current status, then transition along the shortest valid path to `estimation`:
 
 | Current status | Transitions to apply | Resolved IDs |
 |----------------|----------------------|--------------|
-| `{{jira.status.story.backlog}}` | `{{jira.transition.story.analyze}}` → `{{jira.transition.story.estimate}}` | id 2 (Analyze), then id 3 (Estimate) |
-| `{{jira.status.story.shift_left_qa}}` | `{{jira.transition.story.estimate}}` | id 3 (Estimate) |
-| `{{jira.status.story.estimation}}` | (none — already there) | — |
-| `{{jira.status.story.ready_for_dev}}`, `{{jira.status.story.in_progress}}`, `{{jira.status.story.in_review}}`, `{{jira.status.story.ready_for_qa}}`, ... | SKIP transition — log warning | refinement still lands; workflow untouched |
-| `{{jira.status.story.aborted}}`, `{{jira.status.story.deployed_to_production}}` | SKIP transition + WARN user — terminal | refinement is informational only |
+| `{{tracker.status.story.backlog}}` | `{{tracker.transition.story.analyze}}` → `{{tracker.transition.story.estimate}}` | id 2 (Analyze), then id 3 (Estimate) |
+| `{{tracker.status.story.shift_left_qa}}` | `{{tracker.transition.story.estimate}}` | id 3 (Estimate) |
+| `{{tracker.status.story.estimation}}` | (none — already there) | — |
+| `{{tracker.status.story.ready_for_dev}}`, `{{tracker.status.story.in_progress}}`, `{{tracker.status.story.in_review}}`, `{{tracker.status.story.ready_for_qa}}`, ... | SKIP transition — log warning | refinement still lands; workflow untouched |
+| `{{tracker.status.story.aborted}}`, `{{tracker.status.story.deployed_to_production}}` | SKIP transition + WARN user — terminal | refinement is informational only |
 
 Pseudocode:
 
 ```
 [ISSUE_TRACKER_TOOL] read status: {STORY_KEY}    # trivial status-only lookup — acli search OK
 if status == backlog:
-    [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.analyze}}    # -> shift_left_qa
-    [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.estimate}}   # -> estimation
+    [ISSUE_TRACKER_TOOL] Transition: {{tracker.transition.story.analyze}}    # -> shift_left_qa
+    [ISSUE_TRACKER_TOOL] Transition: {{tracker.transition.story.estimate}}   # -> estimation
 elif status == shift_left_qa:
-    [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.estimate}}   # -> estimation
+    [ISSUE_TRACKER_TOOL] Transition: {{tracker.transition.story.estimate}}   # -> estimation
 elif status == estimation:
     # noop — already at target
 elif status in (ready_for_dev, in_progress, in_review, ready_for_qa, qa_approved, in_test, ready_for_release, deployed_to_production, blocked, aborted):
@@ -197,7 +197,7 @@ Both modalities (field-first — there is no Test Plan item to trace pre-sprint)
 bun run jira:sync-issues get {STORY_KEY} --include-comments
 # then read the synced field files + comments.md. Verify:
 #   - acceptance_criteria field (or "## Acceptance Criteria" fallback comment) != empty
-#   - field {{jira.acceptance_test_plan}} != empty
+#   - field {{tracker.acceptance_test_plan}} != empty
 #     (or the "## Acceptance Test Plan (ATP)" fallback comment carries the full body
 #      when the field is absent on this instance)
 #   - handoff comment "## Acceptance Test Plan (ATP)" present and points to the field
@@ -347,9 +347,9 @@ Each step is idempotent:
 ## Gotchas
 
 1. **Description append, never overwrite.** Read first, append second.
-2. **The comment is a pointer, not a mirror.** When `{{jira.acceptance_test_plan}}` exists, the handoff comment only points to the field — never paste the full body. The full body goes in the comment ONLY in fallback mode (field absent). `fix-traceability` checks the field, or the fallback comment when the field is absent.
+2. **The comment is a pointer, not a mirror.** When `{{tracker.acceptance_test_plan}}` exists, the handoff comment only points to the field — never paste the full body. The full body goes in the comment ONLY in fallback mode (field absent). `fix-traceability` checks the field, or the fallback comment when the field is absent.
 3. **Transition guardrail.** STOP at `estimation`. Stories past that point keep the refinement (description + field + comment + labels) but skip transition.
-4. **No TMS items pre-sprint.** This protocol never creates the Test Plan issue — `/sprint-testing` Stage 1 creates it from the `{{jira.acceptance_test_plan}}` field content. If an older session already left a pre-sprint Test Plan on the Story, leave it, note it in the per-Story log, and let Stage 1 reconcile.
+4. **No TMS items pre-sprint.** This protocol never creates the Test Plan issue — `/sprint-testing` Stage 1 creates it from the `{{tracker.acceptance_test_plan}}` field content. If an older session already left a pre-sprint Test Plan on the Story, leave it, note it in the per-Story log, and let Stage 1 reconcile.
 5. **Mention discipline.** Only mention PO/Dev-lead handles that are explicitly listed in `.agents/project.yaml`. No guessing.
 6. **Dated label** (`shift-left-{date}`) is APPENDED on every refinement. `/sprint-testing` reads the most recent one. Old dated labels are NOT pruned by this skill.
 7. **Resume safety.** Every step is idempotent — re-running a partially-completed Story should converge to the same final state.
@@ -364,7 +364,7 @@ Each step is idempotent:
 
 - [ ] All accepted Stories ran the per-Story handoff
 - [ ] Each per-Story log captured in the session's `progress.md`
-- [ ] No transition advanced beyond `{{jira.status.story.estimation}}`
+- [ ] No transition advanced beyond `{{tracker.status.story.estimation}}`
 - [ ] No Test Plan item created (field-first — the item is `/sprint-testing` Stage 1's job)
 - [ ] `[QA] Shift-Left Review` subtask per Story: annotations posted + transitioned to Done (or skipped with warning)
 - [ ] Batch report written to `.session/shift-left-testing/<YYYY-MM-DD>-<descriptor>/batch-report.md`

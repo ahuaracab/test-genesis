@@ -176,15 +176,15 @@ The Description always carries Steps to Reproduce. Any field that falls back her
 
 | Field | Slug | Type | Description fallback heading |
 |-------|------|------|------------------------------|
-| Actual Result | `{{jira.actual_result}}` | string (paragraph) | `## Actual Result` |
-| Expected Result | `{{jira.expected_result}}` | string (paragraph) | `## Expected Result` |
-| Error Type | `{{jira.error_type}}` | option | `**Error Type**: <value>` |
-| Severity | `{{jira.severity}}` | option | `**Severity**: <value>` |
-| Test Environment | `{{jira.test_environment}}` | option | `**Test Environment**: <value>` |
-| Root Cause | `{{jira.root_cause}}` | option | `## Root Cause: <value>` |
-| Workaround | `{{jira.workaround}}` | string (paragraph) | `## Workaround` |
-| Evidence | `{{jira.evidence}}` | string (paragraph) | `## Evidence` |
-| Fix | `{{jira.fix}}` | option | `**Fix**: bugfix \| hotfix` |
+| Actual Result | `{{tracker.actual_result}}` | string (paragraph) | `## Actual Result` |
+| Expected Result | `{{tracker.expected_result}}` | string (paragraph) | `## Expected Result` |
+| Error Type | `{{tracker.error_type}}` | option | `**Error Type**: <value>` |
+| Severity | `{{tracker.severity}}` | option | `**Severity**: <value>` |
+| Test Environment | `{{tracker.test_environment}}` | option | `**Test Environment**: <value>` |
+| Root Cause | `{{tracker.root_cause}}` | option | `## Root Cause: <value>` |
+| Workaround | `{{tracker.workaround}}` | string (paragraph) | `## Workaround` |
+| Evidence | `{{tracker.evidence}}` | string (paragraph) | `## Evidence` |
+| Fix | `{{tracker.fix}}` | option | `**Fix**: bugfix \| hotfix` |
 
 **Field format rules:** string fields pass a plain string; dropdowns pass `{"value": "Option"}`; omit optional fields (do not pass `null`).
 
@@ -268,7 +268,7 @@ Before calling `[ISSUE_TRACKER_TOOL] Create issue`, present the full draft (titl
 
    ```
    [ISSUE_TRACKER_TOOL] Link Issues:
-     linkType: {{jira.link_types.problem_incident.name}}   # Story causes Bug
+     linkType: {{tracker.link_types.problem_incident.name}}   # Story causes Bug
      # Story is the outward party (causes); Bug is the inward party (is caused by)
      story: {STORY_KEY}
      bug:   {BUG-KEY}
@@ -276,7 +276,7 @@ Before calling `[ISSUE_TRACKER_TOOL] Create issue`, present the full draft (titl
 
    Resolve the `problem_incident` link type by slug only, create one edge, then run the mandatory direction check (confirm the Story's outward partner is the Bug under `causes`) — full mechanics in `agentic-qa-core/references/traceability-linking.md` (§2 slug resolution, §4 directionality + verification). Defer the `--out`/`--in` flag handling to `/acli` per `[ISSUE_TRACKER_TOOL]`.
 2. Comment on the related story with a back-reference: `Bug found during exploratory testing: {BUG-KEY} - {title}`.
-3. **Set QA Assignee = self** (`{{jira.qa_assignee}}`) — the authenticated session user who filed the report (the same identity that becomes `reporter`). **Never-overwrite**: read the current value first; write only if empty, or on an explicit, justified handover. This is the QA owner of the issue and is DISTINCT from the native dev `assignee` (which stays free for dev triage — do NOT set it). Per `agentic-qa-core/references/defect-management-doctrine.md` Part 2; customfield write mechanics (REST `PUT`, read-before-write) → Part 6 + `/acli`.
+3. **Set QA Assignee = self** (`{{tracker.qa_assignee}}`) — the authenticated session user who filed the report (the same identity that becomes `reporter`). **Never-overwrite**: read the current value first; write only if empty, or on an explicit, justified handover. This is the QA owner of the issue and is DISTINCT from the native dev `assignee` (which stays free for dev triage — do NOT set it). Per `agentic-qa-core/references/defect-management-doctrine.md` Part 2; customfield write mechanics (REST `PUT`, read-before-write) → Part 6 + `/acli`.
 4. Update the ticket's PBI `context.md` with the new bug key.
 
 ---
@@ -330,7 +330,7 @@ Apply the branch that matches the resolved modality (do not mix).
 
 > **Prerequisite (both modalities)**: Load `/acli` skill before any `[ISSUE_TRACKER_TOOL]` call below. In Modality jira-xray additionally load `/xray-cli` for `[TMS_TOOL] Update Run` and `[TMS_TOOL] Import Results`. Skip if Session Start §0.1 in `SKILL.md` already loaded them.
 
-> **ATR item (excellence default)** — by excellence the ATR is the **Test Execution** issue titled `ATR: {STORY-KEY}: Story Testing` (the Story-level run, named **Story Testing**, runs ONCE per sprint), created in Stage 1 — ALWAYS carrying the Test Environment from `active_env` in `.agents/project.yaml` (no ATR without environment; hard gate: `agentic-qa-core/references/stage-gates.md` §Stage 1) — and parented to the **QA Test Artifacts** epic; its test list is DERIVED from the Story's ATS membership. Stage 3 fills its body + run results below. Bug retests use the Execution `ReTest: {BUG_KEY}: {summary}` (same environment rule) and record the repro Test's run there. The Story custom field (`{{jira.acceptance_test_results}}`) is a **fallback ONLY** when the Test Execution work type is unavailable.
+> **ATR item (excellence default)** — by excellence the ATR is the **Test Execution** issue titled `ATR: {STORY-KEY}: Story Testing` (the Story-level run, named **Story Testing**, runs ONCE per sprint), created in Stage 1 — ALWAYS carrying the Test Environment from `active_env` in `.agents/project.yaml` (no ATR without environment; hard gate: `agentic-qa-core/references/stage-gates.md` §Stage 1) — and parented to the **QA Test Artifacts** epic; its test list is DERIVED from the Story's ATS membership. Stage 3 fills its body + run results below. Bug retests use the Execution `ReTest: {BUG_KEY}: {summary}` (same environment rule) and record the repro Test's run there. The Story custom field (`{{tracker.acceptance_test_results}}`) is a **fallback ONLY** when the Test Execution work type is unavailable.
 
 #### Modality jira-xray (ATR = Test Execution)
 
@@ -366,9 +366,9 @@ If the run was already imported from CI via `[TMS_TOOL] Import Results`, the Tes
 [ISSUE_TRACKER_TOOL] Update Issue:
   issue: {STORY_KEY}
   fields:
-    {{jira.acceptance_test_results}}: {ATR body from §2.2}
+    {{tracker.acceptance_test_results}}: {ATR body from §2.2}
 
-# Fallback only if {{jira.acceptance_test_results}} is absent in .agents/jira-fields.json:
+# Fallback only if {{tracker.acceptance_test_results}} is absent in .agents/jira-fields.json:
 [ISSUE_TRACKER_TOOL] Add Comment:
   issue: {STORY_KEY}
   body: |
@@ -391,15 +391,15 @@ for each {TEST_KEY, result} in run:
 | Modality | Completion signal |
 |----------|-------------------|
 | A (Xray) | Test Execution issue transitioned to `Done`; all Test Runs have terminal status (PASS/FAIL/BLOCKED/ABORTED, not TODO/EXECUTING). |
-| B (Jira-native) | `{{jira.acceptance_test_results}}` populated with full body (not placeholder), or the `## Acceptance Test Results (ATR)` fallback comment when the field is absent; every linked TC has a terminal Test Status. |
+| B (Jira-native) | `{{tracker.acceptance_test_results}}` populated with full body (not placeholder), or the `## Acceptance Test Results (ATR)` fallback comment when the field is absent; every linked TC has a terminal Test Status. |
 
 > **TC body**: the test-case body = the `Test` issue's `description` (synced in both modalities). The Xray Gherkin / Test-Steps plugin field is NOT synced — it only mirrors the description.
 
 ### 2.5 Local cache (`acceptance-test-results.md`, from sync)
 
-After the ATR is in Jira, materialize the read-only cache per modality. This is a sync-emitted cache — NEVER hand-write or hand-edit it. Jira is source of truth. (The old hand-written `test-report.md` mirror is retired.)
+After the ATR is in Jira, materialize the read-only cache per modality. This is a sync-emitted cache — NEVER hand-write or hand-edit it. TMS is source of truth. (The old hand-written `test-report.md` mirror is retired.)
 
-- **Modality jira-native**: ATR = the Story's `{{jira.acceptance_test_results}}` field (or `## Acceptance Test Results (ATR)` fallback comment). Run `bun run jira:sync-issues get <STORY_KEY> --include-comments` → `acceptance-test-results.md` at `.../stories/STORY-<KEY>-<slug>/acceptance-test-results.md`.
+- **Modality jira-native**: ATR = the Story's `{{tracker.acceptance_test_results}}` field (or `## Acceptance Test Results (ATR)` fallback comment). Run `bun run jira:sync-issues get <STORY_KEY> --include-comments` → `acceptance-test-results.md` at `.../stories/STORY-<KEY>-<slug>/acceptance-test-results.md`.
 - **Modality jira-xray**: ATR = the **Test Execution** issue's `description`. Run `bun run jira:sync-issues get <ATR_KEY>` → `test-executions/TESTEXEC-<ATR_KEY>-<slug>.md` (the sync supports the Test Execution issue type). Per-TC run results (pass/fail) are NOT synced — read those via `[TMS_TOOL]` (xray-cli).
 
 Also append to `context.md`:
@@ -409,7 +409,7 @@ Also append to `context.md`:
 
 **Result:** {PASSED | FAILED | BLOCKED}
 **Workflow Complete:** {date}
-**Next:** {{{jira.status.story.qa_approved}} | Wait for fixes}
+**Next:** {{{tracker.status.story.qa_approved}} | Wait for fixes}
 ```
 
 ### 2.6 Report-to-user summary
@@ -598,12 +598,12 @@ Record the gate outcome (hypothesis, cited fact, decision) in the ATR Observatio
 1. ATR marked complete in TMS via `[TMS_TOOL]`.
 2. QA comment posted (Template A, B, C or D) via `[ISSUE_TRACKER_TOOL]`.
 3. Evidence Handoff emitted per §3.5 (ranked + captioned, absolute paths, auto-embed offered via the §1.3 helper).
-4. Ticket transitioned — Story PASSED -> `{{jira.status.story.qa_approved}}` (via `{{jira.transition.story.qa_sign_off}}`); Bug VERIFIED -> `{{jira.status.bug.closed}}` (via `{{jira.transition.bug.retest_passed}}`); Story FAILED **(run the §5.0 recalibration gate first for any security/auth/framework-default FAIL — a recalibrated finding becomes GO-with-debt and takes the PASSED path, not a blocking transition)** with `{{FORMAL_BLOCKED_GATE}}=true` -> `{{jira.status.story.blocked}}` (via `{{jira.transition.story.defect_reported}}`); Story FAILED non-strict -> left in `{{jira.status.story.in_test}}` with linked bug; Bug NOT FIXED -> left in `{{jira.status.bug.ready_for_qa}}` pending dev. See `sprint-orchestration.md` Briefing 4 Step 5 for the full decision tree.
+4. Ticket transitioned — Story PASSED -> `{{tracker.status.story.qa_approved}}` (via `{{tracker.transition.story.qa_sign_off}}`); Bug VERIFIED -> `{{tracker.status.bug.closed}}` (via `{{tracker.transition.bug.retest_passed}}`); Story FAILED **(run the §5.0 recalibration gate first for any security/auth/framework-default FAIL — a recalibrated finding becomes GO-with-debt and takes the PASSED path, not a blocking transition)** with `{{FORMAL_BLOCKED_GATE}}=true` -> `{{tracker.status.story.blocked}}` (via `{{tracker.transition.story.defect_reported}}`); Story FAILED non-strict -> left in `{{tracker.status.story.in_test}}` with linked bug; Bug NOT FIXED -> left in `{{tracker.status.bug.ready_for_qa}}` pending dev. See `sprint-orchestration.md` Briefing 4 Step 5 for the full decision tree.
 5. **Create the blocking traceability link — Story `is blocked by` Bug.** Whenever the `defect_reported` → `blocked` gate fires (`{{FORMAL_BLOCKED_GATE}}=true`), the status transition alone does not record the dependency; create the issuelink so the block gate and coverage consumers can walk it:
 
    ```
    [ISSUE_TRACKER_TOOL] Link Issues:
-     linkType: {{jira.link_types.blocks.name}}   # Bug blocks Story → Story is blocked by Bug
+     linkType: {{tracker.link_types.blocks.name}}   # Bug blocks Story → Story is blocked by Bug
      # The Bug is the outward party (blocks); the Story is the inward party (is blocked by)
      bug:   {BUG-KEY}
      story: {STORY_KEY}
@@ -645,12 +645,12 @@ When some TCs pass and others fail, set ATR result to `PASSED WITH ISSUES`. File
 
 - [ ] All Stage 2 TCs have final status PASSED or FAILED
 - [ ] Bugs, if any, filed with complete custom fields (§1.10) and human confirmation
-- [ ] ATR body written in the §2.2 plain-text format and uploaded via `[TMS_TOOL]` (or to `{{jira.acceptance_test_results}}` / `## Acceptance Test Results (ATR)` fallback comment)
+- [ ] ATR body written in the §2.2 plain-text format and uploaded via `[TMS_TOOL]` (or to `{{tracker.acceptance_test_results}}` / `## Acceptance Test Results (ATR)` fallback comment)
 - [ ] Synced ATR cache materialized (not hand-written) — jira-native: `acceptance-test-results.md` via `bun run jira:sync-issues get <STORY_KEY> --include-comments`; jira-xray: `test-executions/TESTEXEC-<ATR_KEY>-<slug>.md` via `bun run jira:sync-issues get <ATR_KEY>` (per-TC run results read via `[TMS_TOOL]`, not synced)
 - [ ] Correct QA comment template chosen (A/B/C/D) and posted via `[ISSUE_TRACKER_TOOL]`
 - [ ] Evidence Handoff emitted (§3.5): ranked 1-4 shots with business captions, skip list, API blocks redacted, files ls-verified; auto-embed offered
 - [ ] Blocking/defect ticket mentions in the posted comment are real links, not bare keys (§3 real-link rule)
-- [ ] Ticket transitioned (story PASSED -> `{{jira.status.story.qa_approved}}`; bug VERIFIED -> `{{jira.status.bug.closed}}`)
+- [ ] Ticket transitioned (story PASSED -> `{{tracker.status.story.qa_approved}}`; bug VERIFIED -> `{{tracker.status.bug.closed}}`)
 - [ ] `context.md` updated with Final Status block
 - [ ] Batch mode only: `SPRINT-{N}-TESTING.md` framework file updated AFTER the above
 - [ ] Next-stage routing identified (`test-documentation` / `test-automation` / `regression-testing`, or none)

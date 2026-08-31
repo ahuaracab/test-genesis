@@ -50,7 +50,7 @@ answered YES or a justified N/A) — not vibes. "N/A" is a valid answer only whe
 
 ```
 [ ] ATP authored as a **Test Plan** item (`ATP: {STORY-KEY}: {title}`), find-or-created FROM the
-    Story's `{{jira.acceptance_test_plan}}` field content (shift-left is field-first — pre-sprint
+    Story's `{{tracker.acceptance_test_plan}}` field content (shift-left is field-first — pre-sprint
     the ATP lives ONLY in the field; the item is born here); Story custom field only as fallback
 [ ] xray — Set-first order honored: the Story's **ATS** (`ATS: {US_ID}: {story title}`, mandatory
     even with 1 TC; parent QA Test Artifacts; components inherited from the Story) created/updated

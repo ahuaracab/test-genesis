@@ -1,0 +1,282 @@
+# .agents/adapters/azure-devops/tms-config.yaml
+#
+# Azure DevOps Test Management System adapter configuration.
+# Maps abstract TMS field names to Azure DevOps work item field implementations.
+#
+# Azure DevOps uses:
+# - Custom fields on User Story, Bug, and Test Case work items
+# - Test Plan and Test Suite for hierarchical test organization
+# - Azure Test Plans for test management (separate from DevOps boards)
+
+tms:
+  name: Azure DevOps
+  id: azure-devops
+  description: Test management via Microsoft Azure DevOps
+  version: "1.0"
+
+# Field mappings: map abstract slugs to Azure DevOps custom field names.
+# Azure DevOps field names follow the pattern: Custom.<FieldName>
+field_mapping:
+  # Story/User-story fields
+  acceptance_criteria: Custom.AcceptanceCriteria
+  acceptance_test_results: Custom.AcceptanceTestResults
+  business_rules_specification: Custom.BusinessRulesSpecification
+  scope: Custom.Scope
+  out_of_scope: Custom.OutOfScope
+  mockup: Custom.Mockup
+  workflow: Custom.Workflow
+  story_points: Microsoft.VSTS.Scheduling.StoryPoints
+  weblink: Custom.Weblink
+
+  # Planning fields
+  feature_test_plan: Custom.FeatureTestPlan
+  feature_implementation_plan: Custom.FeatureImplementationPlan
+  spec_implementation_plan: Custom.SpecImplementationPlan
+
+  # Bug/Defect fields
+  actual_result: Custom.ActualResult
+  expected_result: Custom.ExpectedResult
+  error_type: Custom.ErrorType
+  severity: Custom.Severity
+  test_environment: Custom.TestEnvironment
+  root_cause: Custom.RootCause
+  workaround: Custom.Workaround
+  evidence: Custom.Evidence
+  fix: Custom.FixType
+
+  # QA ownership
+  qa_assignee: Custom.QAAssignee
+
+  # Test management
+  acceptance_test_plan: Custom.AcceptanceTestPlan
+  test_status: Custom.TestStatus
+
+  # Optional
+  to_be_automated: Custom.ToBeAutomated
+
+# Issue type mappings: map abstract work-type slugs to Azure DevOps work item types.
+issue_types:
+  story: User Story
+  bug: Bug
+  test_case: Test Case
+  epic: Epic
+  defect: Bug  # Azure DevOps uses Bug for defects
+  improvement: User Story  # Improvements are tracked as user stories
+  tech_story: Task
+  tech_debt: Task
+
+# Status mappings per work type (Azure DevOps state machine).
+statuses:
+  story:
+    backlog: New
+    shift_left_qa: Approved
+    estimation: Committed
+    ready_for_dev: Committed
+    in_progress: In Progress
+    in_review: In Progress
+    ready_for_qa: Ready for QA
+    in_test: In Test
+    blocked: Blocked
+    qa_approved: Done
+    ready_for_release: Done
+    deployed_to_production: Done
+    aborted: Removed
+
+  bug:
+    open: New
+    in_progress: Active
+    in_review: Active
+    ready_for_qa: Ready for QA
+    closed: Closed
+    deferred: Deferred
+    cannot_reproduce: Closed
+    duplicated: Closed
+    rejected: Closed
+    enhancement: Closed
+    aborted: Removed
+
+  test_case:
+    draft: Design
+    in_design: Design
+    ready: Ready
+    in_review: Review
+    candidate: Ready
+    in_automation: In Progress
+    pull_request: In Progress
+    automated: Closed
+    manual: Closed
+    deprecated: Removed
+
+  epic:
+    backlog: New
+    planning: Approved
+    in_progress: In Progress
+    done: Closed
+    aborted: Removed
+
+  improvement:
+    open: New
+    in_progress: In Progress
+    in_review: In Progress
+    ready_for_qa: Ready for QA
+    closed: Done
+    deferred: Deferred
+    cannot_reproduce: Closed
+    duplicated: Closed
+    rejected: Closed
+    enhancement: Closed
+    aborted: Removed
+
+  tech_story:
+    to_do: New
+    in_progress: In Progress
+    in_review: In Progress
+    blocked: Blocked
+    fixed: Done
+    completed: Done
+    automated: Done
+    aborted: Removed
+
+  tech_debt:
+    to_do: New
+    in_progress: In Progress
+    in_review: In Progress
+    blocked: Blocked
+    fixed: Done
+    completed: Done
+    automated: Done
+    aborted: Removed
+
+# Transition mappings (Azure DevOps uses state transitions, not explicit transition IDs).
+# These are logical mappings to guide workflow navigation.
+transitions:
+  story:
+    analyze: backlog -> shift_left_qa
+    ready_to_estimate: backlog -> estimation
+    estimate: shift_left_qa -> estimation
+    estimated_and_ready_to_work: estimation -> ready_for_dev
+    start_working: ready_for_dev -> in_progress
+    pull_request: in_progress -> in_review
+    pushed: in_progress -> ready_for_qa
+    deployed: in_review -> ready_for_qa
+    start_testing: ready_for_qa -> in_test
+    qa_sign_off: in_test -> qa_approved
+    include_in_release: qa_approved -> ready_for_release
+    released: ready_for_release -> deployed_to_production
+    defect_reported: in_test -> blocked
+    fix_defect: blocked -> in_progress
+    back_from_blocked: blocked -> in_test
+    back_from_in_test: in_test -> ready_for_qa
+    back_from_qa_approved: qa_approved -> in_test
+    back_from_in_progress: in_progress -> ready_for_dev
+    back_from_estimation: estimation -> backlog
+    back_from_shift_left_qa: shift_left_qa -> backlog
+    aborted: any -> aborted
+    recover: aborted -> ready_for_dev
+
+  bug:
+    start_fixing: open -> in_progress
+    is_cnr: open -> cannot_reproduce
+    defer: open -> deferred
+    is_duplicated: open -> duplicated
+    is_wad: open -> rejected
+    is_not_a_bug: open -> enhancement
+    pull_request: in_progress -> in_review
+    hard_pushed: in_progress -> ready_for_qa
+    fixed_and_deployed: in_review -> ready_for_qa
+    retest_passed: ready_for_qa -> closed
+    re_open: closed -> open
+    back: closed -> ready_for_qa
+    resume_fix: deferred -> in_progress
+    aborted: any -> aborted
+
+  test_case:
+    start_design: draft -> in_design
+    ready_to_run: in_design -> ready
+    automation_review_from_ready: ready -> in_review
+    automation_review_from_draft: draft -> in_review
+    automation_review_from_manual: manual -> in_review
+    approve_to_automate: in_review -> candidate
+    start_automation: candidate -> in_automation
+    create_pr: in_automation -> pull_request
+    merged: pull_request -> automated
+    automated_from_manual: manual -> automated
+    for_manual: ready -> manual
+    manual_execution_from_candidate: candidate -> manual
+    manual_execution_from_automated: automated -> manual
+    for_automation: manual -> candidate
+    fix: automated -> pull_request
+    back_from_in_design: in_design -> draft
+    back_from_ready: ready -> in_design
+    back_from_in_review: in_review -> ready
+    back_from_candidate: candidate -> in_review
+    back_from_in_automation: in_automation -> candidate
+    back_from_pull_request: pull_request -> in_automation
+    deprecated: any -> deprecated
+    recover: deprecated -> draft
+
+# Link type mappings (Azure DevOps uses different link relationship types).
+link_types:
+  test:
+    name: Tested by
+    outward: Tested by
+    inward: Tests
+  problem_incident:
+    name: Caused by
+    outward: Caused by
+    inward: Causes
+  blocks:
+    name: Blocks
+    outward: Blocks
+    inward: Blocked by
+  relates:
+    name: Related to
+    outward: Related to
+    inward: Related to
+  defect:
+    name: Created by
+    outward: Created by
+    inward: Creates
+  test_automation:
+    name: Automated by
+    outward: Automated by
+    inward: Automates
+  blocking:
+    name: Blocks
+    outward: Blocks
+    inward: Blocked by
+
+# Azure DevOps-specific configuration
+azure_devops:
+  # Test Plan and Test Suite support
+  use_test_plans: true
+  test_plan_type: Test Plan
+  test_suite_type: Test Suite
+
+  # Query language for work item retrieval
+  query_language: WIQL  # Work Item Query Language
+
+  # Area and Iteration support
+  use_area_path: true
+  use_iteration_path: true
+
+# Sync configuration
+sync:
+  # Azure DevOps REST API for field resolution
+  api_version: "7.0"
+  api_endpoint: "{organization}/{project}/_apis"
+
+  # How to resolve work item types
+  wiql_query_command: workitems:query
+
+# CLI tool configuration for this adapter
+cli:
+  # Azure DevOps CLI (az devops)
+  primary: az devops
+
+  # Azure Test Plans CLI
+  test_plans_cli: az devops
+
+  # Field/metadata sync commands
+  sync_fields_command: work-items:list-types
+  sync_workflows_command: work-items:list-states

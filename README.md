@@ -819,14 +819,14 @@ The `.agents/` directory hosts a 4-syntax variable system used by every skill an
 | `{{VAR_NAME}}`                 | Static project value (flat or env-scoped)    | `.agents/project.yaml`                                    |
 | `{{environments.<env>.<var>}}` | Explicit cross-env reference                 | `.agents/project.yaml` -> `environments.<env>.<var>`      |
 | `<<VAR_NAME>>`                 | Session/runtime value (e.g. `<<ISSUE_KEY>>`) | Computed by the calling prompt at runtime                 |
-| `{{jira.<slug>}}`              | Jira custom field reference                  | `.agents/jira-required.yaml` + `.agents/jira-fields.json` |
+| `{{tracker.<slug>}}`              | Jira custom field reference                  | `.agents/jira-required.yaml` + `.agents/jira-fields.json` |
 
 See `.agents/README.md` for the full contract.
 
 **Validation scripts:**
 
 ```bash
-bun run vars:check         # Every {{VAR}} and {{jira.*}} reference resolves
+bun run vars:check         # Every {{VAR}} and {{tracker.*}} reference resolves
 bun run jira:sync-fields   # Discover Jira custom fields -> .agents/jira-fields.json
 bun run jira:check         # Validate jira-required.yaml against jira-fields.json
 ```

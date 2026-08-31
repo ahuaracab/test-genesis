@@ -151,7 +151,7 @@ Two failure modes that bite at publish time, not author time — read `reference
 
 Workflow skills do **not** restate the palette. They add a **thin hook** at each point where they instruct the AI to fill a Jira rich-text field — one or two lines that (a) point here for the generic rules and (b) name the structure(s) that suit *that* field's content. Shape of a hook:
 
-> When writing `{{jira.<field>}}`, format per `acli/references/adf-authoring-style.md`. For this field, prefer **<structure>** for <content shape> — but the field's hard-rule (if any) wins (§2).
+> When writing `{{tracker.<field>}}`, format per `acli/references/adf-authoring-style.md`. For this field, prefer **<structure>** for <content shape> — but the field's hard-rule (if any) wins (§2).
 
 Examples of field-appropriate hooks a consuming skill might carry (the skill owns these, not this file):
 

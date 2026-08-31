@@ -388,13 +388,12 @@ For each issue that clears the gate:
    (Part 4).
 4. **Link to the source Story/feature** for traceability via the causal link
    (Part 4) — the regressed ATC's covering Story.
-5. **Write via acli/REST** (doctrine Part 6): create with acli
-   `workitem create --from-json` (create-time customfields under
-   `additionalAttributes.customfield_*`, native `components:[{name}]`); set
-   customfields/components on an existing issue via REST `PUT
-   /rest/api/3/issue/{KEY}`; `qa_assignee` is read-before-write. Because this
-   stage may run **from CI**, **load `/acli` first** (it owns auth, syntax, and
-   the REST-PUT pattern in `references/acli-integration.md`).
+5. **Write via [TRACKER_TOOL]** (doctrine Part 6): create via agnóstic adapter
+   (translates to TMS-native create API); set customfields/components on an
+   existing issue via `[TRACKER_TOOL]` which adapts to the TMS's native field
+   update API; `qa_assignee` is read-before-write. Because this stage may run
+   **from CI**, **load the agnóstic TMS adapter first** (it owns auth, syntax,
+   and TMS-specific patterns via `.context/business/tms-operations-guide.md` §Writes).
 
 Run the doctrine's **filing gate** (Part 9) before submitting each issue. Save
 the returned Jira key to reference in the report.
@@ -490,6 +489,8 @@ After Phase 1 Monitor returns, after each Phase 2 step (Collect / Parse / Comput
 After the Verdict emits, the orchestrator runs Archive per `agentic-qa-core/references/session-management.md` §8: moves `.session/regression-testing/<scope>/` to `.session/.archive/<YYYY-MM-DD>-regression-testing-<scope>/` (two-file dir preserved) and calls `mem_session_summary` with the archive path. The canonical `.context/reports/regression-<env>-<date>.md` stays in the reports dir as the committed deliverable.
 
 On Verdict = NO-GO with regressions still being filed as issues, archive WAITS until the issue-creation step completes (so the session state still references the open issue list at archive time).
+
+**Note on Fictional HU**: When regression results are filed against `@fictional` test suites (detected via HU_TYPE metadata from test-automation), defects are stored locally in `.context/business/fictional-defects.md` instead of Jira. Link to business-feature-map.md and fictional-hu-log.md instead of Story keys when documenting failures. The same classification (REGRESSION vs FLAKY vs ENVIRONMENT) and verdict logic apply; only artifact publication and TMS mutation steps are bypassed.
 
 ---
 

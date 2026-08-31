@@ -1,0 +1,266 @@
+# .agents/adapters/notion/tms-config.yaml
+#
+# Notion Test Management System adapter configuration.
+# Maps abstract TMS field names to Notion database property implementations.
+#
+# Notion uses:
+# - Databases as collections of work items (Stories, Tests, Defects, etc.)
+# - Properties (custom fields) on each page
+# - Relations for linking between pages (Story → Test coverage, etc.)
+
+tms:
+  name: Notion
+  id: notion
+  description: Test management using Notion workspaces
+  version: "1.0"
+
+# Field mappings: map abstract slugs to Notion database property names.
+# Notion property types: Text, Number, Select, Multi-select, Date, People, Checkbox, etc.
+field_mapping:
+  # Story/User-story fields
+  acceptance_criteria: Acceptance Criteria
+  acceptance_test_results: Acceptance Test Results
+  business_rules_specification: Business Rules
+  scope: Scope
+  out_of_scope: Out of Scope
+  mockup: Mockup
+  workflow: Workflow
+  story_points: Story Points
+  weblink: Weblink
+
+  # Planning fields
+  feature_test_plan: Feature Test Plan
+  feature_implementation_plan: Feature Implementation Plan
+  spec_implementation_plan: Spec Implementation Plan
+
+  # Bug/Defect fields
+  actual_result: Actual Result
+  expected_result: Expected Result
+  error_type: Error Type
+  severity: Severity
+  test_environment: Test Environment
+  root_cause: Root Cause
+  workaround: Workaround
+  evidence: Evidence
+  fix: Fix Type
+
+  # QA ownership
+  qa_assignee: QA Assignee
+
+  # Test management
+  acceptance_test_plan: Acceptance Test Plan
+  test_status: Test Status
+
+  # Optional
+  to_be_automated: To Be Automated
+
+# Work type mappings: map abstract slugs to Notion database names.
+# Each work type gets its own Notion database.
+databases:
+  story: Stories
+  bug: Bugs
+  test_case: Test Cases
+  epic: Epics
+  defect: Defects
+  improvement: Improvements
+  tech_story: Tech Stories
+  tech_debt: Tech Debt
+
+# Status mappings per work type (Notion select properties).
+statuses:
+  story:
+    backlog: Backlog
+    shift_left_qa: Shift-Left QA
+    estimation: Estimation
+    ready_for_dev: Ready for Dev
+    in_progress: In Progress
+    in_review: In Review
+    ready_for_qa: Ready for QA
+    in_test: In Test
+    blocked: Blocked
+    qa_approved: QA Approved
+    ready_for_release: Ready for Release
+    deployed_to_production: Deployed to Production
+    aborted: Aborted
+
+  bug:
+    open: Open
+    in_progress: In Progress
+    in_review: In Review
+    ready_for_qa: Ready for QA
+    closed: Closed
+    deferred: Deferred
+    cannot_reproduce: Cannot Reproduce
+    duplicated: Duplicated
+    rejected: Rejected
+    enhancement: Enhancement
+    aborted: Aborted
+
+  test_case:
+    draft: Draft
+    in_design: In Design
+    ready: Ready
+    in_review: In Review
+    candidate: Candidate
+    in_automation: In Automation
+    pull_request: Pull Request
+    automated: Automated
+    manual: Manual
+    deprecated: Deprecated
+
+  epic:
+    backlog: Backlog
+    planning: Planning
+    in_progress: In Progress
+    done: Done
+    aborted: Aborted
+
+  defect:
+    open: Open
+    in_progress: In Progress
+    in_review: In Review
+    ready_for_qa: Ready for QA
+    closed: Closed
+    deferred: Deferred
+    cannot_reproduce: Cannot Reproduce
+    duplicated: Duplicated
+    rejected: Rejected
+    enhancement: Enhancement
+    aborted: Aborted
+
+  improvement:
+    open: Open
+    in_progress: In Progress
+    in_review: In Review
+    ready_for_qa: Ready for QA
+    closed: Closed
+    deferred: Deferred
+    cannot_reproduce: Cannot Reproduce
+    duplicated: Duplicated
+    rejected: Rejected
+    enhancement: Enhancement
+    aborted: Aborted
+
+  tech_story:
+    to_do: To Do
+    in_progress: In Progress
+    in_review: In Review
+    blocked: Blocked
+    fixed: Fixed
+    completed: Completed
+    automated: Automated
+    aborted: Aborted
+
+  tech_debt:
+    to_do: To Do
+    in_progress: In Progress
+    in_review: In Review
+    blocked: Blocked
+    fixed: Fixed
+    completed: Completed
+    automated: Automated
+    aborted: Aborted
+
+# Property type mappings: define the Notion property type for each field.
+property_types:
+  # Text fields
+  acceptance_criteria: Rich Text
+  acceptance_test_results: Rich Text
+  business_rules_specification: Rich Text
+  scope: Rich Text
+  out_of_scope: Rich Text
+  workflow: Rich Text
+  actual_result: Rich Text
+  expected_result: Rich Text
+  workaround: Rich Text
+  evidence: Rich Text
+  mockup: URL
+  weblink: URL
+
+  # Feature plans
+  feature_test_plan: Rich Text
+  feature_implementation_plan: Rich Text
+  spec_implementation_plan: Rich Text
+
+  # Numeric fields
+  story_points: Number
+
+  # Select fields (single choice)
+  error_type: Select
+  severity: Select
+  test_environment: Select
+  root_cause: Select
+  fix: Select
+  test_status: Select
+  to_be_automated: Select
+
+  # People field
+  qa_assignee: People
+
+# Relation types (Notion uses relation properties for linking).
+relations:
+  test_coverage:
+    name: Tests (coverage)
+    reverse_name: Tested by (story)
+    description: Story is tested by Test cases
+    from_database: Stories
+    to_database: Test Cases
+
+  problem_incident:
+    name: Defects (caused by story)
+    reverse_name: Caused by (story)
+    description: Story causes Defect
+    from_database: Stories
+    to_database: Defects
+
+  blocks_relation:
+    name: Blocks
+    reverse_name: Blocked by
+    description: Bug/Defect blocks Story
+    from_database: Bugs
+    to_database: Stories
+
+  test_automation:
+    name: Automation Test
+    reverse_name: Automated by
+    description: Manual Test linked to Automated test
+    from_database: Test Cases
+    to_database: Test Cases
+
+# Notion-specific configuration
+notion:
+  # Authentication via Notion integration
+  auth_type: integration_token
+
+  # API version
+  api_version: "2022-06-28"
+
+  # Database structure
+  workspace_id: required
+  shared_databases:
+    - Stories
+    - Bugs
+    - Test Cases
+    - Defects
+    - Improvements
+    - Epics
+    - Tech Stories
+    - Tech Debt
+
+# Sync configuration
+sync:
+  # Notion API for field/database resolution
+  api_endpoint: https://api.notion.com/v1
+
+  # How to resolve databases and properties
+  database_query_command: notion:list-databases
+  property_query_command: notion:list-properties
+
+# CLI tool configuration for this adapter
+cli:
+  # Notion CLI (community tools)
+  primary: notion-cli
+
+  # Field sync via API
+  sync_fields_command: databases:sync-schema
+  sync_workflows_command: databases:sync-workflows

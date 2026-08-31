@@ -263,7 +263,7 @@ Jira Direct:
 # .agents/project.yaml -> issue_tracker.atlassian_url (`bun run agents:setup`).
 ATLASSIAN_EMAIL=email@company.com
 ATLASSIAN_API_TOKEN=...
-JIRA_TEST_STATUS_FIELD={{jira.test_status}}   # resolved at runtime against .agents/jira-fields.json (regenerate via `bun run jira:sync-fields --force`)
+JIRA_TEST_STATUS_FIELD={{tracker.test_status}}   # resolved at runtime against .agents/jira-fields.json (regenerate via `bun run jira:sync-fields --force`)
 ```
 
 ### 8.4 Comment body sent to the TMS

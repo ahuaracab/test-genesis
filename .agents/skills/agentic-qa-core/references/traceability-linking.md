@@ -4,7 +4,7 @@
 > **Use when**: Any time a QA workflow binds a Story to a test artifact, files a defect against a Story, or blocks a Story on an open defect. Concretely: shift-left Test Plan creation, sprint-testing bug filing + blocking, test-documentation Test / Test Execution creation, regression-testing re-coverage. Re-run whenever the coverage or defect graph changes mid-flight.
 > **Companion references**:
 >
-> - `agentic-qa-core/references/acli-integration.md` — slug catalog, `{{jira.*}}` syntax, tool routing for the link-creation write operation (`[ISSUE_TRACKER_TOOL]` → `/acli`).
+> - `agentic-qa-core/references/acli-integration.md` — slug catalog, `{{tracker.*}}` syntax, tool routing for the link-creation write operation (`[ISSUE_TRACKER_TOOL]` → `/acli`).
 > - `acli/references/workitem.md` §link — the per-link-type directionality table, the empirical acli `--out` / `--in` INVERSION gotcha, and the mandatory post-create verification recipe. **Cited here, not duplicated.**
 > - `xray-cli` skill — owns Xray-internal membership (`TC ∈ ATS` / `TC ∈ ATP` / `TC ∈ ATR`) which, in Modality `jira-xray`, is NOT a Jira issuelink. See §9 (including the jira-native carve-out).
 
@@ -33,9 +33,9 @@ Skip the phase only when there is genuinely no relationship to record (e.g. an e
 
 Workspace link-type names are workspace-specific. NEVER hardcode the English literal (`"Test"`, `"Blocks"`, `"Problem/Incident"`, `"Relates"`). Always address a link type by its stable slug and resolve at runtime:
 
-- `{{jira.link_types.<slug>}}.name` → the workspace link-type name (the `--type` argument value).
-- `{{jira.link_types.<slug>}}.outward` → the outward phrase (read from the source issue).
-- `{{jira.link_types.<slug>}}.inward` → the inward phrase (read from the target issue).
+- `{{tracker.link_types.<slug>}}.name` → the workspace link-type name (the `--type` argument value).
+- `{{tracker.link_types.<slug>}}.outward` → the outward phrase (read from the source issue).
+- `{{tracker.link_types.<slug>}}.inward` → the inward phrase (read from the target issue).
 
 Resolution source is `.agents/jira-link-types.json` (workspace state), keyed by slug. Slug syntax follows `AGENTS.md` §7 / `agentic-qa-core/references/acli-integration.md` §Slug-catalog.
 
@@ -51,7 +51,7 @@ Then retry. This mirrors the catalog-or-die rule in `acli-integration.md` §Slug
 
 ## 3. QA link catalog
 
-All slugs below are present in the seeded `.agents/jira-link-types.json`. Resolve names via `{{jira.link_types.<slug>}}` — the literal column is illustrative only.
+All slugs below are present in the seeded `.agents/jira-link-types.json`. Resolve names via `{{tracker.link_types.<slug>}}` — the literal column is illustrative only.
 
 | Slug               | Semantic (illustrative)            | Source → Target                                              | Outward (illustrative) | Inward (illustrative) | Required / Optional | When to create                                                                 |
 | ------------------ | ---------------------------------- | ----------------------------------------------------------- | ---------------------- | --------------------- | ------------------- | ------------------------------------------------------------------------------ |
@@ -125,9 +125,9 @@ After all links exist and each direction is verified, surface the traceability m
 
 | From         | To           | Link type                                       | Verified direction | Source touchpoint                                   |
 | ------------ | ------------ | ----------------------------------------------- | ------------------ | --------------------------------------------------- |
-| {{story}}    | {{test}}     | `{{jira.link_types.test.name}}`                 | yes                | test-documentation — Test created for Story         |
-| {{story}}    | {{bug}}      | `{{jira.link_types.problem_incident.name}}`     | yes                | sprint-testing — defect filed against Story         |
-| {{bug}}      | {{story}}    | `{{jira.link_types.blocks.name}}`               | yes                | sprint-testing — QA block on open defect            |
+| {{story}}    | {{test}}     | `{{tracker.link_types.test.name}}`                 | yes                | test-documentation — Test created for Story         |
+| {{story}}    | {{bug}}      | `{{tracker.link_types.problem_incident.name}}`     | yes                | sprint-testing — defect filed against Story         |
+| {{bug}}      | {{story}}    | `{{tracker.link_types.blocks.name}}`               | yes                | sprint-testing — QA block on open defect            |
 | ...          | ...          | ...                                             | ...                | ...                                                 |
 
 ### Degradations (if any)
@@ -212,7 +212,7 @@ The TARGET model (§3, §8) prescribes two distinct layers for an ATP/ATR↔TC r
 
 ## Hard rules — NEVER do these
 
-- NEVER hardcode link-type names. Always resolve via `{{jira.link_types.<slug>}}` (§2).
+- NEVER hardcode link-type names. Always resolve via `{{tracker.link_types.<slug>}}` (§2).
 - NEVER fall back to a literal name when a slug fails to resolve — STOP and re-run `bun run jira:sync-link-types` (§2).
 - NEVER use `relates` for a direction-carrying edge (`blocks`, `problem_incident`, `test`) without loudly recording the degradation (§6).
 - NEVER batch multiple links in one call — one call per edge, verify each (§5, §4).

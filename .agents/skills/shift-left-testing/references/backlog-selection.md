@@ -16,7 +16,7 @@ This reference is for **pre-sprint batch grooming**. It does NOT cover in-sprint
 | Candidate Story IDs (JQL mode) | `[ISSUE_TRACKER_TOOL]` search using the query in §JQL Query below (trivial key+summary+status+type+labels list — `acli search` is fine here) |
 | Story metadata (detailed: description, ACs, comments) | `bun run jira:sync-issues get <STORY_KEY> --include-comments` (batch: `jql "<query>"`), then read the synced `.md`. NEVER `acli view` — returns `null` for custom fields. For the candidate triage itself (type/labels/priority) the trivial `acli search` list above suffices; sync only when a refined-AC-grade read is needed. |
 | Project-wide context | `.context/business/business-data-map.md`, `.context/business/business-feature-map.md`, `.context/business/business-api-map.md`, `.context/master-test-plan.md` |
-| Jira workflow values | `.agents/jira-workflows.json` -> `{{jira.status.story.*}}` |
+| Jira workflow values | `.agents/jira-workflows.json` -> `{{tracker.status.story.*}}` |
 
 ---
 
@@ -26,10 +26,10 @@ This reference is for **pre-sprint batch grooming**. It does NOT cover in-sprint
 project = {{PROJECT_KEY}}
 AND issueType = Story
 AND status in (
-  "{{jira.status.story.backlog}}",
-  "{{jira.status.story.shift_left_qa}}",
-  "{{jira.status.story.estimation}}",
-  "{{jira.status.story.ready_for_dev}}"
+  "{{tracker.status.story.backlog}}",
+  "{{tracker.status.story.shift_left_qa}}",
+  "{{tracker.status.story.estimation}}",
+  "{{tracker.status.story.ready_for_dev}}"
 )
 ORDER BY priority DESC, created DESC
 ```

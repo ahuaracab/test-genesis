@@ -13,7 +13,7 @@ Every QA-tested user story produces five artifact types. The model is tool-agnos
 | Entity | Full name | Purpose | When created | Where the content lives |
 |--------|-----------|---------|--------------|-------------------------|
 | **US** | User Story / Backlog item | The requirement under test | Pre-QA | Description + ACs |
-| **ATP** | Acceptance Test Plan | Approach, risk analysis, AC-to-TC coverage. Contains the Test Analysis. | Content pre-sprint in the Story field `{{jira.acceptance_test_plan}}` (shift-left); the Test Plan ITEM by `/sprint-testing` Stage 1 from that field (find-or-create in Stage 4 only when module-driven and no item exists) | ATP issue body |
+| **ATP** | Acceptance Test Plan | Approach, risk analysis, AC-to-TC coverage. Contains the Test Analysis. | Content pre-sprint in the Story field `{{tracker.acceptance_test_plan}}` (shift-left); the Test Plan ITEM by `/sprint-testing` Stage 1 from that field (find-or-create in Stage 4 only when module-driven and no item exists) | ATP issue body |
 | **ATR** | Acceptance Test Results | Execution results, findings, evidence. Contains the Test Report. | Stage 1 (created early), filled Stage 3 | ATR issue body |
 | **ATS** | Acceptance Test Set | Per-Story Test Set holding ALL the Story's TCs (even one). **Coverage anchor**: the ATS→Story `is tested by` link is what fills the Xray coverage panel. Mandatory per Story. | Stage 1 / Stage 4 (find-or-create, Set-first) | ATS issue (membership + link graph) |
 | **TC** | Test Case | Individual test: precondition + action + expected. Lives in a test repository. | Stage 4 (Documentation) | TC issue body |
@@ -32,8 +32,8 @@ The entity model is tool-agnostic, but the **container** each entity lives in ch
 | Entity | Items first (both modalities) | Degraded fallback (work type unavailable) |
 |--------|-------------------------------|--------------------------------------------|
 | **US** | Jira `Story` | — |
-| **ATP** | A native Jira `Test Plan` issue, titled `ATP: {STORY-KEY}: {story title}`. Parented to **QA Master Test Plan**, linked to the Story via "tests". Real, queryable, JQL-filterable. Under Xray it is also the coverage anchor. | Story's `{{jira.acceptance_test_plan}}` field; else a `## Acceptance Test Plan (ATP)` comment. **No separate issue** — used only when the work type is absent. |
-| **ATR** | A native Jira `Test Execution` issue, titled `ATR: {STORY-KEY}: Story Testing`. Parented to **QA Test Artifacts**. Under Xray it holds `Test Runs` per TC, plus Environment, Begin/End Date, and is the target of `[TMS_TOOL] Import Results` at the end of every CI run. | Story's `{{jira.acceptance_test_results}}` field; else a `## Acceptance Test Results (ATR)` comment. **No separate issue.** CI updates the Test Status field on each TC directly. |
+| **ATP** | A native Jira `Test Plan` issue, titled `ATP: {STORY-KEY}: {story title}`. Parented to **QA Master Test Plan**, linked to the Story via "tests". Real, queryable, JQL-filterable. Under Xray it is also the coverage anchor. | Story's `{{tracker.acceptance_test_plan}}` field; else a `## Acceptance Test Plan (ATP)` comment. **No separate issue** — used only when the work type is absent. |
+| **ATR** | A native Jira `Test Execution` issue, titled `ATR: {STORY-KEY}: Story Testing`. Parented to **QA Test Artifacts**. Under Xray it holds `Test Runs` per TC, plus Environment, Begin/End Date, and is the target of `[TMS_TOOL] Import Results` at the end of every CI run. | Story's `{{tracker.acceptance_test_results}}` field; else a `## Acceptance Test Results (ATR)` comment. **No separate issue.** CI updates the Test Status field on each TC directly. |
 | **TC** | Xray `Test` issue (type Manual / Cucumber / Generic), or a Jira-native `Test` custom issue type (set up per `references/jira-setup.md`) / `Task` with a `Test Type` custom field. Parented to **QA Test Repository**. | — |
 | **ATS** | A `Test Set` issue titled `ATS: {US_ID}: {story title}`, **mandatory per Story**, parented to **QA Test Artifacts**, `components` inherited from the Story (**mandatory**), linked to the Story via `is tested by` (the coverage-panel link). Membership: Xray-internal under jira-xray; **TC→ATS issue links** under jira-native (carve-out — the "membership is never a link" rule is xray-only). | Work type absent → **no ATS**: direct TC→Story `is tested by` links (the cascade's last resort). |
 | **TS (feature Test Set) / Precondition** | Native Jira work types, parented to **QA Test Artifacts** (first-class under Xray; selectable plain Jira issue types otherwise). The feature-level `TS:` is an **OPTIONAL** grouping (smoke / regression); `components` is OPTIONAL on the feature-level `TS:` **only** — the per-Story ATS inherits the Story's components (mandatory). | Group by labels + the QA Test Repository / QA Test Artifacts Epic when the work type is absent. |
@@ -212,7 +212,7 @@ Step 1. Find-or-create the Story's ATS (mandatory — even for one TC)
         -> link ATS to User Story (Story `is tested by` ATS, `test`) — THE coverage-panel link
 
 Step 2. Find-or-create ATP
-        (pre-sprint the ATP content lives in {{jira.acceptance_test_plan}}, written by
+        (pre-sprint the ATP content lives in {{tracker.acceptance_test_plan}}, written by
         shift-left; the ITEM is normally created by /sprint-testing Stage 1 from that
         field — create here only when module-driven and no Story ATP item exists)
         -> link ATP to User Story (Story `is tested by` ATP, `test`) — administrative
@@ -257,7 +257,7 @@ Step 6. Derive the ATP's and the ATR's test lists FROM the ATS membership
   # Parent Epic: QA Test Artifacts
 
 [TMS_TOOL] Create ATP:                      # find-or-create — item usually exists from /sprint-testing
-  name: ATP: {STORY-KEY}: {story title}     # Stage 1 (pre-sprint content: {{jira.acceptance_test_plan}})
+  name: ATP: {STORY-KEY}: {story title}     # Stage 1 (pre-sprint content: {{tracker.acceptance_test_plan}})
   story: {from User Story title}            # Story `is tested by` ATP (test) — administrative, no coverage
   components: {inherited from the source Story}   # mandatory
   # Parent Epic: QA Master Test Plan
@@ -371,7 +371,7 @@ Any failing criterion -> the story is not ready to close QA.
 
 ## 8. TC workflow state machine
 
-> **Substrate reference — AUTHORITATIVE**: `.agents/jira-workflows.json` (`work_types.test_case`) is the source of truth for every status and transition name in this section; `.agents/jira-required.yaml` declares which are required. A status that is not in that JSON does not exist in the instance — never write one from memory (`Approved`, `Automating`, `Merge Request` and `Triaged` are common inventions and none of them exist). Skills resolve names via `{{jira.status.test_case.<slug>}}` / `{{jira.transition.test_case.<slug>}}`. Rename detection runs via `bun run jira:sync-workflows`.
+> **Substrate reference — AUTHORITATIVE**: `.agents/jira-workflows.json` (`work_types.test_case`) is the source of truth for every status and transition name in this section; `.agents/jira-required.yaml` declares which are required. A status that is not in that JSON does not exist in the instance — never write one from memory (`Approved`, `Automating`, `Merge Request` and `Triaged` are common inventions and none of them exist). Skills resolve names via `{{tracker.status.test_case.<slug>}}` / `{{tracker.transition.test_case.<slug>}}`. Rename detection runs via `bun run jira:sync-workflows`.
 
 The TC workflow spans three IQL stages. Key transitions: `start_design` (Draft -> In Design), `ready_to_run` (In Design -> READY), `for_manual` (READY -> MANUAL), `automation_review_from_ready` (READY -> In Review), `approve_to_automate` (In Review -> Candidate), `start_automation` (Candidate -> In Automation), `create_pr` (In Automation -> Pull Request), `merged` (Pull Request -> AUTOMATED). Never skip states; use `back_from_ready` / `back_from_in_design` for rework, `deprecated` (any -> DEPRECATED) to retire a TC, `recover` (DEPRECATED -> Draft) to revive one.
 
@@ -462,7 +462,7 @@ Exact instructions:
      d. [TMS_TOOL] AddTests: testSet=<ATS_KEY>, tests=[<TEST_KEY>].    # Set-first — ATS membership; Xray-internal, creates NO Jira link
      e. [TMS_TOOL] AddTests: testPlan=<ATP_KEY>, tests=[<TEST_KEY>].   # Xray-internal membership only — creates NO Jira link
      f. [TMS_TOOL] AddTests: execution=<ATR_KEY>, tests=[<TEST_KEY>].  # Xray-internal membership only — creates NO Jira link
-     g. Jira-layer design/execute edges (SEPARATE from steps d/e/f): the Xray attach creates NO Jira links (confirmed, traceability-linking.md §9), so create them explicitly via [ISSUE_TRACKER_TOOL] (/acli): [ISSUE_TRACKER_TOOL] Link Issues linkType={{jira.link_types.test_design.name}} (ATP `designs` TC) and linkType={{jira.link_types.test_execute.name}} (ATR `executes` TC), then verify direction per traceability-linking.md §2/§4.
+     g. Jira-layer design/execute edges (SEPARATE from steps d/e/f): the Xray attach creates NO Jira links (confirmed, traceability-linking.md §9), so create them explicitly via [ISSUE_TRACKER_TOOL] (/acli): [ISSUE_TRACKER_TOOL] Link Issues linkType={{tracker.link_types.test_design.name}} (ATP `designs` TC) and linkType={{tracker.link_types.test_execute.name}} (ATR `executes` TC), then verify direction per traceability-linking.md §2/§4.
      h. Do NOT link the Test to the Story <STORY_KEY> directly — coverage aggregates to the Story through the ATS→Story link (the ATP/ATR links are administrative only).
   2. Apply labels per the methodology naming convention (see `tms-conventions.md` §Labels) and verify components landed on every created Test (mandatory field — never leave one empty).
 
@@ -514,9 +514,9 @@ Exact instructions:
   1. For each TC in the chunk:
      a. [ISSUE_TRACKER_TOOL] Create Issue: project=<PROJECT_KEY>, issueType=Test, summary="{per TC naming convention}", priority={Critical|High|Medium|Low}, labels=[regression, ...], components=[{module}] (mandatory — affected product module), epic=<REGRESSION_EPIC_KEY>.
      b. Capture the returned issue key as <TEST_KEY>.
-     c. [ISSUE_TRACKER_TOOL] Update Issue: issue=<TEST_KEY>, description={full Description template per jira-test-management.md §7}, fields={ {{jira.test_status}}: Draft, {{jira.to_be_automated}}: <bool> }.
-     d. With ATS: [ISSUE_TRACKER_TOOL] Link Issues: linkType={{jira.link_types.test.name}}, outward=<TEST_KEY>, inward=<ATS_KEY>.   # ATS is tested by Test (membership link)
-        Without ATS (work type absent): [ISSUE_TRACKER_TOOL] Link Issues: linkType={{jira.link_types.test.name}}, outward=<TEST_KEY>, inward=<STORY_KEY>.   # Story is tested by Test (last resort)
+     c. [ISSUE_TRACKER_TOOL] Update Issue: issue=<TEST_KEY>, description={full Description template per jira-test-management.md §7}, fields={ {{tracker.test_status}}: Draft, {{tracker.to_be_automated}}: <bool> }.
+     d. With ATS: [ISSUE_TRACKER_TOOL] Link Issues: linkType={{tracker.link_types.test.name}}, outward=<TEST_KEY>, inward=<ATS_KEY>.   # ATS is tested by Test (membership link)
+        Without ATS (work type absent): [ISSUE_TRACKER_TOOL] Link Issues: linkType={{tracker.link_types.test.name}}, outward=<TEST_KEY>, inward=<STORY_KEY>.   # Story is tested by Test (last resort)
   2. Do NOT recreate ATP/ATR custom fields on the Story — those were already populated by the orchestrator before dispatch. Do NOT create the ATS — the orchestrator pre-created it (Set-first).
 
 Report format:
@@ -566,13 +566,13 @@ For N <= 10 TCs, classify inline — the dispatch overhead is not justified. The
   # Parent Epic: QA Test Artifacts
 
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test Set (ATS) — THE coverage-panel link
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Set (ATS) — THE coverage-panel link
   outward: {ATS_KEY}
   inward:  {STORY_KEY}
 
 [TMS_TOOL] Create TestPlan:                 # find-or-create — the item usually exists from
   project: {{PROJECT_KEY}}                  # /sprint-testing Stage 1 (pre-sprint content lives in
-  title: ATP: {STORY-KEY}: {story title}    # the Story field {{jira.acceptance_test_plan}})
+  title: ATP: {STORY-KEY}: {story title}    # the Story field {{tracker.acceptance_test_plan}})
   components: {inherited from the source Story}   # mandatory
   # Parent Epic: QA Master Test Plan
 
@@ -585,12 +585,12 @@ For N <= 10 TCs, classify inline — the dispatch overhead is not justified. The
   # Parent Epic: QA Test Artifacts
 
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test Plan (ATP) — administrative, no coverage
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Plan (ATP) — administrative, no coverage
   outward: {ATP_KEY}
   inward:  {STORY_KEY}
 
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test Execution (ATR) — administrative, no coverage
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Execution (ATR) — administrative, no coverage
   outward: {ATR_KEY}
   inward:  {STORY_KEY}
 
@@ -617,11 +617,11 @@ For N <= 10 TCs, classify inline — the dispatch overhead is not justified. The
 # calls above create NO Jira links (confirmed, traceability-linking.md §9) — these
 # are SEPARATE from the Xray-internal membership and MUST be created explicitly:
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test_design.name}}    # ATP designs TC / TC is designed by ATP
+  linkType: {{tracker.link_types.test_design.name}}    # ATP designs TC / TC is designed by ATP
   outward: {ATP_KEY}
   inward:  {TEST_KEY}
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test_execute.name}}   # ATR executes TC / TC is executed by ATR
+  linkType: {{tracker.link_types.test_execute.name}}   # ATR executes TC / TC is executed by ATR
   outward: {ATR_KEY}
   inward:  {TEST_KEY}
 # Do NOT link the Test to {STORY_KEY} directly while the ATS exists — coverage flows
@@ -651,7 +651,7 @@ For N <= 10 TCs, classify inline — the dispatch overhead is not justified. The
 [ISSUE_TRACKER_TOOL] Update Issue:
   issue: {STORY_KEY}
   fields:
-    {{jira.acceptance_test_plan}}: {Test Analysis body}
+    {{tracker.acceptance_test_plan}}: {Test Analysis body}
   labels: +shift-left-reviewed
 
 [ISSUE_TRACKER_TOOL] Add Comment:
@@ -662,7 +662,7 @@ For N <= 10 TCs, classify inline — the dispatch overhead is not justified. The
 [ISSUE_TRACKER_TOOL] Update Issue:
   issue: {STORY_KEY}
   fields:
-    {{jira.acceptance_test_results}}: {Test Report body}
+    {{tracker.acceptance_test_results}}: {Test Report body}
 
 [ISSUE_TRACKER_TOOL] Add Comment:
   issue: {STORY_KEY}
@@ -685,13 +685,13 @@ For N <= 10 TCs, classify inline — the dispatch overhead is not justified. The
 
 # With a Test Set work type (ATS exists): membership is a TC→ATS issue link
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # ATS is tested by Test (membership link)
+  linkType: {{tracker.link_types.test.name}}   # ATS is tested by Test (membership link)
   outward: {TEST_KEY}
   inward:  {ATS_KEY}
 
 # Without a Test Set work type (no ATS): direct Story link — the cascade's last resort
 [ISSUE_TRACKER_TOOL] Link Issues:
-  linkType: {{jira.link_types.test.name}}   # Story is tested by Test
+  linkType: {{tracker.link_types.test.name}}   # Story is tested by Test
   outward: {TEST_KEY}
   inward:  {STORY_KEY}
 ```

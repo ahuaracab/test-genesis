@@ -54,26 +54,26 @@ Output path: `.context/reports/SPRINT-{sprint_number}-TESTING.md`. If it already
 
    | Canonical Status (Story) | QA Category | Wave |
    |---|---|---|
-   | `{{jira.status.story.in_test}}` | Active testing (resume in progress) | Wave 1 |
-   | `{{jira.status.story.ready_for_qa}}` | Ready to test | Wave 1 |
-   | `{{jira.status.story.qa_approved}}` *with no ATP/ATR linked* | Missing formal testing (retroactive) | Wave 1 (priority) |
-   | `{{jira.status.story.in_review}}` | Dev Complete — PR open | Wave 2 |
-   | `{{jira.status.story.in_progress}}` | Still in development | Pipeline |
-   | `{{jira.status.story.blocked}}` | Defect blocking release (monitor) | Pipeline |
-   | `{{jira.status.story.shift_left_qa}}` / `estimation` / `ready_for_dev` / `backlog` | Not started | Backlog |
-   | `{{jira.status.story.qa_approved}}` *with artifacts* / `ready_for_release` / `deployed_to_production` | Verified / released | Done |
-   | `{{jira.status.story.aborted}}` | Cancelled (terminal) | Cancelled |
+   | `{{tracker.status.story.in_test}}` | Active testing (resume in progress) | Wave 1 |
+   | `{{tracker.status.story.ready_for_qa}}` | Ready to test | Wave 1 |
+   | `{{tracker.status.story.qa_approved}}` *with no ATP/ATR linked* | Missing formal testing (retroactive) | Wave 1 (priority) |
+   | `{{tracker.status.story.in_review}}` | Dev Complete — PR open | Wave 2 |
+   | `{{tracker.status.story.in_progress}}` | Still in development | Pipeline |
+   | `{{tracker.status.story.blocked}}` | Defect blocking release (monitor) | Pipeline |
+   | `{{tracker.status.story.shift_left_qa}}` / `estimation` / `ready_for_dev` / `backlog` | Not started | Backlog |
+   | `{{tracker.status.story.qa_approved}}` *with artifacts* / `ready_for_release` / `deployed_to_production` | Verified / released | Done |
+   | `{{tracker.status.story.aborted}}` | Cancelled (terminal) | Cancelled |
 
    Principle: stories already mid-test or queued for QA go to Wave 1; previously-approved stories missing ATP/ATR get retroactive Wave-1-priority treatment. If the project's substrate lacks a slug (e.g. no `blocked` status), drop that row gracefully and continue.
 
 3. **Detect carryovers** if `previous_sprint_file` was provided. Scan it for tickets whose status is NOT `PASSED` / `CANCELLED` / `Done`. For each, check whether it appears in the current sprint; if yes mark as carryover with prior context; if no note as "dropped from sprint" and inform the user.
 4. **Organize waves** (substrate-driven; skip slugs the project does not expose):
-   - Wave 1 = `{{jira.status.story.in_test}}` + `{{jira.status.story.ready_for_qa}}` + retroactive `{{jira.status.story.qa_approved}}` (no ATP/ATR). Sort: Priority then QA assignment.
-   - Wave 2 = `{{jira.status.story.in_review}}` (Dev Complete — PR open). Sort by Priority.
-   - Pipeline = `{{jira.status.story.in_progress}}` + `{{jira.status.story.blocked}}`, grouped separately.
-   - Backlog = `{{jira.status.story.backlog}}` / `shift_left_qa` / `estimation` / `ready_for_dev`.
-   - Done = `{{jira.status.story.qa_approved}}` (with artifacts) / `ready_for_release` / `deployed_to_production`.
-   - Cancelled = `{{jira.status.story.aborted}}`.
+   - Wave 1 = `{{tracker.status.story.in_test}}` + `{{tracker.status.story.ready_for_qa}}` + retroactive `{{tracker.status.story.qa_approved}}` (no ATP/ATR). Sort: Priority then QA assignment.
+   - Wave 2 = `{{tracker.status.story.in_review}}` (Dev Complete — PR open). Sort by Priority.
+   - Pipeline = `{{tracker.status.story.in_progress}}` + `{{tracker.status.story.blocked}}`, grouped separately.
+   - Backlog = `{{tracker.status.story.backlog}}` / `shift_left_qa` / `estimation` / `ready_for_dev`.
+   - Done = `{{tracker.status.story.qa_approved}}` (with artifacts) / `ready_for_release` / `deployed_to_production`.
+   - Cancelled = `{{tracker.status.story.aborted}}`.
 5. **Detect QA automation tasks**: `Type = QA Task` OR title contains "E2E Tests" / "Integration Tests", assigned to `qa_lead`. Collect into their own section.
 6. **Write** the file using the structure below.
 7. **Report** a short board summary: totals, wave counts, carryovers.
@@ -95,7 +95,7 @@ Output path: `.context/reports/SPRINT-{sprint_number}-TESTING.md`. If it already
 ## Testing Queue (Priority Order)
 
 ### Wave 1 - QA Queue ({date})
-> Includes `{{jira.status.story.in_test}}`, `{{jira.status.story.ready_for_qa}}`, and retroactive `{{jira.status.story.qa_approved}}` (no ATP/ATR).
+> Includes `{{tracker.status.story.in_test}}`, `{{tracker.status.story.ready_for_qa}}`, and retroactive `{{tracker.status.story.qa_approved}}` (no ATP/ATR).
 
 | # | Ticket | Type | Title | Priority | Dev | Project | Platform | ATP | ATR | TCs | Status |
 |---|--------|------|-------|----------|-----|---------|----------|-----|-----|-----|--------|
@@ -112,19 +112,19 @@ Output path: `.context/reports/SPRINT-{sprint_number}-TESTING.md`. If it already
 | Ticket | Type | Title | Priority | Dev | Project | Platform | ATP | ATR | TCs | Issue |
 
 ### Wave 2 - Pipeline (PR Open)
-#### `{{jira.status.story.in_review}}` - {count}
+#### `{{tracker.status.story.in_review}}` - {count}
 | Ticket | Type | Title | Priority | Dev | Project | Platform | ATP | ATR | TCs | Notes |
 
-### `{{jira.status.story.in_progress}}` ({count})
-### `{{jira.status.story.blocked}}` ({count})
+### `{{tracker.status.story.in_progress}}` ({count})
+### `{{tracker.status.story.blocked}}` ({count})
 ### Backlog & Estimation ({count})
-> Includes `{{jira.status.story.backlog}}`, `shift_left_qa`, `estimation`, `ready_for_dev`.
+> Includes `{{tracker.status.story.backlog}}`, `shift_left_qa`, `estimation`, `ready_for_dev`.
 
 ### Done ({count})
-> Includes `{{jira.status.story.qa_approved}}` (with artifacts), `ready_for_release`, `deployed_to_production`.
+> Includes `{{tracker.status.story.qa_approved}}` (with artifacts), `ready_for_release`, `deployed_to_production`.
 
 ### Cancelled ({count})
-> `{{jira.status.story.aborted}}`
+> `{{tracker.status.story.aborted}}`
 
 ## Sprint Carryovers from Sprint {N-1}
 {include ONLY if previous_sprint_file was provided}
@@ -159,7 +159,7 @@ Output path: `.context/reports/SPRINT-{sprint_number}-TESTING.md`. If it already
 1. **Status column in Wave 1**: the orchestrator scans for `PENDING` to pick the next ticket. Valid values during a sprint: `PENDING`, `PASSED`, `FAILED`, `BLOCKED`, `DEFERRED`, `SKIPPED`.
 2. **ATP / ATR / TCs columns**: initialized as `-`; updated AFTER Stage 3 completes for each ticket (e.g. `51`, `61`, `4`).
 3. **Priority order** inside Wave 1: the `#` column determines testing order — pick the lowest-numbered `PENDING`. Order: Critical bugs -> Critical features -> High -> Medium -> Low.
-4. **Wave promotion**: when tickets move to `{{jira.status.story.ready_for_qa}}` mid-sprint, append them to a new wave section (Wave 2 becomes active, renumber). Read the latest wave with `PENDING` tickets.
+4. **Wave promotion**: when tickets move to `{{tracker.status.story.ready_for_qa}}` mid-sprint, append them to a new wave section (Wave 2 becomes active, renumber). Read the latest wave with `PENDING` tickets.
 5. **Session Log**: each testing session appends an entry. Provides continuity across AI sessions.
 
 ---
@@ -307,12 +307,12 @@ Exact instructions:
   4. Draft TC outlines (summary + steps + expected) — full TC bodies are formalized in Stage 4 (test-documentation), not here.
   5. Create ATP + ATS + ATR per the modality branch in acceptance-test-planning.md §"Phase 6 — Traceability + Ticket updates":
        - Modality jira-xray — Set-first order (AUTHORITATIVE):
-           ① [TMS_TOOL] Find-or-create TestPlan `ATP: <TICKET_KEY>: {title}` (parent QA Master Test Plan) FROM the {{jira.acceptance_test_plan}} field content the shift-left pass left (pre-sprint the ATP lives ONLY in the field; author fresh — item + field — when the field is empty).
+           ① [TMS_TOOL] Find-or-create TestPlan `ATP: <TICKET_KEY>: {title}` (parent QA Master Test Plan) FROM the {{tracker.acceptance_test_plan}} field content the shift-left pass left (pre-sprint the ATP lives ONLY in the field; author fresh — item + field — when the field is empty).
            ② Create the sprint Test issues per the TC-timing rule, then [TMS_TOOL] Find-or-create TestSet `ATS: <TICKET_KEY>: {title}` (parent QA Test Artifacts, components inherited from the Story — mandatory) holding ALL of them (Xray-internal membership, never issue links); link ATS→Story via the `test` slug — THE coverage link (fills the Xray coverage panel).
            ③ Derive the ATP's and the ATR Execution's test lists FROM the ATS membership — never three independent id lists.
            ④ [TMS_TOOL] Create Execution `ATR: <TICKET_KEY>: Story Testing` (parent QA Test Artifacts) ALWAYS carrying the Test Environment from `active_env` in .agents/project.yaml (or the session env switch) — NO ATR without environment (hard gate: agentic-qa-core/references/stage-gates.md §Stage 1).
            ATP→Story / ATR→Story links stay administrative ([ISSUE_TRACKER_TOOL] Link Issues; zero coverage).
-       - Modality jira-native: [ISSUE_TRACKER_TOOL] Update Issue with {{jira.acceptance_test_plan}} field (or `## Acceptance Test Plan (ATP)` fallback comment when the field is absent).
+       - Modality jira-native: [ISSUE_TRACKER_TOOL] Update Issue with {{tracker.acceptance_test_plan}} field (or `## Acceptance Test Plan (ATP)` fallback comment when the field is absent).
   6. Materialize the local cache per modality (read-only cache; never hand-write it), then read it back to confirm:
        - Modality jira-native: `bun run jira:sync-issues get <TICKET_KEY> --include-comments` -> <PBI_FOLDER>/acceptance-test-plan.md
        - Modality jira-xray: `bun run jira:sync-issues get <ATP_KEY>` -> .context/PBI/test-plans/TESTPLAN-<ATP_KEY>-<slug>.md (the Test Plan issue; its description holds the ATP body)
@@ -358,12 +358,12 @@ Context docs:
 Skills to load: /playwright-cli (UI exploration); the active environment's API and DB MCPs ({{API_MCP}} and {{DB_MCP}} from project.yaml). For Bug tickets in Modality jira-xray: also /xray-cli (repro-Test creation at fix-verification time, step 7) + /acli (the Bug↔Test link).
 
 Exact instructions:
-  1. Mark the ticket as actively testing (substrate-driven, idempotent, non-blocking). Resolve `{{jira.transition.<work_type>.start_testing}}` and `{{jira.status.<work_type>.in_test}}` from `.agents/jira-workflows.json` (per AGENTS.md §"Project Variables"). Call `[ISSUE_TRACKER_TOOL] Get Transitions` for `<TICKET_KEY>`. Skip (and emit `skipped_reason`) if any of these hold:
-       - current status already equals `{{jira.status.<work_type>.in_test}}` -> `"already_in_test"`
+  1. Mark the ticket as actively testing (substrate-driven, idempotent, non-blocking). Resolve `{{tracker.transition.<work_type>.start_testing}}` and `{{tracker.status.<work_type>.in_test}}` from `.agents/jira-workflows.json` (per AGENTS.md §"Project Variables"). Call `[ISSUE_TRACKER_TOOL] Get Transitions` for `<TICKET_KEY>`. Skip (and emit `skipped_reason`) if any of these hold:
+       - current status already equals `{{tracker.status.<work_type>.in_test}}` -> `"already_in_test"`
        - the substrate slug is undefined for `<work_type>` (e.g. Bug work types without an intermediate in-testing state) -> `"no_in_test_state_for_<work_type>"`
        - the resolved transition id is not available from the current status -> `"transition_not_available_from_<current_status>"`
      Otherwise execute `[ISSUE_TRACKER_TOOL] Transition Issue` with the resolved transition id and append `{ when: "pre-smoke", from, to, transition_id }` to `Stage Results > Execution > Transition Trail` in `test-session-memory.md`. Never abort Stage 2 on this step — surface the skip reason in the report and proceed.
-  1a. **Self-assign QA ownership** when the Story is taken into testing (per `agentic-qa-core/references/defect-management-doctrine.md` Part 2): set `{{jira.qa_assignee}}` to the AUTHENTICATED session user (self-assign — same identity that becomes `reporter`). **Never-overwrite** — read the current value first (from the synced `.md` or a GET); write only if empty, or on an explicit, justified handover. `qa_assignee` is the QA owner, DISTINCT from the native dev `assignee` (do NOT touch `assignee`). Customfield write mechanics (REST `PUT`, read-before-write) → doctrine Part 6 + `/acli`. Non-blocking — surface a skip reason in the report and proceed if it cannot be set.
+  1a. **Self-assign QA ownership** when the Story is taken into testing (per `agentic-qa-core/references/defect-management-doctrine.md` Part 2): set `{{tracker.qa_assignee}}` to the AUTHENTICATED session user (self-assign — same identity that becomes `reporter`). **Never-overwrite** — read the current value first (from the synced `.md` or a GET); write only if empty, or on an explicit, justified handover. `qa_assignee` is the QA owner, DISTINCT from the native dev `assignee` (do NOT touch `assignee`). Customfield write mechanics (REST `PUT`, read-before-write) → doctrine Part 6 + `/acli`. Non-blocking — surface a skip reason in the report and proceed if it cannot be set.
   2. Configure evidence: set .playwright/cli.config.json `outputDir` to <PBI_FOLDER>/evidence/. Screenshots also need full path in --filename (outputDir does NOT apply to .png).
   3. Smoke (5-10 min, ALWAYS FIRST): validate the happy path of every P0 ATC. If smoke fails, emit smoke_result=fail and STOP — do NOT proceed to deep exploration.
   4. Triforce UI: explore edge cases, empty states, validation errors per exploration-patterns.md §1.
@@ -417,19 +417,19 @@ Exact instructions:
   2. Author the ATR body from the template in reporting-templates.md §"ATR Test Report body" (do NOT hand-write a local file — it is materialized from the sync in step 3a).
   3. Update the ATR in TMS:
        - Modality jira-xray: [TMS_TOOL] Update Test Execution / Run statuses; mark ATR complete.
-       - Modality jira-native: [ISSUE_TRACKER_TOOL] Update Issue with {{jira.acceptance_test_results}} field (or `## Acceptance Test Results (ATR)` fallback comment when the field is absent).
+       - Modality jira-native: [ISSUE_TRACKER_TOOL] Update Issue with {{tracker.acceptance_test_results}} field (or `## Acceptance Test Results (ATR)` fallback comment when the field is absent).
   3a. Materialize the local cache per modality (read-only cache; never hand-write it), then read it back to confirm:
         - Modality jira-native: `bun run jira:sync-issues get <TICKET_KEY> --include-comments` -> <PBI_FOLDER>/acceptance-test-results.md
         - Modality jira-xray: `bun run jira:sync-issues get <ATR_KEY>` -> .context/PBI/test-executions/TESTEXEC-<ATR_KEY>-<slug>.md (the Test Execution issue; its description holds the ATR body)
   4. Post QA comment on <TICKET_KEY> via [ISSUE_TRACKER_TOOL] Add Comment using the matching template from reporting-templates.md (Story PASSED/FAILED, or Bug Template C/D).
   5. Transition <TICKET_KEY> via [ISSUE_TRACKER_TOOL] Transition Issue. Resolve from substrate:
-       - **Story PASSED** -> `{{jira.transition.story.qa_sign_off}}` (`in_test` -> `qa_approved`).
-       - **Bug PASSED** -> `{{jira.transition.bug.retest_passed}}` (`ready_for_qa` -> `closed`).
+       - **Story PASSED** -> `{{tracker.transition.story.qa_sign_off}}` (`in_test` -> `qa_approved`).
+       - **Bug PASSED** -> `{{tracker.transition.bug.retest_passed}}` (`ready_for_qa` -> `closed`).
        - **Story FAILED — recalibration gate first.** When the failing TC is security/auth/framework-default class, run the §5.0 recalibration gate (`reporting-templates.md`) BEFORE transitioning: state the mitigation hypothesis, cite one verification fact, and surface to the user. If the finding is recalibrated to a non-defect (hypothesis confirmed + fact cited + user OK) -> treat as **GO-with-debt**: set `result = "PASSED WITH ISSUES"`, take the **Story PASSED** transition (`qa_sign_off`, `in_test` -> `qa_approved`), do NOT fire `defect_reported`, and record the gate outcome in the ATR (file a low-priority follow-up if it is genuine pre-prod debt, not a blocker). Only when the defect is confirmed real, continue to the formal-vs-non-strict branch below.
        - **Story FAILED (confirmed defect)** -> formal-vs-non-strict branch driven by `{{FORMAL_BLOCKED_GATE}}` from `.agents/project.yaml`:
-           - If `qa.formal_blocked_gate == true` AND `{{jira.status.story.blocked}}` resolves AND `{{jira.transition.story.defect_reported}}` is available from current status -> execute `defect_reported` (`in_test` -> `blocked`). The bug filed in step 6 belongs to the dev who picks it up via `{{jira.transition.story.fix_defect}}` (`blocked` -> `in_progress`).
-           - Otherwise (flag is false, or substrate lacks `blocked` / `defect_reported`) -> non-strict fallback: leave the story in `{{jira.status.story.in_test}}` with the linked bug and emit `transition_skipped: "non_strict_failed_left_in_test"`. The dev fixes the underlying bug; QA re-tests once redeployed.
-       - **Bug FAILED** -> non-strict fallback: leave the bug in `{{jira.status.bug.ready_for_qa}}` with the QA comment surfacing the failure. If the bug is already `{{jira.status.bug.closed}}` (regression caught after sign-off), use `{{jira.transition.bug.back}}` (`closed` -> `ready_for_qa`) or `{{jira.transition.bug.re_open}}` (any -> `open`) per project policy.
+           - If `qa.formal_blocked_gate == true` AND `{{tracker.status.story.blocked}}` resolves AND `{{tracker.transition.story.defect_reported}}` is available from current status -> execute `defect_reported` (`in_test` -> `blocked`). The bug filed in step 6 belongs to the dev who picks it up via `{{tracker.transition.story.fix_defect}}` (`blocked` -> `in_progress`).
+           - Otherwise (flag is false, or substrate lacks `blocked` / `defect_reported`) -> non-strict fallback: leave the story in `{{tracker.status.story.in_test}}` with the linked bug and emit `transition_skipped: "non_strict_failed_left_in_test"`. The dev fixes the underlying bug; QA re-tests once redeployed.
+       - **Bug FAILED** -> non-strict fallback: leave the bug in `{{tracker.status.bug.ready_for_qa}}` with the QA comment surfacing the failure. If the bug is already `{{tracker.status.bug.closed}}` (regression caught after sign-off), use `{{tracker.transition.bug.back}}` (`closed` -> `ready_for_qa`) or `{{tracker.transition.bug.re_open}}` (any -> `open`) per project policy.
      Append the executed transition (or skip reason) to `Stage Results > Reporting > Transition Trail` in `test-session-memory.md`. Never close the ticket yourself; never bypass the substrate slug.
   6. For each BUG_FOUND from Stage 2, file the quality report per `agentic-qa-core/references/defect-management-doctrine.md` (and reporting-templates.md §1):
        a. **CLASSIFY the issue type** — **Bug** (feature already live above Staging, end-user visible) vs **Defect** (feature still pre-release / Staging or below — the normal sprint-testing case) vs **Improvement** (not a broken AC) — by the FEATURE's lifecycle stage, NOT where it was found (Part 1). The create call uses this type; do NOT hardcode `--type Bug`.
@@ -437,7 +437,7 @@ Exact instructions:
        c. **Components** (native, MANDATORY) = the affected product module/Epic, must pre-exist in the Jira Components module (Part 3).
        d. **Priority** = auto-derived from Severity (critica→Highest … trivial→Lowest), written to native `priority`; override with a one-line justification (Part 5.1).
        e. **QA Assignee** = self (the authenticated session user); NEVER overwrite an existing owner (read-before-write). Distinct from the native dev `assignee` (Part 2).
-       f. **Parent** the issue to the **QA Defect Management** process epic (`qa.qa_epics.defect_epic`, found-or-created — NEVER the Story and NEVER a product/dev epic), and KEEP the **source-Story link** for traceability (Story `causes` the issue via `{{jira.link_types.problem_incident.name}}`, per reporting-templates.md §1.13). Three axes: parent = QA epic · link = Story · components = product module (Part 4).
+       f. **Parent** the issue to the **QA Defect Management** process epic (`qa.qa_epics.defect_epic`, found-or-created — NEVER the Story and NEVER a product/dev epic), and KEEP the **source-Story link** for traceability (Story `causes` the issue via `{{tracker.link_types.problem_incident.name}}`, per reporting-templates.md §1.13). Three axes: parent = QA epic · link = Story · components = product module (Part 4).
      Create-time customfields + native `components` go via acli `workitem create --from-json`; customfield/component edits on an existing issue go via REST `PUT` — mechanics in doctrine Part 6 + `/acli`.
   7. Update <SESSION_DIR>/test-session-memory.md sections: TMS Artifacts (final IDs), Stage Results > Reporting, Checklist > Reporting.
 
@@ -544,7 +544,7 @@ Created at `<SESSION_DIR>/test-session-memory.md` — i.e. `.session/sprint-test
 #### Transition Trail
 | When | From | To | Transition ID | Notes |
 |------|------|----|---------------|-------|
-| Pre-smoke | {{jira.status.<work_type>.ready_for_qa}} | {{jira.status.<work_type>.in_test}} | <id> | start_testing |
+| Pre-smoke | {{tracker.status.<work_type>.ready_for_qa}} | {{tracker.status.<work_type>.in_test}} | <id> | start_testing |
 
 ### Reporting
 {Stage 3 subagent fills this with the closing-transition outcome. Pick the row that matches the verdict; only one applies per session:}
@@ -552,11 +552,11 @@ Created at `<SESSION_DIR>/test-session-memory.md` — i.e. `.session/sprint-test
 #### Transition Trail
 | Scenario | From | To | Transition ID | Notes |
 |----------|------|----|---------------|-------|
-| Story PASSED | {{jira.status.story.in_test}} | {{jira.status.story.qa_approved}} | <id> | qa_sign_off |
-| Story FAILED → recalibrated (GO-with-debt, §5.0) | {{jira.status.story.in_test}} | {{jira.status.story.qa_approved}} | <id> | qa_sign_off; result PASSED WITH ISSUES, gate outcome in ATR |
-| Story FAILED (formal, `{{FORMAL_BLOCKED_GATE}}=true`) | {{jira.status.story.in_test}} | {{jira.status.story.blocked}} | <id> | defect_reported |
+| Story PASSED | {{tracker.status.story.in_test}} | {{tracker.status.story.qa_approved}} | <id> | qa_sign_off |
+| Story FAILED → recalibrated (GO-with-debt, §5.0) | {{tracker.status.story.in_test}} | {{tracker.status.story.qa_approved}} | <id> | qa_sign_off; result PASSED WITH ISSUES, gate outcome in ATR |
+| Story FAILED (formal, `{{FORMAL_BLOCKED_GATE}}=true`) | {{tracker.status.story.in_test}} | {{tracker.status.story.blocked}} | <id> | defect_reported |
 | Story FAILED (non-strict) | — | — | — | transition_skipped: non_strict_failed_left_in_test |
-| Bug PASSED | {{jira.status.bug.ready_for_qa}} | {{jira.status.bug.closed}} | <id> | retest_passed |
+| Bug PASSED | {{tracker.status.bug.ready_for_qa}} | {{tracker.status.bug.closed}} | <id> | retest_passed |
 | Bug FAILED | — | — | — | left in ready_for_qa with FAILED comment (or back / re_open if previously closed) |
 
 ## Bugs Found
@@ -580,7 +580,7 @@ Created at `<SESSION_DIR>/test-session-memory.md` — i.e. `.session/sprint-test
 ### Planning (Feature)
 - [ ] Triage completed (veto or risk score)
 - [ ] Test data discovered via DB
-- [ ] ATP item find-or-created FROM the {{jira.acceptance_test_plan}} field (xray) / field written (native); ATP linked to ATR
+- [ ] ATP item find-or-created FROM the {{tracker.acceptance_test_plan}} field (xray) / field written (native); ATP linked to ATR
 - [ ] [xray] ATS created/updated with ALL the Story's TCs; ATS→Story linked via the `test` slug (coverage link); components inherited
 - [ ] [xray] ATP + ATR test lists derived FROM the ATS membership (no independent id lists)
 - [ ] [xray] ATR created WITH the Test Environment (active_env) — no environment, no ATR

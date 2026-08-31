@@ -1,0 +1,312 @@
+# .agents/adapters/jira-xray/tms-config.yaml
+#
+# Jira Xray Test Management System adapter configuration.
+# Maps abstract TMS field names (from .agents/tms-required.yaml) to Jira Xray-specific implementations.
+#
+# Jira Xray is an enterprise test management platform built on Jira that uses:
+# - Jira custom fields for story-level test planning (ATP, ATR)
+# - Xray-native Test Plan and Test Execution issue types
+# - Xray-specific link types and API endpoints
+
+tms:
+  name: Jira Xray
+  id: jira-xray
+  description: Enterprise test management via Atlassian Xray for Jira
+  version: "1.0"
+
+# Field mappings: map abstract slugs to Jira custom field names.
+# The sync process resolves these via `.agents/jira-fields.json` (workspace-resolved IDs).
+field_mapping:
+  # Story/User-story fields
+  acceptance_criteria: acceptance_criteria
+  acceptance_test_results: acceptance_test_results  # Xray-native teams use Test Execution instead
+  business_rules_specification: business_rules_specification
+  scope: scope
+  out_of_scope: out_of_scope
+  mockup: mockup
+  workflow: workflow
+  story_points: story_points
+  weblink: weblink
+
+  # Planning fields
+  feature_test_plan: feature_test_plan
+  feature_implementation_plan: feature_implementation_plan
+  spec_implementation_plan: spec_implementation_plan
+
+  # Bug/Defect fields
+  actual_result: actual_result
+  expected_result: expected_result
+  error_type: error_type
+  severity: severity
+  test_environment: test_environment
+  root_cause: root_cause
+  workaround: workaround
+  evidence: evidence
+  fix: fix
+
+  # QA ownership
+  qa_assignee: qa_assignee
+
+  # Test management (TMS-native for Jira-native modality; Xray uses Test Execution issue)
+  acceptance_test_plan: acceptance_test_plan
+  test_status: test_status
+
+  # Optional
+  to_be_automated: to_be_automated
+
+# Issue type mappings: map abstract work-type slugs to Jira issue types.
+issue_types:
+  story: Story
+  bug: Bug
+  test_case: Test
+  epic: Epic
+  defect: Defect
+  improvement: Improvement
+  tech_story: Tech Story
+  tech_debt: Tech Debt
+  test_plan: Test Plan
+  test_execution: Test Execution
+  re_test_execution: Re-Test Execution
+  test_set: Test Set
+  precondition: Precondition
+  subtask: Sub-task | Task | Subtarea  # Ordered alternatives; first match wins
+
+# Status mappings per work type.
+# Maps abstract status slugs to Jira workflow status names (will be resolved from jira-workflows.json).
+statuses:
+  story:
+    backlog: Backlog
+    shift_left_qa: Shift-Left QA
+    estimation: Estimation
+    ready_for_dev: Ready for Dev
+    in_progress: In Progress
+    in_review: In Review
+    ready_for_qa: Ready for QA
+    in_test: In Test
+    blocked: Blocked
+    qa_approved: QA Approved
+    ready_for_release: Ready for Release
+    deployed_to_production: Deployed to Production
+    aborted: Aborted
+
+  bug:
+    open: Open
+    in_progress: In Progress
+    in_review: In Review
+    ready_for_qa: Ready for QA
+    closed: Closed
+    deferred: Deferred
+    cannot_reproduce: Cannot Reproduce
+    duplicated: Duplicated
+    rejected: Rejected
+    enhancement: Enhancement
+    aborted: Aborted
+
+  test_case:
+    draft: Draft
+    in_design: In Design
+    ready: Ready
+    in_review: In Review
+    candidate: Candidate
+    in_automation: In Automation
+    pull_request: Pull Request
+    automated: Automated
+    manual: Manual
+    deprecated: Deprecated
+
+  epic:
+    backlog: Backlog
+    planning: Planning
+    in_progress: In Progress
+    done: Done
+    aborted: Aborted
+
+  defect:
+    open: Open
+    in_progress: In Progress
+    in_review: In Review
+    ready_for_qa: Ready for QA
+    closed: Closed
+    deferred: Deferred
+    cannot_reproduce: Cannot Reproduce
+    duplicated: Duplicated
+    rejected: Rejected
+    enhancement: Enhancement
+    aborted: Aborted
+
+  improvement:
+    open: Open
+    in_progress: In Progress
+    in_review: In Review
+    ready_for_qa: Ready for QA
+    closed: Closed
+    deferred: Deferred
+    cannot_reproduce: Cannot Reproduce
+    duplicated: Duplicated
+    rejected: Rejected
+    enhancement: Enhancement
+    aborted: Aborted
+
+  tech_story:
+    to_do: To Do
+    in_progress: In Progress
+    in_review: In Review
+    blocked: Blocked
+    fixed: Fixed
+    completed: Completed
+    automated: Automated
+    aborted: Aborted
+
+  tech_debt:
+    to_do: To Do
+    in_progress: In Progress
+    in_review: In Review
+    blocked: Blocked
+    fixed: Fixed
+    completed: Completed
+    automated: Automated
+    aborted: Aborted
+
+# Transition mappings per work type.
+# Maps abstract transition slugs to Jira workflow transition IDs (will be resolved from jira-workflows.json).
+transitions:
+  story:
+    analyze: 11
+    ready_to_estimate: 12
+    estimate: 13
+    estimated_and_ready_to_work: 14
+    start_working: 15
+    pull_request: 16
+    pushed: 17
+    deployed: 18
+    start_testing: 19
+    qa_sign_off: 20
+    include_in_release: 21
+    released: 22
+    defect_reported: 23
+    fix_defect: 24
+    back_from_blocked: 25
+    back_from_in_test: 26
+    back_from_qa_approved: 27
+    back_from_in_progress: 28
+    back_from_estimation: 29
+    back_from_shift_left_qa: 30
+    aborted: 31
+    recover: 32
+
+  bug:
+    start_fixing: 11
+    is_cnr: 12
+    defer: 13
+    is_duplicated: 14
+    is_wad: 15
+    is_not_a_bug: 16
+    pull_request: 17
+    hard_pushed: 18
+    fixed_and_deployed: 19
+    retest_passed: 20
+    re_open: 21
+    back: 22
+    resume_fix: 23
+    aborted: 24
+
+  test_case:
+    start_design: 11
+    ready_to_run: 12
+    automation_review_from_ready: 13
+    automation_review_from_draft: 14
+    automation_review_from_manual: 15
+    approve_to_automate: 16
+    start_automation: 17
+    create_pr: 18
+    merged: 19
+    automated_from_manual: 20
+    for_manual: 21
+    manual_execution_from_candidate: 22
+    manual_execution_from_automated: 23
+    for_automation: 24
+    fix: 25
+    back_from_in_design: 26
+    back_from_ready: 27
+    back_from_in_review: 28
+    back_from_candidate: 29
+    back_from_in_automation: 30
+    back_from_pull_request: 31
+    deprecated: 32
+    recover: 33
+
+# Link type mappings: map abstract link-type slugs to Jira issue-link type names.
+link_types:
+  test:
+    name: Test
+    outward: tests
+    inward: is tested by
+  problem_incident:
+    name: Problem/Incident
+    outward: causes
+    inward: is caused by
+  blocks:
+    name: Blocks
+    outward: blocks
+    inward: is blocked by
+  relates:
+    name: Relates
+    outward: relates to
+    inward: relates to
+  defect:
+    name: Defect
+    outward: created
+    inward: created by
+  test_design:
+    name: Test Design
+    outward: designs
+    inward: is designed by
+  test_execute:
+    name: Test Execute
+    outward: executes
+    inward: is executed by
+  test_automation:
+    name: Test Automation
+    outward: automation test for
+    inward: is automated by
+  blocking:
+    name: Blocking
+    outward: blocks
+    inward: is blocked by
+
+# Xray-specific configuration
+xray:
+  # Xray-native Test Plan and Test Execution issue types
+  test_plan_issue_type: Test Plan
+  test_execution_issue_type: Test Execution
+
+  # Xray uses internal API for Test Set membership (not Jira issuelinks)
+  use_xray_api_for_test_sets: true
+
+  # Xray roles for test planning and reporting
+  test_plan_role: atp
+  test_execution_role: atr
+
+# Sync configuration
+sync:
+  # How to resolve custom fields in this workspace
+  field_resolution: jira-fields.json
+
+  # How to resolve workflows in this workspace
+  workflow_resolution: jira-workflows.json
+
+  # How to resolve link types in this workspace
+  link_type_resolution: jira-link-types.json
+
+# CLI tool configuration for this adapter
+cli:
+  # Primary CLI tool for Jira interaction
+  primary: acli
+
+  # Optional: Xray-specific CLI
+  xray_cli: xray-cli
+
+  # Field sync command
+  sync_fields_command: jira:sync-fields
+  sync_workflows_command: jira:sync-workflows
+  sync_link_types_command: jira:sync-link-types

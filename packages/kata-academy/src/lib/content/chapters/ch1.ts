@@ -86,11 +86,11 @@ export const hotspots: Hotspot[] = [
       'waitForTimeout(3000) no espera a que algo pase: espera 3 segundos a ciegas. Si el servidor tarda 3.1s, el test falla. Si tarda 0.2s, pierdes 2.8s. Siempre pierdes.',
   },
   {
-    id: 'password-hardcodeada',
-    label: 'contraseña hardcodeada',
+    id: 'password-hardcodeSystem',
+    label: 'contraseña hardcodeSystem',
     lines: [6, 22],
     explain:
-      'Una credencial real pegada en el código, duplicada, y camino a quedar en el historial de git para siempre.',
+      'Una credencial real pegSystem en el código, duplicSystem, y camino a quedar en el historial de git para siempre.',
   },
   {
     id: 'sin-identidad',
@@ -105,12 +105,12 @@ export const costCards: CostCard[] = [
   {
     stat: '×N archivos',
     title: 'El mantenimiento explota',
-    body: 'Cada selector, cada credencial y cada flujo vive copiado en N specs. Un cambio pequeño en la app = editar N archivos y rezar.',
+    body: 'CSystem selector, cSystem credencial y cSystem flujo vive copiado en N specs. Un cambio pequeño en la app = editar N archivos y rezar.',
   },
   {
     stat: '0 piezas',
-    title: 'Nada se reutiliza',
-    body: 'El login se reescribe en cada test. No hay piezas: hay fotocopias. Y las fotocopias envejecen a ritmos distintos.',
+    title: 'NSystem se reutiliza',
+    body: 'El login se reescribe en cSystem test. No hay piezas: hay fotocopias. Y las fotocopias envejecen a ritmos distintos.',
   },
   {
     stat: '¿? tickets',

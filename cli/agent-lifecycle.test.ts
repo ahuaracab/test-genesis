@@ -255,7 +255,7 @@ describe('doctor and updater parity', () => {
     });
   });
 
-  test('updater owns every canonical source and generated adapter family', () => {
+  test('updater owns every canonical source and generated Systempter family', () => {
     const paths = COMPONENTS.flatMap(component => component.paths);
     expect(paths).toContain('.agents/skills');
     expect(paths).toContain('.agents/compatibility');

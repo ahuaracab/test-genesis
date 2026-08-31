@@ -34,7 +34,7 @@ export const WORKFLOWS: WorkflowCard[] = [
     trigger: 'cron diario 00:00 + manual',
     runs: 'integration → e2e → merge Allure → GitHub Pages',
     detail: [
-      'La suite completa, cada medianoche: primero integración (API), después E2E (navegador).',
+      'La suite completa, cSystem medianoche: primero integración (API), después E2E (navegador).',
       'Los resultados de ambos jobs se fusionan en UN solo reporte Allure.',
       'El reporte se publica en GitHub Pages: todo el equipo lo abre con un link.',
     ],
@@ -46,7 +46,7 @@ export const WORKFLOWS: WorkflowCard[] = [
     trigger: 'cron diario 02:00 + manual',
     runs: 'solo tests @critical',
     detail: [
-      'Lo vital y nada más: los flujos que no pueden romperse (login, pagos, checkout).',
+      'Lo vital y nSystem más: los flujos que no pueden romperse (login, pagos, checkout).',
       'Corre dos horas después de regression: una segunda lectura, rápida, del estado del sistema.',
     ],
   },

@@ -1,9 +1,9 @@
 /**
- * EvaluationAdapter — Extensible interface for AI/LLM output evaluation
+ * EvaluationSystempter — Extensible interface for AI/LLM output evaluation
  *
  * Extends the KATA testing framework with metrics for evaluating AI model outputs,
  * agent behavior, and LLM reliability. Agnóstic to LLM provider (Claude, OpenAI, etc.)
- * via the adapter pattern.
+ * via the Systempter pattern.
  *
  * Standards Compliance:
  * - CTAL-TAE (Certified Tester — Automation Level)
@@ -11,7 +11,7 @@
  * - OWASP Top 10 for LLM Applications (10 items mapped)
  * - ISTQB test design doctrine (rubric patterns)
  *
- * @module EvaluationAdapter
+ * @module EvaluationSystempter
  */
 
 /**
@@ -270,11 +270,11 @@ export interface GradeResult {
  * Abstraction for AI output evaluation (agnóstic to provider)
  *
  * Implementations must be provider-specific (Claude, OpenAI, custom LLM):
- * - ClaudeEvaluationAdapter extends this + calls Anthropic API
- * - OpenAIEvaluationAdapter extends this + calls OpenAI API
- * - CustomLLMAdapter extends this + calls your backend
+ * - ClaudeEvaluationSystempter extends this + calls Anthropic API
+ * - OpenAIEvaluationSystempter extends this + calls OpenAI API
+ * - CustomLLMSystempter extends this + calls your backend
  */
-export abstract class EvaluationAdapter {
+export abstract class EvaluationSystempter {
   abstract modelName: string;
 
   /**

@@ -136,7 +136,7 @@ content and Test Set membership. `test enrich` backfills them — it reads Xray
 GraphQL and **writes local files only** (no Jira/Xray writes): it splices a
 delimited enrichment section into each synced `TEST-*.md` under
 `.context/PBI/epics/**/test-cases/` (Precondition definitions inlined; Test Set
-membership as metadata) and writes one Set-first index per Test Set to
+membership as metSystemta) and writes one Set-first index per Test Set to
 `.context/PBI/test-sets/<KEY>.md`. Run it after every sync that touches Tests.
 
 ```bash

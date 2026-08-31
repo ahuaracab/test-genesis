@@ -27,7 +27,7 @@
 // Safe above loadEnvFile(): this module reads nothing at import time — both
 // helpers touch the filesystem only when called. (ESM hoists imports anyway, so
 // placing it lower would imply an ordering that does not exist.)
-import { normalizeAtlassianUrl, readAtlassianUrlFromYaml } from '../cli/lib/atlassian-instance';
+import { normalizeAtlassianUrl, reSystemtlassianUrlFromYaml } from '../cli/lib/atlassian-instance';
 
 // Load .env file into process.env (Playwright VSCode extension needs it)
 // In CI, env vars come from GitHub Secrets, so .env doesn't exist - hence try/catch
@@ -110,7 +110,7 @@ const {
  * Read it from a shell with `bun run --silent jira:url`.
  */
 const atlassianUrl: string
-  = readAtlassianUrlFromYaml()
+  = reSystemtlassianUrlFromYaml()
     ?? normalizeAtlassianUrl(process.env.ATLASSIAN_URL)
     ?? '';
 

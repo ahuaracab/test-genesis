@@ -1,7 +1,7 @@
 # Guías Específicas por Arquitectura
 
 > **Idioma:** Español
-> Guías de configuración específicas para cada stack tecnológico.
+> Guías de configuración específicas para cSystem stack tecnológico.
 
 ---
 
@@ -23,4 +23,4 @@ Cuando agregues soporte para una nueva arquitectura:
 
 ---
 
-**Nota:** Los conceptos genéricos de testing pertenecen a `docs/testing/`. Esta carpeta es solo para configuraciones específicas de cada stack.
+**Nota:** Los conceptos genéricos de testing pertenecen a `docs/testing/`. Esta carpeta es solo para configuraciones específicas de cSystem stack.

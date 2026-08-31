@@ -1,9 +1,9 @@
 /**
- * JiraXrayAdapter — reference implementation of `TrackerAdapter` (see
- * `../../TrackerAdapter.ts`) backed directly by the Jira Cloud REST API (v3) plus the
+ * JiraXraySystempter — reference implementation of `TrackerSystempter` (see
+ * `../../TrackerSystempter.ts`) backed directly by the Jira Cloud REST API (v3) plus the
  * Xray Cloud REST/GraphQL surface that Xray layers on top of Jira issue types.
  *
- * This is the first REAL (non-Notion) reference adapter in the project, and Jira+Xray is
+ * This is the first REAL (non-Notion) reference Systempter in the project, and Jira+Xray is
  * the combination the manifest's "items over fields" comment was written for: Xray adds
  * five native Jira issue types — `Test`, `Test Plan`, `Test Execution`, `Test Set`,
  * `Precondition` — so, unlike Notion, Test Plan and Test Execution do NOT need to be
@@ -19,11 +19,11 @@
  * (`setAuthToken` → `Authorization: Bearer`), while Jira Cloud's REST API authenticates
  * with HTTP Basic using an email + API token pair, base64-encoded into the same header
  * name. Rather than bend that shared UI-testing contract to fit a second auth scheme, this
- * adapter talks to both REST surfaces with a small private `request()` helper built on
+ * Systempter talks to both REST surfaces with a small private `request()` helper built on
  * native `fetch`, mirroring `FetchApiClient`'s own "no dependency" philosophy without
  * reusing its interface. If a future need arises to route through `FetchApiClient` (e.g.
- * for uniform request logging across adapters), swapping this helper's body is a local,
- * self-contained change — nothing in `TrackerAdapter` depends on which HTTP layer is used.
+ * for uniform request logging across Systempters), swapping this helper's body is a local,
+ * self-contained change — nothing in `TrackerSystempter` depends on which HTTP layer is used.
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * FIELD RESOLUTION: IDS, NOT NAMES (unlike Notion)
@@ -32,7 +32,7 @@
  * field has a stable internal id (`customfield_10047` etc.) that has nothing to do with
  * its on-screen label, and that id is what every read/write call actually needs. Two
  * Jira sites can both have a field labeled "Root Cause" sitting at completely different
- * customfield ids — so a hardcoded default map (as Notion's adapter ships) is not safe
+ * customfield ids — so a hardcoded default map (as Notion's Systempter ships) is not safe
  * here. `resolveField()` therefore requires a `fieldMap` (abstractKey -> customfield id)
  * supplied by the consuming project's setup, generated once against the real site. When an
  * abstractKey has no entry, `resolveField()` falls back to a *best-effort* discovery pass
@@ -40,7 +40,7 @@
  * (verbatim, then title-cased, then a loose case-insensitive substring match) — this is
  * NOT guaranteed to find the right field (multiple custom fields can share a display name
  * across screens/projects) and callers should treat a discovered id as provisional. The
- * result is cached in-memory per adapter instance so repeated calls don't re-list fields.
+ * result is cached in-memory per Systempter instance so repeated calls don't re-list fields.
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * TRANSITIONS: WORKFLOW-DEPENDENT IDS
@@ -66,14 +66,14 @@
  * (`https://xray.cloud.getxray.app/api/v2/graphql`), authenticated separately via
  * `POST /api/v2/authenticate` with an Xray API key `client_id`/`client_secret` pair (this
  * is entirely independent of the Jira email/API-token credentials — see
- * `JIRA_XRAY_SETUP.md`). This adapter could not be exercised against a live Xray Cloud
+ * `JIRA_XRAY_SETUP.md`). This Systempter could not be exercised against a live Xray Cloud
  * workspace while being written, so two deliberate simplifications are made and called out
  * at their call sites rather than silently guessed at:
  *
  *   1. `createTestCase()` creates the Jira issue shell (`issuetype.name = "Test"`) via
  *      REST, which is sufficient for Xray to recognize it as a Test issue, but does NOT
  *      call the GraphQL steps mutation. Instead, precondition + action + expected are
- *      concatenated into the issue `description` as a single readable block. This is a
+ *      concatenated into the issue `description` as a single reSystemble block. This is a
  *      real, working test case (Xray treats an untyped/no-step Manual test as valid — it
  *      shows as a test with no defined steps yet), just not a *structured multi-step* one.
  *      A `createTestStepsGraphQL()` stub documents the mutation shape
@@ -87,7 +87,7 @@
  *      Run status). If Xray GraphQL auth is not configured (no `xrayClientId`/
  *      `xrayClientSecret`) or the call fails, the result is written as a structured
  *      comment on the Test Execution issue instead — a working, honest fallback rather
- *      than an assumed-correct call to an endpoint this adapter's author could not
+ *      than an assumed-correct call to an endpoint this Systempter's author could not
  *      exercise against a real tenant.
  *
  * ─────────────────────────────────────────────────────────────────────────────
@@ -98,21 +98,21 @@
  * Story via the "Tests" issue-link type ("is tested by" on the Story). A direct Test -> Story
  * link (what `linkTestToStory()` alone used to create) and a Test Plan -> Story link are BOTH
  * administrative traceability only and contribute ZERO visible coverage on the Story's
- * coverage panel. This is empirically documented behavior (see the boilerplate this adapter
+ * coverage panel. This is empirically documented behavior (see the boilerplate this Systempter
  * was ported from, `.agents/skills/xray-cli/SKILL.md`'s "Jira Issue Links (link create — the
  * coverage write-path)" section: "live-verified: ATP->Story and ATR->Story links are
  * administrative traceability and contribute NOTHING to coverage").
  *
  * Genesis's own 4-entity traceability model (`test-documentation/references/traceability-model.md`)
  * has no Test-Set/membership concept — deliberately simpler than Xray's own Set-first flow — so
- * this adapter cannot lean on a shared "Test Set" abstraction from `TrackerAdapter`. Instead,
+ * this Systempter cannot lean on a shared "Test Set" abstraction from `TrackerSystempter`. Instead,
  * `linkTestToStory()` below does BOTH: (a) keeps the direct Test -> Story "Tests" link for
  * plain-Jira traceability (cheap, harmless, visible in the Story's "linked issues" list), and
  * (b) best-effort wires a per-Story Xray Test Set — created/reused via `findOrCreateTestSet()`,
  * membership added via the Xray GraphQL `addTestsToSet` mutation (Xray-internal, not a Jira
  * issue link), then that Test Set is linked to the Story via the same "Tests" link type, which
  * IS what actually lights up the coverage panel. (b) is Xray-specific plumbing that stays
- * entirely inside this file; it is intentionally NOT added to the shared `TrackerAdapter`
+ * entirely inside this file; it is intentionally NOT added to the shared `TrackerSystempter`
  * interface or to `traceability-model.md`, since Notion/jira-native/azure-devops have no
  * equivalent Test Set concept and forcing one into the shared interface would leak Xray's own
  * coverage mechanics into providers that don't have it. See
@@ -122,10 +122,10 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * FALLBACK HANDLING
  * ─────────────────────────────────────────────────────────────────────────────
- * As required by `TrackerAdapter.writeField`'s doc comment: when `abstractKey` has no
- * resolvable Jira field, this adapter writes to the fallback declared in
+ * As required by `TrackerSystempter.writeField`'s doc comment: when `abstractKey` has no
+ * resolvable Jira field, this Systempter writes to the fallback declared in
  * `.agents/tracker-required.yaml` (mirrored locally as `FALLBACK_TABLE`, see the Notion
- * adapter's design decision #4 for why it's mirrored rather than parsed from YAML at
+ * Systempter's design decision #4 for why it's mirrored rather than parsed from YAML at
  * runtime — same reasoning applies here). `comment` posts via
  * `POST /rest/api/3/issue/{key}/comment` (Atlassian Document Format body); `description`
  * appends a paragraph to the issue's `description` ADF document via
@@ -134,7 +134,7 @@
 
 // ── Config types ──────────────────────────────────────────────────────────
 
-export interface JiraXrayAdapterConfig {
+export interface JiraXraySystempterConfig {
   /** e.g. "https://your-domain.atlassian.net". Defaults to `process.env.JIRA_BASE_URL`. */
   baseUrl?: string;
   /** Atlassian account email used for Basic Auth. Defaults to `process.env.JIRA_EMAIL`. */
@@ -190,10 +190,10 @@ import type {
   AbstractExecutionResult,
   AbstractTestCase,
   RichContext,
-  TrackerAdapter,
-} from "@tracker/TrackerAdapter";
+  TrackerSystempter,
+} from "@tracker/TrackerSystempter";
 
-// ── Minimal Jira/Xray REST response shapes (only the fields this adapter reads) ────────
+// ── Minimal Jira/Xray REST response shapes (only the fields this Systempter reads) ────────
 
 interface JiraFieldDto {
   id: string;
@@ -236,7 +236,7 @@ function adfText(value: unknown): string {
   // Best-effort plain-text extraction from an ADF document for readField()/logging. Not a
   // full ADF renderer — walks `content` recursively and joins `text` nodes with newlines
   // between top-level blocks, which is sufficient for the string/array field values this
-  // adapter deals with.
+  // Systempter deals with.
   if (!value || typeof value !== "object") return "";
   const node = value as AdfNode;
   const content = node.content;
@@ -250,8 +250,8 @@ function adfText(value: unknown): string {
 function requireEnv(name: string, provided: string | undefined): string {
   const value = provided ?? process.env[name];
   if (!value) {
-    throw new JiraXrayAdapterError(
-      `Missing required configuration: ${name}. Set it in .env or pass it explicitly in JiraXrayAdapterConfig.`
+    throw new JiraXraySystempterError(
+      `Missing required configuration: ${name}. Set it in .env or pass it explicitly in JiraXraySystempterConfig.`
     );
   }
   return value;
@@ -266,7 +266,7 @@ function toTitleCase(slug: string): string {
 
 /**
  * Reads `.agents/tracker-workflows.json`'s `item_kinds` section for the real issue-type NAME
- * of a work_type/classification this adapter creates — see `createDefect()`'s use and
+ * of a work_type/classification this Systempter creates — see `createDefect()`'s use and
  * `test-documentation/references/tms-setup.md` §7. Absent file/key is normal, not an error.
  */
 function loadDiscoveredItemKind(key: string): string | undefined {
@@ -279,14 +279,14 @@ function loadDiscoveredItemKind(key: string): string | undefined {
   }
 }
 
-export class JiraXrayAdapterError extends Error {
+export class JiraXraySystempterError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = "JiraXrayAdapterError";
+    this.name = "JiraXraySystempterError";
   }
 }
 
-export class JiraXrayAdapter implements TrackerAdapter {
+export class JiraXraySystempter implements TrackerSystempter {
   readonly provider = "jira-xray" as const;
 
   private readonly baseUrl: string;
@@ -298,12 +298,12 @@ export class JiraXrayAdapter implements TrackerAdapter {
   private readonly xrayClientSecret: string | undefined;
   private readonly xrayGraphqlUrl: string;
 
-  /** Lazily populated by `discoverFieldId()`; never cleared for the adapter's lifetime. */
+  /** Lazily populated by `discoverFieldId()`; never cleared for the Systempter's lifetime. */
   private fieldDiscoveryCache: Map<string, string> | null = null;
   /** Xray GraphQL bearer token, fetched on first Xray call and cached until the process exits. */
   private xrayToken: string | null = null;
 
-  constructor(config: JiraXrayAdapterConfig = {}) {
+  constructor(config: JiraXraySystempterConfig = {}) {
     this.baseUrl = requireEnv("JIRA_BASE_URL", config.baseUrl).replace(/\/+$/, "");
     const email = requireEnv("JIRA_EMAIL", config.email);
     const apiToken = requireEnv("JIRA_API_TOKEN", config.apiToken);
@@ -313,7 +313,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
     this.fieldMap = { ...(config.fieldMap ?? {}) };
     this.transitionMap = config.transitionMap ?? {};
 
-    // Xray GraphQL auth is optional at construction time: an adapter instance that never
+    // Xray GraphQL auth is optional at construction time: an Systempter instance that never
     // calls recordExecution()'s GraphQL path (or createTestCase()'s future steps mutation)
     // works fine without it, degrading to the comment fallback documented above.
     this.xrayClientId = config.xrayClientId ?? process.env.XRAY_CLIENT_ID;
@@ -322,7 +322,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
       config.xrayGraphqlUrl ?? "https://xray.cloud.getxray.app/api/v2/graphql";
   }
 
-  // ── TrackerAdapter ─────────────────────────────────────────────────────
+  // ── TrackerSystempter ─────────────────────────────────────────────────────
 
   async resolveField(entity: string, abstractKey: string): Promise<string> {
     const mapped = this.fieldMap[abstractKey];
@@ -332,7 +332,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
     const discovered = await this.discoverFieldId(abstractKey);
     if (discovered) return discovered;
 
-    throw new JiraXrayAdapterError(
+    throw new JiraXraySystempterError(
       `No Jira custom field mapped for abstract field "${abstractKey}" (entity "${entity}"), and ` +
         `best-effort discovery via GET /rest/api/3/field found no confident match by name. Add an ` +
         `explicit "${abstractKey}" entry to fieldMap.`
@@ -365,7 +365,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
     );
     if (!match) {
       const names = available.transitions.map((t) => `"${t.name}" -> ${t.to.name}`).join(", ");
-      throw new JiraXrayAdapterError(
+      throw new JiraXraySystempterError(
         `No transition to abstract status "${toAbstractStatus}" is reachable from issue ${itemId}'s ` +
           `current status for work_type "${workType}". Available transitions: [${names}]. Add an ` +
           `explicit id to transitionMap.${workType}.${toAbstractStatus}, or fix the workflow.`
@@ -389,7 +389,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
 
     const fallback = FALLBACK_TABLE[abstractKey];
     if (!fallback) {
-      throw new JiraXrayAdapterError(
+      throw new JiraXraySystempterError(
         `Abstract field "${abstractKey}" is neither mapped/discoverable as a Jira field nor declared ` +
           `with a fallback in tracker-required.yaml. Cannot write.`
       );
@@ -440,10 +440,10 @@ export class JiraXrayAdapter implements TrackerAdapter {
       try {
         await this.linkTestToStory(created.key, payload.linkedStoryId);
       } catch (err) {
-        // Non-fatal, mirrors the Notion adapter's createTestCase: the Test issue exists;
+        // Non-fatal, mirrors the Notion Systempter's createTestCase: the Test issue exists;
         // linking to the story is a convenience, not a precondition for the test's validity.
         console.warn(
-          `[JiraXrayAdapter] createTestCase: could not link ${created.key} to story ${payload.linkedStoryId}: ` +
+          `[JiraXraySystempter] createTestCase: could not link ${created.key} to story ${payload.linkedStoryId}: ` +
             `${err instanceof Error ? err.message : String(err)}`
         );
       }
@@ -455,7 +455,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
       await this.createTestStepsGraphQL(created.key, payload);
     } catch (err) {
       console.warn(
-        `[JiraXrayAdapter] createTestCase: Xray GraphQL step import skipped for ${created.key}: ` +
+        `[JiraXraySystempter] createTestCase: Xray GraphQL step import skipped for ${created.key}: ` +
           `${err instanceof Error ? err.message : String(err)}`
       );
     }
@@ -475,7 +475,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
     // Direction footgun (Gap 7 — see the boilerplate's `acli/references/workitem.md`
     // "Directionality — EMPIRICAL FLAG INVERSION" section): that finding is specifically
     // about `acli`'s own `--out`/`--in` CLI flags silently swapping which issue becomes the
-    // outward/inward party. This adapter talks to the raw REST `/rest/api/3/issueLink`
+    // outward/inward party. This Systempter talks to the raw REST `/rest/api/3/issueLink`
     // endpoint directly with explicit `inwardIssue`/`outwardIssue` keys, so the CLI-specific
     // flag inversion does not apply here — but the underlying risk (getting inward/outward
     // reversed produces a semantically backwards link: "story is tested by test" flipped
@@ -502,7 +502,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
       await this.ensureTestSetCoverage(testId, storyId);
     } catch (err) {
       console.warn(
-        `[JiraXrayAdapter] linkTestToStory: could not wire Xray Test Set coverage for ` +
+        `[JiraXraySystempter] linkTestToStory: could not wire Xray Test Set coverage for ` +
           `${testId} -> ${storyId}: ${err instanceof Error ? err.message : String(err)}`
       );
     }
@@ -537,7 +537,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
       await this.linkTestToStory(testId, created.key);
     } catch (err) {
       console.warn(
-        `[JiraXrayAdapter] recordExecution: could not link test ${testId} to execution ${created.key}: ` +
+        `[JiraXraySystempter] recordExecution: could not link test ${testId} to execution ${created.key}: ` +
           `${err instanceof Error ? err.message : String(err)}`
       );
     }
@@ -560,7 +560,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
 
   async createDefect(payload: AbstractDefectPayload): Promise<{ id: string }> {
     // Bug is a standard Jira issue type present on essentially every project by default — no
-    // schema-existence gap like Notion's (see NotionAdapter.createDefect()'s doc comment for
+    // schema-existence gap like Notion's (see NotionSystempter.createDefect()'s doc comment for
     // that contrast). "Defect" is not a standard Jira issue type on most instances, so it
     // reuses "Bug" unless overridden; "Improvement" is itself a standard Jira issue type.
     // Override via `.agents/tracker-workflows.json`'s `item_kinds.<classification>` (see
@@ -589,7 +589,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
     if (payload.parentGroupId) {
       // Sets the native `parent` field at creation time — works on team-managed (next-gen)
       // Jira projects, where `parent` is a real field on Story/Bug/Task. Classic
-      // (company-managed) projects use a custom "Epic Link" field instead, which this adapter
+      // (company-managed) projects use a custom "Epic Link" field instead, which this Systempter
       // doesn't currently discover/set here — a classic-project caller wanting group parenting
       // needs to writeField() an Epic Link custom field separately until that's added.
       fields.parent = { key: payload.parentGroupId };
@@ -636,7 +636,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
         });
       } catch (err) {
         console.warn(
-          `[JiraXrayAdapter] createDefect: could not link ${created.key} to story ${payload.sourceStoryId}: ` +
+          `[JiraXraySystempter] createDefect: could not link ${created.key} to story ${payload.sourceStoryId}: ` +
             `${err instanceof Error ? err.message : String(err)}`
         );
       }
@@ -672,11 +672,11 @@ export class JiraXrayAdapter implements TrackerAdapter {
   }
 
   /**
-   * NOT IMPLEMENTED YET. Per `TrackerAdapter.getRichContext`'s contract, a provider
+   * NOT IMPLEMENTED YET. Per `TrackerSystempter.getRichContext`'s contract, a provider
    * without a working implementation must still satisfy the interface but throw a clear,
    * typed error rather than return an empty or fabricated `RichContext` — this is that
    * throw. A real implementation would sit on the same plain Jira REST surface this
-   * adapter already uses for the issue shell (Xray's GraphQL surface is not involved —
+   * Systempter already uses for the issue shell (Xray's GraphQL surface is not involved —
    * comments/attachments/description are all stock Jira issue content, not Xray-specific):
    *
    *   1. `GET /rest/api/3/issue/{key}?fields=comment,attachment` returns both the comment
@@ -687,14 +687,14 @@ export class JiraXrayAdapter implements TrackerAdapter {
    *   2. Extend `adfText()` (or add a sibling walker over the same `AdfNode` shape) to
    *      ALSO collect every text node's `marks: [{ type: "link", attrs: { href } }]` into
    *      `externalLinks`, plus regex-scan the flattened plain text for raw (non-hyperlinked)
-   *      URLs — mirroring the Notion adapter's `collectLinks()`.
+   *      URLs — mirroring the Notion Systempter's `collectLinks()`.
    *   3. `figmaLinks` is then `externalLinks.filter(url => /figma\.com\/(file|design|proto)\//i.test(url))`
-   *      — no separate fetch, same convenience-subset approach as every other adapter.
-   *   4. Each attachment's `content` URL requires this adapter's own `Authorization`
+   *      — no separate fetch, same convenience-subset approach as every other Systempter.
+   *   4. Each attachment's `content` URL requires this Systempter's own `Authorization`
    *      header to download (not a public URL) — document that for callers.
    */
   async getRichContext(_itemId: string): Promise<RichContext> {
-    throw new JiraXrayAdapterError(
+    throw new JiraXraySystempterError(
       "getRichContext() is not implemented for jira-xray yet. A real implementation needs " +
         "GET /rest/api/3/issue/{key}?fields=comment,attachment plus ADF traversal of the " +
         "description and each comment body for embedded links (reusing/extending adfText() " +
@@ -731,8 +731,8 @@ export class JiraXrayAdapter implements TrackerAdapter {
 
   private buildFieldPayload(value: unknown): unknown {
     // Jira's v3 REST field-write shape depends on the field's schema type (plain string,
-    // ADF document, option object, array of options, etc.), which this adapter cannot know
-    // in advance for an arbitrary customfield id without an extra field-metadata round
+    // ADF document, option object, array of options, etc.), which this Systempter cannot know
+    // in advance for an arbitrary customfield id without an extra field-metSystemta round
     // trip. We take the pragmatic route the manifest's `type` hints support: strings pass
     // through as ADF for rich-text-capable fields (Jira accepts ADF for description-like
     // custom fields and silently is fine receiving a plain string.-typed field as a plain
@@ -792,7 +792,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
   /**
    * Ensures the Xray coverage panel actually shows `testId` as coverage for `storyId` — see
    * the header comment's "XRAY COVERAGE PANEL" section for why this is necessary at all.
-   * Xray-internal (GraphQL) membership + one Jira-layer link, entirely local to this adapter.
+   * Xray-internal (GraphQL) membership + one Jira-layer link, entirely local to this Systempter.
    */
   private async ensureTestSetCoverage(testId: string, storyId: string): Promise<void> {
     const setName = `TS: ${storyId}: coverage`;
@@ -869,7 +869,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
   private async ensureXrayToken(): Promise<string> {
     if (this.xrayToken) return this.xrayToken;
     if (!this.xrayClientId || !this.xrayClientSecret) {
-      throw new JiraXrayAdapterError(
+      throw new JiraXraySystempterError(
         "Xray GraphQL credentials not configured (xrayClientId/xrayClientSecret, or " +
           "XRAY_CLIENT_ID/XRAY_CLIENT_SECRET env vars). See JIRA_XRAY_SETUP.md."
       );
@@ -881,7 +881,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
       body: JSON.stringify({ client_id: this.xrayClientId, client_secret: this.xrayClientSecret }),
     });
     if (!response.ok) {
-      throw new JiraXrayAdapterError(
+      throw new JiraXraySystempterError(
         `Xray authenticate call failed: ${response.status} ${await response.text()}`
       );
     }
@@ -904,7 +904,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
     const json = (await response.json()) as { data?: T; errors?: Array<{ message: string }> };
     if (!response.ok || json.errors?.length) {
       const message = json.errors?.map((e) => e.message).join("; ") ?? `HTTP ${response.status}`;
-      throw new JiraXrayAdapterError(`Xray GraphQL call failed: ${message}`);
+      throw new JiraXraySystempterError(`Xray GraphQL call failed: ${message}`);
     }
     return json.data as T;
   }
@@ -913,7 +913,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
    * NOT WIRED UP — documents the intended shape only. Xray Cloud's GraphQL schema exposes
    * mutations to attach a Manual test's steps (roughly `updateTestType` to first ensure the
    * test is of Manual type, then repeated calls to a step-creation mutation carrying
-   * `action`/`data`/`result` per step). This adapter's author did not have a live Xray Cloud
+   * `action`/`data`/`result` per step). This Systempter's author did not have a live Xray Cloud
    * workspace to confirm the exact current field names against, so rather than ship a
    * plausible-looking mutation string that silently 400s (or worse, silently no-ops) against
    * real tenants, this method throws unconditionally. `createTestCase()` already catches and
@@ -922,7 +922,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
    * this docblock's caveat.
    */
   private async createTestStepsGraphQL(_testKey: string, _payload: AbstractTestCase): Promise<void> {
-    throw new JiraXrayAdapterError(
+    throw new JiraXraySystempterError(
       "Structured Xray step import is not implemented — unverified GraphQL schema. " +
         "createTestCase() already stores precondition/action/expected in the issue description."
     );
@@ -1008,7 +1008,7 @@ export class JiraXrayAdapter implements TrackerAdapter {
     const parsed: unknown = text.length > 0 ? this.tryParseJson(text) : undefined;
 
     if (!response.ok) {
-      throw new JiraXrayAdapterError(
+      throw new JiraXraySystempterError(
         `Jira REST call failed: ${opts.method} ${path} -> ${response.status} ${text}`
       );
     }

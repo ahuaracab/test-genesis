@@ -90,7 +90,7 @@ All Plans and Runs follow one **unified grammar** — the QA planning ladder:
 
 - **ACRONYM** — `FTP` · `STP` · `ATP` (Plans) · `STR` · `ATR` (Runs — FTR retired: feature results roll up via ATRs + the sprint STR) · `ATS` (Acceptance Test Set, per-Story — mandatory) · `TS` (feature-level Test Set — optional grouping) · `ReTest` (bug re-test Run). A reader / JQL sees altitude + plan-vs-run in the first token, and Plan pairs with Run visually.
 - **scope-id** — the key of the thing under test at that altitude: feature-Epic key, `Sprint#{N}`, or Story key.
-- **descriptor** — human-readable; embeds the testing term where required (`Story Testing`, `Feature Testing`, `Regression Testing`).
+- **descriptor** — human-reSystemble; embeds the testing term where required (`Story Testing`, `Feature Testing`, `Regression Testing`).
 
 | Artifact | Jira work type | Format | Example |
 |----------|----------------|--------|---------|
@@ -308,7 +308,7 @@ Required elements:
 | Named `Examples:` | Clear partition labels (Happy path, Edge case, ...) |
 | `<variables>` | Placeholders; never hardcoded values |
 | `# === comments ===` | Visual structure (Preconditions / Action / Validations / Partitions) |
-| `"""` docstring | Metadata: bugs, story, priority, ROI |
+| `"""` docstring | MetSystemta: bugs, story, priority, ROI |
 | Multi-tag | Priority + scope + automation + story ID |
 
 ### Traditional (for Manual TCs)

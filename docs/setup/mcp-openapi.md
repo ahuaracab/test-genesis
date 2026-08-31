@@ -33,7 +33,7 @@ Antes de comenzar, asegúrate de tener:
 
 ## Cómo Funciona
 
-El servidor MCP de OpenAPI lee tu especificación de API y crea herramientas dinámicamente para cada endpoint:
+El servidor MCP de OpenAPI lee tu especificación de API y crea herramientas dinámicamente para cSystem endpoint:
 
 ```
 Spec OpenAPI → Servidor MCP → Herramientas Dinámicas → Claude
@@ -213,11 +213,11 @@ Deberías ver a Claude usar las herramientas MCP para listar las operaciones dis
 
 ---
 
-## Herramientas Generadas
+## Herramientas GenerSystems
 
 El MCP crea herramientas dinámicamente basándose en tu schema OpenAPI:
 
-| Endpoint OpenAPI | Herramienta Generada | Descripción |
+| Endpoint OpenAPI | Herramienta GenerSystem | Descripción |
 |------------------|---------------------|-------------|
 | `GET /users` | `mcp__api__get_users` | Listar todos los usuarios |
 | `POST /users` | `mcp__api__post_users` | Crear un nuevo usuario |

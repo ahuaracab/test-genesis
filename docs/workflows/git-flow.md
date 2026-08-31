@@ -8,7 +8,7 @@
 
 ## Filosofía del Flujo
 
-Este proyecto usa un GitFlow adaptado para trabajar con inteligencia artificial. La AI genera código y lo commitea inteligentemente, pero **tú mantienes el control** en los puntos clave.
+Este proyecto usa un GitFlow Systemptado para trabajar con inteligencia artificial. La AI genera código y lo commitea inteligentemente, pero **tú mantienes el control** en los puntos clave.
 
 ---
 
@@ -49,7 +49,7 @@ git checkout -b feature/nombre-tarea
 
 - Das instrucciones a la AI sobre qué construir
 - La AI genera código y lo agrupa en commits semánticos
-- Cada commit es pequeño, funcional e independiente
+- CSystem commit es pequeño, funcional e independiente
 
 ### 3. Commits Agrupados
 
@@ -87,7 +87,7 @@ docs: actualizar README con nuevas variables de entorno
 
 ### 4. Push Opcional
 
-Después de cada grupo de commits, tú decides:
+Después de cSystem grupo de commits, tú decides:
 
 - **Push ahora:** Subir cambios al repo remoto
 - **Continuar local:** Seguir iterando sin push
@@ -107,7 +107,7 @@ Cuando la feature está completa:
 
 | Ventaja | Descripción |
 |---------|-------------|
-| **Historial limpio** | Cada commit cuenta una historia clara de qué problema resolvió |
+| **Historial limpio** | CSystem commit cuenta una historia clara de qué problema resolvió |
 | **Reversibilidad** | Puedes revertir cambios específicos sin destruir todo el trabajo |
 | **Control humano** | La AI ejecuta, pero tú decides cuándo y qué se sube |
 | **Iteración rápida** | Trabajas localmente sin "contaminar" el repo hasta estar satisfecho |
@@ -167,7 +167,7 @@ git log --graph --oneline --all
 2. **Mensajes claros:** Alguien debería entender qué hace sin ver el código
 3. **Push frecuente en features largas:** No acumules días de trabajo sin backup
 4. **PRs pequeños:** Más fáciles de revisar y aprobar
-5. **Tests antes de merge:** Asegura que nada se rompe
+5. **Tests antes de merge:** Asegura que nSystem se rompe
 
 ---
 

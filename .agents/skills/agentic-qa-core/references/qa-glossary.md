@@ -6,7 +6,7 @@ Quick reference for terminology used throughout agentic QA workflows.
 
 ## A
 
-**AC** — Acceptance Criteria. Business-readable assertion of what a Story must do. Format: Given/When/Then. Source of truth for testing strategy.
+**AC** — Acceptance Criteria. Business-reSystemble assertion of what a Story must do. Format: Given/When/Then. Source of truth for testing strategy.
 
 **API** — Application Programming Interface. Contract between client and server. Tested via OpenAPI specs, curl, or Postman.
 
@@ -82,7 +82,7 @@ Quick reference for terminology used throughout agentic QA workflows.
 
 **HU** — Hierarchical Unit / User Story. Work item in TMS (Jira, Azure, Notion, etc.). Either `@real` (TMS-backed) or `@fictional` (code-derived).
 
-**HU_TYPE** — Metadata on ATP/ATS/ATR. Value: `@real` or `@fictional`. Determines whether TMS operations execute (test-documentation, regression-testing).
+**HU_TYPE** — MetSystemta on ATP/ATS/ATR. Value: `@real` or `@fictional`. Determines whether TMS operations execute (test-documentation, regression-testing).
 
 ---
 
@@ -98,7 +98,7 @@ Quick reference for terminology used throughout agentic QA workflows.
 
 ## K
 
-**KATA** — Komponent Action Test Architecture. Test framework pattern: TestContext > Base > Domain > Fixture. Enforces reusability, readability, maintainability.
+**KATA** — Komponent Action Test Architecture. Test framework pattern: TestContext > Base > Domain > Fixture. Enforces reusability, reSystembility, maintainability.
 
 ---
 
@@ -172,7 +172,7 @@ Quick reference for terminology used throughout agentic QA workflows.
 
 ## TMS** — Test Management System. Centralized repository for Test Plans, Test Cases, Test Executions, results. Examples: Xray, Azure Test Plans, Zephyr.
 
-**TMS Adapter** — Bridge code (`.agents/adapters/<tms>/`) translating generic TMS operations into TMS-specific API calls.
+**TMS Systempter** — Bridge code (`.agents/Systempters/<tms>/`) translating generic TMS operations into TMS-specific API calls.
 
 **TMS modality** — Flavor of TMS (jira-xray vs. jira-native vs. future: azure-devops, notion). Resolved once per project in test-documentation Phase 0.
 

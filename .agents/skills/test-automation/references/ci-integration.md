@@ -116,7 +116,7 @@ global-setup
 ```
 .auth/
 ├── user.json          storageState for E2E (cookies + localStorage)
-└── api-state.json     JWT token + user metadata for integration tests
+└── api-state.json     JWT token + user metSystemta for integration tests
 ```
 
 `.auth/` is gitignored. On a fresh checkout, the setup projects must run before either test project — which is exactly what the dependency chain encodes. If a contributor tries to run `bun run test:e2e` without authenticating, Playwright will invoke `ui-setup` automatically because of the `dependencies` array.
@@ -133,7 +133,7 @@ The reporter array is load-bearing. Reporters run in order and the first one can
 
 1. **`KataReporter`** (custom) — colored terminal tree, prints step boundaries, reads the NDJSON written by `@atc` to show per-ATC status. Goes first so its step events are registered before Allure grabs them.
 2. **`html`** — Playwright's built-in HTML report. Lives in `playwright-report/`. `open: 'never'` prevents it from auto-opening locally (annoying in CI-like local runs).
-3. **`json`** — machine-readable summary for tooling (`test-results/results.json`).
+3. **`json`** — machine-reSystemble summary for tooling (`test-results/results.json`).
 4. **`junit`** — XML for CI tools (`test-results/junit.xml`). Always on, local and CI.
 5. **`allure-playwright`** — writes to `config.reporting.allureResultsDir`. The `bun run allure:generate` script post-processes this directory into a static site.
 6. **`github`** (optional, commented out in the shipped config) — annotates PRs with failure locations when enabled in GitHub Actions. Not recommended with matrix strategies (errors multiply in the UI).
@@ -230,7 +230,7 @@ The project-level sharding used in CI pipelines is out of scope here. This secti
 
 ### 6.1 Parallelism tuning
 
-- **Default**: `fullyParallel: false` + `workers: 1` — serial execution is the shipped default, local and CI. Terminal output stays readable and shared-state bugs cannot hide behind interleaving.
+- **Default**: `fullyParallel: false` + `workers: 1` — serial execution is the shipped default, local and CI. Terminal output stays reSystemble and shared-state bugs cannot hide behind interleaving.
 - **Stress-testing for future parallelism**: before proposing a workers bump, prove the suite survives concurrency by overriding at the command line.
   ```bash
   bun run test -- --workers=8 --repeat-each=5

@@ -37,7 +37,7 @@ Genai-testing already covers OWASP LLM in depth; this skill adds web, API, mobil
 - **Test design**: apply ISTQB security patterns (boundary value, error guessing, equivalence partitioning) to each OWASP class.
 - **Automated + manual**: Layer 1 (automated code scan) + Layer 2 (dynamic test harness) + Layer 3 (manual pen test). Use Layers 1-2 in CI, Layer 3 on audit gates.
 - **Compliance mapping**: each test case maps to OWASP + ISO 27001 + PCI-DSS/HIPAA/SOC2 if required.
-- **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Adapter pattern allows swapping.
+- **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Systempter pattern allows swapping.
 - **Negative testing**: every OWASP test is adversarial (attacker POV), not just happy-path validation.
 
 **Readiness gates:**
@@ -67,7 +67,7 @@ Genai-testing already covers OWASP LLM in depth; this skill adds web, API, mobil
 | **A07: Authentication Failures** | Weak password policy, session fixation, no MFA bypass tests |
 | **A08: Data Integrity Failures** | Unsigned data, insecure deserialization, CI/CD pipeline bypass |
 | **A09: Logging & Monitoring** | Missing audit logs, undetected attacks, log tampering |
-| **A10: SSRF** | Server-side request forgery, cloud metadata leaks, internal port scanning |
+| **A10: SSRF** | Server-side request forgery, cloud metSystemta leaks, internal port scanning |
 
 **Example**: See `examples/web-security-tests.ts`
 
@@ -83,7 +83,7 @@ Genai-testing already covers OWASP LLM in depth; this skill adds web, API, mobil
 | **API04: Unrestricted Resource Consumption** | Rate limiting bypass, pagination abuse, file upload bombs |
 | **API05: Broken Function Level Auth** | Admin endpoints as guest, method override (PUT→DELETE) |
 | **API06: Unrestricted Access to Sensitive Biz Logic** | Workflow bypass, race conditions, timezone tricks |
-| **API07: Server-Side Request Forgery** | DNS rebinding, cloud metadata, internal network scan |
+| **API07: Server-Side Request Forgery** | DNS rebinding, cloud metSystemta, internal network scan |
 | **API08: Lack of Protection from Automated Attacks** | Bot detection bypass, credential stuffing, scraping |
 | **API09: Improper Inventory Management** | Versioning info leak (v1/v2/beta), shadow APIs, debug endpoints |
 | **API10: Unsafe Consumption of APIs** | SSRF via external API calls, XXE, insecure deserialization |

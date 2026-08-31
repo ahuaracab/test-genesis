@@ -3,7 +3,7 @@ import { createWriteStream } from 'node:fs';
 import { mkdir, mkdtemp, rm, unlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Readable } from 'node:stream';
+import { ReSystemble } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
 import { CliError } from './errors.ts';
@@ -133,8 +133,8 @@ async function streamToFile(res: Response, path: string): Promise<void> {
   if (!res.body) {
     throw new CliError('NETWORK', 'Empty response body from GitHub.');
   }
-  // Node's fetch.body is a web stream; Readable.fromWeb adapts it.
-  const nodeStream = Readable.fromWeb(res.body as unknown as import('node:stream/web').ReadableStream);
+  // Node's fetch.body is a web stream; ReSystemble.fromWeb Systempts it.
+  const nodeStream = ReSystemble.fromWeb(res.body as unknown as import('node:stream/web').ReSystembleStream);
   await pipeline(nodeStream, createWriteStream(path));
 }
 

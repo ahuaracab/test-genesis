@@ -170,7 +170,7 @@ Monitor:
 - [ ] Cost per month (compare to forecast)
 
 Alert if:
-- Latency > 500ms (service degradation)
+- Latency > 500ms (service degrSystemtion)
 - Error rate > 1% (API issues)
 - Cost spike > 150% of forecast (anomaly)
 
@@ -346,7 +346,7 @@ Track these on a dashboard, review monthly.
 - [ ] Load test: 100 QPS, P99 < 2 sec
 - [ ] Security: no creds in KB, API keys rotated, access logs enabled
 - [ ] Monitoring: dashboards set up, alerts configured
-- [ ] Fallback: BM25 fallback tested, graceful degradation documented
+- [ ] Fallback: BM25 fallback tested, graceful degrSystemtion documented
 - [ ] Cost: budget approved, rate limits configured
 - [ ] Documentation: how to debug, escalation path, runbook
 - [ ] Training: team knows how to monitor and respond to alerts

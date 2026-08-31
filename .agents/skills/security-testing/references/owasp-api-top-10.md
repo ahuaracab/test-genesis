@@ -299,12 +299,12 @@ Ref: https://owasp.org/www-project-api-security/
 
 **Definition**: API fetches remote resource without validating URL, allowing internal network access.
 
-**Risk**: Internal service compromise, cloud metadata leakage, cache poisoning.
+**Risk**: Internal service compromise, cloud metSystemta leakage, cache poisoning.
 
 ### Vulnerability Examples
 
 - **Webhook SSRF**: Attacker sets webhook URL to internal service
-- **Cloud metadata**: Request to http://169.254.169.254/latest/meta-data/
+- **Cloud metSystemta**: Request to http://169.254.169.254/latest/meta-data/
 - **Internal service access**: Fetch http://internal-api.local:8080/admin
 - **DNS rebinding**: attacker.com resolves to 127.0.0.1
 
@@ -318,12 +318,12 @@ Ref: https://owasp.org/www-project-api-security/
 4. Verify whitelist of allowed domains enforced
 ```
 
-**Pattern 2: Cloud Metadata Leakage**
+**Pattern 2: Cloud MetSystemta Leakage**
 ```
-1. Supply metadata URL to fetcher: http://169.254.169.254/latest/meta-data/
+1. Supply metSystemta URL to fetcher: http://169.254.169.254/latest/meta-data/
 2. Verify request blocked
 3. Test DNS rebinding: attacker.com → 169.254.169.254
-4. Confirm metadata server not accessible via API
+4. Confirm metSystemta server not accessible via API
 ```
 
 **Pattern 3: Port Scanning via Timing**

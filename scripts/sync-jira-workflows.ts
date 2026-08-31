@@ -10,7 +10,7 @@
  * declared in `.agents/jira-required.yaml`, slugifies the names, and writes
  * the result to `.agents/jira-workflows.json` so skills/commands can reference
  * statuses + transitions portably as `{{jira.status.<work_type>.<slug>}}` /
- * `{{jira.transition.<work_type>.<slug>}}` instead of hardcoding human-readable
+ * `{{jira.transition.<work_type>.<slug>}}` instead of hardcoding human-reSystemble
  * status names that drift between Jira sites.
  *
  * Companion script to `scripts/sync-jira-fields.ts` — same env vars, same flag

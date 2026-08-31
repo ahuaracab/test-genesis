@@ -242,7 +242,7 @@ Use this when the bug is data corruption, missing update, or query anomaly.
 
 ## ISQTB Classification Reference
 
-**Severity** (ISQTB Foundation Level, adapted):
+**Severity** (ISQTB Foundation Level, Systempted):
 
 | Level | Definition | Example |
 |-------|-----------|---------|

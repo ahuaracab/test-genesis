@@ -1,9 +1,9 @@
-# Azure DevOps tracker adapter — setup
+# Azure DevOps tracker Systempter — setup
 
-Operational setup only. For the abstract field/workflow contract this adapter implements, see
-`../../TrackerAdapter.ts`, `.agents/tracker-required.yaml`, and `.agents/tracker-workflows.yaml`.
+Operational setup only. For the abstract field/workflow contract this Systempter implements, see
+`../../TrackerSystempter.ts`, `.agents/tracker-required.yaml`, and `.agents/tracker-workflows.yaml`.
 For the API call shapes and design decisions (Steps XML, the Test Run/Result two-step flow,
-statusMap), see the header comment in `AzureDevOpsAdapter.ts`.
+statusMap), see the header comment in `AzureDevOpsSystempter.ts`.
 
 ## 1. Generate a Personal Access Token (PAT)
 
@@ -29,29 +29,29 @@ AZURE_DEVOPS_PAT=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 AZURE_DEVOPS_DEFAULT_TEST_PLAN_ID=42
 ```
 
-`AzureDevOpsAdapter`'s constructor reads these automatically when the corresponding
-`AzureDevOpsAdapterConfig` fields are omitted:
+`AzureDevOpsSystempter`'s constructor reads these automatically when the corresponding
+`AzureDevOpsSystempterConfig` fields are omitted:
 
 ```ts
-import { AzureDevOpsAdapter } from "@tracker/providers/azure-devops/AzureDevOpsAdapter";
+import { AzureDevOpsSystempter } from "@tracker/providers/azure-devops/AzureDevOpsSystempter";
 
-const tracker = new AzureDevOpsAdapter(); // reads AZURE_DEVOPS_ORG / _PROJECT / _PAT / _DEFAULT_TEST_PLAN_ID
+const tracker = new AzureDevOpsSystempter(); // reads AZURE_DEVOPS_ORG / _PROJECT / _PAT / _DEFAULT_TEST_PLAN_ID
 ```
 
 ## 3. Create a Test Plan
 
 `recordExecution()` files results under a Test Plan (see design decision #6 in
-`AzureDevOpsAdapter.ts`). In Azure DevOps, go to **Test Plans** → **New Test Plan**, create one for
+`AzureDevOpsSystempter.ts`). In Azure DevOps, go to **Test Plans** → **New Test Plan**, create one for
 the project/iteration you're testing, and copy its id from the URL
 (`.../_testPlans/define?planId=<id>`) into `AZURE_DEVOPS_DEFAULT_TEST_PLAN_ID`. You do not need to
 pre-populate it with suites or test points — `recordExecution()` records outcomes directly against
 the Test Case work item id, independent of suite membership.
 
-## 4. Custom fields this adapter expects
+## 4. Custom fields this Systempter expects
 
 Several abstract fields from `tracker-required.yaml` have no first-party Azure DevOps equivalent
-and default to a `Custom.*` reference name (see `DEFAULT_FIELD_MAP` in `AzureDevOpsAdapter.ts`).
-Fields the adapter cannot find on your process are not an error — `writeField()` checks existence
+and default to a `Custom.*` reference name (see `DEFAULT_FIELD_MAP` in `AzureDevOpsSystempter.ts`).
+Fields the Systempter cannot find on your process are not an error — `writeField()` checks existence
 via `GET _apis/wit/fields/{refName}` first and transparently degrades to the `fallback.target`
 (`comment` or `description`) declared in `tracker-required.yaml` when a field is missing. Adding
 the custom fields below to your process gets first-class field writes instead of comment/
@@ -92,7 +92,7 @@ Azure DevOps process templates (Agile / Scrum / CMMI, or a customized inherited 
 default for the abstract statuses in `tracker-workflows.yaml`, so pass a `statusMap`:
 
 ```ts
-const tracker = new AzureDevOpsAdapter({
+const tracker = new AzureDevOpsSystempter({
   statusMap: {
     bug: { open: "New", triaged: "Active", in_progress: "Active", fixed: "Resolved", verified: "Closed", closed: "Closed" },
     user_story: { backlog: "New", ready: "Approved", in_progress: "Committed", in_review: "Committed", in_qa: "Committed", blocked: "Committed", done: "Done" },
@@ -105,8 +105,8 @@ exact literal names in your organization before wiring this up.
 
 **Prefer `.agents/tracker-workflows.json` over hardcoding this inline.** The example above passes
 `statusMap` directly to the constructor, which works but means every call site that constructs
-`AzureDevOpsAdapter` needs to repeat it. `AzureDevOpsAdapter` also reads
+`AzureDevOpsSystempter` needs to repeat it. `AzureDevOpsSystempter` also reads
 `.agents/tracker-workflows.json`'s `statuses` section automatically (merged under whatever
 `statusMap` you do pass explicitly) — write your discovered state names there once and every
-skill picks them up with `new AzureDevOpsAdapter()` and no inline config. See
+skill picks them up with `new AzureDevOpsSystempter()` and no inline config. See
 `test-documentation/references/tms-setup.md` §7.

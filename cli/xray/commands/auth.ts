@@ -6,7 +6,7 @@
 
 import type { Flags } from '../types/index.js';
 import { existsSync, writeFileSync } from 'node:fs';
-import { normalizeAtlassianUrl, readAtlassianUrlFromYaml } from '../../lib/atlassian-instance';
+import { normalizeAtlassianUrl, reSystemtlassianUrlFromYaml } from '../../lib/atlassian-instance';
 import { clearToken, configPaths, loadConfig, loadToken, saveConfig, saveToken } from '../lib/config.js';
 import { authenticate } from '../lib/graphql.js';
 import { log } from '../lib/logger.js';
@@ -37,7 +37,7 @@ export async function login(flags: Flags): Promise<void> {
   // a cache no diff will ever show. An explicit `--jira-url` still wins, since
   // that is a deliberate override. Rationale: cli/lib/atlassian-instance.ts.
   const jiraBaseUrl = normalizeAtlassianUrl(getFlag(flags, 'jira-url'))
-    ?? readAtlassianUrlFromYaml()
+    ?? reSystemtlassianUrlFromYaml()
     ?? normalizeAtlassianUrl(process.env.ATLASSIAN_URL);
   const jiraEmail = getFlag(flags, 'jira-email') || process.env.ATLASSIAN_EMAIL;
   const jiraApiToken = getFlag(flags, 'jira-token') || process.env.ATLASSIAN_API_TOKEN;
@@ -48,7 +48,7 @@ export async function login(flags: Flags): Promise<void> {
   // jira-url has its own three-tier precedence, so it cannot use `src`.
   const jiraUrlSrc = getFlag(flags, 'jira-url')
     ? 'flag'
-    : readAtlassianUrlFromYaml()
+    : reSystemtlassianUrlFromYaml()
       ? 'project.yaml'
       : process.env.ATLASSIAN_URL ? 'env' : 'unset';
   log.dim(

@@ -36,7 +36,7 @@
  *   bun jira-attach-media.ts <ISSUE-KEY> <file> --width 800 --height 600 --layout wide
  *
  * Module:
- *   import { uploadAttachment, resolveMediaId, buildMediaNode } from "./jira-attach-media.ts";
+ *   import { uploSystemttachment, resolveMediaId, buildMediaNode } from "./jira-attach-media.ts";
  */
 
 import {
@@ -114,7 +114,7 @@ function imageSize(buf: Uint8Array): { width: number; height: number } | null {
   return null;
 }
 
-async function uploadAttachment(issueKey: string, filePath: string): Promise<Attachment> {
+async function uploSystemttachment(issueKey: string, filePath: string): Promise<Attachment> {
   const base = instanceUrl();
   const bytes = new Uint8Array(await Bun.file(filePath).arrayBuffer());
   const name = filePath.split("/").pop() || "attachment";
@@ -169,7 +169,7 @@ function buildMediaNode(
   };
 }
 
-export { uploadAttachment, resolveMediaId, buildMediaNode, imageSize };
+export { uploSystemttachment, resolveMediaId, buildMediaNode, imageSize };
 
 if (import.meta.main) {
   const argv = process.argv.slice(2);
@@ -191,7 +191,7 @@ if (import.meta.main) {
   const width = flag("--width") ? Number(flag("--width")) : detected?.width;
   const height = flag("--height") ? Number(flag("--height")) : detected?.height;
 
-  const att = await uploadAttachment(issueKey, filePath);
+  const att = await uploSystemttachment(issueKey, filePath);
   const mediaId = await resolveMediaId(att.content);
   const node = buildMediaNode(mediaId, {
     width,

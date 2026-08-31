@@ -1,6 +1,6 @@
 # Genesis — Production-Grade Agentic QA Framework
 
-**Genesis** is a comprehensive, ISTQB-compliant quality assurance framework built on Playwright, KATA (Komponent Action Test Architecture), and AI-driven skills-based workflows. It provides **29 production-ready skills** spanning test discovery, planning, automation, performance, security, and compliance — adaptable to any testing ecosystem.
+**Genesis** is a comprehensive, ISTQB-compliant quality assurance framework built on Playwright, KATA (Komponent Action Test Architecture), and AI-driven skills-based workflows. It provides **29 production-ready skills** spanning test discovery, planning, automation, performance, security, and compliance — Systemptable to any testing ecosystem.
 
 **All code runs in English; all conversational replies mirror your language.** Use Genesis with Claude, OpenAI, Ollama, or Anthropic providers without vendor lock-in.
 
@@ -114,9 +114,9 @@ Genesis is a **framework for AI-driven quality engineering**. It bridges the gap
 
 ### Multi-Provider Agnósticidad
 
-| Dimension | Adapters | Status |
+| Dimension | Systempters | Status |
 |-----------|----------|--------|
-| **Test Management System** | Jira Xray, Jira Native, Azure DevOps, Notion | 4 full adapters |
+| **Test Management System** | Jira Xray, Jira Native, Azure DevOps, Notion | 4 full Systempters |
 | **UI Automation Framework** | Playwright, Cypress, Selenium | Template + guidance |
 | **API Client** | Fetch, Axios, Supertest, cURL | Built-in examples |
 | **Performance Engine** | K6, Gatling, JMeter | Independent sub-modules |
@@ -158,7 +158,7 @@ Genesis ships with 29 production-ready skills organized by testing discipline. E
 
 7. **test-automation** — Write KATA-compliant E2E and API tests in Playwright + TypeScript; apply @atc decorators for traceability; follow Plan → Code → Review workflow
 
-8. **adapt-framework** — Port KATA tests to Cypress or Selenium; adapt API clients (Fetch → Axios, etc.); configure new TMS adapters
+8. **Systempt-framework** — Port KATA tests to Cypress or Selenium; Systempt API clients (Fetch → Axios, etc.); configure new TMS Systempters
 
 9. **framework-development** — Build custom KATA components, utilities, fixtures, and CLI scripts; maintain L1/L2/L3 architecture
 
@@ -226,7 +226,7 @@ genesis/
 │   │   ├── performance-testing/       # API, Web, Mobile perf (independent)
 │   │   ├── security-testing/          # OWASP + CT-SEC testing
 │   │   └── 23 more skills...
-│   ├── adapters/                      # TMS, auth, framework adapters
+│   ├── Systempters/                      # TMS, auth, framework Systempters
 │   ├── project.yaml                   # Project config (TMS, env, stack)
 │   └── hooks/                         # Pre-commit, pre-push orchestration
 │
@@ -287,12 +287,12 @@ Genesis implements all ISTQB Foundation and Advanced certifications as **embedde
 | 5. Test implementation & execution | test-automation, sprint-testing | Full |
 | 6. Performance testing | performance-testing | Full (API/Web/Mobile) |
 | 7. Test management | test-management, sprint-testing, quality-metrics | Full |
-| 8. Tools & automation | test-automation, adapt-framework, framework-development | Full KATA |
+| 8. Tools & automation | test-automation, Systempt-framework, framework-development | Full KATA |
 
 ### Advanced Level Certifications
 
 - **CTAL-TM** (Test Management): sprint-testing, quality-metrics, regression-testing
-- **CTAL-TA** (Test Automation): test-automation, adapt-framework, framework-development (KATA)
+- **CTAL-TA** (Test Automation): test-automation, Systempt-framework, framework-development (KATA)
 - **CTAL-TAE** (AI/LLM Testing): genai-testing, security-testing (LLM Top 10)
 - **CT-SEC** (Security Testing): security-testing (OWASP + MSTG)
 
@@ -307,7 +307,7 @@ Genesis implements all ISTQB Foundation and Advanced certifications as **embedde
 
 Genesis enforces **no vendor lock-in**. Every integration point is abstracted.
 
-### Test Management System (4 Adapters)
+### Test Management System (4 Systempters)
 
 **Switch providers**: Change `.agents/project.yaml` `tracker.provider` and re-run any skill. Artifacts auto-convert.
 
@@ -318,11 +318,11 @@ Genesis enforces **no vendor lock-in**. Every integration point is abstracted.
 
 ### UI Automation Framework (Playwright + Templates)
 
-**Default**: Playwright + TypeScript. Templates provided for Cypress and Selenium via `adapt-framework` skill.
+**Default**: Playwright + TypeScript. Templates provided for Cypress and Selenium via `Systempt-framework` skill.
 
 ### API Client (Fetch, Axios, Supertest)
 
-**Default**: Fetch + TypeScript. Adapt to Axios or Supertest without changing test code.
+**Default**: Fetch + TypeScript. Systempt to Axios or Supertest without changing test code.
 
 ### Performance Engine (K6, Gatling, JMeter)
 
@@ -432,7 +432,7 @@ All stored in `.context/reports/` with versioning and ISO27001/SOC2 audit trail.
 
 ## Contributing & Development
 
-Genesis is built for extension. Add new skills, adapters, and testing patterns without modifying core libraries.
+Genesis is built for extension. Add new skills, Systempters, and testing patterns without modifying core libraries.
 
 ### Adding a New Skill
 
@@ -442,11 +442,11 @@ Genesis is built for extension. Add new skills, adapters, and testing patterns w
 4. Run `bun run skills:check` to validate
 5. Submit PR with skill documentation
 
-### Adding a New TMS Adapter
+### Adding a New TMS Systempter
 
-1. Create a folder under `.agents/adapters/tms/<provider>/`
-2. Implement `TrackerAdapter` interface
-3. Register in `.agents/adapters/tms/registry.ts`
+1. Create a folder under `.agents/Systempters/tms/<provider>/`
+2. Implement `TrackerSystempter` interface
+3. Register in `.agents/Systempters/tms/registry.ts`
 4. Test with `test-management` and `test-documentation` skills
 
 ### Pre-Commit Hooks
@@ -461,7 +461,7 @@ All commits run `bun run repo:check`, which validates formatting, linting, types
 A: Each skill is focused and composable. You can use `project-discovery` alone to onboard a repo, then jump to `test-automation` 6 months later for a new feature. No coupling, no bloat.
 
 **Q: Is this vendor-locked to a specific TMS?**  
-A: No. Genesis ships 4 equal TMS adapters (Jira Xray, native, Azure, Notion). Change `tracker.provider` in `.agents/project.yaml` and re-run any skill.
+A: No. Genesis ships 4 equal TMS Systempters (Jira Xray, native, Azure, Notion). Change `tracker.provider` in `.agents/project.yaml` and re-run any skill.
 
 **Q: Can I use just the API performance tests?**  
 A: Yes. `performance-testing` has 3 completely independent sub-modules. You can run only the API sub-module without touching Web or Mobile tests.

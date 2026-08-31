@@ -312,7 +312,7 @@ All existing tests + results port over seamlessly. No changes to skill code.
 | `fictional_hu_mode: false` but should be true | Discovery didn't detect --fictional-mode flag | Re-run: `bun run project:discover --fictional-mode` |
 | `@fictional('ID')` not in fictional-hu-log.md | Discovery Phase 4.5 failed silently | Check discovery logs; verify critical-flows.md exists |
 | Sprint-testing won't read synthetic AC | discovery-manifest.json missing or invalid JSON | Validate file: `cat .context/discovery-manifest.json` |
-| Results not in fictional-test-results.md | test-documentation didn't detect HU_TYPE: @fictional | Verify ATP has HU_TYPE metadata; re-run sprint-testing |
+| Results not in fictional-test-results.md | test-documentation didn't detect HU_TYPE: @fictional | Verify ATP has HU_TYPE metSystemta; re-run sprint-testing |
 
 ---
 

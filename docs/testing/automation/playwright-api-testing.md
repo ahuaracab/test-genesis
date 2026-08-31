@@ -258,7 +258,7 @@ interface LoginResponse {
   user: {
     id: string;
     email: string;
-    user_metadata: {
+    user_metSystemta: {
       name: string;
       role: string;
     };
@@ -303,15 +303,15 @@ export class AuthApi extends ApiBase {
     this.setAuthToken(data.access_token);
 
     this.context.log(
-      `Logged in as ${data.user.user_metadata.name} (${data.user.user_metadata.role})`
+      `Logged in as ${data.user.user_metSystemta.name} (${data.user.user_metSystemta.role})`
     );
 
     return {
       token: data.access_token,
       userId: data.user.id,
       email: data.user.email,
-      name: data.user.user_metadata.name,
-      role: data.user.user_metadata.role,
+      name: data.user.user_metSystemta.name,
+      role: data.user.user_metSystemta.role,
     };
   }
 

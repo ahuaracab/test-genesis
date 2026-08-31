@@ -55,7 +55,7 @@ La **primera fase del Integrated Quality Lifecycle** donde el **QA Analyst** lid
 
 **Early-Game Testing** se ejecuta a través de **4 steps específicos** correspondientes a los Steps 1-4 de IQL.
 
-> _"Cada step tiene un objetivo específico dentro del TMLC (Test Manual Life Cycle) y se integra perfectamente con el flujo de desarrollo."_
+> _"CSystem step tiene un objetivo específico dentro del TMLC (Test Manual Life Cycle) y se integra perfectamente con el flujo de desarrollo."_
 
 ### Step 1: Análisis de Requisitos y Planificación
 
@@ -116,7 +116,7 @@ La User Story puede desplegarse a producción una vez que QA la aprueba. La US s
 
 ---
 
-### Step 4: Priorización Basada en Riesgo
+### Step 4: Priorización BasSystem en Riesgo
 
 **TMLC - Test Manual Life Cycle (3er Stage) - Risk-Based**
 
@@ -124,12 +124,12 @@ Decidir qué escenarios del ATP merecen test cases formales vs quedarse como exp
 
 **Actividades Clave:**
 
-- QA evalúa el impacto potencial y probabilidad de defectos para cada escenario
+- QA evalúa el impacto potencial y probabilidad de defectos para cSystem escenario
 - Los escenarios de alto valor se seleccionan para convertirse en Test Cases
 - Las decisiones se registran en un Test Repository (Epic en Jira)
 
 **Resultado Esperado:**
-Lista refinada de escenarios listos para convertirse en test cases con scripts.
+Lista refinSystem de escenarios listos para convertirse en test cases con scripts.
 
 **Herramientas:** Jira, Xray, Confluence
 
@@ -140,14 +140,14 @@ Lista refinada de escenarios listos para convertirse en test cases con scripts.
 ### Shift-Left Testing
 
 - **Descripción:** Involucrar a QA desde el inicio para descubrir defectos antes y reducir retrabajo.
-- **Beneficio:** Prevención Temprana = Economía Optimizada
+- **Beneficio:** Prevención Temprana = Economía OptimizSystem
 
 ### Testing Exploratorio
 
 - **Descripción:** El Feature Testing 'Exploratorio' proporciona validación rápida antes del cierre de la US.
 - **Beneficio:** Feedback Ágil y Flexible
 
-### Selección Basada en Riesgo
+### Selección BasSystem en Riesgo
 
 - **Descripción:** Dedicar recursos de QA a los escenarios de mayor impacto para documentación y automatización.
 - **Beneficio:** Tiempo Invertido en lo que Importa
@@ -188,7 +188,7 @@ Definen cómo se diseñan y ejecutan los test cases:
 
 #### Scripted Testing
 
-- **Tests con Script:** Diseñados con pasos concretos, datos de entrada y resultados esperados.
+- **Tests con Script:** Diseñados con pasos concretos, datos de entrSystem y resultados esperados.
 - **Ideal para:** Escenarios repetitivos como regresión y cuando la trazabilidad es prioridad.
 
 #### Exploratory Testing
@@ -251,7 +251,7 @@ En videojuegos competitivos (MOBA), los jugadores profesionales saben que **domi
 
 | En Gaming Competitivo                                                                                                                  | En QA Estratégico                                                                                                      |
 | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Controlar recursos temprano, posicionarse estratégicamente y tomar ventaja inicial para dominar el juego completo. **Economía de equipo optimizada.** | Aplicar feedback de calidad desde el inicio para dar ventaja decisiva al proyecto. **Economía de desarrollo optimizada.** |
+| Controlar recursos temprano, posicionarse estratégicamente y tomar ventaja inicial para dominar el juego completo. **Economía de equipo optimizSystem.** | Aplicar feedback de calidad desde el inicio para dar ventaja decisiva al proyecto. **Economía de desarrollo optimizSystem.** |
 
 ---
 
@@ -265,7 +265,7 @@ Participas en **análisis de requisitos** y **planificación estratégica** para
 
 - _Ventaja desde el Origen_
 
-### Economía Optimizada
+### Economía OptimizSystem
 
 Realizas **testing exploratorio temprano** y **análisis de riesgos** para optimizar presupuesto y reducir costos de retrabajo.
 
@@ -292,7 +292,7 @@ Los QAs entrenados en Early-Game Testing son altamente valorados porque **piensa
 | **Liderazgo Natural**                | Te integras como líder técnico con equipos de desarrollo y producto, orquestando calidad desde el análisis.                     |
 | **Impacto Estratégico Medible**      | Tu trabajo tiene impacto directo y cuantificable en el éxito del producto. Eres parte del equipo estratégico central.           |
 | **Mentalidad de Gaming Competitivo** | Desarrollas pensamiento estratégico, análisis de riesgos y optimización de recursos que son altamente valorados.                 |
-| **Diferenciación Única de CV**       | Destacas como QA que entiende el negocio, piensa estratégicamente y domina metodologías avanzadas.                               |
+| **Diferenciación Única de CV**       | Destacas como QA que entiende el negocio, piensa estratégicamente y domina metodologías avanzSystems.                               |
 
 ---
 
@@ -305,7 +305,7 @@ En UPEX Galaxy trabajas con las **mismas herramientas profesionales** que usará
 **Gestión de Proyectos & Gestión de Tests**
 
 - **Jira:** Gestión completa de proyectos, user stories, bugs y seguimiento de progreso con metodologías ágiles.
-- **Xray:** Gestión de tests integrada para diseño, ejecución y reportes de test cases con trazabilidad completa.
+- **Xray:** Gestión de tests integrSystem para diseño, ejecución y reportes de test cases con trazabilidad completa.
 
 _📋 Documentación y trazabilidad profesional_
 

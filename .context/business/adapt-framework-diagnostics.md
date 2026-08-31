@@ -1,19 +1,19 @@
-# Adapt-Framework Diagnostics Helper
+# Systempt-Framework Diagnostics Helper
 
-**Purpose**: Verify that `/adapt-framework` correctly configured your project for agentic QA testing.
+**Purpose**: Verify that `/Systempt-framework` correctly configured your project for agentic QA testing.
 
-**When to use**: After running `adapt-framework`; before running `test-automation` or other skills.
+**When to use**: After running `Systempt-framework`; before running `test-automation` or other skills.
 
 ---
 
 ## Quick Diagnostics Commands
 
-Run these in order to validate adapter setup:
+Run these in order to validate Systempter setup:
 
-### 1. Check Adapter Exists
+### 1. Check Systempter Exists
 
 ```bash
-ls -la .agents/adapters/
+ls -la .agents/Systempters/
 ```
 
 **Expected output**:
@@ -24,7 +24,7 @@ d-----  ...  jira-xray/    (if Xray selected)
 d-----  ...  jira-native/  (if Jira-native selected)
 ```
 
-**If missing**: Re-run `bun run adapt-framework`
+**If missing**: Re-run `bun run Systempt-framework`
 
 ---
 
@@ -46,19 +46,19 @@ tms_modality: "jira-xray"  # Choose one
 
 ---
 
-### 3. Check Adapter Config Syntax
+### 3. Check Systempter Config Syntax
 
 ```bash
 # For Xray:
-cat .agents/adapters/jira-xray/config.json | jq .
+cat .agents/Systempters/jira-xray/config.json | jq .
 
 # For Jira-native:
-cat .agents/adapters/jira-native/config.json | jq .
+cat .agents/Systempters/jira-native/config.json | jq .
 ```
 
 **Expected**: Valid JSON output (no errors).
 
-**If JSON error**: Config file corrupted; re-run `adapt-framework`.
+**If JSON error**: Config file corrupted; re-run `Systempt-framework`.
 
 ---
 
@@ -168,7 +168,7 @@ fields:
 
 # Go to project Settings → Xray → activate
 
-# Restart: bun run adapt-framework --refresh-config
+# Restart: bun run Systempt-framework --refresh-config
 
 # Test: bun run jira:check
 ```
@@ -177,24 +177,24 @@ fields:
 
 ## Detailed Diagnostic Script
 
-Save this as `scripts/diagnose-adapter.sh` and run:
+Save this as `scripts/diagnose-Systempter.sh` and run:
 
 ```bash
 #!/bin/bash
 set -e
 
-echo "=== ADAPT-FRAMEWORK DIAGNOSTICS ==="
+echo "=== SystemPT-FRAMEWORK DIAGNOSTICS ==="
 echo ""
 
-# 1. Check adapter directory
-echo "1. Adapter Directory..."
-if [ -d ".agents/adapters/jira-xray" ]; then
-  echo "   ✅ jira-xray adapter found"
-elif [ -d ".agents/adapters/jira-native" ]; then
-  echo "   ✅ jira-native adapter found"
+# 1. Check Systempter directory
+echo "1. Systempter Directory..."
+if [ -d ".agents/Systempters/jira-xray" ]; then
+  echo "   ✅ jira-xray Systempter found"
+elif [ -d ".agents/Systempters/jira-native" ]; then
+  echo "   ✅ jira-native Systempter found"
 else
-  echo "   ❌ No adapter directory found"
-  echo "   Run: bun run adapt-framework"
+  echo "   ❌ No Systempter directory found"
+  echo "   Run: bun run Systempt-framework"
   exit 1
 fi
 echo ""
@@ -211,13 +211,13 @@ fi
 echo ""
 
 # 3. Validate JSON config
-echo "3. Adapter Config Syntax..."
-ADAPTER_PATH=".agents/adapters/$MODALITY/config.json"
-if jq empty "$ADAPTER_PATH" 2>/dev/null; then
+echo "3. Systempter Config Syntax..."
+SystemPTER_PATH=".agents/Systempters/$MODALITY/config.json"
+if jq empty "$SystemPTER_PATH" 2>/dev/null; then
   echo "   ✅ Config JSON valid"
 else
   echo "   ❌ Config JSON invalid"
-  cat "$ADAPTER_PATH"
+  cat "$SystemPTER_PATH"
   exit 1
 fi
 echo ""
@@ -252,13 +252,13 @@ echo ""
 
 echo "=== ALL DIAGNOSTICS PASSED ==="
 echo ""
-echo "Your adapter is correctly configured!"
+echo "Your Systempter is correctly configured!"
 echo "Ready to use: shift-left-testing, sprint-testing, test-automation, regression-testing"
 ```
 
 Run:
 ```bash
-bash scripts/diagnose-adapter.sh
+bash scripts/diagnose-Systempter.sh
 ```
 
 ---
@@ -275,7 +275,7 @@ echo "JIRA_USER=$JIRA_USER"
 echo "JIRA_TOKEN=${JIRA_TOKEN:0:10}..."  # First 10 chars only
 
 # Xray (if needed)
-if [ -d ".agents/adapters/jira-xray" ]; then
+if [ -d ".agents/Systempters/jira-xray" ]; then
   echo "XRAY_CLIENT_ID=${XRAY_CLIENT_ID:0:10}..."
   echo "XRAY_CLIENT_SECRET=${XRAY_CLIENT_SECRET:0:10}..."
 fi
@@ -329,19 +329,19 @@ curl -u :$AZURE_DEVOPS_TOKEN https://dev.azure.com/$AZURE_DEVOPS_ORG/_apis/proje
 
 ---
 
-## When to Re-Run Adapt-Framework
+## When to Re-Run Systempt-Framework
 
 After diagnostics identify an issue, fix it, then re-run:
 
 ```bash
 # If TMS changed (Jira → Xray, etc):
-bun run adapt-framework
+bun run Systempt-framework
 
 # If only config needs refresh:
-bun run adapt-framework --refresh-config
+bun run Systempt-framework --refresh-config
 
 # If workflow changed:
-bun run adapt-framework --refresh-workflow
+bun run Systempt-framework --refresh-workflow
 ```
 
 ---
@@ -351,8 +351,8 @@ bun run adapt-framework --refresh-workflow
 Before running `/test-automation`, ensure:
 
 - [ ] `bun run setup-doctor` passes all checks
-- [ ] `bash scripts/diagnose-adapter.sh` passes (if you created it)
-- [ ] `.agents/adapters/<tms>/config.json` exists and is valid JSON
+- [ ] `bash scripts/diagnose-Systempter.sh` passes (if you created it)
+- [ ] `.agents/Systempters/<tms>/config.json` exists and is valid JSON
 - [ ] `.agents/project.yaml` has `tms_modality` set
 - [ ] `.env` has all Jira/Xray credentials
 - [ ] `bun run jira:check` shows ✅ for all checks
@@ -365,8 +365,8 @@ If all above pass: **Ready for test-automation!**
 
 ## Reference
 
-- **Adapt-Framework Skill**: `.agents/skills/adapt-framework/SKILL.md`
-- **Adapt-Framework Coherence**: `.context/business/adapt-framework-coherence.md`
+- **Systempt-Framework Skill**: `.agents/skills/Systempt-framework/SKILL.md`
+- **Systempt-Framework Coherence**: `.context/business/Systempt-framework-coherence.md`
 - **Jira Setup Guide**: `.context/business/jira-setup-guide.md`
 - **Setup-Doctor Reference**: `.context/business/setup-doctor-reference.md`
 - **TMS Operations Guide**: `.context/business/tms-operations-guide.md`

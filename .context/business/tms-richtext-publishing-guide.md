@@ -61,9 +61,9 @@ Skills always produce content as **plain markdown**:
 
 ---
 
-### Step 2: Adapter Translates at Runtime
+### Step 2: Systempter Translates at Runtime
 
-When `[TRACKER_TOOL]` issues a **Create Issue** or **Comment**, the adapter translates markdown → native format:
+When `[TRACKER_TOOL]` issues a **Create Issue** or **Comment**, the Systempter translates markdown → native format:
 
 ```bash
 # Skill produces markdown
@@ -83,9 +83,9 @@ When `[TRACKER_TOOL]` issues a **Create Issue** or **Comment**, the adapter tran
     ...
 ```
 
-**At runtime**, the adapter does the translation:
+**At runtime**, the Systempter does the translation:
 
-| Adapter | Translation | Result |
+| Systempter | Translation | Result |
 |---------|-------------|--------|
 | **jira-xray** | Markdown → ADF | JSON structure sent to Xray GraphQL |
 | **jira-native** | Markdown → Jira REST format | HTML-like format accepted by Jira REST |
@@ -116,7 +116,7 @@ To ensure a safe, universal format, follow these Markdown conventions:
 `inline code`
 ```
 
-✅ **Works everywhere**. All TMS support these via adapters.
+✅ **Works everywhere**. All TMS support these via Systempters.
 
 ### Lists
 ```markdown
@@ -127,7 +127,7 @@ To ensure a safe, universal format, follow these Markdown conventions:
 2. Numbered item 2
 ```
 
-✅ **Works everywhere**. Adapters convert to TMS-native list format.
+✅ **Works everywhere**. Systempters convert to TMS-native list format.
 
 ### Code Blocks
 ````markdown
@@ -142,14 +142,14 @@ bun run test
 ```
 ````
 
-✅ **Works everywhere**. Adapters preserve code block format.
+✅ **Works everywhere**. Systempters preserve code block format.
 
 ### Links
 ```markdown
 [Link text](https://example.com/path)
 ```
 
-✅ **Works everywhere**. Adapters preserve link URL.
+✅ **Works everywhere**. Systempters preserve link URL.
 
 ### Tables
 ```markdown
@@ -161,7 +161,7 @@ bun run test
 ⚠️ **Limited support**:
 - Jira: Converts to ADF table
 - Azure DevOps: Converts to HTML table
-- Notion: May flatten to text or simple blocks (depending on adapter)
+- Notion: May flatten to text or simple blocks (depending on Systempter)
 
 **Recommendation**: Use tables only in defect descriptions when TMS is known to support them, or use lists as fallback.
 
@@ -171,11 +171,11 @@ bun run test
 > Second line of quote
 ```
 
-✅ **Works everywhere**. Adapters convert to TMS-native blockquote.
+✅ **Works everywhere**. Systempters convert to TMS-native blockquote.
 
 ---
 
-## Defect Description Template (Adapter-Compatible)
+## Defect Description Template (Systempter-Compatible)
 
 Use this template for filing defects. It works in all TMS without modification:
 
@@ -219,7 +219,7 @@ Use this template for filing defects. It works in all TMS without modification:
 - No ADF-specific JSON structures
 - No HTML tags
 - Plain Markdown prose + list format
-- Each adapter translates to native format on write
+- Each Systempter translates to native format on write
 
 ---
 
@@ -227,11 +227,11 @@ Use this template for filing defects. It works in all TMS without modification:
 
 | Mistake | Why It Fails | Fix |
 |---------|------------|-----|
-| Writing ADF JSON directly in skill | `jira-xray` adapters accept it, but `notion` adapter can't parse JSON; it breaks | Write plain Markdown; adapter does translation |
-| Using HTML `<b>`, `<i>` tags | `azure-devops` accepts HTML, but `jira` adapters and `notion` don't handle raw HTML | Use `**bold**` and `*italic*` Markdown |
-| Assuming Notion supports tables | Notion's adapter flattens tables to text | Use bullet lists for cross-TMS defect descriptions |
+| Writing ADF JSON directly in skill | `jira-xray` Systempters accept it, but `notion` Systempter can't parse JSON; it breaks | Write plain Markdown; Systempter does translation |
+| Using HTML `<b>`, `<i>` tags | `azure-devops` accepts HTML, but `jira` Systempters and `notion` don't handle raw HTML | Use `**bold**` and `*italic*` Markdown |
+| Assuming Notion supports tables | Notion's Systempter flattens tables to text | Use bullet lists for cross-TMS defect descriptions |
 | Hardcoding Jira rich-text field names (e.g. "Confluence rich text") | Other TMS don't have this field | Use abstract names (e.g. "description") |
-| Copying issue links from Jira (e.g. `[BUG-123](atlassian.net/...)`) | Links work in Jira but point to wrong domain in other TMS | Use `{{BUG_KEY}}` placeholders; adapter resolves at runtime |
+| Copying issue links from Jira (e.g. `[BUG-123](atlassian.net/...)`) | Links work in Jira but point to wrong domain in other TMS | Use `{{BUG_KEY}}` placeholders; Systempter resolves at runtime |
 
 ---
 
@@ -250,7 +250,7 @@ Skill produces Markdown:
 2. Observe page
 ```
 
-Jira adapter translates to ADF:
+Jira Systempter translates to ADF:
 ```json
 {
   "version": 1,
@@ -287,7 +287,7 @@ Same Markdown input:
 2. Observe page
 ```
 
-Notion adapter translates to Rich Block Objects:
+Notion Systempter translates to Rich Block Objects:
 ```json
 {
   "properties": {
@@ -310,7 +310,7 @@ Notion adapter translates to Rich Block Objects:
 
 ### Example: File Defect in Azure DevOps
 
-Same Markdown input → Azure adapter translates to HTML:
+Same Markdown input → Azure Systempter translates to HTML:
 ```html
 <h1>Login button unresponsive</h1>
 <p><b>Severity:</b> High</p>
@@ -341,9 +341,9 @@ If all four are true, the content will publish correctly to Jira, Notion, and Az
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| "Invalid ADF structure" (Jira) | Adapter produced malformed JSON | Check Markdown for unescaped special chars; re-test with simpler content |
-| "Invalid HTML" (Azure) | Adapter produced malformed HTML | Ensure Markdown uses standard syntax (no raw `<` or `>` outside code blocks) |
-| "Rich-text parsing failed" (Notion) | Adapter couldn't parse Markdown | Simplify complex nested structures (reduce heading depth, avoid tables) |
+| "Invalid ADF structure" (Jira) | Systempter produced malformed JSON | Check Markdown for unescaped special chars; re-test with simpler content |
+| "Invalid HTML" (Azure) | Systempter produced malformed HTML | Ensure Markdown uses standard syntax (no raw `<` or `>` outside code blocks) |
+| "Rich-text parsing failed" (Notion) | Systempter couldn't parse Markdown | Simplify complex nested structures (reduce heading depth, avoid tables) |
 | "Attachment not embedded" (any TMS) | Attachment path is wrong in Markdown link | Use absolute URLs or paths relative to `.context/` |
 
 ---

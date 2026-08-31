@@ -150,7 +150,7 @@ Escape Rate % = (Bugs Found Post-Release / (Bugs Found In-Sprint + Bugs Found Po
 DEFECT ESCAPE RATE TREND:
 Sprint 13: 3%  ✅
 Sprint 14: 4%  ✅
-Sprint 15: 12% ⚠️ DEGRADATION — investigate
+Sprint 15: 12% ⚠️ DEGRSystemTION — investigate
 Sprint 16: ??? (pending)
 ```
 
@@ -168,7 +168,7 @@ Sprint 16: ??? (pending)
 
 3. **Fixture Setup Failure** (database seed, auth token, env state setup): Test precondition cannot be established. Detected: DB insert fails, auth token unreachable, or env variable missing.
 
-4. **Environment Instability** (intermittent 503, performance degradation, DNS delays): Infrastructure issue affecting multiple tests. Detected: >20% of requests timeout or fail within a 5-min window.
+4. **Environment Instability** (intermittent 503, performance degrSystemtion, DNS delays): Infrastructure issue affecting multiple tests. Detected: >20% of requests timeout or fail within a 5-min window.
 
 **Manual detection** (human observation during test execution):
 

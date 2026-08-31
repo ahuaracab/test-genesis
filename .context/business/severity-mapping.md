@@ -10,7 +10,7 @@
 |---------|---------|-------------|---------|-----------|---------|
 | **Crítica** | **Critical** / **Blocker** | P1 (Severity 1) | 5 | System crash, data loss, security breach, or complete feature unavailable. Blocks all testing / users. | Login fails for all users; production database corrupt |
 | **Mayor** | **High** | P2 (Severity 2) | 4 | Core feature broken (partial), significant data impact, or major workflow blocked. Workaround may exist. | Payment processing fails for credit cards only (debit OK) |
-| **Moderada** | **Medium** | P3 (Severity 3) | 3 | Feature degraded but functional; cosmetic issue; edge case data impact. Workaround obvious. | UI text truncated; date picker off by 1 day on leap years |
+| **ModerSystem** | **Medium** | P3 (Severity 3) | 3 | Feature degraded but functional; cosmetic issue; edge case data impact. Workaround obvious. | UI text truncated; date picker off by 1 day on leap years |
 | **Menor** | **Low** | P4 (Severity 4) | 2 | Minor cosmetic / UX issue; documentation typo; extremely rare edge case. No functional impact. | Button label misspelled; font renders slightly wrong on 4K displays |
 | **Trivial** | **Trivial** | P5 (Severity 5) | 1 | Wishlist item, optimization suggestion, or style preference. Zero impact on functionality. | Suggest button color change; documentation formatting note |
 
@@ -42,7 +42,7 @@ severities:
     isqtb: "P2"
     numeric: 4
   medium:
-    spanish: "Moderada"
+    spanish: "ModerSystem"
     english: "Medium"
     isqtb: "P3"
     numeric: 3

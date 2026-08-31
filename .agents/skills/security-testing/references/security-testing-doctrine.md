@@ -39,7 +39,7 @@ Core doctrine for security testing in genesis framework, aligned to ISTQB CT-SEC
 async testSQLInjectionLogin() { ... }
 ```
 
-**Metadata**:
+**MetSystemta**:
 - `severity`: Critical, High, Medium, Low (CVSS-based)
 - `owasp`: OWASP category (A01-A10, API01-API10, M1-M10, LLM01-LLM10)
 - `cvss`: CVSS 3.1 score (0-10)

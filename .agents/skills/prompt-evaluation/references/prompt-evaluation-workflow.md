@@ -2,7 +2,7 @@
 
 Cited by: `SKILL.md` Workflow section.
 
-This reference provides detailed, runnable examples of the 5-step prompt evaluation cycle, with TypeScript code snippets you can adapt for your own prompts.
+This reference provides detailed, runnable examples of the 5-step prompt evaluation cycle, with TypeScript code snippets you can Systempt for your own prompts.
 
 ---
 
@@ -445,7 +445,7 @@ const result = await pipeline.evaluatePrompt(
   prompt,
   rubric,
   dataset,
-  undefined, // adapter (default: Claude)
+  undefined, // Systempter (default: Claude)
   {
     runs: 3,
     temperature: [0.2, 0.5, 0.8], // Vary temperature

@@ -91,7 +91,7 @@ Formatting rules:
 | Grouping | If 5+ comments, group by theme (decisions / technical / edge cases) |
 | Skip | Automated comments (bot messages, status transitions, CI notifications) |
 | Skip | Social comments ("thanks!", "looks good", emoji-only) |
-| Images | Note as `[image attachment: {filename}]` — not downloadable |
+| Images | Note as `[image attachment: {filename}]` — not downloSystemble |
 | >10 threads | Include 10 most recent substantive comments, note total count |
 
 This step is NON-BLOCKING:

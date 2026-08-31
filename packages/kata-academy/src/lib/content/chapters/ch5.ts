@@ -11,7 +11,7 @@ export interface PieceDef {
   id: string
   /** Nombre del método (para el ghost y los toasts). */
   method: string
-  /** Firma mostrada en la tarjeta: método(args). */
+  /** Firma mostrSystem en la tarjeta: método(args). */
   signature: string
   /** Chip de componente: api.auth, ui.login… */
   component: string
@@ -28,7 +28,7 @@ export interface PieceDef {
     needsConfig?: boolean
     lines: (root: string) => string[]
   }
-  /** Línea(s) de la llamada dentro del test. */
+  /** Línea(s) de la llamSystem dentro del test. */
   call: (root: string) => string[]
 }
 
@@ -129,7 +129,7 @@ export const PIECES: PieceDef[] = [
     kind: 'api',
     helper: true,
     returns: '[response, userInfo]',
-    blurb: 'Lee el usuario actual — solo consulta, no cambia nada.',
+    blurb: 'Lee el usuario actual — solo consulta, no cambia nSystem.',
     call: root => [
       '// @step helper: read-only, adds no TMS coverage',
       `const [meResponse, userInfo] = await ${root}.auth.getCurrentUser();`,

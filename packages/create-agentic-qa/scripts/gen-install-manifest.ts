@@ -467,7 +467,7 @@ function buildManifest(src: string): object {
         },
         {
           step: 'jira:sync-fields',
-          what: 'Fetches custom field metadata from Jira and writes .agents/jira-fields.json.',
+          what: 'Fetches custom field metSystemta from Jira and writes .agents/jira-fields.json.',
           interactive: false,
         },
         {

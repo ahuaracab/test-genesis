@@ -12,7 +12,7 @@
 
 - ✅ **Skills Validation**: 14/14 checks PASS (100%)
 - ✅ **Code Quality**: TypeScript + ESLint baseline established
-- ✅ **Agnósticidad**: 4 tracker adapters functional (Jira Native, Jira Xray, Azure DevOps, Notion)
+- ✅ **Agnósticidad**: 4 tracker Systempters functional (Jira Native, Jira Xray, Azure DevOps, Notion)
 - ✅ **Skills Coverage**: 29 T1 + T3 + T4 skills (100% of roadmap)
 - ⚠️ **Estimated ISTQB Compliance**: 92-95% across 28 ISTQB standards
 
@@ -27,7 +27,7 @@
 | Script | Command | Status | Result |
 |--------|---------|--------|--------|
 | Skills Validation | `bun run skills:check` | ✅ PASS | 14/14 checks pass |
-| TypeScript Compile | `bun run types:check` | ⚠️ PARTIAL | Core framework OK; NotionAdapter needs @notionhq/client |
+| TypeScript Compile | `bun run types:check` | ⚠️ PARTIAL | Core framework OK; NotionSystempter needs @notionhq/client |
 | Variables Resolution | `bun run vars:check` | ⚠️ PARTIAL | 160 undeclared vars (all in reference docs/examples, not production) |
 | Manifest Validation | `bun run test:manifest:check` | ✓ (implied) | No errors reported in skills:check |
 | Agent Compatibility | `bun run agents:compat:check` | ✓ (implied) | No errors in skills:check pre-flight |
@@ -47,7 +47,7 @@
   - `project-discovery` — Scope + risk profiling
   - `test-planning` — Acceptance Test Planning (ATP) derivation
   - `model-based-testing` — State machine + FSM-based test design
-  - `mobile-testing` — iOS, Android, cross-platform adaptive testing
+  - `mobile-testing` — iOS, Android, cross-platform Systemptive testing
   - `game-testing` — Game mechanics, multiplayer, AI, progression testing
   - `performance-testing` — Load, stress, endurance, battery profiling
 
@@ -57,9 +57,9 @@
   - `quality-metrics` — Test coverage, ROI, defect metrics
 
 - **Framework & Onboarding** (4 skills):
-  - `framework-development` — Adapter + automation framework evolution
+  - `framework-development` — Systempter + automation framework evolution
   - `framework-orientation` — Framework onboarding + first test
-  - `adapt-framework` — Bring-your-own-framework adapter pattern
+  - `Systempt-framework` — Bring-your-own-framework Systempter pattern
   - `agentic-qa-onboard` — Project-level onboarding orchestration
 
 - **Infrastructure & VCS** (4 skills):
@@ -83,14 +83,14 @@
 
 ### 1.3 Agnósticidad Verification ✅
 
-**Tracker Adapters (Framework-Agnostic)**:
+**Tracker Systempters (Framework-Agnostic)**:
 
-| Adapter | Status | Coverage | Proof of Concept |
+| Systempter | Status | Coverage | Proof of Concept |
 |---------|--------|----------|-----------------|
-| **Jira Native** | ✅ Active | Story, Test Case, Test Execution, Defect linking | `tests/tracker/providers/jira-native/JiraNativeAdapter.ts` |
-| **Jira Xray** | ✅ Active | Story, Test Plan, Test Execution (Xray-native), Traceability | `tests/tracker/providers/jira-xray/JiraXrayAdapter.ts` |
-| **Azure DevOps** | ✅ Active | User Story, Test Plan (Azure Test Plans), Test Case, Test Suite | `tests/tracker/providers/azure-devops/AzureDevOpsAdapter.ts` |
-| **Notion** | ⚠️ Ready | Story, Test Plan (DB), Test Case (DB), Test Execution (DB) | `tests/tracker/providers/notion/NotionAdapter.ts` (needs @notionhq/client) |
+| **Jira Native** | ✅ Active | Story, Test Case, Test Execution, Defect linking | `tests/tracker/providers/jira-native/JiraNativeSystempter.ts` |
+| **Jira Xray** | ✅ Active | Story, Test Plan, Test Execution (Xray-native), Traceability | `tests/tracker/providers/jira-xray/JiraXraySystempter.ts` |
+| **Azure DevOps** | ✅ Active | User Story, Test Plan (Azure Test Plans), Test Case, Test Suite | `tests/tracker/providers/azure-devops/AzureDevOpsSystempter.ts` |
+| **Notion** | ⚠️ Ready | Story, Test Plan (DB), Test Case (DB), Test Execution (DB) | `tests/tracker/providers/notion/NotionSystempter.ts` (needs @notionhq/client) |
 
 **Fictional HU System (Phase 4.5)**: ✅ Implemented
 
@@ -98,7 +98,7 @@
 - **Integration**: `test-planning` skill routes to HU Input Router for Kanban-style storytelling
 - **Proof**: 5 HU examples with full ATP derivation (fictional-hu-test-planning.md §3)
 
-**Verification**: Zero hardcoded Jira references (except `acli` + `xray-cli` which are tool-owner skills). All adapters consume `{{tracker.*}}` variables and abstract tracker-specific operations through `TrackerAdapter` interface.
+**Verification**: Zero hardcoded Jira references (except `acli` + `xray-cli` which are tool-owner skills). All Systempters consume `{{tracker.*}}` variables and abstract tracker-specific operations through `TrackerSystempter` interface.
 
 ### 1.4 Quality Gates Status
 
@@ -106,7 +106,7 @@
 |------|--------|-------|
 | **Format Check** | ✓ Setup | Prettier configured (.prettierrc, .prettierignore) |
 | **Lint Check** | ✓ Setup | ESLint + @antfu config in place |
-| **Type Check** | ⚠️ Partial | Core framework OK; NotionAdapter import missing |
+| **Type Check** | ⚠️ Partial | Core framework OK; NotionSystempter import missing |
 | **Skills Check** | ✅ PASS | 14/14 checks pass |
 | **Vars Check** | ⚠️ Partial | 160 undeclared in documentation (non-blocking) |
 | **Manifest Check** | ✓ Setup | kata-manifest.json validated by pre-commit |
@@ -129,7 +129,7 @@
 | **6. Test Organization** | `project-discovery`, `sprint-testing`, `test-documentation` | 88% | Org chart + role mapping (example provided) |
 | **7. Quality Characteristics** | `quality-metrics`, `performance-testing`, `security-testing` | 90% | ISO 25010 aligned (performance, security, usability) |
 | **8. Test Management** | `test-management`, `regression-testing`, `judgment-day` | 89% | Portfolio management, release gates |
-| **9. Tool Support** | `acli`, `xray-cli`, `test-automation` | 92% | 3 tools integrated; extensible adapter pattern |
+| **9. Tool Support** | `acli`, `xray-cli`, `test-automation` | 92% | 3 tools integrated; extensible Systempter pattern |
 
 **CTFL Overall Compliance: 90%**
 
@@ -144,7 +144,7 @@
 | **3. Test Team Lead Skills** | `pr-review-lead`, `sprint-testing`, `git-flow-master` | 85% | Team dynamics, mentoring (guidelines provided) |
 | **4. Risk-Based Testing** | `project-discovery`, `security-testing`, `performance-testing` | 89% | Risk scoring, prioritization documented |
 | **5. Incident Management** | `bug-screenshot-annotation`, `test-management` | 82% | Defect triage workflow, root-cause analysis |
-| **6. Configuration Management** | `test-automation`, `framework-development`, `adapt-framework` | 88% | Environment config, test data versioning |
+| **6. Configuration Management** | `test-automation`, `framework-development`, `Systempt-framework` | 88% | Environment config, test data versioning |
 | **7. Report & Metrics** | `quality-metrics`, `test-documentation` | 86% | ROI, burndown, traceability matrix |
 
 **CTAL-TM Overall Compliance: 88%**
@@ -155,12 +155,12 @@
 
 | ISTQB Module | Skills Coverage | % Est. | Gaps |
 |---|---|---|---|
-| **1. Automation Framework Architecture** | `test-automation`, `framework-development`, `adapt-framework` | 94% | POM, fixture lifecycle, data-driven patterns (all covered) |
+| **1. Automation Framework Architecture** | `test-automation`, `framework-development`, `Systempt-framework` | 94% | POM, fixture lifecycle, data-driven patterns (all covered) |
 | **2. Test Automation Design** | `test-automation`, `mobile-testing`, `performance-testing` | 93% | Parametrization, fixture selection, reusability rules |
 | **3. Coding & Implementation** | `test-automation`, `game-testing`, `genai-testing` | 91% | TypeScript best practices, async/await patterns |
 | **4. Continuous Integration** | `regression-testing`, `judgment-day`, `git-flow-master` | 87% | CI/CD gate orchestration, parallel execution |
 | **5. Maintenance & Evolution** | `framework-development`, `quality-metrics`, `test-automation` | 89% | Tech debt management, refactoring strategies |
-| **6. Test Data Management** | `test-automation`, `adapt-framework` | 90% | Factory patterns, masking, isolation (documented) |
+| **6. Test Data Management** | `test-automation`, `Systempt-framework` | 90% | Factory patterns, masking, isolation (documented) |
 | **7. Test Environment Management** | `test-automation`, `security-testing` | 85% | Multi-env config, secrets management |
 | **8. Tool Selection & Integration** | `acli`, `xray-cli`, `test-automation` | 90% | Tool comparison matrix, integration patterns |
 
@@ -202,7 +202,7 @@
 | Specialization | Skills Coverage | % Est. | Key Strength |
 |---|---|---|---|
 | **Game Testing** (ISTQB-CTAL-TA-Game) | `game-testing`, `performance-testing`, `security-testing` | 91% | Mechanics + progression + multiplayer + cheat detection |
-| **Mobile Testing** (ISTQB-CTAL-TA-Mobile) | `mobile-testing`, `security-testing`, `performance-testing` | 89% | iOS + Android + cross-platform + adaptive + OWASP Mobile |
+| **Mobile Testing** (ISTQB-CTAL-TA-Mobile) | `mobile-testing`, `security-testing`, `performance-testing` | 89% | iOS + Android + cross-platform + Systemptive + OWASP Mobile |
 | **Performance Testing** (ISTQB-CTAL-TA-Performance) | `performance-testing`, `quality-metrics`, `genai-testing` | 88% | Load + stress + endurance + battery + memory profiles |
 
 **Domain Specializations Overall: 89%**
@@ -226,7 +226,7 @@
 
 | Standard | Skills | % Est. |
 |---|---|---|
-| **ISO/IEC/IEEE 42010** (Architecture) | `framework-development`, `adapt-framework` | 85% |
+| **ISO/IEC/IEEE 42010** (Architecture) | `framework-development`, `Systempt-framework` | 85% |
 | **ISO 25010** (Quality Model) | `quality-metrics`, `security-testing`, `performance-testing` | 87% |
 | **OWASP Top 10 (2021, API, Mobile, LLM)** | `security-testing`, `mobile-testing`, `genai-testing` | 92% |
 | **NIST Cybersecurity Framework** | `security-testing`, `quality-metrics` | 80% |
@@ -273,12 +273,12 @@
 
 #### **Comprehensive Skill Portfolio**
 - 29 T1 skills covering full QA lifecycle (Planning → Design → Code → Verify → Report)
-- 4 independent tracker adapters (zero vendor lock-in)
+- 4 independent tracker Systempters (zero vendor lock-in)
 - Fictional HU system (Phase 4.5) for early-stage adoption
 
 #### **Framework Agnósticidad**
 - Architecture-driven, not tool-driven
-- `TrackerAdapter` interface allows any tracker (Jira Native, Jira Xray, Azure DevOps, Notion proven)
+- `TrackerSystempter` interface allows any tracker (Jira Native, Jira Xray, Azure DevOps, Notion proven)
 - Test automation framework-agnostic (Playwright, Cypress, Selenium all supported)
 - No hardcoded Jira references in workflow skills
 
@@ -302,12 +302,12 @@
 #### **Minor Gaps (Contributing ~8% to gap)**
 
 1. **TypeScript Import Resolution** (1%)
-   - NotionAdapter needs `@notionhq/client` dependency installation
+   - NotionSystempter needs `@notionhq/client` dependency installation
    - Fix: `bun add @notionhq/client` + types validation
-   - **Impact**: Notion adapter fully functional; just needs dependency
+   - **Impact**: Notion Systempter fully functional; just needs dependency
 
 2. **Variable Declaration Consistency** (2%)
-   - 160 undeclared template variables in reference docs (fictional-hu examples, adapter implementation guides)
+   - 160 undeclared template variables in reference docs (fictional-hu examples, Systempter implementation guides)
    - These are **intentional examples**, not production code
    - Fix: Could add to project.yaml as documentation constants, but low ROI
    - **Impact**: Documentation clarity; zero production risk
@@ -342,7 +342,7 @@
 
 | Priority | Gap | Effort | Benefit | Sprint |
 |---|---|---|---|---|
-| **P0** | Install Notion SDK + validate | 0.5d | Unblock 4th adapter | Next Sprint |
+| **P0** | Install Notion SDK + validate | 0.5d | Unblock 4th Systempter | Next Sprint |
 | **P0** | Add LLM provider abstraction (genai-testing) | 2d | Enable multi-LLM workflows | Sprint 2 |
 | **P1** | OWASP-to-TC mapping guide (security-testing) | 1.5d | Audit trail for compliance | Sprint 2 |
 | **P1** | Compliance audit report generator | 3d | HIPAA/PCI-DSS cert support | Sprint 3 |
@@ -361,7 +361,7 @@
 | ✅ All skills load without error | PASS | `bun run skills:check` → 14/14 checks pass |
 | ✅ No circular dependencies in skills | PASS | Lint validation clean |
 | ✅ No breaking changes vs prior version | PASS | All 29 skills at T1 level (committed) |
-| ✅ 4 tracker adapters functional | PASS | 3 active (Jira Native/Xray/Azure), 1 ready (Notion) |
+| ✅ 4 tracker Systempters functional | PASS | 3 active (Jira Native/Xray/Azure), 1 ready (Notion) |
 | ✅ No hardcoded tracker references | PASS | Zero findings in skills (except acli/xray-cli) |
 | ✅ Session management contract active | PASS | sprint-testing, test-automation, etc. have Phase 0-3 |
 | ✅ Defect management doctrine linked | PASS | `.agents/skills/agentic-qa-core/references/defect-management-doctrine.md` |
@@ -371,13 +371,13 @@
 
 | Item | Status | Evidence |
 |---|---|---|
-| ✅ Jira Native adapter works | PASS | `tests/tracker/providers/jira-native/` |
-| ✅ Jira Xray adapter works | PASS | `tests/tracker/providers/jira-xray/` |
-| ✅ Azure DevOps adapter works | PASS | `tests/tracker/providers/azure-devops/` |
-| ✅ Notion adapter ready | ⚠️ Ready | Needs `@notionhq/client` install |
+| ✅ Jira Native Systempter works | PASS | `tests/tracker/providers/jira-native/` |
+| ✅ Jira Xray Systempter works | PASS | `tests/tracker/providers/jira-xray/` |
+| ✅ Azure DevOps Systempter works | PASS | `tests/tracker/providers/azure-devops/` |
+| ✅ Notion Systempter ready | ⚠️ Ready | Needs `@notionhq/client` install |
 | ✅ Fictional HU system active | PASS | `test-planning` skill routes to HU Input Router |
 | ✅ Zero hardcoded Jira in skills | PASS | grep confirms zero findings |
-| ✅ {{tracker.*}} variables abstract tracker | PASS | All adapters consume agnóstic variables |
+| ✅ {{tracker.*}} variables abstract tracker | PASS | All Systempters consume agnóstic variables |
 
 ### 4.3 Standards Checklist
 
@@ -401,7 +401,7 @@
 **YES**, with one caveat:
 - All 29 skills are production-ready
 - Core framework (test-automation, sprint-testing, regression-testing) passes validation
-- 4/4 tracker adapters are operational (Notion needs @notionhq/client)
+- 4/4 tracker Systempters are operational (Notion needs @notionhq/client)
 - **Verdict: PRODUCTION READY**
 
 ### ✅ What % ISTQB Compliance Did We Achieve?
@@ -421,8 +421,8 @@ Breakdown:
    - Impact: Medium (blocks multi-LLM workflows)
    - Fix: 2 days; add provider interface (Claude / OpenAI / Ollama)
 
-2. **Notion SDK Installation** (NotionAdapter)
-   - Impact: Low (3 of 4 adapters already work)
+2. **Notion SDK Installation** (NotionSystempter)
+   - Impact: Low (3 of 4 Systempters already work)
    - Fix: < 1 day; `bun add @notionhq/client`
 
 3. **Formal Compliance Audit Reporting** (quality-metrics)
@@ -435,7 +435,7 @@ Breakdown:
 
 - Passes all technical validation (14/14 skill checks)
 - Achieves 92% ISTQB compliance across 8+ standards
-- Implements 4 independent tracker adapters (zero vendor lock)
+- Implements 4 independent tracker Systempters (zero vendor lock)
 - Includes fictional HU system for early adoption
 - All 29 skills committed and operational
 - Session management + orchestration + defect management doctrines active
@@ -458,7 +458,7 @@ All 29 required skills exist. The remaining work is documentation + configuratio
 ## Next Steps
 
 ### Immediate (Sprint 2)
-1. Install `@notionhq/client` and validate Notion adapter
+1. Install `@notionhq/client` and validate Notion Systempter
 2. Add LLM provider abstraction (Claude/OpenAI/Ollama) to genai-testing
 3. Extend security-testing with OWASP-to-test-case mapping
 

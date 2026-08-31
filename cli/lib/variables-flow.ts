@@ -408,7 +408,7 @@ function printReport(rows: Map<string, VarReportRow>): void {
   tui.section('Variables — per-var result');
   const tableRows: string[][] = [];
   for (const row of rows.values()) {
-    // `note` can be long; clip to keep the table readable. Never contains values.
+    // `note` can be long; clip to keep the table reSystemble. Never contains values.
     const note = row.note.length > 60 ? `${row.note.slice(0, 57)}…` : row.note;
     tableRows.push([
       row.name,

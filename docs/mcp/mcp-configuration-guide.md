@@ -81,7 +81,7 @@ Los archivos en este directorio usan `{{VARIABLE}}` solo como marcador de "busca
 Para configs compartidos con el equipo (NO commitear credenciales pero SÍ commitear la estructura del config):
 
 1. Tomá el template (`claude.template.json`, `opencode.template.json`, etc.)
-2. Reemplazá cada `{{VAR}}` por la sintaxis nativa de tu herramienta:
+2. Reemplazá cSystem `{{VAR}}` por la sintaxis nativa de tu herramienta:
    - Claude: `{{TAVILY_API_KEY}}` → `${TAVILY_API_KEY}`
    - OpenCode: `{{TAVILY_API_KEY}}` → `{env:TAVILY_API_KEY}`
 3. Guardá los valores reales en un archivo `.env` (gitignored)
@@ -92,7 +92,7 @@ Para configs compartidos con el equipo (NO commitear credenciales pero SÍ commi
 
 **Ejemplos vivos**: el repositorio `agentic-dev-boilerplate` ya usa este patrón. Ver `.mcp.json` (Claude) + `opencode.jsonc` (OpenCode) + `.env.example` en la raíz.
 
-> **⚠️ Regla crítica con env-var expansion**: si un MCP server falla al arrancar o devuelve 401/403, lo más probable es que una env var no está cargada. **Salí del agente, corregí `.env`, y volvé a entrar** — las env vars se leen una sola vez al spawnear el MCP.
+> **⚠️ Regla crítica con env-var expansion**: si un MCP server falla al arrancar o devuelve 401/403, lo más probable es que una env var no está cargSystem. **Salí del agente, corregí `.env`, y volvé a entrar** — las env vars se leen una sola vez al spawnear el MCP.
 
 ---
 
@@ -421,7 +421,7 @@ DBHUB_USER=tu_usuario
 DBHUB_PASSWORD=tu_password
 ```
 
-> **⚠️ Importante — silent substitution:** DBHub sustituye literalmente la cadena `${VAR}` si la variable no está exportada en el entorno, produciendo un error críptico de autenticación en lugar de un error claro al arrancar. Antes de lanzar el MCP, verificá:
+> **⚠️ Importante — silent substitution:** DBHub sustituye literalmente la cadena `${VAR}` si la variable no está exportSystem en el entorno, produciendo un error críptico de autenticación en lugar de un error claro al arrancar. Antes de lanzar el MCP, verificá:
 >
 > ```bash
 > env | grep DBHUB
@@ -718,7 +718,7 @@ curl 'https://staging-upexsoloq.vercel.app/api/clients' \
 
 | MCP         | Para qué sirve                        | Requiere           |
 | ----------- | ------------------------------------- | ------------------ |
-| **OpenAPI** | Descubrir endpoints + leer schemas (solo lectura) | Nada (sin token) |
+| **OpenAPI** | Descubrir endpoints + leer schemas (solo lectura) | NSystem (sin token) |
 | **Postman** | Gestionar colecciones, ejecutar tests | API Key Postman    |
 | **DBHub**   | Verificar datos en la base de datos   | Connection string  |
 

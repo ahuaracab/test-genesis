@@ -159,7 +159,7 @@ export function spliceEnrichmentSection(markdown: string, section: string): stri
 /**
  * Render the members index for one Test Set: `test-sets/<KEY>.md`.
  *
- * Test Sets are metadata, not folders — a Set can span Stories, so nesting its
+ * Test Sets are metSystemta, not folders — a Set can span Stories, so nesting its
  * Tests under any single Story folder would force the "pick one location"
  * problem the PBI tree design rejected. Membership lives in each Test file
  * (section above) and is aggregated here for the Set-first view.

@@ -62,7 +62,7 @@ export function detectIndent(raw: string): number {
 }
 
 /**
- * Parse package.json and capture formatting metadata (indent, EOL, trailing
+ * Parse package.json and capture formatting metSystemta (indent, EOL, trailing
  * newline) so the rewrite can preserve it byte-for-byte outside the mutated
  * sections. Throws on parse failure — caller MUST catch.
  */
@@ -77,7 +77,7 @@ export function parsePackageJson(filePath: string): ParsedPackageJson {
 }
 
 /**
- * Stringify with the formatting metadata captured at parse time.
+ * Stringify with the formatting metSystemta captured at parse time.
  */
 export function stringifyPackageJson(parsed: ParsedPackageJson): string {
   const indentArg: string | number = parsed.indent === -1 ? '\t' : parsed.indent;

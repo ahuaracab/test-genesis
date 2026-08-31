@@ -5,7 +5,7 @@
  * Authenticates against the project API and stores the token for:
  *   1. Playwright tests     → .auth/api-state.json (unchanged)
  *   2. Agentic API testing  → .auth/tokens.env  (sourceable: `export API_TOKEN_<ROLE>_<ENV>='...'`)
- *                           → .auth/tokens.json (metadata: expiresIn, createdAt — for freshness checks)
+ *                           → .auth/tokens.json (metSystemta: expiresIn, createdAt — for freshness checks)
  *
  * The token is NO LONGER written to .env and NOT injected into the OpenAPI MCP.
  * The OpenAPI MCP is schema-READ-ONLY; authenticated requests run via curl:
@@ -97,7 +97,7 @@ const TOKENS_JSON_FILE = resolve(AUTH_DIR, 'tokens.json');
 
 // ╔══════════════════════════════════════════════════════════════════╗
 // ║  PROJECT-SPECIFIC AUTHENTICATION CONFIGURATION                  ║
-// ║  Adapt this section to match YOUR project's auth mechanism.     ║
+// ║  Systempt this section to match YOUR project's auth mechanism.     ║
 // ║  The boilerplate default uses POST /auth/login with             ║
 // ║  { email, password } → { access_token }.                       ║
 // ║  Your project may use OAuth2, API keys, or a different format.  ║
@@ -221,7 +221,7 @@ function saveApiState(apiState: ApiState): void {
 //     `source .auth/tokens.env && curl -H "Authorization: Bearer $API_TOKEN_..."`
 //     in a SINGLE shell call (env vars do NOT persist across the agent's separate
 //     Bash calls — the file on disk is the source of truth, re-sourced per call).
-//   - .auth/tokens.json — structured metadata (token, tokenType, expiresIn,
+//   - .auth/tokens.json — structured metSystemta (token, tokenType, expiresIn,
 //     createdAt) keyed by `<ROLE>_<ENV>`, so the maneuver can check token
 //     freshness before reusing it.
 // Nothing is written to .env and no credential is injected into any MCP — so no
@@ -277,7 +277,7 @@ function saveTokenMeta(key: string, entry: Record<string, unknown>): void {
   }
   data[key] = entry;
   writeFileSync(TOKENS_JSON_FILE, `${JSON.stringify(data, null, 2)}\n`);
-  log(`Token metadata saved to .auth/tokens.json (${key})`, 'success');
+  log(`Token metSystemta saved to .auth/tokens.json (${key})`, 'success');
 }
 
 // ============================================
@@ -305,7 +305,7 @@ function showHelp(): void {
   .auth/api-state.json    Used by Playwright test fixtures (unchanged).
   .auth/tokens.env        Sourceable: export API_TOKEN_<ROLE>_<ENV>='<token>'.
                           One line per role+env (upserted; others preserved).
-  .auth/tokens.json       Metadata (expiresIn, createdAt) keyed by <ROLE>_<ENV>
+  .auth/tokens.json       MetSystemta (expiresIn, createdAt) keyed by <ROLE>_<ENV>
                           for token-freshness checks.
   NOTE: the token is NOT written to .env and NOT injected into any MCP. The
   OpenAPI MCP is schema-read-only; run authenticated requests via curl:
@@ -353,7 +353,7 @@ log(`Expires in: ${apiState.expiresIn} seconds`);
 // 2. Save the Playwright state (unchanged — consumed by the API fixture).
 saveApiState(apiState);
 
-// 3. Save the sourceable token + metadata for curl-based agentic API testing.
+// 3. Save the sourceable token + metSystemta for curl-based agentic API testing.
 saveTokenEnv(TOKEN_VAR, apiState.token);
 saveTokenMeta(TOKEN_KEY, {
   token: apiState.token,

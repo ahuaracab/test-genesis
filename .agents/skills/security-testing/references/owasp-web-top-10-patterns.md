@@ -423,7 +423,7 @@ After:  {alg: "HS256", typ: "JWT"}.{user_id:2}.<hmac(public_key)>
 1. Register attacker domain (attacker.com)
 2. Set DNS TTL to 0
 3. First lookup: attacker.com → attacker IP
-4. Second lookup: attacker.com → 169.254.169.254 (AWS metadata)
+4. Second lookup: attacker.com → 169.254.169.254 (AWS metSystemta)
 5. Server caches IP, SSRF succeeds
 
 **Defense Check**: Verify app doesn't follow redirects or re-resolves DNS

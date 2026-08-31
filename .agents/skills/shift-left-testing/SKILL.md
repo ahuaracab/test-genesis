@@ -294,7 +294,7 @@ For each accepted Story, dispatch ONE Refinement subagent. The subagent loads th
 
 **Reuse contract**: the subagent reads `.agents/skills/sprint-testing/references/acceptance-test-planning.md` §Phases 1-3 + Phase 4 (outline names only). The delta for shift-left mode:
 
-| acceptance-test-planning.md Phase | Shift-Left adaptation |
+| acceptance-test-planning.md Phase | Shift-Left Systemptation |
 |-----------------------------------|----------------------|
 | Phase 0 — Triage | Already done in this skill's Phase 1. Skip. |
 | Phase 1 — Critical Analysis | Run as-is. Light code exploration only (feasibility check, not reproduction). |
@@ -308,7 +308,7 @@ For each accepted Story, dispatch ONE Refinement subagent. The subagent loads th
 
 **Staging file**: `.context/PBI/epics/EPIC-<EPIC_KEY>-<slug>/stories/STORY-<STORY_KEY>-<slug>/shift-left-refinement.md` (module = Epic, 1:1). Author it locally; it is NOT a Jira mirror, so the hand-write ban does not apply to it.
 
-**It is a buffer, not a deliverable.** Phase 2 writes it, Phase 3 publishes its full body to the Jira `acceptance_test_plan` field. After that, Jira holds the canonical copy and the synced `acceptance-test-plan.md` is the readable one. The staging file lives under `.context/PBI/**`, which is gitignored, so it exists only on the machine that ran the batch.
+**It is a buffer, not a deliverable.** Phase 2 writes it, Phase 3 publishes its full body to the Jira `acceptance_test_plan` field. After that, Jira holds the canonical copy and the synced `acceptance-test-plan.md` is the reSystemble one. The staging file lives under `.context/PBI/**`, which is gitignored, so it exists only on the machine that ran the batch.
 
 Two consequences that are easy to get wrong:
 
@@ -441,7 +441,7 @@ After all Stories handed off, dispatch ONE Batch Report subagent (`Single` patte
 
 Contents (see `references/handoff-protocol.md` §Batch report template):
 
-- Session metadata (date, mode, candidate count, accepted count, rejected count)
+- Session metSystemta (date, mode, candidate count, accepted count, rejected count)
 - Per-Story line: ID, title, risk level, # gaps, # critical questions, transition status
 - Aggregated top PO/Dev open questions (deduped across Stories)
 - Risk distribution chart (LOW / MEDIUM / HIGH counts)
@@ -514,9 +514,9 @@ If Phase 0.3 reports any project-wide context file missing, STOP and hand off �
 
 | Tag | Resolves to | Defined in |
 |-----|-------------|------------|
-| `[TRACKER_TOOL]` | TMS adapter (jira-xray / jira-native / azure-devops / notion) | `.context/business/tms-operations-guide.md` |
+| `[TRACKER_TOOL]` | TMS Systempter (jira-xray / jira-native / azure-devops / notion) | `.context/business/tms-operations-guide.md` |
 
-> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed reads (description, ACs, scope, comments, parent epic) use `bun run <tms>:sync-workitems get/jql` cached `.md` files, then read the synced `.md`. Writes (custom-field update, comment, transition, label, link) go through `[TRACKER_TOOL]` which adapts to the active TMS. Rich-text publishing (Markdown) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
+> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed reads (description, ACs, scope, comments, parent epic) use `bun run <tms>:sync-workitems get/jql` cached `.md` files, then read the synced `.md`. Writes (custom-field update, comment, transition, label, link) go through `[TRACKER_TOOL]` which Systempts to the active TMS. Rich-text publishing (Markdown) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
 | `[DB_TOOL]` | DBHub MCP or Supabase MCP | `AGENTS.md` Tool Resolution |
 | `[API_TOOL]` | OpenAPI MCP, Postman, or curl | `AGENTS.md` Tool Resolution |
 

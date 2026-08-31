@@ -65,7 +65,7 @@ Central registry for bugs/defects found by agentic QA.
 
 ### 2.1 Story-Level Custom Fields
 
-These fields are critical for agentic QA metadata:
+These fields are critical for agentic QA metSystemta:
 
 #### `qa_assignee` (User Picker)
 - **Name**: QA Assignee

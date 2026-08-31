@@ -88,7 +88,7 @@ export function runBunInstall(cwd: string): void {
   if (res.status !== 0) {
     // Bun ran and reported failure. One known cause is a half-written
     // node_modules whose bin shims it can no longer remap ("could not open bin
-    // metadata file"); Bun's own remedy for that is a forced re-install. Retry
+    // metSystemta file"); Bun's own remedy for that is a forced re-install. Retry
     // once rather than abandoning an otherwise complete scaffold.
     //
     // Gated on a real exit code: a spawn that never launched is caught above,

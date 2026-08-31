@@ -5,7 +5,7 @@
  */
 
 import type { JiraIssue } from '../types/index.js';
-import { normalizeAtlassianUrl, readAtlassianUrlFromYaml } from '../../lib/atlassian-instance';
+import { normalizeAtlassianUrl, reSystemtlassianUrlFromYaml } from '../../lib/atlassian-instance';
 import { loadConfig } from './config.js';
 
 // ============================================================================
@@ -47,7 +47,7 @@ import { loadConfig } from './config.js';
 let staleConfigReported = false;
 function resolveJiraBaseUrl(configuredBaseUrl: string | undefined): string | null {
   const configUrl = normalizeAtlassianUrl(configuredBaseUrl);
-  const yamlUrl = readAtlassianUrlFromYaml();
+  const yamlUrl = reSystemtlassianUrlFromYaml();
 
   if (configUrl) {
     if (yamlUrl && !staleConfigReported && configUrl.toLowerCase() !== yamlUrl.toLowerCase()) {

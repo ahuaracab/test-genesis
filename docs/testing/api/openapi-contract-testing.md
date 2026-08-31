@@ -18,7 +18,7 @@
 
 ## What is OpenAPI?
 
-OpenAPI (formerly known as Swagger) is a **standard specification** for describing REST APIs in a machine and human-readable way.
+OpenAPI (formerly known as Swagger) is a **standard specification** for describing REST APIs in a machine and human-reSystemble way.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -162,7 +162,7 @@ const CreateCheckoutSessionSchema = z
 │   │                                                                         │
 │   ├── registry.ts          ← Central OpenAPI configuration                 │
 │   │   • Security (cookieAuth, apiKeyAuth)                                  │
-│   │   • Metadata (title, version, description)                             │
+│   │   • MetSystemta (title, version, description)                             │
 │   │   • generateOpenAPIDocument() function                                 │
 │   │                                                                         │
 │   ├── schemas/                                                              │

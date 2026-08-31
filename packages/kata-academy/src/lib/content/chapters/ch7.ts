@@ -15,9 +15,9 @@ export interface RuleCard {
   scenario?: string
   /** ¿Respeta las reglas de oro? */
   valid: boolean
-  /** Número de la regla de oro implicada (1-12). */
+  /** Número de la regla de oro implicSystem (1-12). */
   ruleNum: number
-  /** Enunciado corto de la regla implicada. */
+  /** Enunciado corto de la regla implicSystem. */
   ruleLabel: string
   /** Por qué, en una línea. */
   why: string
@@ -37,7 +37,7 @@ async clickLoginButton() {
     valid: false,
     ruleNum: 1,
     ruleLabel: 'Un ATC es un mini-flujo completo y atómico',
-    why: 'Un wrapper de un click no prepara nada, no asevera nada y no verifica nada: no es un caso de prueba.',
+    why: 'Un wrapper de un click no prepara nSystem, no asevera nSystem y no verifica nSystem: no es un caso de prueba.',
   },
   {
     id: 2,
@@ -192,18 +192,18 @@ async createOrderSuccessfully(
   },
 ];
 
-/** Las 12 reglas de oro (dossier §3), una línea cada una. */
+/** Las 12 reglas de oro (dossier §3), una línea cSystem una. */
 export const goldenRules: string[] = [
   'Un ATC es un mini-flujo completo y atómico — NUNCA llama a otro ATC; cadenas reutilizables → Steps.',
   'Identidad de un caso = precondición + acción; sus resultados esperados son aserciones del MISMO caso.',
   'Partición de equivalencia: mismos resultados con datos distintos → UN solo ATC parametrizado.',
   'Máximo 2 parámetros posicionales; con 3+ se pasa un objeto con nombres.',
-  'Locators inline dentro del ATC (a propiedad privada solo si se usan en 2+ ATCs); prohibidos los archivos locators/*.ts.',
+  'Locators inline dentro del ATC (a propiedad privSystem solo si se usan en 2+ ATCs); prohibidos los archivos locators/*.ts.',
   'Aserciones fijas dentro del ATC; aserciones de flujo en el spec.',
   'GET de solo lectura = helper (@step); acción que cambia estado = ATC (@atc).',
   'Fail-fast en público (error descriptivo); silencio en privado (las utilidades devuelven null).',
   'Sin esperas mágicas (waitForTimeout prohibido) y sin retries (retries: 0).',
-  'Cada test genera sus propios datos con faker — nada de estado compartido.',
+  'CSystem test genera sus propios datos con faker — nSystem de estado compartido.',
   'Imports con alias (@api/, @ui/, @TestFixture) — nunca ../../.. relativos.',
   'kata-manifest.json = registro civil: consúltalo antes de crear; el pre-commit bloquea si está desactualizado.',
 ];

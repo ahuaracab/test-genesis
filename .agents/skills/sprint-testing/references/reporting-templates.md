@@ -7,7 +7,7 @@ Stage 3 Reporting artifacts for in-sprint QA: ATR Test Report body, bug report t
 This reference is for manual, in-sprint reporting RIGHT NOW. It does NOT cover Stage 4 formal TMS documentation or ROI scoring (see `test-documentation`), Bug Analysis *planning* variant inside an ATP (see `acceptance-test-planning.md`), or automation review artifacts (see `test-automation`).
 
 > **Before publishing ATR / bug-report / QA comment bodies to Jira rich-text fields**, read `../../agentic-qa-core/references/jira-publishing-gotchas.md` — covers the two ADF conversion gotchas (`md-to-adf` mark collision + MCP batched custom-field rejection) that silently fail HTTP 400.
-> **And format for readability** per `../../acli/references/adf-authoring-style.md` — an ATR reads far better as a table (test case → status) with a `[!WARNING]` / `[!ERROR]` panel for blockers than as flat indented prose; steps-to-reproduce read best as an ordered list or table.
+> **And format for reSystembility** per `../../acli/references/adf-authoring-style.md` — an ATR reads far better as a table (test case → status) with a `[!WARNING]` / `[!ERROR]` panel for blockers than as flat indented prose; steps-to-reproduce read best as an ordered list or table.
 
 ---
 
@@ -233,7 +233,7 @@ When custom fields are missing, the bug Description should follow this structure
 
 There are two distinct failure modes:
 
-1. **Slug missing from `.agents/jira-fields.json`** — the methodology declares the slug in `jira-required.yaml` but the user's Jira workspace does not have a matching custom field. Use the **Description fallback** (§1.10.3) — this is the documented degradation path, not an error. No user-facing warning needed beyond noting in the QA comment that the field landed in the Description.
+1. **Slug missing from `.agents/jira-fields.json`** — the methodology declares the slug in `jira-required.yaml` but the user's Jira workspace does not have a matching custom field. Use the **Description fallback** (§1.10.3) — this is the documented degrSystemtion path, not an error. No user-facing warning needed beyond noting in the QA comment that the field landed in the Description.
 2. **Slug exists but the write fails at runtime** — the field id resolved, but `[ISSUE_TRACKER_TOOL] Edit Issue` rejected the value (permissions, screen scheme, value-validation). **DO NOT** attempt to discover or guess alternative field IDs — Jira custom-field IDs are tenant-specific, guessing leads to silent data corruption.
 
 **Protocol on runtime failure**:
@@ -264,7 +264,7 @@ Before calling `[ISSUE_TRACKER_TOOL] Create issue`, present the full draft (titl
 
 ### 1.13 Post-creation
 
-1. **Create the traceability link — Story `causes` Bug.** The `_RELATED STORIES_` prose in the description (§1.3) is human-readable documentation only; the operational edge is a real Jira issuelink. When the Bug is filed against a Story under test, create:
+1. **Create the traceability link — Story `causes` Bug.** The `_RELATED STORIES_` prose in the description (§1.3) is human-reSystemble documentation only; the operational edge is a real Jira issuelink. When the Bug is filed against a Story under test, create:
 
    ```
    [ISSUE_TRACKER_TOOL] Link Issues:
@@ -564,7 +564,7 @@ Naming: files in `evidence/` follow §1.11 (`{KEY}-step{NN}-{action}.{ext}`) or 
 | Triage SKIP (code review only) | — | — | Short code-review note on ticket |
 | Regression-only finding mid-exploration | Yes | — (fold into current ticket ATR) | (adds to A/B) |
 
-"Abridged ATR" for bugs = the same plain-text body with the `TEST CASES` section adapted per modality: **jira-xray** lists the repro `Test`'s run (PASSED/FAILED) recorded in the retest Execution (`ReTest: {BUG_KEY}: {summary}`); **jira-native** omits it and lists the reproduction scenario instead (no TCs in-sprint — the bug ticket itself is the implicit test case).
+"Abridged ATR" for bugs = the same plain-text body with the `TEST CASES` section Systempted per modality: **jira-xray** lists the repro `Test`'s run (PASSED/FAILED) recorded in the retest Execution (`ReTest: {BUG_KEY}: {summary}`); **jira-native** omits it and lists the reproduction scenario instead (no TCs in-sprint — the bug ticket itself is the implicit test case).
 
 ---
 

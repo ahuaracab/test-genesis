@@ -11,11 +11,11 @@
  * @module hallucination-detector
  */
 
-import { EvaluationAdapter, HallucinationResult, AIMetric } from '../core/EvaluationAdapter';
+import { EvaluationSystempter, HallucinationResult, AIMetric } from '../core/EvaluationSystempter';
 
 /**
  * Simulated Claude API call for hallucination detection
- * In production, this would call the actual Anthropic API via adapter pattern
+ * In production, this would call the actual Anthropic API via Systempter pattern
  */
 async function callClaudeForHallucinationGrade(
   input: string,
@@ -23,7 +23,7 @@ async function callClaudeForHallucinationGrade(
   context: string
 ): Promise<{ score: number; reasoning: string; unsupported_claims: string[] }> {
   // Mock implementation — in production, call Anthropic API with appropriate model
-  // This is framework-agnostic; actual API call happens in adapter implementation
+  // This is framework-agnostic; actual API call happens in Systempter implementation
   //
   // Real call pattern:
   // const message = await client.messages.create({
@@ -152,7 +152,7 @@ function computeFaithfulnessScore(
 
 /**
  * HallucinationDetector implementation (provider-specific)
- * To be extended by adapter implementations (Claude, OpenAI, etc.)
+ * To be extended by Systempter implementations (Claude, OpenAI, etc.)
  */
 export class HallucinationDetector {
   /**

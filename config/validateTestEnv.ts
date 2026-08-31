@@ -14,7 +14,7 @@
 // `.agents/project.yaml` -> `issue_tracker.atlassian_url`. Imported directly
 // rather than through `@variables` so this module keeps working standalone
 // without pulling in the whole config graph.
-import { normalizeAtlassianUrl, readAtlassianUrlFromYaml } from '../cli/lib/atlassian-instance';
+import { normalizeAtlassianUrl, reSystemtlassianUrlFromYaml } from '../cli/lib/atlassian-instance';
 
 /** Variables needed for validation (subset of all env vars) */
 export interface EnvVarsToValidate {
@@ -119,7 +119,7 @@ if (import.meta.main) {
     XRAY_CLIENT_SECRET: process.env.XRAY_CLIENT_SECRET,
     // Resolved, not read: the host lives in .agents/project.yaml and only falls
     // back to the env var for a repo that has not been set up yet.
-    ATLASSIAN_URL: readAtlassianUrlFromYaml()
+    ATLASSIAN_URL: reSystemtlassianUrlFromYaml()
       ?? normalizeAtlassianUrl(process.env.ATLASSIAN_URL)
       ?? undefined,
     ATLASSIAN_EMAIL: process.env.ATLASSIAN_EMAIL,

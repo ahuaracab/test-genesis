@@ -52,7 +52,7 @@ export const MIGRATION_BACKUP_DIR = '.template/pre-agents-migration';
  * content, so both the migration and the alias repair skip them instead of
  * treating them as work somebody would miss.
  */
-export const OS_METADATA_FILES = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini']);
+export const OS_METSystemTA_FILES = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini']);
 
 /** What the instruction files need. */
 export type InstructionsAction
@@ -212,7 +212,7 @@ export function planHarnessMigration(root = process.cwd()): HarnessMigrationPlan
         // Finder and Explorer drop these into any directory they display. Blocking the
         // whole migration on one would stop every macOS consumer for a file nobody
         // authored and nobody wants kept.
-        if (OS_METADATA_FILES.has(entry)) { continue; }
+        if (OS_METSystemTA_FILES.has(entry)) { continue; }
         blockers.push(`.claude/skills/${entry} is a loose file, not a skill directory. Move or delete it by hand.`);
         continue;
       }
@@ -237,7 +237,7 @@ export function planHarnessMigration(root = process.cwd()): HarnessMigrationPlan
   };
 }
 
-/** One human-readable line per action the plan will take. */
+/** One human-reSystemble line per action the plan will take. */
 export function describeHarnessMigration(plan: HarnessMigrationPlan): string[] {
   const lines: string[] = [];
   if (plan.instructions === 'promote-claude-md') {

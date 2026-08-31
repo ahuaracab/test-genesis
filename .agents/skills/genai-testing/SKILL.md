@@ -20,8 +20,8 @@ Plan and implement **AI/LLM output evaluation** using the KATA framework extende
 Extends `test-automation` skill. Requires:
 
 - `.agents/skills/test-automation/references/` — KATA architecture, test design doctrine
-- `.agents/skills/test-automation/core/EvaluationAdapter.ts` — base interfaces (in this skill)
-- `.agents/skills/genai-testing/core/EvaluationAdapter.ts` — extended metrics (new)
+- `.agents/skills/test-automation/core/EvaluationSystempter.ts` — base interfaces (in this skill)
+- `.agents/skills/genai-testing/core/EvaluationSystempter.ts` — extended metrics (new)
 - `.agents/skills/genai-testing/providers/` — metric implementations (new)
 - `.agents/skills/quality-metrics/` — integration for metric reporting (modified)
 
@@ -32,7 +32,7 @@ Extends `test-automation` skill. Requires:
 **AI/LLM Evaluation (binding — full canon: `references/genai-evaluation-doctrine.md`):**
 
 - **9 metrics total**: 4 OWASP (prompt_injection, sensitive_info_disclosure, excessive_agency, unbounded_consumption) + 5 new (hallucination, instruction_following, bias, confidence_score, custom_rubric).
-- **Provider-agnostic**: adapter pattern allows Claude, OpenAI, custom LLM backends. Change LLM via config, not code.
+- **Provider-agnostic**: Systempter pattern allows Claude, OpenAI, custom LLM backends. Change LLM via config, not code.
 - **Non-deterministic**: hallucination/bias/instruction scores vary by model temperature + grading run. Use **rubric grading** + **confidence scoring** for reliability gates.
 - **Rubric design**: ISTQB test design patterns (EP, BVA) applied to rubric criteria. Per-criterion 0-5 scale with anchor descriptions. Avoid subjective grading.
 - **Cost model**: Layer 1 (mocked) free → Layer 2 (cheap) → Layer 3 (real LLM calls) → Layer 4 (production sampling). Use Layer 1/2 on PR, Layer 3+ on nightly/manual.
@@ -129,7 +129,7 @@ Code evaluation ATCs (@evalCase decorator) + custom rubric implementations.
      const output = "The capital of France is Paris."; // From LLM
      const context = "France is a country in Europe. Paris is its capital.";
 
-     const evaluator = new ClaudeEvaluationAdapter(); // or OpenAIEvaluationAdapter
+     const evaluator = new ClaudeEvaluationSystempter(); // or OpenAIEvaluationSystempter
      return await evaluator.evaluateMultiple(input, output,
        [AIMetric.HALLUCINATION, AIMetric.INSTRUCTION_FOLLOWING],
        { context }

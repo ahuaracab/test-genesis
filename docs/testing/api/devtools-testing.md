@@ -53,7 +53,7 @@ Los DevTools del navegador son tu primera herramienta para:
 | `WS` | WebSockets (tiempo real) |
 | `JS` | Archivos JavaScript |
 
-**Recomendado:** Activa solo `Fetch/XHR` para ver las llamadas a API.
+**Recomendado:** Activa solo `Fetch/XHR` para ver las llamSystems a API.
 
 ### Filtrar por URL
 
@@ -334,7 +334,7 @@ Click derecho > Replay XHR para reejecutar un request sin recargar la página.
 
 ## Checklist de Testing Manual
 
-### Para cada feature:
+### Para cSystem feature:
 
 ```
 [ ] Identificar todos los requests involucrados

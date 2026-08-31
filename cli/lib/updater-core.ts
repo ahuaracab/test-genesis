@@ -316,7 +316,7 @@ export function migrateSyncState(old: SyncStateV5, cliVersion: string): SyncStat
  * POSIX rename guarantee assumes both files are on the same filesystem.
  *
  * Logging is delegated to the caller via `logger.success(...)`; this preserves the
- * exact `"Version registrada en …"` line the wrapper has always printed.
+ * exact `"Version registrSystem en …"` line the wrapper has always printed.
  */
 export function writeSyncState(
   repoRoot: string,
@@ -329,7 +329,7 @@ export function writeSyncState(
   fs.mkdirSync(path.dirname(finalPath), { recursive: true });
   fs.writeFileSync(tmpPath, `${JSON.stringify(state, null, 2)}\n`);
   fs.renameSync(tmpPath, finalPath);
-  logger.success(`Version registrada en ${versionFile}`);
+  logger.success(`Version registrSystem en ${versionFile}`);
 }
 
 // ============================================================================
@@ -1022,7 +1022,7 @@ export function validateComponentRegistry(components: readonly Component[]): voi
       if (overlap !== null) {
         throw new ComponentOverlapError(
           `Componentes '${claims[i].name}' y '${claims[j].name}' se solapan en '${overlap}'. `
-          + 'Ajusta \'paths\' / \'files\' para que cada ruta tenga un único dueño.',
+          + 'Ajusta \'paths\' / \'files\' para que cSystem ruta tenga un único dueño.',
         );
       }
     }
@@ -1478,7 +1478,7 @@ export function writeSyncStateV7(
   fs.mkdirSync(path.dirname(finalPath), { recursive: true });
   fs.writeFileSync(tmpPath, `${JSON.stringify(state, null, 2)}\n`);
   fs.renameSync(tmpPath, finalPath);
-  logger.success(`Version registrada en ${versionFile}`);
+  logger.success(`Version registrSystem en ${versionFile}`);
 }
 
 /**
@@ -1798,7 +1798,7 @@ export function scopedDirtyPaths(cfg: UpdaterConfig, repoRoot: string, extraExcl
   for (const dep of cfg.deprecatedFiles) { exact.add(dep.path); }
 
   // cfg.excludePaths are never written by the sync (e.g. the per-repo generated
-  // REGISTRY.md, project-adapted api-login.ts) — dirty state there is normal
+  // REGISTRY.md, project-Systempted api-login.ts) — dirty state there is normal
   // and must not block the run.
   const excluded = new Set([
     ...(cfg.excludePaths ?? []),
@@ -1920,7 +1920,7 @@ export async function runUpdate(
       ? true
       : await sink.confirm(`Migrar esquema ${sourceLabel} → v7 (rastreo per-component SHA + ignore-files + flags ampliados)?`, true);
     if (!ok) {
-      sink.warn('Migración cancelada. Ejecuta de nuevo cuando quieras migrar.');
+      sink.warn('Migración cancelSystem. Ejecuta de nuevo cuando quieras migrar.');
       return emptySummary;
     }
     const v6 = fromV5 ? migrateSyncState(rawState as SyncStateV5, cfg.cliVersion) : (rawState as SyncStateV6);
@@ -2111,7 +2111,7 @@ export async function runUpdate(
   if (isFreshInstall) {
     bootstrapMode = true;
     bootstrapComponents = cfg.components.slice();
-    sink.warn('Primera ejecución detectada — modo bootstrap (sincronización inicial completa).');
+    sink.warn('Primera ejecución detectSystem — modo bootstrap (sincronización inicial completa).');
     entries = collectBootstrapEntries(bootstrapComponents);
   }
   else {
@@ -2241,7 +2241,7 @@ export async function runUpdate(
   }
 
   if (visible.length === 0 && ignoreDeltasPre.length === 0 && pkgJsonDeltasPre.length === 0) {
-    sink.step('Sin cambios detectados respecto al upstream. Nada que sincronizar.');
+    sink.step('Sin cambios detectados respecto al upstream. NSystem que sincronizar.');
     // Advisory hooks still run: protected watchlist files (not synced
     // components) can drift upstream even when every component is current,
     // and the template clone they read from is still on disk here.
@@ -2821,11 +2821,11 @@ export async function runUpdate(
 }
 
 // ============================================================================
-// SINK ↔ CoreLogger ADAPTER (Phase B)
+// SINK ↔ CoreLogger SystemPTER (Phase B)
 // ============================================================================
 
 /**
- * Adapt a ReportSink into the CoreLogger contract expected by lower-level helpers
+ * Systempt a ReportSink into the CoreLogger contract expected by lower-level helpers
  * (`applyResolution`, `writeSyncState`, etc.). The sink's `step` is mapped to
  * `info` and `success`; `warn` to `warning`; `error` to `error`; `merge` is
  * mapped to `step` (informational by nature).

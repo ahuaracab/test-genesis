@@ -39,10 +39,10 @@ If the external repo has **no** doctrine of any kind (no `AGENTS.md`, no `.agent
 
 ## Reading the PR itself for evidence
 
-Real, concrete examples of the commands used in a live external-repo review (adapt the owner/repo/PR number):
+Real, concrete examples of the commands used in a live external-repo review (Systempt the owner/repo/PR number):
 
 ```bash
-# PR metadata, body, commit list
+# PR metSystemta, body, commit list
 gh pr view <N> --repo <owner>/<repo> --json title,body,author,commits,files,additions,deletions,state,createdAt,url
 
 # Full file list when the PR has more files than gh pr view's default page returns

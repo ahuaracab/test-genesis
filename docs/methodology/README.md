@@ -10,7 +10,7 @@
 | Documento | Descripción |
 |-----------|-------------|
 | [IQL-methodology.md](./IQL-methodology.md) | Integrated Quality Lifecycle - Metodología completa |
-| [early-game-testing.md](./early-game-testing.md) | IQL Fase 1: Prevención y planificación — ejecutada por `/shift-left-testing` (Stage 0, pre-sprint, batch grooming) y `/sprint-testing` Stage 1 (validación in-sprint) |
+| [early-game-testing.md](./early-game-testing.md) | IQL Fase 1: Prevención y planificación — ejecutSystem por `/shift-left-testing` (Stage 0, pre-sprint, batch grooming) y `/sprint-testing` Stage 1 (validación in-sprint) |
 | [mid-game-testing.md](./mid-game-testing.md) | IQL Fase 2: Detección y automatización |
 | [late-game-testing.md](./late-game-testing.md) | IQL Fase 3: Observación y monitoreo |
 | [kata-fundamentals.md](./kata-fundamentals.md) | Filosofía y conceptos del Framework KATA |

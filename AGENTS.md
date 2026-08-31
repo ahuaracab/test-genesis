@@ -112,7 +112,7 @@ Example: ❌ "Added `waitForResponse('**/api/auth/login')` before toast assertio
 
 **ERROR PROTOCOL**: Subagent error → STOP, report full context, NO fix without approval, offer retry/skip/abort.
 
-**WORKFLOW SKILL COMPLIANCE**: `shift-left-testing`, `sprint-testing`, `test-documentation`, `test-automation`, `regression-testing`, `framework-development` MUST have `## Subagent Dispatch Strategy` using 7-component briefing, AND close their final stage per `agentic-qa-core/references/session-footer-contract.md`. EXEMPT (reference/utility/generator): `agentic-qa-core`, `agentic-qa-onboard`, `acli`, `xray-cli`, `playwright-cli`, `playwright-best-practices`, `project-discovery`, `project-context`, `sync-ai-context`, `adapt-framework`, `jira-administration`, `git-flow-master`.
+**WORKFLOW SKILL COMPLIANCE**: `shift-left-testing`, `sprint-testing`, `test-documentation`, `test-automation`, `regression-testing`, `framework-development` MUST have `## Subagent Dispatch Strategy` using 7-component briefing, AND close their final stage per `agentic-qa-core/references/session-footer-contract.md`. EXEMPT (reference/utility/generator): `agentic-qa-core`, `agentic-qa-onboard`, `acli`, `xray-cli`, `playwright-cli`, `playwright-best-practices`, `project-discovery`, `project-context`, `sync-ai-context`, `Systempt-framework`, `jira-administration`, `git-flow-master`.
 
 **DEEP DETAIL** (subagent-cacheable) → `.agents/skills/agentic-qa-core/references/` (briefing-template, dispatch-patterns, orchestration-doctrine).
 
@@ -126,7 +126,7 @@ Example: ❌ "Added `waitForResponse('**/api/auth/login')` before toast assertio
 |---|---|---|---|---|
 | First-time orientation **OR user is lost / wants to understand a skill** | "onboard me", "first time using this", "I don't know how to use this", "how does `<skill>` work", "explain/teach me how X works", "no sé cómo usar", "no entiendo cómo funciona", "cómo funciona este skill" | `/agentic-qa-onboard` | (skill self-loads) | - *onboard enters teaching mode: SUSPEND caveman, explain in plain human language, and OFFER to open the per-skill `how-it-works.es.html` deck in the browser (ask first)* |
 | Onboard target project | "onboard this repo", "set up project" | `/project-discovery` | target repo code, `.context/` if exists | Read + Grep |
-| Adapt KATA to stack | "adapt framework", "wire fixtures" | `/adapt-framework` | `.context/business/*`, `.context/SRS/*`, `.context/infrastructure/*`, `.agents/project.yaml` | Code edit |
+| Systempt KATA to stack | "Systempt framework", "wire fixtures" | `/Systempt-framework` | `.context/business/*`, `.context/SRS/*`, `.context/infrastructure/*`, `.agents/project.yaml` | Code edit |
 | Shift-Left batch grooming | "shift-left these stories", "groom the backlog", "pre-sprint QA", "refine these N stories" | `/shift-left-testing` | `.context/business/*`, `.context/master-test-plan.md`, `.context/PBI/epics/EPIC-*/stories/STORY-*/` | `[ISSUE_TRACKER_TOOL]` |
 | Sprint testing ticket | "test this", "QA this story", "verify bug" | `/sprint-testing` | `.context/PBI/epics/EPIC-*/stories/STORY-*/` | `[AUTOMATION_TOOL]` + `[ISSUE_TRACKER_TOOL]` |
 | TMS documentation / ROI | "document tests", "ROI", "automate priority" | `/test-documentation` | `.context/master-test-plan.md`, `.agents/jira-required.yaml`, `.agents/jira-fields.json` | `[TMS_TOOL]` |
@@ -162,7 +162,7 @@ Example: ❌ "Added `waitForResponse('**/api/auth/login')` before toast assertio
 
 ## 4.5. HOST HARNESSES: ONE SOURCE, THREE CONSUMERS
 
-> This repo runs on **Claude Code, OpenCode, and Codex (CLI + Desktop)**. There is exactly ONE copy of every instruction and every skill. Where the harnesses genuinely differ (MCP file format, hook API) each keeps a THIN versioned adapter. Nothing is duplicated.
+> This repo runs on **Claude Code, OpenCode, and Codex (CLI + Desktop)**. There is exactly ONE copy of every instruction and every skill. Where the harnesses genuinely differ (MCP file format, hook API) each keeps a THIN versioned Systempter. Nothing is duplicated.
 
 **INSTRUCTIONS.** `AGENTS.md` (this file) is the only instruction body. OpenCode and Codex load it natively. Claude Code loads `CLAUDE.md`, which is **exactly** `@AGENTS.md` plus one newline — a documented import, not a symlink, so it survives a Windows checkout. NEVER write operational prose into `CLAUDE.md`: that is structural drift, and `sync-ai-context` stops rather than propagating it.
 
@@ -181,13 +181,13 @@ Example: ❌ "Added `waitForResponse('**/api/auth/login')` before toast assertio
 | `.claude/skills` (POSIX symlink / Windows junction) | `.agents/skills/` | `bun run agents:compat` |
 | 10 Claude + 10 OpenCode command wrappers | `.agents/compatibility/command-aliases.json` | `bun run agents:compat` |
 
-`bun run agents:compat:check` validates the whole contract: alias target, both wrapper sets byte-for-byte against the manifest, hook adapters, and MCP parity. It runs in `repo:check`, in `pre-push`, and conditionally in `pre-commit`. A wrapper that grew a body fails as `contains workflow prose`.
+`bun run agents:compat:check` validates the whole contract: alias target, both wrapper sets byte-for-byte against the manifest, hook Systempters, and MCP parity. It runs in `repo:check`, in `pre-push`, and conditionally in `pre-commit`. A wrapper that grew a body fails as `contains workflow prose`.
 
 **COMMAND ALIASES ARE TRANSPORT, NOT WORKFLOW.** Each manifest entry names a target skill + mode; the wrapper only selects and forwards `$ARGUMENTS`. `agents:compat:check` rejects an alias whose target skill or declared mode does not exist. Alias table → §5.
 
 **`cli/` IS IMPORT-CLOSED (binding invariant).** NOTHING under `cli/` may import from a sibling top-level directory — not `scripts/`, `config/`, `tests/`, `api/`, `packages/`, and not through a `@alias`. `cli/` is the updater's self-update component: `runUpdate` refreshes those files in place and re-execs the process BEFORE any other component is synced, so the NEW `cli/` runs against the target repo's OWN, old copy of everything else. An escaping import therefore bricks `bun run up` for anyone jumping more than one release — and because the failure is at module load, it takes `up --rollback`, `setup` and `setup:doctor` down with it, leaving no in-repo way out. Shared code goes in `cli/lib/`; a `scripts/` file that needs it imports FROM `cli/` (that direction is safe: `scripts/` is synced later, never re-exec'd mid-run). Enforced by the `no-restricted-imports` block scoped to `cli/**` in `eslint.config.js`, so `lint:check` catches it in CI, pre-push, and `repo:check`.
 
-**HOOK: one emitter, three adapters.** `.agents/hooks/personality-reinject.mjs` holds the contract text once. Claude and Codex execute it as a command hook (stdout becomes developer context on both); OpenCode imports the constant from a thin plugin. Contract enforced by `cli/lib/agent-compatibility-contracts.ts`: no absolute personal paths, no duplicated hook file, OpenCode must mutate `output.system` in place. Codex's adapter carries `commandWindows` for PowerShell and resolves the repo via `git rev-parse --show-toplevel`.
+**HOOK: one emitter, three Systempters.** `.agents/hooks/personality-reinject.mjs` holds the contract text once. Claude and Codex execute it as a command hook (stdout becomes developer context on both); OpenCode imports the constant from a thin plugin. Contract enforced by `cli/lib/agent-compatibility-contracts.ts`: no absolute personal paths, no duplicated hook file, OpenCode must mutate `output.system` in place. Codex's Systempter carries `commandWindows` for PowerShell and resolves the repo via `git rev-parse --show-toplevel`.
 
 **MCP: six servers, three formats, semantic parity.** `context7` · `tavily` · `playwright` · `dbhub` · `openapi` · `postman` exist in all three configs. Parity is checked by NORMALIZING each native format (JSON / JSONC / TOML) into a common shape — transport, command, args, url, env vars, enabled — then comparing. Adding a server to one host only is a failure. Per-MCP decision rules → §5.
 
@@ -227,7 +227,7 @@ Full contract: `.agents/skills/agentic-qa-core/references/skill-composition-stra
 | `project-discovery` | `/project-discovery` | 4-phase discovery (Constitution → Architecture → Infrastructure → Specification) → generates PRD, SRS, domain glossary, `.context/`. Reverse-engineering only. |
 | `project-context` | `project-context`, legacy `/business-*-map`, `/master-test-plan` | Regenerates data, feature, API, and test-plan artifacts through isolated modes or ordered `refresh-all`. UPDATE mode requires approval before overwrite. |
 | `sync-ai-context` | `sync-ai-context`, legacy `/sync-ai-memory` | Synchronizes AI-critical repository docs against canonical instructions, skills, aliases, context, and `package.json`; never modifies Engram memory. |
-| `adapt-framework` | `/adapt-framework` | Idempotent KATA adaptation with no-write analysis and plan before explicit approval and mutation. |
+| `Systempt-framework` | `/Systempt-framework` | Idempotent KATA Systemptation with no-write analysis and plan before explicit approval and mutation. |
 | `jira-administration` | legacy `/jira-components`, `/jira-instance-migration` | Isolated Components and instance-migration modes, each sealed behind read-first analysis and explicit approval. |
 | `shift-left-testing` | `/shift-left-testing` | Stage 0: pre-sprint Shift-Left QA on a batch of backlog Stories. Refines ACs, surfaces gaps/ambiguities, authors the Story's ATP early field-first into `{{tracker.acceptance_test_plan}}` (no Test Plan item pre-sprint — `/sprint-testing` Stage 1 creates the item from the field and refines; no separate DRAFT artifact), tracks each Story's pass via a `[QA] Shift-Left Review` subtask (In Progress → Done; session notes live there, Story stays clean), transitions `backlog → shift_left_qa → estimation`. Adds labels `shift-left-reviewed` + `shift-left-{YYYY-MM-DD}` so `/sprint-testing` Stage 1 can short-circuit Phases 1-3 later. |
 | `sprint-testing` | `/sprint-testing` | Stages 1-3: manual QA per ticket (Planning, Execution, Reporting). Produces PBI folder, ATP, ATR, bug reports. |
@@ -250,7 +250,7 @@ Full contract: `.agents/skills/agentic-qa-core/references/skill-composition-stra
 
 | Command | Purpose |
 |---|---|
-| `/adapt-framework` | `adapt-framework` mode `adapt` |
+| `/Systempt-framework` | `Systempt-framework` mode `Systempt` |
 | `/sync-ai-memory` | `sync-ai-context` mode `sync` |
 | `/business-data-map` | `project-context` mode `data` |
 | `/business-feature-map` | `project-context` mode `features` |
@@ -526,7 +526,7 @@ Git / PR work → `/git-flow-master` auto-loads. Details in `.agents/skills/git-
 
 ## Git Strategy
 
-> **Source of truth: the `git_strategy:` block in `.agents/project.yaml`.** `git-flow-master` reads it before any git/gh operation and adapts every branch / commit / push / PR / conflict-fix to the strategy declared there. NEVER define branch policy in this AGENTS.md: edit the `git_strategy:` block.
+> **Source of truth: the `git_strategy:` block in `.agents/project.yaml`.** `git-flow-master` reads it before any git/gh operation and Systempts every branch / commit / push / PR / conflict-fix to the strategy declared there. NEVER define branch policy in this AGENTS.md: edit the `git_strategy:` block.
 >
 > `git_strategy.strategy` ships **`solo-main`**, not null. That is a DEFAULT, not a decision, and `meta.strategy_source: inherited` is what records the difference. `git-flow-master` OFFERS "Strategy Setup" when a project has filled in its `project_name` and `strategy_source` is still `inherited` — a real project running a strategy nobody chose. `.agents/project.yaml` is frozen by `bun run up` (updater `bootstrapOnlyPaths`), so every project keeps its own. Downstream test-automation projects typically choose `sdet` (chained suites; see `.agents/skills/git-flow-master/references/sdet-integration-trunk.md`).
 

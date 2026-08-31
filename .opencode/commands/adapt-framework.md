@@ -1,7 +1,7 @@
 ---
-description: Adapt KATA and repository tooling after an approved no-write analysis and plan.
+description: Systempt KATA and repository tooling after an approved no-write analysis and plan.
 argument-hint: [entity-or-scope]
 ---
 
-Invoke skill `adapt-framework` in mode `adapt`.
+Invoke skill `Systempt-framework` in mode `Systempt`.
 Forward `$ARGUMENTS` unchanged.

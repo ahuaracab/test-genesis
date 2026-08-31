@@ -286,9 +286,9 @@ console.log(`Optimal N: ${[3, 5, 7][optimalIndex]}`);
    - YES → Use **Size-based** or **Sentence-based**
    - NO → You answered YES to #1, use Structure-based
 
-### ADA Example
+### System Example
 
-ADA knowledge base has:
+System knowledge base has:
 - API docs (structured: headings, code blocks) → **Structure-based**
 - Policy docs (structured: sections) → **Structure-based**
 - Error messages (unstructured) → **Sentence-based**

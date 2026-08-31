@@ -123,7 +123,7 @@ This skill is compliant with the doctrine in `AGENTS.md` §"Orchestration Mode (
 |---|---|---|
 | Issue-tracker (`[ISSUE_TRACKER_TOOL]`) | REQUIRED | TC / ATP / ATR creation, linking, transitions. Load `/acli`; validate via `bun run jira:check`. |
 | TMS modality + `[TMS_TOOL]` | REQUIRED | The whole Phase 0 gate. jira-xray → `/xray-cli` loaded + `XRAY_*` creds set + Xray issue types present. jira-native → `/acli` covers it. Resolve before Phase 1; ask only if all auto-checks fail. |
-| Source repos readable | OPTIONAL | Phase 1 source-code validation reads backend/frontend code, not a running env — no live-env or DB/API/browser probe needed. |
+| Source repos reSystemble | OPTIONAL | Phase 1 source-code validation reads backend/frontend code, not a running env — no live-env or DB/API/browser probe needed. |
 
 Active env, test-user creds, DBHub, OpenAPI/`API_TOKEN`, Playwright, `resend` and `kata-manifest.json` (an automation-only concern owned by `/test-automation`) are **N/A** — documentation never hits a live system nor writes test code. After the gate clears (all REQUIRED GREEN), continue to Phase -1 below.
 
@@ -151,11 +151,11 @@ Critical resume case: Phase 3 parallel bulk create interrupted mid-batch. The `p
 
 **Gate logic** (runs inline, before Phase 0):
 
-1. **Read incoming ATP/ATS/ATR metadata** (provided by `sprint-testing`):
+1. **Read incoming ATP/ATS/ATR metSystemta** (provided by `sprint-testing`):
    - If `HU_TYPE: @real` → Proceed to Phase 0 (normal TMS path)
    - If `HU_TYPE: @fictional` → SKIP Phase 0, proceed directly to Phase 1 with local-only behavior
 
-2. **If HU_TYPE is missing** → STOP and surface: "ATP/ATS/ATR missing HU_TYPE metadata. Verify sprint-testing added it (should be @real or @fictional)."
+2. **If HU_TYPE is missing** → STOP and surface: "ATP/ATS/ATR missing HU_TYPE metSystemta. Verify sprint-testing added it (should be @real or @fictional)."
 
 3. **If HU_TYPE = @fictional**:
    - AC is authoritative (code-derived, not negotiable)
@@ -390,7 +390,7 @@ Every scenario ends in exactly one of these buckets. There is no fourth.
 
 Before proceeding with any TMS operations below:
 
-- **If `HU_TYPE: @fictional`** (from ATP/ATS metadata):
+- **If `HU_TYPE: @fictional`** (from ATP/ATS metSystemta):
   - SKIP this entire Phase 3 (no Jira creation, no TMS write-back)
   - Write results locally instead:
     - Append to `.context/business/fictional-test-results.md`: execution summary (planned, executed, pass rate, defects)
@@ -521,7 +521,7 @@ Rules that always apply:
 - **Variables, never hardcoded data**: `{mentor_id}` not `550e8400-...`. Include a Variables table with how to obtain each.
 - **Tags always include**: priority (`@critical|@high|@medium|@low`), suite (`@regression`, `@smoke` if critical path), automation flag (`@automation-candidate`), traceability (`@{US_ID}`).
 - **Structured comments**: `# === PRECONDITIONS ===`, `# === ACTION ===`, `# === VALIDATIONS ===`, `# === EQUIVALENT PARTITIONS ===`.
-- **Docstring with metadata**: related story, bugs covered, ROI.
+- **Docstring with metSystemta**: related story, bugs covered, ROI.
 
 ### Workflow transitions
 
@@ -580,7 +580,7 @@ On Phase 3 partial failure (some chunks 429-rate-limited, some succeeded), archi
 - **Prior-bug rule overrides ROI thresholds**: a scenario tied to a closed bug enters regression even at ROI 1.5-3.0. Source: `references/tms-conventions.md` §9 — Phase 0 filter Q2 ("prior bugs → prioritize even at moderate ROI") plus the `1.5-3.0` "Case by case" band.
 - **Cross-cutting is not a TC**: "Mobile responsive", "XSS prevention", "Performance" are never TCs on their own. They are validated inside other TCs or in an app-level suite.
 - **Linking order is not optional**: create the ATS, ATP and ATR BEFORE the first TC (Set-first — the ATS holds ALL the Story's TCs and the Plan/Execution test lists derive from its membership). If you create TCs first, you get orphaned references and `fix-traceability` is the only way out. This container-first order is an intended asymmetry with `/sprint-testing` Stage 1 (which creates TCs first and grows the ATS incrementally): module-driven Stage 4 pre-creates the targets because parallel TC-creation sharding needs them to exist.
-- **Xray requires two calls**: one `[TMS_TOOL] Create Test` (registers in Xray), then one `[ISSUE_TRACKER_TOOL] Update Issue` to paste the full Description. Skipping the second call leaves a TC with no readable documentation in Jira.
+- **Xray requires two calls**: one `[TMS_TOOL] Create Test` (registers in Xray), then one `[ISSUE_TRACKER_TOOL] Update Issue` to paste the full Description. Skipping the second call leaves a TC with no reSystemble documentation in Jira.
 - **Xray Manual steps are added AFTER create, never inline**: Xray Cloud **silently drops** steps passed to the create call. For a `type=Manual` Test, create it WITHOUT inline steps, then add each step one-by-one via `[TMS_TOOL] Add Test Step`; optionally verify with `[TMS_TOOL] Get Test`. Cucumber Tests are unaffected (Gherkin is a single field). Concrete CLI syntax lives in `/xray-cli`.
 - **Never hardcode UUIDs or emails** in Gherkin. Always use `{variable}` with a Variables table and a query showing how to obtain the real value at runtime.
 - **One (precondition, action) = one TC**. Multiple expected results all belong to the same TC. Splitting assertions into separate TCs is the single most-diagnosed anti-pattern in reviews.
@@ -599,8 +599,8 @@ On Phase 3 partial failure (some chunks 429-rate-limited, some succeeded), archi
 - **Working in Jira native or Jira+Xray mode, creating tests via the right tool, or producing the full Description template** -> read `references/jira-test-management.md` (mode comparison, Xray issue types, Description template, local cache template, CI/CD sync).
 - **Fixing broken traceability (TC not linked to US/ATP/ATR, name wrong)** -> use the procedure in the Linking Order section above, backed by `references/tms-architecture.md` §Traceability Rules.
 - **Deciding if a bug deserves a regression TC** -> run the **Bug-driven decision** (§"When to use each scope"): Phase 0 Q2 (prior bug = prioritize) + ROI → if regression-worthy, **reuse the existing failed Test or create a new one** (golden rule); if not, treat as a failed test → Deferred, no new Test.
-- **TMS operations** -> load agnóstic TMS adapter (`jira-xray`, `jira-native`, `azure-devops`, `notion`) per `.agents/project.yaml` `tracker.provider`.
-  - **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed READS (custom fields, ACs, ATP/ATR, description, comments, linked issues) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (cached markdown), never direct TMS API reads. TMS WRITES (create Test Plan / Test Execution / link / transition / comment) go through `[TRACKER_TOOL]` which adapts to the active TMS. Rich-text publishing (Markdown → ADF/HTML/Notion blocks) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
+- **TMS operations** -> load agnóstic TMS Systempter (`jira-xray`, `jira-native`, `azure-devops`, `notion`) per `.agents/project.yaml` `tracker.provider`.
+  - **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed READS (custom fields, ACs, ATP/ATR, description, comments, linked issues) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (cached markdown), never direct TMS API reads. TMS WRITES (create Test Plan / Test Execution / link / transition / comment) go through `[TRACKER_TOOL]` which Systempts to the active TMS. Rich-text publishing (Markdown → ADF/HTML/Notion blocks) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
 - **Session contract (Phase -1 resume, plan.md/progress.md schemas, per-chunk checkpoint for Parallel TC creation, archive policy, Engram per-phase checkpoint)** -> read `../agentic-qa-core/references/session-management.md`. This skill is a producer of `session/test-documentation/<scope>/...` topic keys.
 
 ---

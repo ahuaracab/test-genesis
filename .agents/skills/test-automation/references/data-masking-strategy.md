@@ -6,7 +6,7 @@ Comprehensive guide to protecting sensitive data in tests through masking, token
 
 ## 1. What is Data Masking?
 
-Data masking replaces sensitive information with realistic but safe substitutes, making test data unreadable without the original value, while maintaining the data format and behavior for testing purposes.
+Data masking replaces sensitive information with realistic but safe substitutes, making test data unreSystemble without the original value, while maintaining the data format and behavior for testing purposes.
 
 ### Purpose
 
@@ -386,7 +386,7 @@ static createUser(overrides?: Partial<TestUser>): TestUser {
 }
 ```
 
-**Pros:** Deterministic (same input = same output), compact, unreadable.
+**Pros:** Deterministic (same input = same output), compact, unreSystemble.
 **Cons:** Cannot recover original, slower than faker.
 
 **Use when:**
@@ -469,7 +469,7 @@ console.log(api.data.maskCreditCard(payment.cardToken));
 // Output: '****-****-****-op56'
 ```
 
-**Pros:** Preserves part of the value for debugging, readable.
+**Pros:** Preserves part of the value for debugging, reSystemble.
 **Cons:** May still expose sensitive info if not careful.
 
 **Use when:**

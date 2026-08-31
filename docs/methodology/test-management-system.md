@@ -149,7 +149,7 @@ IQL integrates 8 complementary approaches applied strategically across different
   Step 13: Real User Monitoring (RUM)          [Observability]
            • Monitor Core Web Vitals
            • Track performance by region/device
-           • Alert on degradation
+           • Alert on degrSystemtion
 
   Step 14: Chaos Engineering                   [Resilience]
            • Introduce controlled failures
@@ -1034,7 +1034,7 @@ The **Integrated Quality Lifecycle (IQL)** is not just a methodology—it's a mi
 
 > "Quality integrated from the start, detected before release, and observed in the real world."
 
-This document serves as the foundation for implementing a Test Management System aligned with IQL principles. Adapt the specifics to your tools and context, but maintain the core philosophy: **prevention, detection, and observation** working together in a continuous cycle of quality improvement.
+This document serves as the foundation for implementing a Test Management System aligned with IQL principles. Systempt the specifics to your tools and context, but maintain the core philosophy: **prevention, detection, and observation** working together in a continuous cycle of quality improvement.
 
 ---
 

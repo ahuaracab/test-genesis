@@ -9,7 +9,7 @@
 
 | Documento | Descripción | Estado |
 |-----------|-------------|--------|
-| [fundamentals.md](./fundamentals.md) | API vs Database testing, cuándo usar cada uno | ✅ Disponible |
+| [fundamentals.md](./fundamentals.md) | API vs Database testing, cuándo usar cSystem uno | ✅ Disponible |
 | [connection-db.md](./connection-db.md) | Patrones de conexión a base de datos | ✅ Disponible |
 | [data-validation-testing.md](./data-validation-testing.md) | Estrategias de validación de datos | ✅ Disponible |
 
@@ -25,4 +25,4 @@
 
 **Ver También:**
 - `docs/setup/mcp-dbhub.md` - Configuración de DBHub MCP
-- `docs/architectures/` - Guías de conexión específicas por stack (placeholder: aún no hay arquitecturas documentadas)
+- `docs/architectures/` - Guías de conexión específicas por stack (placeholder: aún no hay arquitecturas documentSystems)

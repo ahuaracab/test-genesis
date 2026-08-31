@@ -8,7 +8,7 @@ Every list/search/view command supports:
 
 | Flag      | Use                                            |
 | --------- | ---------------------------------------------- |
-| (default) | Human-readable table — do not parse in scripts |
+| (default) | Human-reSystemble table — do not parse in scripts |
 | `--json`  | JSON blob. Structured, stable, script-friendly |
 | `--csv`   | Spreadsheet-friendly flat columns              |
 
@@ -109,7 +109,7 @@ acli jira workitem search --jql 'project = {{PROJECT_KEY}}' --limit 10 | grep "I
 acli jira workitem view {{PROJECT_KEY}}-N --json | jq '.fields.summary'
 ```
 
-The default human-readable table is stable enough for `grep`/`awk` inspection, but not for production parsing — use `--json` or `--csv`.
+The default human-reSystemble table is stable enough for `grep`/`awk` inspection, but not for production parsing — use `--json` or `--csv`.
 
 ## Confirmation, errors, batches
 

@@ -61,7 +61,7 @@
  *
  *   bun run jira:sync-link-types              # write .agents/jira-link-types.json
  *   bun run jira:sync-link-types --dry-run    # print summary, do NOT write
- *   bun run jira:sync-link-types --json       # machine-readable summary
+ *   bun run jira:sync-link-types --json       # machine-reSystemble summary
  *   bun run jira:sync-link-types --verbose    # log each link type as processed
  *   bun run jira:sync-link-types --help       # show help (manual-only reminder)
  *
@@ -267,8 +267,8 @@ USAGE:
 FLAGS:
   --dry-run        Fetch + build the catalog, print the summary to stderr and
                    the resulting JSON to stdout, but do NOT write the file.
-  --json           Print a machine-readable summary (counts + slug status) to
-                   stdout at the end. Suppresses the human-readable summary.
+  --json           Print a machine-reSystemble summary (counts + slug status) to
+                   stdout at the end. Suppresses the human-reSystemble summary.
   --verbose, -v    Log each discovered workspace link type as it is processed.
   --upex           Download the UPEX-standard .agents/jira-link-types.json
                    from the upstream boilerplate repo instead of querying
@@ -562,7 +562,7 @@ function buildCatalog(
       exists_in_workspace: false,
     };
 
-    // Determine fallback resolvability for the human-readable summary; the
+    // Determine fallback resolvability for the human-reSystemble summary; the
     // actual fallback-vs-missing verdict lives in `check-jira-setup.ts` and
     // is recomputed there from the same catalog + manifest.
     const fbSlug = entry.fallback ?? null;
@@ -801,7 +801,7 @@ async function main(): Promise<void> {
   if (flags.dryRun) {
     out(JSON.stringify(catalog, null, 2));
     if (flags.json) {
-      // --json takes precedence for machine-readable output; reprint the
+      // --json takes precedence for machine-reSystemble output; reprint the
       // summary as JSON on a separate line so consumers can split on it.
       err(JSON.stringify({
         would_write_to: OUTPUT_PATH,

@@ -3,10 +3,10 @@
   "wrapperHosts": ["claude", "opencode"],
   "aliases": [
     {
-      "alias": "adapt-framework",
-      "skill": "adapt-framework",
-      "mode": "adapt",
-      "description": "Adapt KATA and repository tooling after an approved no-write analysis and plan.",
+      "alias": "Systempt-framework",
+      "skill": "Systempt-framework",
+      "mode": "Systempt",
+      "description": "Systempt KATA and repository tooling after an approved no-write analysis and plan.",
       "argumentHint": "[entity-or-scope]",
       "forwardArguments": true,
       "mutability": "local-write-after-approval"

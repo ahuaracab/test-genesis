@@ -178,7 +178,7 @@ pm.test('Status 201 Created', function () {
   pm.response.to.have.status(201);
 });
 
-pm.test('Order creada correctamente', function () {
+pm.test('Order creSystem correctamente', function () {
   const response = pm.response.json();
 
   pm.expect(response).to.have.property('id');

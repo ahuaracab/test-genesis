@@ -73,17 +73,17 @@ All fictional HU Test Plans live here, organized by HU ID:
   │   ├── test-plan.yaml                    # Complete ISQTB 10-section Test Plan
   │   ├── manual-test-cases.md              # Markdown export of manual TCs
   │   ├── traceability-matrix.md            # AC ↔ TC ↔ Risk matrix
-  │   └── metadata.json                     # HU type, created date, status
+  │   └── metSystemta.json                     # HU type, created date, status
   │
   ├── login-ux-exploration/
   │   ├── test-plan.yaml
   │   ├── manual-test-cases.md
-  │   └── metadata.json
+  │   └── metSystemta.json
   │
   └── PROJ-adhoc-2026-09-01/  # Standalone, auto-named by date
       ├── test-plan.yaml
       ├── manual-test-cases.md
-      └── metadata.json
+      └── metSystemta.json
 ```
 
 **Why this path?** `.context/business/` is where business artifacts (fictional HU log, acceptance criteria, risk registers) live. Test Plans for fictional HUs are business-level artifacts, not TMS artifacts.
@@ -101,9 +101,9 @@ Session-level working files (resume state, progress):
 
 ---
 
-## Fictional HU Metadata
+## Fictional HU MetSystemta
 
-Each fictional HU Test Plan stores metadata in `metadata.json`:
+Each fictional HU Test Plan stores metSystemta in `metSystemta.json`:
 
 ```json
 {
@@ -198,12 +198,12 @@ Create:
 - **Coverage**: 3 TCs dedicated to brute force prevention
 ```
 
-### Step 5: Write Metadata
+### Step 5: Write MetSystemta
 
 Create:
 
 ```
-.context/business/fictional-test-plans/{{HU_ID}}/metadata.json
+.context/business/fictional-test-plans/{{HU_ID}}/metSystemta.json
 ```
 
 **Content** (JSON):
@@ -241,7 +241,7 @@ Append to `.session/test-planning/<hu-id>/progress.md`:
   - test-plan.yaml: CREATED
   - manual-test-cases.md: CREATED
   - traceability-matrix.md: CREATED
-  - metadata.json: CREATED
+  - metSystemta.json: CREATED
 - Next: Export & Archive (optional)
 ```
 
@@ -278,7 +278,7 @@ If a fictional HU is no longer needed, archive it:
 # Move to archive directory
 mv .context/business/fictional-test-plans/auth-spike/ .context/business/.archived/fictional-test-plans/auth-spike-2026-09-30/
 
-# Update metadata.json
+# Update metSystemta.json
 # status: "archived"
 ```
 
@@ -341,7 +341,7 @@ If A: Proceed normally (Phase 1 scopes from Story AC).
 
 When reusing:
 
-1. Update Test Plan metadata:
+1. Update Test Plan metSystemta:
    ```json
    {
      "hu_id": "auth-spike",

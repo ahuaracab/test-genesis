@@ -19,7 +19,7 @@
 | **Progressive Loading** | Start with summary, load details on demand |
 | **Context Relevance** | Different tasks need different context |
 | **Single Source of Truth** | One place for each type of information |
-| **Tool-Agnostic Context** | `.agents/` holds the shared substrate — instructions, skills, hook emitter, alias manifest — consumed by every supported harness. Harness-specific directories (`.claude/`, `.opencode/`, `.codex/`) hold only thin adapters and generated artifacts, never a second copy of the content. |
+| **Tool-Agnostic Context** | `.agents/` holds the shared substrate — instructions, skills, hook emitter, alias manifest — consumed by every supported harness. Harness-specific directories (`.claude/`, `.opencode/`, `.codex/`) hold only thin Systempters and generated artifacts, never a second copy of the content. |
 
 ---
 
@@ -35,7 +35,7 @@ agentic-qa-boilerplate/
 │   ├── project.yaml        → Tool-agnostic project + Jira config (any harness reads this)
 │   ├── skills/             → Workflow skills (task instructions + references) — 19, committed
 │   ├── compatibility/      → Slash-command alias manifest (source for every wrapper)
-│   └── hooks/              → Shared personality-reinject emitter (one file, three adapters)
+│   └── hooks/              → Shared personality-reinject emitter (one file, three Systempters)
 ├── .context/               → Documentation THAT the AI reads (context)
 ├── docs/                   → Documentation for humans
 └── tests/                  → KATA Architecture implementation
@@ -53,7 +53,7 @@ agentic-qa-boilerplate/
 
 ### 2.1 Host harnesses: one source, three consumers
 
-The repo runs on **Claude Code, OpenCode, and Codex (CLI + Desktop)**. There is exactly one copy of every instruction and every skill. Where the harnesses genuinely differ — MCP file format, hook API, whether slash commands exist at all — each keeps a thin versioned adapter. Nothing is duplicated.
+The repo runs on **Claude Code, OpenCode, and Codex (CLI + Desktop)**. There is exactly one copy of every instruction and every skill. Where the harnesses genuinely differ — MCP file format, hook API, whether slash commands exist at all — each keeps a thin versioned Systempter. Nothing is duplicated.
 
 > Visual walkthrough: [**Una fuente, tres harnesses**](https://upex-galaxy.github.io/agentic-qa-boilerplate/harnesses.es.html) (Spanish, published page with diagrams).
 
@@ -82,7 +82,7 @@ The repo runs on **Claude Code, OpenCode, and Codex (CLI + Desktop)**. There is 
 | `.claude/skills` (POSIX symlink / Windows junction) | `.agents/skills/` | `bun run agents:compat` |
 | 10 Claude + 10 OpenCode command wrappers | `.agents/compatibility/command-aliases.json` | `bun run agents:compat` |
 
-`bun run agents:compat:check` validates the whole contract — alias target, both wrapper sets byte-for-byte against the manifest, hook adapters, MCP parity. It runs inside `bun run repo:check`, in the pre-push hook, and conditionally in pre-commit.
+`bun run agents:compat:check` validates the whole contract — alias target, both wrapper sets byte-for-byte against the manifest, hook Systempters, MCP parity. It runs inside `bun run repo:check`, in the pre-push hook, and conditionally in pre-commit.
 
 **Two harness-specific facts worth knowing.** Codex loads project `.codex/` config and hooks only in a repository marked trusted, and `bun run setup:doctor` reports that trust separately because it is runtime state no file read can verify. Codex Desktop consumes the same repository config as the CLI — no second convention, no extra directory.
 
@@ -96,7 +96,7 @@ Skills, commands, templates and docs reference dynamic values through three dist
 
 | File | Role | Edited by | Regenerated with |
 |------|------|-----------|------------------|
-| `.agents/project.yaml` | Per-project static config: name, repo paths, URLs (per environment), MCP server names, issue-tracker metadata, default env. | Project owner (one-time) | `bun run agents:setup` (interactive) or by hand |
+| `.agents/project.yaml` | Per-project static config: name, repo paths, URLs (per environment), MCP server names, issue-tracker metSystemta, default env. | Project owner (one-time) | `bun run agents:setup` (interactive) or by hand |
 | `.agents/jira-fields.json` | Auto-generated catalog of every custom field in your Jira workspace, keyed by canonical slug. | Generated only — never edit by hand | `bun run jira:sync-fields` |
 | `.agents/jira-required.yaml` | Declarative manifest of the Jira custom fields the methodology requires (with expected types, option lists, consumers). | Methodology maintainers | Updated when a skill adds or drops a `{{tracker.<slug>}}` reference |
 | `.agents/README.md` | The contract: explains the three variable syntaxes and how the resolver, linter and `jira:check` cooperate. | Methodology maintainers | — |
@@ -174,7 +174,7 @@ Nineteen skills, all committed here. OpenCode and Codex read this directory dire
 ├── test-automation/         → KATA test planning + coding + review
 ├── regression-testing/      → Regression execution + GO/NO-GO
 ├── project-context/         → Regenerates the business data / feature / API maps and the master test plan (modes behind the legacy `/business-*-map` and `/master-test-plan` aliases).
-├── adapt-framework/         → Idempotent KATA adaptation: no-write analysis and plan first, mutation only after explicit approval.
+├── Systempt-framework/         → Idempotent KATA Systemptation: no-write analysis and plan first, mutation only after explicit approval.
 ├── jira-administration/     → Components reconciliation + Atlassian instance migration, each sealed behind read-first analysis.
 ├── sync-ai-context/         → Synchronizes the AI-critical repo docs against the canonical instructions, skills, aliases and `package.json`.
 ├── git-flow-master/         → End-to-end Git operator: branch / commit / push / PR / conflict / chained-PR. Auto-detects branching strategy.
@@ -240,7 +240,7 @@ These files have stable names and locations. Reference them confidently:
 | `AGENTS.md` | Project memory, loaded every session — the only instruction body |
 | `CLAUDE.md` | One-line shim (`@AGENTS.md`) so Claude Code reaches `AGENTS.md`. Never holds prose of its own |
 | `.agents/compatibility/command-aliases.json` | Manifest behind every generated slash-command wrapper (`bun run agents:compat`) |
-| `.agents/hooks/personality-reinject.mjs` | Shared hook emitter; the three harness adapters call into it |
+| `.agents/hooks/personality-reinject.mjs` | Shared hook emitter; the three harness Systempters call into it |
 | `.agents/project.yaml` | Tool-agnostic project variables (`{{VAR}}` source of truth) |
 | `.agents/jira-required.yaml` | Manifest of Jira custom fields the methodology requires |
 | `.agents/jira-fields.json` | Auto-generated catalog of the workspace's Jira fields (`{{tracker.<slug>}}` resolution) |
@@ -296,7 +296,7 @@ bun run api:sync            → api/schemas/ (TypeScript types from OpenAPI)
 | **Stage 4** | TMS documentation + ROI prioritization (Candidate / Manual / Deferred) | `/test-documentation` |
 | **Stage 5** | Automation: plan → code → review (KATA on Playwright + TS) | `/test-automation` |
 | **Stage 6** | Regression execution + failure classification + GO/NO-GO | `/regression-testing` |
-| **Onboarding** | 4-phase reverse-engineering of an existing target repo | `/project-discovery` + `/adapt-framework` |
+| **Onboarding** | 4-phase reverse-engineering of an existing target repo | `/project-discovery` + `/Systempt-framework` |
 
 ---
 
@@ -315,7 +315,7 @@ The orchestration doctrine has three shared assets, all hosted by `agentic-qa-co
 
 Each workflow skill (`shift-left-testing`, `sprint-testing`, `test-documentation`, `test-automation`, `regression-testing`, `framework-development`) declares **its own dispatch points** in a `## Subagent Dispatch Strategy` section of its `SKILL.md`. That table maps each stage to its dispatch pattern and subagent role, so the AI knows up-front when to delegate and how to brief.
 
-Reference / utility / generator skills (`agentic-qa-core`, `acli`, `xray-cli`, `playwright-cli`, `project-discovery`, `adapt-framework`, the `business-*-map` and helper commands) are exempt from the dispatch-table requirement — they execute synchronously in-line.
+Reference / utility / generator skills (`agentic-qa-core`, `acli`, `xray-cli`, `playwright-cli`, `project-discovery`, `Systempt-framework`, the `business-*-map` and helper commands) are exempt from the dispatch-table requirement — they execute synchronously in-line.
 
 ---
 
@@ -335,7 +335,7 @@ Reference / utility / generator skills (`agentic-qa-core`, `acli`, `xray-cli`, `
 
 | Role | Primary Skill(s) |
 |------|------------------|
-| **Project Onboarding** | `/project-discovery` -> `/adapt-framework` |
+| **Project Onboarding** | `/project-discovery` -> `/Systempt-framework` |
 | **TAE (Test Automation)** | `/test-automation` |
 | **QA (Manual Testing)** | `/sprint-testing` + `/test-documentation` |
 | **DevOps** | `/regression-testing` |
@@ -372,11 +372,11 @@ Reference / utility / generator skills (`agentic-qa-core`, `acli`, `xray-cli`, `
 
 Never write the update into `CLAUDE.md`: it is a generated one-line shim, and `/sync-ai-memory` refuses to propagate prose from it.
 
-### When to Update the Harness Adapters
+### When to Update the Harness Systempters
 
 - **New slash command** → add the entry to `.agents/compatibility/command-aliases.json`, then `bun run agents:compat`. Never hand-write a wrapper under `.claude/commands/` or `.opencode/commands/`
 - **New or renamed skill** → create it under `.agents/skills/`. Nothing else to do: OpenCode and Codex read it directly, Claude Code sees it through the generated alias
-- **Hook contract text changes** → edit `.agents/hooks/personality-reinject.mjs` only. The three adapters call into it and stay untouched
+- **Hook contract text changes** → edit `.agents/hooks/personality-reinject.mjs` only. The three Systempters call into it and stay untouched
 
 ### When to Update Skills
 

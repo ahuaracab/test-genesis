@@ -108,7 +108,7 @@
 ✅ **Full end-to-end pipeline**: discovery → shift-left → sprint → docs → automation → regression → test-planning  
 ✅ **Real HU workflow**: From TMS story to automated test suite  
 ✅ **Fictional HU workflow**: From code analysis to local test artifacts (no TMS required)  
-✅ **Agnóstic TMS**: All 4 adapters working (Jira Xray, Native, Azure, Notion)  
+✅ **Agnóstic TMS**: All 4 Systempters working (Jira Xray, Native, Azure, Notion)  
 ✅ **ISQTB Foundation Level**: 87% compliant (test planning, design, execution, reporting)  
 ✅ **IEEE 29119 Test Plan**: 10 sections, TMS-independent format  
 ✅ **Formal Test Cases**: Precondition/action/expected structure  
@@ -136,7 +136,7 @@
 
 **Commit 1**: Fix all 17 audit findings (67 files, 7,515 insertions)  
 - All 21 context business docs (fictional HU, agnosticism, standards)
-- 4 TMS adapter configs (azure-devops, jira-native, jira-xray, notion)
+- 4 TMS Systempter configs (azure-devops, jira-native, jira-xray, notion)
 - Skill Pre-Phase-0 gates for fictional HU support
 
 **Commit 2**: Add test-planning skill + audit + roadmap (11 files, 4,671 insertions)

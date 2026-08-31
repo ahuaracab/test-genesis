@@ -65,7 +65,7 @@ IQL integra **testing estratégico** desde la concepción hasta la operación co
 
 ## Evolución del STLC a IQL
 
-> _"La calidad no es una fase separada, sino una parte integral del desarrollo desde el inicio."_
+> _"La calidad no es una fase separSystem, sino una parte integral del desarrollo desde el inicio."_
 
 ### STLC Tradicional vs IQL
 
@@ -92,7 +92,7 @@ IQL MODERNO (Cíclico e Integrado)
             └─────────────────────────────┘
 
 ✅ Ventajas de IQL:
-  • Calidad integrada desde el inicio
+  • Calidad integrSystem desde el inicio
   • Feedback continuo y temprano
   • Colaboración DevOps nativa
   • Monitoreo de producción
@@ -104,7 +104,7 @@ IQL MODERNO (Cíclico e Integrado)
 | ------------------------------- | ------------------- | --------------------- | -------------- |
 | Tiempo de Detección de Defectos | Al Final del Ciclo  | Durante Todo el Ciclo | 70% más rápido |
 | Ciclo de Feedback               | Tardío              | Continuo              | Tiempo real    |
-| Integración                     | Aislada (Silos)     | DevOps Nativo         | 100% integrado |
+| Integración                     | AislSystem (Silos)     | DevOps Nativo         | 100% integrado |
 | Cobertura de Automatización     | 20-30%              | 60-80%                | 3x más         |
 
 > _"IQL reemplaza efectivamente el STLC tradicional fusionándose y convirtiéndose en parte integral del SDLC."_
@@ -160,7 +160,7 @@ El **Integrated Quality Lifecycle** integra 8 enfoques complementarios que se ap
 
 ## El Flujo Completo: 15 Steps de IQL
 
-Desde análisis de requisitos hasta monitoreo de producción: **la metodología completa** en una vista unificada.
+Desde análisis de requisitos hasta monitoreo de producción: **la metodología completa** en una vista unificSystem.
 
 ### Early-Game Testing (Steps 1-4: Prevención)
 
@@ -169,7 +169,7 @@ Desde análisis de requisitos hasta monitoreo de producción: **la metodología 
 | 1    | Análisis de Requisitos           | TMLC 1er Stage |
 | 2    | Desarrollo e Implementación      | Trabajo Paralelo |
 | 3    | Testing Exploratorio Temprano    | TMLC 2do Stage |
-| 4    | Priorización Basada en Riesgo    | TMLC 3er Stage |
+| 4    | Priorización BasSystem en Riesgo    | TMLC 3er Stage |
 
 ### Mid-Game Testing (Steps 5-9: Detección)
 
@@ -242,7 +242,7 @@ IQL define una **simbiosis perfecta** entre dos roles especializados que trabaja
 │                          ▼                                      │
 │  Fase 3: El Engineer Construye el 'CÓMO'                       │
 │  ───────────────────────────────────────                        │
-│  Implementa automatización basada en la priorización           │
+│  Implementa automatización basSystem en la priorización           │
 │  del analyst                                                    │
 │                                                                 │
 │  ═══════════════════════════════════════════════════════════   │
@@ -256,7 +256,7 @@ IQL define una **simbiosis perfecta** entre dos roles especializados que trabaja
 
 ## Flujo Operacional de IQL en Jira
 
-Visualiza cómo la metodología IQL se implementa en la práctica con **la integración de múltiples ciclos de trabajo** operando de forma coordinada en Jira.
+Visualiza cómo la metodología IQL se implementa en la práctica con **la integración de múltiples ciclos de trabajo** operando de forma coordinSystem en Jira.
 
 ### Los Tres Ciclos Principales
 
@@ -349,7 +349,7 @@ Antes de tocar cualquier pieza LEGO, Ana toma un cuaderno y piensa qué hará qu
 
 ### Paso 2: Leo Construye sus "Robots Verificadores"
 
-Mientras otros construyen la nave usando las reglas de Ana, Leo construye pequeños robots LEGO para verificar cada regla automáticamente.
+Mientras otros construyen la nave usando las reglas de Ana, Leo construye pequeños robots LEGO para verificar cSystem regla automáticamente.
 
 - Robot 1: Verifica automáticamente que la nave tenga exactamente dos alas
 - Robot 2: Abre y cierra la puerta una y otra vez para asegurar que no se rompa
@@ -357,7 +357,7 @@ Mientras otros construyen la nave usando las reglas de Ana, Leo construye peque�
 
 ### Paso 3: La Gran Verificación
 
-Una vez que la nave está terminada, ¡no tenemos que verificar todo manualmente. Los Robots Verificadores de Leo hacen su trabajo!
+Una vez que la nave está terminSystem, ¡no tenemos que verificar todo manualmente. Los Robots Verificadores de Leo hacen su trabajo!
 
 - ¡Zap! ¡Pop! ¡Bip-Bup! En un minuto verifican todo en la lista
 - Si encuentran un problema, sabemos exactamente qué arreglar
@@ -377,7 +377,7 @@ De esta manera encontramos problemas temprano, ahorramos mucho tiempo, y siempre
 
 ### ❌ STLC Tradicional
 
-Testing como una **fase separada** al final del desarrollo.
+Testing como una **fase separSystem** al final del desarrollo.
 
 - Lineal y secuencial
 - Reactivo (solo después de desarrollar)

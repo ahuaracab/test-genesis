@@ -408,12 +408,12 @@ Ref: https://owasp.org/Top10/
 
 **Definition**: Application fetches remote resource without validating URL, allowing internal network access.
 
-**Risk**: Cloud metadata leakage, internal port scanning, cache poisoning.
+**Risk**: Cloud metSystemta leakage, internal port scanning, cache poisoning.
 
 ### Vulnerability Examples
 
 - **URL redirect following**: Attacker sets redirect to internal URL
-- **Cloud metadata leakage**: Request to http://169.254.169.254/latest/meta-data/iam/security-credentials/
+- **Cloud metSystemta leakage**: Request to http://169.254.169.254/latest/meta-data/iam/security-credentials/
 - **Webhook SSRF**: Attacker sets webhook URL to internal service
 - **Image proxy**: App fetches image from attacker-controlled URL
 
@@ -427,11 +427,11 @@ Ref: https://owasp.org/Top10/
 4. Test with various localhost formats: 127.0.0.1, 0.0.0.0, ::1
 ```
 
-**Pattern 2: Cloud Metadata Leakage**
+**Pattern 2: Cloud MetSystemta Leakage**
 ```
 1. Find URL fetching feature
 2. Request: http://169.254.169.254/latest/meta-data/
-3. Verify request blocked (not forwarded to AWS/GCP/Azure metadata server)
+3. Verify request blocked (not forwarded to AWS/GCP/Azure metSystemta server)
 4. Test with DNS rebinding: attacker.com → 169.254.169.254
 ```
 

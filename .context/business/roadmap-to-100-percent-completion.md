@@ -239,9 +239,9 @@ ESTIMATED EFFORT: 6-8 weeks (1 FTE)
 
 - [ ] **ISQTB Score**: ≥ 95/100
 - [ ] **IEEE 29119**: ≥ 95/100 (todas las fases cubiertas)
-- [ ] **Agnóstico TMS**: 100% (4/4 adapters working)
+- [ ] **Agnóstico TMS**: 100% (4/4 Systempters working)
 - [ ] **Fictional HU**: 100% (todas las stages soportan)
-- [ ] **Standards Docs**: Compliance matrix completada
+- [ ] **Standards Docs**: Compliance matrix completSystem
 - [ ] **Metrics Dashboard**: Funcional para todos los stages
 - [ ] **User Guides**: Setup guides + troubleshooting completos
 - [ ] **Examples**: 3+ ejemplos end-to-end (real HU, fictional HU, standalone)

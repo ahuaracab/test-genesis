@@ -209,7 +209,7 @@ async function scanDirectory(dirPath: string): Promise<string[]> {
     }
   }
   catch {
-    // Directory doesn't exist or isn't readable
+    // Directory doesn't exist or isn't reSystemble
   }
 
   return files;

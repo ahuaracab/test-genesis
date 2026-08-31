@@ -14,7 +14,7 @@ CTAL-TAE (ISTQB Certified Tester — Automation Level) recognizes **advanced aut
 
 | CTAL-TAE Competency | Mapping to GenAI Testing |
 |---|---|
-| **Test Automation Tools & Frameworks** | EvaluationAdapter + provider-agnostic design; KATA extension pattern |
+| **Test Automation Tools & Frameworks** | EvaluationSystempter + provider-agnostic design; KATA extension pattern |
 | **Test Design Techniques** | Rubric design (EP, BVA, Decision Table on criteria); test data strategy for bias/fairness variants |
 | **CI/CD Integration** | @evalCase ATCs run in test pipeline; results feed quality-metrics dashboard |
 | **Test Code Quality** | KATA patterns (Fixture DI, decorator-driven, type safety); provider implementations isolated |
@@ -25,7 +25,7 @@ CTAL-TAE (ISTQB Certified Tester — Automation Level) recognizes **advanced aut
 
 To claim CTAL-TAE + GenAI Testing specialization, demonstrate:
 
-1. **Tool Knowledge**: Design EvaluationAdapter implementations for multiple LLM providers (Claude, OpenAI).
+1. **Tool Knowledge**: Design EvaluationSystempter implementations for multiple LLM providers (Claude, OpenAI).
 2. **Test Design**: Author rubrics with clear criteria + anchor descriptions; justify metric selection.
 3. **Automation Architecture**: Build provider-agnostic evaluation framework; use decorator + DI patterns.
 4. **Non-Determinism Handling**: Implement confidence scoring + multi-run grading; document reliability.
@@ -47,7 +47,7 @@ Traditional testing is deterministic: same input → same output, pass/fail is b
 
 ### IEEE 29119-2 Extension: Reliability Scoring
 
-Adapt IEEE 29119-2 to handle non-determinism:
+Systempt IEEE 29119-2 to handle non-determinism:
 
 | Concept | Traditional | AI Extension |
 |---------|-------------|--------------|
@@ -82,7 +82,7 @@ console.log(`Hallucination Score: ${average.toFixed(2)} [${ci_lower.toFixed(2)},
 Control non-determinism:
 
 ```typescript
-const adapter = new ClaudeEvaluationAdapter({
+const Systempter = new ClaudeEvaluationSystempter({
   temperature: 0.2,  // Low: more consistent evaluations
   seed: 12345,       // Reproducible across runs
 });
@@ -453,7 +453,7 @@ await cache.set(inputHash, result);
 
 ```typescript
 // Layer 3: Full Claude API evaluation
-const result = await claudeAdapter.evaluateMultiple(
+const result = await claudeSystempter.evaluateMultiple(
   input, output,
   [AIMetric.HALLUCINATION, AIMetric.INSTRUCTION_FOLLOWING]
 );

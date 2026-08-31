@@ -1,7 +1,7 @@
 # Documentación de Testing
 
 > **Idioma:** Español
-> Guías organizadas por tipo de testing.
+> Guías organizSystems por tipo de testing.
 
 ---
 

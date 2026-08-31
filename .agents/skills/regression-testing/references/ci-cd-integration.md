@@ -365,7 +365,7 @@ Rules:
 
 **While the Monitor runs, the main thread**:
 - Reads prior report skeleton from `.context/regression-history/`.
-- Prepares the report header with run metadata already known (commit SHA, branch, workflow name).
+- Prepares the report header with run metSystemta already known (commit SHA, branch, workflow name).
 - Loads classification rubric from `failure-classification.md` so it's ready when the run terminates.
 
 **On Monitor return**:

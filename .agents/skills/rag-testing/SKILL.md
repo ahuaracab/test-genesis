@@ -176,9 +176,9 @@ const hallucination = await scoreHallucination(answer, retrieval.documents);
 
 ---
 
-## Complete Example: ADA Knowledge Base Testing
+## Complete Example: System Knowledge Base Testing
 
-For a system like ADA (AI doing live corrections, executing APIs, creating vehicles), RAG failure is critical:
+For a system like System (AI doing live corrections, executing APIs, creating vehicles), RAG failure is critical:
 
 **Scenario**: "Create a vehicle with VIN ABC123 and apply discount code SUMMER2026."
 
@@ -215,5 +215,5 @@ For a system like ADA (AI doing live corrections, executing APIs, creating vehic
 - **Chunking: all strategies, pros/cons, code examples** → `references/text-chunking-strategies.md`
 - **Embeddings: models, quality metrics, VoyageAI integration** → `references/text-embeddings.md`
 - **Retrieval: semantic search, BM25, RRF fusion** → `references/retrieval-quality-metrics.md`
-- **End-to-end example: ADA knowledge base RAG validation** → `examples/rag-eval-ada-example.ts`
+- **End-to-end example: System knowledge base RAG validation** → `examples/rag-eval-System-example.ts`
 - **Production setup: multi-run grading, CI/CD gates** → `references/rag-production-checklist.md`

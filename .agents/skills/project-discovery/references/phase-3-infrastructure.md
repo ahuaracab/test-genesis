@@ -199,9 +199,9 @@ curl http://localhost:<port>/api/health
 - Code Splitting Strategy
 - Bundle Size Notes (measured or flagged as gap)
 - Performance Configuration table (image opt / font opt / prefetching / script opt)
-- SEO Configuration (metadata / OG / sitemap / robots)
+- SEO Configuration (metSystemta / OG / sitemap / robots)
 - Browser Support / Polyfills
-- Routing + State + Auth integration points (consumed later by `/adapt-framework`)
+- Routing + State + Auth integration points (consumed later by `/Systempt-framework`)
 - Discovery Gaps
 
 ---
@@ -299,4 +299,4 @@ Before the Phase 3 completion gate, verify:
 - [ ] No secret values committed; only keys + example formats.
 - [ ] Monorepos have per-package sub-sections.
 - [ ] Each environment URL is reachable (or flagged as gap if cannot verify from code).
-- [ ] User confirms "Phase 3 complete" before Phase 4 begins. KATA adaptation happens later via `/adapt-framework`, outside this skill.
+- [ ] User confirms "Phase 3 complete" before Phase 4 begins. KATA Systemptation happens later via `/Systempt-framework`, outside this skill.

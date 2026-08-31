@@ -22,7 +22,7 @@ interface ComplianceScore {
   status: "PASS" | "WARN" | "FAIL";
 }
 
-interface AuditMetadata {
+interface AuditMetSystemta {
   audit_id: string;
   report_date: string;
   compliance_version: string;
@@ -41,7 +41,7 @@ interface AuditMetadata {
 }
 
 interface ComplianceReport {
-  metadata: AuditMetadata;
+  metSystemta: AuditMetSystemta;
   compliance_snapshot: {
     overall_score: number;
     foundation_avg: number;
@@ -211,7 +211,7 @@ function generateComplianceReport(
     }));
 
   return {
-    metadata: {
+    metSystemta: {
       audit_id: generateAuditId(),
       report_date: new Date().toISOString(),
       compliance_version: "4.3",
@@ -259,7 +259,7 @@ function exportJSON(report: ComplianceReport): string {
 }
 
 function exportMarkdown(report: ComplianceReport): string {
-  const { metadata, compliance_snapshot, red_flags } = report;
+  const { metSystemta, compliance_snapshot, red_flags } = report;
   const overallStatus =
     compliance_snapshot.overall_score >= 95
       ? "🟢 GREEN"
@@ -268,10 +268,10 @@ function exportMarkdown(report: ComplianceReport): string {
         : "🔴 RED";
 
   let md = `# Compliance Audit Report\n\n`;
-  md += `**Audit ID**: ${metadata.audit_id}  \n`;
-  md += `**Report Date**: ${new Date(metadata.report_date).toLocaleDateString()}  \n`;
-  md += `**Project**: ${metadata.scope.project}  \n`;
-  md += `**Sprint**: ${metadata.scope.sprint}  \n`;
+  md += `**Audit ID**: ${metSystemta.audit_id}  \n`;
+  md += `**Report Date**: ${new Date(metSystemta.report_date).toLocaleDateString()}  \n`;
+  md += `**Project**: ${metSystemta.scope.project}  \n`;
+  md += `**Sprint**: ${metSystemta.scope.sprint}  \n`;
   md += `**Overall Compliance**: ${compliance_snapshot.overall_score}% ${overallStatus}\n\n`;
 
   md += `## Executive Summary\n\n`;
@@ -302,15 +302,15 @@ function exportMarkdown(report: ComplianceReport): string {
   });
 
   md += `## Audit Trail\n\n`;
-  md += `- **Auditor**: ${metadata.auditor.name} (${metadata.auditor.email})\n`;
-  md += `- **Role**: ${metadata.auditor.role}\n`;
-  md += `- **Generated**: ${metadata.generated_by}\n`;
-  md += `- **Timestamp**: ${metadata.report_date}\n\n`;
+  md += `- **Auditor**: ${metSystemta.auditor.name} (${metSystemta.auditor.email})\n`;
+  md += `- **Role**: ${metSystemta.auditor.role}\n`;
+  md += `- **Generated**: ${metSystemta.generated_by}\n`;
+  md += `- **Timestamp**: ${metSystemta.report_date}\n\n`;
 
   md += `## Sign-Off Section\n\n`;
   md += `### Auditor Approval\n`;
   md += `- **Signature**: _________________________  \n`;
-  md += `- **Name**: ${metadata.auditor.name}  \n`;
+  md += `- **Name**: ${metSystemta.auditor.name}  \n`;
   md += `- **Date**: _________________\n\n`;
 
   md += `### Organization Approval\n`;
@@ -325,7 +325,7 @@ function exportMarkdown(report: ComplianceReport): string {
 }
 
 function exportHTML(report: ComplianceReport): string {
-  const { metadata, compliance_snapshot } = report;
+  const { metSystemta, compliance_snapshot } = report;
   const overallStatus =
     compliance_snapshot.overall_score >= 95
       ? "PASS"
@@ -338,7 +338,7 @@ function exportHTML(report: ComplianceReport): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compliance Audit Report - ${metadata.audit_id}</title>
+  <title>Compliance Audit Report - ${metSystemta.audit_id}</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; color: #333; }
     .header { border-bottom: 3px solid #0066cc; padding-bottom: 20px; margin-bottom: 30px; }
@@ -371,27 +371,27 @@ function exportHTML(report: ComplianceReport): string {
   <div class="meta">
     <div class="meta-item">
       <strong>Audit ID</strong>
-      ${metadata.audit_id}
+      ${metSystemta.audit_id}
     </div>
     <div class="meta-item">
       <strong>Report Date</strong>
-      ${new Date(metadata.report_date).toLocaleDateString()}
+      ${new Date(metSystemta.report_date).toLocaleDateString()}
     </div>
     <div class="meta-item">
       <strong>Project</strong>
-      ${metadata.scope.project}
+      ${metSystemta.scope.project}
     </div>
     <div class="meta-item">
       <strong>Sprint</strong>
-      ${metadata.scope.sprint}
+      ${metSystemta.scope.sprint}
     </div>
     <div class="meta-item">
       <strong>Auditor</strong>
-      ${metadata.auditor.name}
+      ${metSystemta.auditor.name}
     </div>
     <div class="meta-item">
       <strong>Email</strong>
-      ${metadata.auditor.email}
+      ${metSystemta.auditor.email}
     </div>
   </div>
 
@@ -437,7 +437,7 @@ function exportHTML(report: ComplianceReport): string {
 
   <div class="signature-block">
     <h3>Auditor Sign-Off</h3>
-    <p><strong>Auditor Name:</strong> ${metadata.auditor.name}</p>
+    <p><strong>Auditor Name:</strong> ${metSystemta.auditor.name}</p>
     <div class="signature-line"></div>
     <p>Auditor Signature</p>
     <div class="signature-line" style="margin-top: 60px;"></div>
@@ -487,13 +487,13 @@ async function main() {
 
   if (format === "json") {
     content = exportJSON(report);
-    filename = `audit-${report.metadata.audit_id}.json`;
+    filename = `audit-${report.metSystemta.audit_id}.json`;
   } else if (format === "html") {
     content = exportHTML(report);
-    filename = `audit-${report.metadata.audit_id}.html`;
+    filename = `audit-${report.metSystemta.audit_id}.html`;
   } else {
     content = exportMarkdown(report);
-    filename = `audit-${report.metadata.audit_id}.md`;
+    filename = `audit-${report.metSystemta.audit_id}.md`;
   }
 
   // Determine output path
@@ -507,7 +507,7 @@ async function main() {
 
   // Print summary
   console.log(`\n✅ Compliance audit report generated successfully!\n`);
-  console.log(`  Audit ID: ${report.metadata.audit_id}`);
+  console.log(`  Audit ID: ${report.metSystemta.audit_id}`);
   console.log(
     `  Overall Compliance: ${report.compliance_snapshot.overall_score}%`
   );

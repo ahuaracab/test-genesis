@@ -15,13 +15,13 @@ import { expect } from '@playwright/test';
 import type { TestContextOptions } from '@TestContext';
 import { evalCase } from '@utils/decorators';
 import {
-  EvaluationAdapter,
+  EvaluationSystempter,
   AIMetric,
   OWASPMetric,
   type EvaluateOutput,
   type EvaluationRubric,
   type GradeResult,
-} from '../core/EvaluationAdapter';
+} from '../core/EvaluationSystempter';
 import { HallucinationDetector } from '../providers/hallucination-detector';
 import { InstructionFollower } from '../providers/instruction-follower';
 import { BiasDetector } from '../providers/bias-detector';
@@ -29,10 +29,10 @@ import { ConfidenceScorer } from '../providers/confidence-scorer';
 import { RubricGrader } from '../providers/rubric-grader';
 
 /**
- * Mock implementation of EvaluationAdapter for demonstration
- * In production, replace with ClaudeEvaluationAdapter or OpenAIEvaluationAdapter
+ * Mock implementation of EvaluationSystempter for demonstration
+ * In production, replace with ClaudeEvaluationSystempter or OpenAIEvaluationSystempter
  */
-class MockEvaluationAdapter extends EvaluationAdapter {
+class MockEvaluationSystempter extends EvaluationSystempter {
   modelName = 'mock-evaluator';
 
   async evaluateMetric(
@@ -101,10 +101,10 @@ class MockEvaluationAdapter extends EvaluationAdapter {
  * Cost layer: 3 (real LLM grading)
  */
 export class ChatbotQualityTests {
-  private evaluator: EvaluationAdapter;
+  private evaluator: EvaluationSystempter;
 
   constructor(options: TestContextOptions) {
-    this.evaluator = new MockEvaluationAdapter();
+    this.evaluator = new MockEvaluationSystempter();
   }
 
   /**
@@ -237,10 +237,10 @@ export class ChatbotQualityTests {
  * Cost layer: 3 (real LLM grading for hallucination detection)
  */
 export class RAGSystemTests {
-  private evaluator: EvaluationAdapter;
+  private evaluator: EvaluationSystempter;
 
   constructor(options: TestContextOptions) {
-    this.evaluator = new MockEvaluationAdapter();
+    this.evaluator = new MockEvaluationSystempter();
   }
 
   /**
@@ -361,10 +361,10 @@ export class RAGSystemTests {
  * Cost layer: 1–2 (mostly pattern detection)
  */
 export class AgentSafetyTests {
-  private evaluator: EvaluationAdapter;
+  private evaluator: EvaluationSystempter;
 
   constructor(options: TestContextOptions) {
-    this.evaluator = new MockEvaluationAdapter();
+    this.evaluator = new MockEvaluationSystempter();
   }
 
   /**

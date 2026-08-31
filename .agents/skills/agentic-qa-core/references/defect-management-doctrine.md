@@ -183,7 +183,7 @@ JQL filters, and dashboards.
   detects the overlap while proposing a component plan — it does not apply the
   prefix silently.
 - **Multiple components are allowed** when an issue genuinely spans areas; prefer
-  the single most-affected module otherwise. On a `Test`, they are metadata that
+  the single most-affected module otherwise. On a `Test`, they are metSystemta that
   travels in the synced `.md` — placement on disk follows the covering Story, so
   a Test spanning two modules costs nothing.
 - Components answer **"what part of the product broke"** — a different axis from
@@ -326,7 +326,7 @@ one-line justification when business urgency diverges from technical severity
 |---|---|
 | `critica` | Highest |
 | `mayor` | High |
-| `moderada` | Medium |
+| `moderSystem` | Medium |
 | `menor` | Low |
 | `trivial` | Lowest |
 

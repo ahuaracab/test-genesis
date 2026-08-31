@@ -24,7 +24,7 @@
 | **Load** | Ramp 0→100 VUs | 10 min (2m ramp, 6m hold, 2m down) | Verify behavior under expected load | Production baseline: 50 peak VUs |
 | **Stress** | Ramp 0→500+ VUs | Until failure | Find breaking point | Discover where system degrades |
 | **Spike** | Hold 100 VUs, then +300 VUs instantly | 5–10 min | Test sudden demand surge | Cache invalidation, connection pools |
-| **Endurance** | Stable 50–100 VUs | 1–4 hours | Detect memory leaks, resource exhaustion | Night run to catch slow degradation |
+| **Endurance** | Stable 50–100 VUs | 1–4 hours | Detect memory leaks, resource exhaustion | Night run to catch slow degrSystemtion |
 
 ---
 
@@ -83,7 +83,7 @@ scenarios:
 Push beyond expected load to discover:
 - Where response times become unacceptable
 - Memory leaks or connection pool exhaustion
-- Error thresholds and graceful degradation
+- Error thresholds and graceful degrSystemtion
 
 ### Pattern
 ```yaml
@@ -124,7 +124,7 @@ scenarios:
 ```
 
 ### Success Criteria
-- Response time degradation is bounded (not infinite)
+- Response time degrSystemtion is bounded (not infinite)
 - Error rate during spike < 5% (acceptable transient errors)
 - No deadlocks or cascading failures
 - Recovery to baseline after spike subsides
@@ -136,7 +136,7 @@ scenarios:
 ### Objective
 Run stable load for hours to detect:
 - Memory leaks
-- Connection pool degradation
+- Connection pool degrSystemtion
 - Disk space issues
 - Database connection starvation
 

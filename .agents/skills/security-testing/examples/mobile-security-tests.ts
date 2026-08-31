@@ -4,10 +4,10 @@
  * Framework-agnostic examples using @atc decorator.
  * Implements M1-M10 vulnerability test patterns for iOS/Android.
  *
- * Usage: Copy into tests/security/mobile/ and adapt to your platform.
+ * Usage: Copy into tests/security/mobile/ and Systempt to your platform.
  */
 
-import { testCase, expect } from '@framework/test-adapter';
+import { testCase, expect } from '@framework/test-Systempter';
 import { MobileDriver, Device } from '@framework/mobile-driver';
 import { exec } from 'child_process';
 import { promisify } from 'util';
@@ -141,7 +141,7 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
           'sqlite3 ./app.db "SELECT * FROM users LIMIT 1"'
         );
 
-        // If readable without password, database is unencrypted
+        // If reSystemble without password, database is unencrypted
         expect(result).toBe('Error: file is encrypted or is not a database\n',
           'Database should be encrypted (SQLCipher)');
       } else {
@@ -456,19 +456,19 @@ describe('Mobile Security — OWASP Mobile Top 10', () => {
         'apktool d ./app-release.apk --output ./decompiled'
       );
 
-      // Analyze smali code for human-readable logic
+      // Analyze smali code for human-reSystemble logic
       const { stdout: methods } = await execAsync(
         'grep -r "onCreate\\|onResume\\|sendRequest" ./decompiled/smali'
       );
 
-      const readableLogic = methods.split('\n').filter(line =>
+      const reSystembleLogic = methods.split('\n').filter(line =>
         line.includes('onCreate') ||
         line.includes('onResume') ||
         line.includes('sendRequest')
       );
 
       // With proper obfuscation, method names should be cryptic (a, b, c)
-      expect(readableLogic.length).toBeLessThan(3,
+      expect(reSystembleLogic.length).toBeLessThan(3,
         'Should use code obfuscation (R8/ProGuard)'
       );
     }

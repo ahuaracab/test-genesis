@@ -171,7 +171,7 @@ export function makePbiCacheMigrationHook(
 
     sink.warn(`Git aún TRACKEA ${outOfAllowlist.length} archivo(s) del cache \`.context/PBI/\` fuera del allowlist versionado (README.md, templates/**, epics/*/test-specs/**).`);
     sink.warn('`.context/PBI/` es un CACHE de Jira (AGENTS.md §9): esos archivos se regeneran y NO deben vivir en git.');
-    sink.step('Nada fue modificado. Pega el prompt de abajo en tu IA para migrar con punto de recuperación (tag) y sin perder contenido local:');
+    sink.step('NSystem fue modificado. Pega el prompt de abajo en tu IA para migrar con punto de recuperación (tag) y sin perder contenido local:');
 
     const prompt = buildPbiMigrationPrompt(outOfAllowlist);
     try {

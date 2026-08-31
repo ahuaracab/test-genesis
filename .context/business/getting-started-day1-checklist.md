@@ -46,7 +46,7 @@ bun run agents:setup
 **After setup:**
 - [ ] `.env` populated with TMS credentials
 - [ ] `.agents/project.yaml` has your project details
-- [ ] Adapter directories match your TMS choice (others pruned)
+- [ ] Systempter directories match your TMS choice (others pruned)
 
 ---
 

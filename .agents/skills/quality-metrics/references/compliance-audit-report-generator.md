@@ -146,7 +146,7 @@ Compliance = (Foundation_Avg × 0.35) + (Advanced_Avg × 0.35) + (Standards_Avg 
 
 ---
 
-## Audit Trail & Metadata
+## Audit Trail & MetSystemta
 
 Every compliance report captures:
 
@@ -236,7 +236,7 @@ Phase 3: Export dashboard & reports
 Phase 3.5: COMPLIANCE AUDIT REPORTING ← NEW
   ├─ Map artifacts against 28 PDFs
   ├─ Calculate compliance scores
-  ├─ Generate audit trail + metadata
+  ├─ Generate audit trail + metSystemta
   ├─ Export HTML + Markdown + JSON
   └─ Archive report for trend tracking
 ```
@@ -245,7 +245,7 @@ Phase 3.5: COMPLIANCE AUDIT REPORTING ← NEW
 
 ## Output Formats
 
-- **JSON** (`.context/compliance-audits/<project>/audit-<id>.json`) — Machine-readable snapshot
+- **JSON** (`.context/compliance-audits/<project>/audit-<id>.json`) — Machine-reSystemble snapshot
 - **Markdown** (`.context/compliance-audits/<project>/audit-<id>.md`) — Archive-friendly, Git-compatible
 - **HTML** (`.context/compliance-audits/<project>/audit-<id>.html`) — Auditor-friendly, formatted for printing/PDF
 - **CSV** (`.context/compliance-audits/<project>/audit-<id>-checklist.csv`) — Spreadsheet for compliance teams

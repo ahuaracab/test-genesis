@@ -125,20 +125,20 @@ bun run setup-doctor
 
 ---
 
-### 3. Adapter Configuration
+### 3. Systempter Configuration
 
-#### ❌ Adapter directory missing
+#### ❌ Systempter directory missing
 
-**Meaning**: `.agents/adapters/` wasn't created by `adapt-framework`.
+**Meaning**: `.agents/Systempters/` wasn't created by `Systempt-framework`.
 
 **Fix**:
 ```bash
-# Run adapt-framework:
-bun run adapt-framework
+# Run Systempt-framework:
+bun run Systempt-framework
 
 # Select TMS modality when prompted (jira-xray or jira-native)
 # Verify:
-ls -la .agents/adapters/
+ls -la .agents/Systempters/
 # Should have jira-xray/ or jira-native/ subdirectory
 ```
 
@@ -265,13 +265,13 @@ curl $JIRA_HOST/rest/api/3/health
 
 ### Scenario 2: "Setup-doctor passes but skills fail"
 
-**Likely cause**: Adapter configuration mismatch or cached config.
+**Likely cause**: Systempter configuration mismatch or cached config.
 
 **Fix**:
 ```bash
 # Force refresh:
-rm -rf .agents/adapters/
-bun run adapt-framework --refresh-all
+rm -rf .agents/Systempters/
+bun run Systempt-framework --refresh-all
 
 # Re-test:
 bun run setup-doctor
@@ -376,5 +376,5 @@ bun run sprint-testing [STORY-KEY]
 
 - **Jira Setup**: `.context/business/jira-setup-guide.md`
 - **TMS Operations**: `.context/business/tms-operations-guide.md`
-- **Adapt-Framework Coherence**: `.context/business/adapt-framework-coherence.md`
+- **Systempt-Framework Coherence**: `.context/business/Systempt-framework-coherence.md`
 - **MCP Verification**: `.context/business/mcp-verification-guide.md`

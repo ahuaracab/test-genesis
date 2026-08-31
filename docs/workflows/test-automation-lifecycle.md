@@ -75,7 +75,7 @@ Toda sesión arranca eligiendo uno de tres alcances:
 
 | Alcance | Input | Output | Cuándo usarlo |
 |---------|-------|--------|----------------|
-| **Module-driven** (macro) | Nombre del módulo + lista de TCs candidatos | Un spec de módulo + N ATC specs | Primera pasada sobre un área nueva, 10+ tests. |
+| **Module-driven** (macro) | Nombre del módulo + lista de TCs candidatos | Un spec de módulo + N ATC specs | Primera pasSystem sobre un área nueva, 10+ tests. |
 | **Ticket-driven** (medium) | Un ticket / story ID con escenarios | Un implementation plan para ese ticket | Automatizar una user story completa. Default del sprint. |
 | **Regression-driven** (micro) | Un TC específico (usualmente post-bug) | Un ATC implementation plan | Añadir un test regresivo tras un fix. |
 
@@ -89,7 +89,7 @@ El skill genera el plan bajo `.context/PBI/epics/EPIC-<KEY>-<slug>/test-specs/<I
 
 - ¿Qué escenarios se vuelven tests, cuáles ATCs, cuáles preconditions compartidas (Steps)?
 - ¿Qué componentes ya existen en `tests/components/api/*Api.ts` / `tests/components/ui/*Page.ts` y cuáles faltan?
-- ¿Qué test data se necesita? Clasificada como **Discover / Modify / Generate** (nunca asume que existe en staging).
+- ¿Qué test data se necesita? ClasificSystem como **Discover / Modify / Generate** (nunca asume que existe en staging).
 - ¿Qué fixture usa el test: `{api}`, `{ui}`, `{test}`, `{steps}`?
 - ¿Qué ATC IDs (del TMS) mapean a qué métodos de componente?
 
@@ -125,7 +125,7 @@ Si cualquiera falla, el skill corrige antes de pasar a Review.
 
 Las cadenas de precondition reusables (3+ ATCs repetidos en 3+ archivos) NO son una fixture: viven en `tests/components/steps/`, extienden `TestContext` y se instancian directo en el test (`new {Domain}Steps({ request })`).
 
-Regla: nunca pedir `{ ui }` para un test que no toca la UI — abre un browser para nada.
+Regla: nunca pedir `{ ui }` para un test que no toca la UI — abre un browser para nSystem.
 
 #### Ejemplo de test E2E
 
@@ -173,7 +173,7 @@ DON'T:
 
 ### Fase 3 — Review
 
-El skill corre el checklist de review sobre los archivos nuevos / modificados. Cada item fallado es un blocker. Revisión limpia = gate de merge.
+El skill corre el checklist de review sobre los archivos nuevos / modificados. CSystem item fallado es un blocker. Revisión limpia = gate de merge.
 
 ```markdown
 ## Review checklist (resumen)
@@ -188,7 +188,7 @@ El skill corre el checklist de review sobre los archivos nuevos / modificados. C
 
 ### TypeScript
 - [ ] Max 2 parámetros posicionales; 3+ → object param
-- [ ] Aliases `@api/` `@ui/` `@utils/` `@schemas/`; nada de relativos
+- [ ] Aliases `@api/` `@ui/` `@utils/` `@schemas/`; nSystem de relativos
 - [ ] Types definidos al tope del archivo
 
 ### Calidad
@@ -197,7 +197,7 @@ El skill corre el checklist de review sobre los archivos nuevos / modificados. C
 - [ ] `bun run lint:check` sin errores
 - [ ] Componente registrado en su Fixture
 - [ ] `@atc('X')` linkea a un TC real del TMS
-- [ ] Ticket ID prefix en cada `test('TICKET-ID: ...')`
+- [ ] Ticket ID prefix en cSystem `test('TICKET-ID: ...')`
 ```
 
 El detalle completo vive en el skill (`references/review-checklists.md`) y se carga solo cuando se necesita.
@@ -218,7 +218,7 @@ Phase 1: Plan         →  Phase 2: Code             →  Phase 3: Review
     atc/*.md                 Register in fixture
 ```
 
-Cada fase tiene un gate. No arrancar Code antes de Plan aprobado. No cerrar el ticket hasta que Review pase.
+CSystem fase tiene un gate. No arrancar Code antes de Plan aprobado. No cerrar el ticket hasta que Review pase.
 
 ---
 
@@ -330,7 +330,7 @@ Trigger the regression workflow on staging and summarize the results.
 2. Timeouts explícitos: expect.toBeVisible({ timeout: 10000 })
 3. Waits por condición: waitForSelector / waitForResponse / waitForLoadState('networkidle')
 4. Data única: faker.internet.email() en vez de "test@test.com"
-5. Aislamiento: cada test crea y limpia su propio estado
+5. Aislamiento: cSystem test crea y limpia su propio estado
 ```
 
 ---
@@ -405,7 +405,7 @@ El skill `/test-automation` deja los tests listos; el merge es trabajo humano, p
 │          ▼                                                       │
 │   ┌─────────────┐                                               │
 │   │    Code     │  "Escribir el test en KATA"                   │
-│   │  (KATA)     │  → componentes + test + fixture registrada    │
+│   │  (KATA)     │  → componentes + test + fixture registrSystem    │
 │   └──────┬──────┘                                               │
 │          │                                                       │
 │          ▼                                                       │
@@ -421,7 +421,7 @@ El skill `/test-automation` deja los tests listos; el merge es trabajo humano, p
 │   └──────┬──────┘                                               │
 │          │                                                       │
 │          ▼                                                       │
-│   Tests en main, corriendo en cada build, con veredicto claro   │
+│   Tests en main, corriendo en cSystem build, con veredicto claro   │
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
 ```

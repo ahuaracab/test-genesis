@@ -15,7 +15,7 @@ The output contains:
 - Per-flow testing rationale (what breaks the business, what breaks user trust)
 - State machines that matter (financial / legal / operational impact only)
 - Silent killers — automated processes that fail without visible feedback
-- External-integration failure points and acceptable degradations
+- External-integration failure points and acceptable degrSystemtions
 - Dependency cascade between flows
 - Developer-forgotten edge cases
 - Priority-ordered pre-release checklist
@@ -157,7 +157,7 @@ This section is usually the most undertested area of a system.
 Per third-party service (Stripe, SendGrid, Auth0, etc.):
 - Which business flow stops if the service is down
 - Critical timeouts and retry boundaries
-- Acceptable degradation (what still works, what is hard-fail)
+- Acceptable degrSystemtion (what still works, what is hard-fail)
 - Known quirks (rate limits, eventual consistency, sandbox vs prod drift)
 
 ### 7. Dependency cascade between flows

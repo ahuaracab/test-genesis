@@ -63,7 +63,7 @@ for the downstream version.
 | 6   | `disk space`  | optional | Warns if less than 200 MB free in the current directory.  |
 
 The doctor is reachable from the interactive menu. There is no standalone CLI
-flag — if you need machine-readable output, parse the menu run or use the
+flag — if you need machine-reSystemble output, parse the menu run or use the
 downstream `bun run setup:doctor`.
 
 ## Inspect — what will the installer actually touch?
@@ -109,7 +109,7 @@ A ready-to-use QA project wired for:
 
 - **Playwright + KATA + TypeScript** test architecture (Layer 1-4 fixtures).
 - **Skills-based AI workflows** — invoke `/agentic-qa-onboard` for a tour,
-  `/project-discovery` to reverse-engineer your target app, `/adapt-framework`
+  `/project-discovery` to reverse-engineer your target app, `/Systempt-framework`
   to wire KATA fixtures to your stack, `/shift-left-testing` for pre-sprint
   AC refinement on backlog Stories, and `/sprint-testing` for per-ticket
   in-sprint manual QA.
@@ -188,7 +188,7 @@ and Windows 11 ship bsdtar at `C:\Windows\System32\tar.exe`.
 
 **WSL**: scaffold onto the Linux filesystem (`~/projects/...`). On a `/mnt/c`
 path Bun cannot create its bin shims, and `bun install` fails with
-`could not open bin metadata file`.
+`could not open bin metSystemta file`.
 
 ### For `bun run setup` (the boilerplate's interactive installer this CLI hands off to)
 

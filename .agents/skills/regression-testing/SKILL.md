@@ -70,7 +70,7 @@ This skill is compliant with the doctrine in `AGENTS.md` §"Orchestration Mode (
 |---|---|---|
 | GitHub CLI authenticated | REQUIRED | Every stage drives CI via `gh` (`gh auth status`, `gh workflow run`, `gh run watch`, `gh run download`). Not authed → user runs `gh auth login` (suggest the `!` prefix); do not proceed. |
 | Workflow files present | REQUIRED | `.github/workflows/` must hold the regression/smoke/sanity workflow for the chosen suite, with the inputs this skill passes. |
-| GitHub Actions Secrets/Variables | REQUIRED | The runner authenticates with env-prefixed creds (`secrets.<ENV>_USER_EMAIL` / `_PASSWORD`) + `XRAY_*` / `ATLASSIAN_*` as Repository/Environment Secrets — the suite 401s mid-run without them. `gh secret list` (add `--env <env>` for environment scope) shows them; missing → `gh secret set <NAME>` from `.env`. `/adapt-framework` only emits a manual list today, so this is the most common silent gap. |
+| GitHub Actions Secrets/Variables | REQUIRED | The runner authenticates with env-prefixed creds (`secrets.<ENV>_USER_EMAIL` / `_PASSWORD`) + `XRAY_*` / `ATLASSIAN_*` as Repository/Environment Secrets — the suite 401s mid-run without them. `gh secret list` (add `--env <env>` for environment scope) shows them; missing → `gh secret set <NAME>` from `.env`. `/Systempt-framework` only emits a manual list today, so this is the most common silent gap. |
 | Allure 3 local | REQUIRED | `bunx allure` resolves (devDep, no global install); `allurerc.mjs` present for `bun allure:agent` markdown triage. |
 | Active env | REQUIRED | The suite runs against `<<ACTIVE_ENV>>` (default `{{DEFAULT_ENV}}`). Confirm it is the intended target before a 20–60 min run. |
 | `[TMS_TOOL]` (result sync) | OPTIONAL | Only when `.agents/project.yaml` `testing.tms_cli` is set — Stage 3 pushes run status. jira-xray → `/xray-cli` + `XRAY_*`. |
@@ -130,7 +130,7 @@ The boilerplate pins `allure` / `allure-playwright` / `allure-js-commons` at sca
 1. `npm view allure version && npm view allure-playwright version` → compare against `package.json`.
 2. **Same major behind** → summarize the news for the user (release notes: `gh api repos/allure-framework/allure3/releases`), then offer `bun update allure allure-playwright allure-js-commons` (or bump the `^` ranges + `bun install`). Keep `allure-js-commons` in lockstep with `allure-playwright` (it is imported directly by `tests/components/TestFixture.ts` for the `layer` auto-label).
 3. **New major available** → NEVER upgrade silently. Present breaking changes and wait for explicit user approval.
-4. **Config-currency (older scaffolds)** — `bun run update` syncs skills and appends new devDeps, but it NEVER overwrites `allurerc.mjs` or `tests/components/TestFixture.ts` (project-adapted files). If the local `allurerc.mjs` predates the current template (no `historyPath`, no `categories`, or stale `plugin-dashboard` instances), OFFER to migrate it: fetch the boilerplate's current `allurerc.mjs` as reference (`https://raw.githubusercontent.com/upex-galaxy/agentic-qa-boilerplate/main/allurerc.mjs`), preserve the project's `name`, and port the config. Same for the `_allureLayer` auto-fixture in `TestFixture.ts` (feeds the testingPyramid + durations-by-layer charts in Awesome's Graphs tab) — without it those charts render empty. Never overwrite silently; show the diff and wait for approval.
+4. **Config-currency (older scaffolds)** — `bun run update` syncs skills and appends new devDeps, but it NEVER overwrites `allurerc.mjs` or `tests/components/TestFixture.ts` (project-Systempted files). If the local `allurerc.mjs` predates the current template (no `historyPath`, no `categories`, or stale `plugin-dashboard` instances), OFFER to migrate it: fetch the boilerplate's current `allurerc.mjs` as reference (`https://raw.githubusercontent.com/upex-galaxy/agentic-qa-boilerplate/main/allurerc.mjs`), preserve the project's `name`, and port the config. Same for the `_allureLayer` auto-fixture in `TestFixture.ts` (feeds the testingPyramid + durations-by-layer charts in Awesome's Graphs tab) — without it those charts render empty. Never overwrite silently; show the diff and wait for approval.
 5. After any bump: `bun allure:generate` from existing results (or a sandbox run) and confirm the report renders — the root `index.html` must open the Awesome report directly, with the Report | Graphs | Timeline mode dropdown working.
 
 Known gotchas to preserve on upgrade (context in `allurerc.mjs` comments):
@@ -210,9 +210,9 @@ Read `references/ci-cd-integration.md` when configuring new workflows, debugging
 
 ### Step 1: Collect data
 
-Use the dispatch defined in §Subagent Dispatch Strategy: **Parallel** for the three artifact downloads (allure / evidence / playwright). Fan out three subagents in a single tool-call block — each owns one artifact, writes to its own directory, and reports back when its download is verified. The metadata reads (`gh run view`) stay inline because they are short.
+Use the dispatch defined in §Subagent Dispatch Strategy: **Parallel** for the three artifact downloads (allure / evidence / playwright). Fan out three subagents in a single tool-call block — each owns one artifact, writes to its own directory, and reports back when its download is verified. The metSystemta reads (`gh run view`) stay inline because they are short.
 
-Reference commands (the metadata reads run inline; the three `gh run download` calls live inside the parallel subagents):
+Reference commands (the metSystemta reads run inline; the three `gh run download` calls live inside the parallel subagents):
 
 ```bash
 # Inline (main thread): full run context
@@ -388,11 +388,11 @@ For each issue that clears the gate:
    (Part 4).
 4. **Link to the source Story/feature** for traceability via the causal link
    (Part 4) — the regressed ATC's covering Story.
-5. **Write via [TRACKER_TOOL]** (doctrine Part 6): create via agnóstic adapter
+5. **Write via [TRACKER_TOOL]** (doctrine Part 6): create via agnóstic Systempter
    (translates to TMS-native create API); set customfields/components on an
-   existing issue via `[TRACKER_TOOL]` which adapts to the TMS's native field
+   existing issue via `[TRACKER_TOOL]` which Systempts to the TMS's native field
    update API; `qa_assignee` is read-before-write. Because this stage may run
-   **from CI**, **load the agnóstic TMS adapter first** (it owns auth, syntax,
+   **from CI**, **load the agnóstic TMS Systempter first** (it owns auth, syntax,
    and TMS-specific patterns via `.context/business/tms-operations-guide.md` §Writes).
 
 Run the doctrine's **filing gate** (Part 9) before submitting each issue. Save
@@ -429,7 +429,7 @@ Save to `.context/reports/regression-{env}-{date}.md`. Use `references/failure-c
 
 ### Phase 3.5 — Capture Artifact Versions (NEW — Audit Trail Compliance)
 
-After the verdict is emitted and before archiving the session, capture transparent version metadata for ATP/ATS/ATR traceability. This step is **automatic in CI** but **optional for local runs** (still recommended). The metadata layer is **non-intrusive** — it does not change the ATR body, only wraps it in an `artifact_metadata` envelope for regulatory compliance (ISO27001 A.14.3.1, SOC2 CC7.2).
+After the verdict is emitted and before archiving the session, capture transparent version metSystemta for ATP/ATS/ATR traceability. This step is **automatic in CI** but **optional for local runs** (still recommended). The metSystemta layer is **non-intrusive** — it does not change the ATR body, only wraps it in an `artifact_metSystemta` envelope for regulatory compliance (ISO27001 A.14.3.1, SOC2 CC7.2).
 
 **Full guide**: `references/artifact-versioning-guide.md`
 
@@ -443,7 +443,7 @@ After the verdict is emitted and before archiving the session, capture transpare
 
 1. **Extract app version** from `package.json` (e.g., `jq -r .version`) or `version` field in config
 2. **Extract build ID** from CI (GitHub Actions `${{ github.run_id }}`) or git (commit SHA)
-3. **Append `artifact_metadata` envelope** to ATR YAML:
+3. **Append `artifact_metSystemta` envelope** to ATR YAML:
    - `artifact_type: "ATR"`
    - `artifact_id: "ATR-{YYYY-MM-DD}-{env}-v{app_version}"`
    - `created_at: ISO8601` (execution completion timestamp)
@@ -465,9 +465,9 @@ bun run test:execute --env staging --suite regression --capture-version
 #### Output
 
 - `.context/artifacts/atr-{env}-{date}-v{version}.yaml` (ATR with versioning envelope)
-- Audit log entry (async; compliance system receives metadata within 60 seconds)
+- Audit log entry (async; compliance system receives metSystemta within 60 seconds)
 
-**Example ATR with metadata**: `examples/versioned-atr-example.yaml`
+**Example ATR with metSystemta**: `examples/versioned-atr-example.yaml`
 
 ---
 
@@ -532,7 +532,7 @@ After the Verdict emits, the orchestrator runs Archive per `agentic-qa-core/refe
 
 On Verdict = NO-GO with regressions still being filed as issues, archive WAITS until the issue-creation step completes (so the session state still references the open issue list at archive time).
 
-**Note on Fictional HU**: When regression results are filed against `@fictional` test suites (detected via HU_TYPE metadata from test-automation), defects are stored locally in `.context/business/fictional-defects.md` instead of Jira. Link to business-feature-map.md and fictional-hu-log.md instead of Story keys when documenting failures. The same classification (REGRESSION vs FLAKY vs ENVIRONMENT) and verdict logic apply; only artifact publication and TMS mutation steps are bypassed.
+**Note on Fictional HU**: When regression results are filed against `@fictional` test suites (detected via HU_TYPE metSystemta from test-automation), defects are stored locally in `.context/business/fictional-defects.md` instead of Jira. Link to business-feature-map.md and fictional-hu-log.md instead of Story keys when documenting failures. The same classification (REGRESSION vs FLAKY vs ENVIRONMENT) and verdict logic apply; only artifact publication and TMS mutation steps are bypassed.
 
 ---
 

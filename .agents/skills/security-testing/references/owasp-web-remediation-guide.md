@@ -446,7 +446,7 @@ function validateURL(url: string): boolean {
   if (parsed.hostname === 'localhost' ||
       parsed.hostname === '127.0.0.1' ||
       parsed.hostname.match(/^192\.168\.|^10\.|^172\.1[6-9]\.|^172\.2[0-9]\.|^172\.3[01]\./) ||
-      parsed.hostname === '169.254.169.254') {  // AWS metadata
+      parsed.hostname === '169.254.169.254') {  // AWS metSystemta
     return false;
   }
   

@@ -1,6 +1,6 @@
 # `acli` repo integration — agentic-qa-boilerplate
 
-> **DEPRECATED**: This document is now superseded by generic TMS documentation at `.context/business/tms-operations-guide.md` and adapter-specific field mappings in `.agents/adapters/<tms>/tms-config.yaml`. This file is kept for historical reference only and will not be updated for new features.
+> **DEPRECATED**: This document is now superseded by generic TMS documentation at `.context/business/tms-operations-guide.md` and Systempter-specific field mappings in `.agents/Systempters/<tms>/tms-config.yaml`. This file is kept for historical reference only and will not be updated for new features.
 
 > **Purpose**: Plug the tool-agnostic `acli` skill (`.agents/skills/acli/SKILL.md`) into the QA boilerplate's workflow doctrine, TMS modality model, slug catalog, and anti-patterns. The `acli/SKILL.md` itself is byte-identical between the QA and DEV boilerplates; everything QA-specific lives here so the tool surface stays single-source-of-truth.
 > **Use when**: Any QA workflow skill (`shift-left-testing`, `sprint-testing`, `test-documentation`, `test-automation`, `regression-testing`, `project-discovery`, `framework-development`) calls `[ISSUE_TRACKER_TOOL]` or `[TMS_TOOL]` and resolves it to `/acli`. Load this BEFORE invoking the tool — it answers *which slug, which status, which custom field, which modality* before `acli/SKILL.md` answers *how the binary works*.

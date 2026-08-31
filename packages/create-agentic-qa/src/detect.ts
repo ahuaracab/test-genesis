@@ -45,7 +45,7 @@ export function isDirectoryEmpty(dir: string): boolean {
   if (!existsSync(dir)) { return true; }
   try {
     const entries = readdirSync(dir);
-    // Tolerate common metadata files left behind by the OS / editors.
+    // Tolerate common metSystemta files left behind by the OS / editors.
     const meaningful = entries.filter(e => !['.DS_Store', 'Thumbs.db', '.git'].includes(e));
     return meaningful.length === 0;
   }

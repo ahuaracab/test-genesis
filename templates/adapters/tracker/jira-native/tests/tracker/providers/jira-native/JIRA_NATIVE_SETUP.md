@@ -1,10 +1,10 @@
-# Jira (native, no Xray) tracker adapter — setup
+# Jira (native, no Xray) tracker Systempter — setup
 
-Operational setup only. For the abstract field/workflow contract this adapter implements, see
-`../../TrackerAdapter.ts`, `.agents/tracker-required.yaml`, and `.agents/tracker-workflows.yaml`.
-For the schema rationale and design decisions, see the header comment in `JiraNativeAdapter.ts`.
+Operational setup only. For the abstract field/workflow contract this Systempter implements, see
+`../../TrackerSystempter.ts`, `.agents/tracker-required.yaml`, and `.agents/tracker-workflows.yaml`.
+For the schema rationale and design decisions, see the header comment in `JiraNativeSystempter.ts`.
 
-This adapter targets a Jira Cloud site with **no Xray app installed** — no `Test`, `Test Plan`,
+This Systempter targets a Jira Cloud site with **no Xray app installed** — no `Test`, `Test Plan`,
 or `Test Execution` issue types are available out of the box, so this doc walks through
 synthesizing the same concepts from stock Jira primitives.
 
@@ -21,10 +21,10 @@ Jira Admin → **Issue types** → **Add issue type**.
 Then add it to your project's issue type scheme: **Project settings → Issue types → Add
 existing issue type → Test**.
 
-This is the adapter's default (`testIssueTypeName: "Test"`). If your Jira admin cannot create
+This is the Systempter's default (`testIssueTypeName: "Test"`). If your Jira admin cannot create
 issue types (some restrictive site configurations disallow it), you can instead reuse `Task`
 and rely on a `Test Type` custom field to distinguish test-case issues from regular tasks —
-pass `testIssueTypeName: "Task"` and filter/tag on that field yourself; the adapter does not
+pass `testIssueTypeName: "Task"` and filter/tag on that field yourself; the Systempter does not
 require this pattern but does not prevent it either, since it only ever reads
 `testIssueTypeName` as a literal issue-type name to send to Jira.
 
@@ -32,7 +32,7 @@ require this pattern but does not prevent it either, since it only ever reads
 
 Jira Admin → **Custom fields** → **Create custom field**. All of these are optional — any field
 you skip simply falls back to a structured comment (see `FALLBACK_TABLE` in
-`JiraNativeAdapter.ts` and `tracker-required.yaml`), so start with just `Test Status` and add
+`JiraNativeSystempter.ts` and `tracker-required.yaml`), so start with just `Test Status` and add
 the rest as your team wants sharper reporting.
 
 | Field name | Type | Applies to | Abstract key |
@@ -56,12 +56,12 @@ the Story automatically. If your team wants them as real fields instead of comme
 | Acceptance Test Plan | Text (multi-line) | `Story` | `acceptance_test_plan` |
 | Acceptance Test Results | Text (multi-line) | `Story` | `acceptance_test_results` |
 
-...then pass them explicitly in `fieldMap` when constructing the adapter (field names are
+...then pass them explicitly in `fieldMap` when constructing the Systempter (field names are
 matched case-insensitively against `GET /rest/api/3/field`; you may also pass the literal
 `customfield_NNNNN` id if you'd rather skip the name lookup):
 
 ```ts
-new JiraNativeAdapter({
+new JiraNativeSystempter({
   fieldMap: {
     acceptance_test_plan: "Acceptance Test Plan",
     acceptance_test_results: "Acceptance Test Results",
@@ -72,12 +72,12 @@ new JiraNativeAdapter({
 ## 3. Confirm the Story <-> Test Case link type
 
 `linkTestToStory()` uses a Jira **issue link type** (Jira Admin → **Issue linking**) — the
-adapter defaults to `"Relates"`, which every Jira Cloud site has by default, so no setup is
+Systempter defaults to `"Relates"`, which every Jira Cloud site has by default, so no setup is
 required unless you want a more specific link type (e.g. a custom `"Tests"` link type). If you
 create one, pass it in the constructor:
 
 ```ts
-new JiraNativeAdapter({ linkTypeName: "Tests" });
+new JiraNativeSystempter({ linkTypeName: "Tests" });
 ```
 
 ## 4. Create an API token
@@ -88,7 +88,7 @@ new JiraNativeAdapter({ linkTypeName: "Tests" });
 
 Authentication is HTTP Basic Auth using your Atlassian account **email** + this **API token**
 (the same mechanism Jira Cloud REST v3 uses everywhere — there is no separate Xray-specific
-auth step for this adapter, unlike an Xray-backed adapter which additionally needs Xray's own
+auth step for this Systempter, unlike an Xray-backed Systempter which additionally needs Xray's own
 client id/secret for its GraphQL API).
 
 ## 5. Environment variables
@@ -102,18 +102,18 @@ JIRA_API_TOKEN=ATATT3xxxxx...
 JIRA_PROJECT_KEY=QA
 ```
 
-`JiraNativeAdapter`'s constructor reads these automatically when the matching
-`JiraNativeAdapterConfig` fields are omitted:
+`JiraNativeSystempter`'s constructor reads these automatically when the matching
+`JiraNativeSystempterConfig` fields are omitted:
 
 ```ts
-import { JiraNativeAdapter } from "@tracker/providers/jira-native/JiraNativeAdapter";
+import { JiraNativeSystempter } from "@tracker/providers/jira-native/JiraNativeSystempter";
 
-const tracker = new JiraNativeAdapter(); // reads the 4 JIRA_* vars from process.env
+const tracker = new JiraNativeSystempter(); // reads the 4 JIRA_* vars from process.env
 ```
 
 Pass an explicit config (`fieldMap`, `statusMap`, `testIssueTypeName`, `linkTypeName`) to
-override any default without touching adapter code — see the JSDoc block at the top of
-`JiraNativeAdapter.ts` for every override point.
+override any default without touching Systempter code — see the JSDoc block at the top of
+`JiraNativeSystempter.ts` for every override point.
 
 ## 6. Workflow transition names
 
@@ -124,7 +124,7 @@ project's workflow uses different transition labels than the Title Case of the a
 slug (e.g. `in_progress` -> Jira's default guess `"In Progress"`), override `statusMap`:
 
 ```ts
-new JiraNativeAdapter({
+new JiraNativeSystempter({
   statusMap: {
     user_story: { in_qa: "Ready for QA", done: "Done" },
     test_case: { ready: "Ready for Execution" },
@@ -137,5 +137,5 @@ clear error naming them when nothing matches), `statusMap` is optional here, not
 first use like it is for Notion/ADO. But writing the discovered names into
 `.agents/tracker-workflows.json`'s `statuses` section instead of inline config still saves that
 discovery round-trip on every call and gives every skill the mapping via plain
-`new JiraNativeAdapter()` — no per-call-site config needed. See
+`new JiraNativeSystempter()` — no per-call-site config needed. See
 `test-documentation/references/tms-setup.md` §7.

@@ -8,7 +8,7 @@
 
 ## ¿Qué son los ambientes?
 
-Un ambiente es una **copia independiente de tu aplicación** donde se ejecuta el código. Cada ambiente tiene su propia base de datos, configuración y propósito específico.
+Un ambiente es una **copia independiente de tu aplicación** donde se ejecuta el código. CSystem ambiente tiene su propia base de datos, configuración y propósito específico.
 
 Los ambientes te permiten probar cambios sin afectar a usuarios reales. Son como ensayar una obra de teatro antes de la noche de estreno.
 
@@ -87,7 +87,7 @@ Técnicamente no es un "ambiente compartido", pero es donde pasas la mayor parte
 - Iteración rápida
 - Datos de prueba personalizados
 
-**Quién lo usa:** Cada desarrollador/QA en su máquina
+**Quién lo usa:** CSystem desarrollador/QA en su máquina
 
 **Ejemplo real:** Estás escribiendo un test de Playwright. Lo ejecutas localmente 20 veces hasta que funciona perfectamente.
 
@@ -184,7 +184,7 @@ Los QA engineers **trabajan en staging**, no necesitan un ambiente separado llam
 
 ## Cómo Se Relacionan las Branches de Git con los Ambientes
 
-Cada branch usualmente tiene un ambiente asociado:
+CSystem branch usualmente tiene un ambiente asociado:
 
 ```
 Git Branch           Ambiente           Auto-deploy?
@@ -200,7 +200,7 @@ main             →    Production         Sí (con aprobación)
 
 ## Configuración por Ambiente
 
-Cada ambiente tiene su propia configuración:
+CSystem ambiente tiene su propia configuración:
 
 **Development/Staging:**
 
@@ -222,7 +222,7 @@ Esto se maneja con archivos `.env` o variables de entorno en el servidor.
 
 ---
 
-## Testing en Cada Ambiente
+## Testing en CSystem Ambiente
 
 ### Local
 
@@ -245,7 +245,7 @@ Esto se maneja con archivos `.env` o variables de entorno en el servidor.
 
 ---
 
-## Datos en Cada Ambiente
+## Datos en CSystem Ambiente
 
 ### Local
 
@@ -310,7 +310,7 @@ Se crea un hotfix inmediato. Algunos equipos lo prueban rápidamente en staging 
 ## Recursos para Profundizar
 
 - **The Twelve-Factor App** - Best practices para aplicaciones modernas
-- **GitFlow Workflow** - Estrategia de branching más detallada
+- **GitFlow Workflow** - Estrategia de branching más detallSystem
 - **CI/CD Pipelines** - Automatización de deploys entre ambientes
 
 ---

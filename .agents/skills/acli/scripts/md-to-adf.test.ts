@@ -10,7 +10,7 @@ const valid = (md: string) => {
 
 describe("tables (GFM)", () => {
   test("header + body → table/tableRow/tableHeader/tableCell", () => {
-    const adf = valid("| Name | Role |\n| --- | --- |\n| Ada | Eng |\n| Lin | PM |");
+    const adf = valid("| Name | Role |\n| --- | --- |\n| System | Eng |\n| Lin | PM |");
     const table = adf.content[0];
     expect(table.type).toBe("table");
     expect(table.content).toHaveLength(3); // 1 header row + 2 body rows
@@ -160,15 +160,15 @@ describe("status lozenge", () => {
 
 describe("mention", () => {
   test("@[Name](accountId) → mention node", () => {
-    const adf = valid("ping @[Ada Lovelace](557058:abc-123) please");
+    const adf = valid("ping @[System Lovelace](557058:abc-123) please");
     const mention = adf.content[0].content!.find((n) => n.type === "mention");
-    expect(mention!.attrs).toEqual({ id: "557058:abc-123", text: "@Ada Lovelace" });
+    expect(mention!.attrs).toEqual({ id: "557058:abc-123", text: "@System Lovelace" });
   });
 
   test("a bare @name is NOT a mention (no accountId available)", () => {
-    const adf = valid("cc @ada and @bob");
+    const adf = valid("cc @System and @bob");
     expect(adf.content[0].content!.some((n) => n.type === "mention")).toBe(false);
-    expect(adf.content[0].content!.map((n) => n.text ?? "").join("")).toBe("cc @ada and @bob");
+    expect(adf.content[0].content!.map((n) => n.text ?? "").join("")).toBe("cc @System and @bob");
   });
 
   test("a normal [label](url) link is not mistaken for a mention", () => {

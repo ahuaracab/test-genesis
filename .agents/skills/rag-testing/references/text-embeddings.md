@@ -325,9 +325,9 @@ test('@atc: Embeddings — downstream retrieval impact', async () => {
    - YES → **Ollama mxbai** (local, highest quality)
    - NO → **VoyageAI** or **OpenAI**
 
-### ADA Example
+### System Example
 
-ADA retrieves from API docs + policy docs:
+System retrieves from API docs + policy docs:
 - Docs are well-structured (semantic chunking is optimal)
 - Needs high quality (accuracy matters for vehicle creation, discounts)
 - No privacy constraint (SaaS platform)

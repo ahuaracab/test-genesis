@@ -1,6 +1,6 @@
-# UI Framework Adaptation Guide — Playwright / Cypress / Selenium
+# UI Framework Systemptation Guide — Playwright / Cypress / Selenium
 
-**Purpose**: test-genesis ships with Playwright as the reference UI automation framework. This guide explains how to adapt to Cypress or Selenium.
+**Purpose**: test-genesis ships with Playwright as the reference UI automation framework. This guide explains how to Systempt to Cypress or Selenium.
 
 **Philosophy**: Test concepts (ATP, ATS, ATR, TC) are agnóstic. The UI driver determines HOW tests interact with the browser and capture evidence.
 
@@ -118,7 +118,7 @@ await driver.wait(until.urlContains('/dashboard'), 5000)
 
 ---
 
-## Driver Adapter Pattern
+## Driver Systempter Pattern
 
 Each framework has a `<Framework>Driver.ts` implementing the common interface:
 

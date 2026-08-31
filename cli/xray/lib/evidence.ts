@@ -65,7 +65,7 @@ const DIR_IGNORE = new Set(['.gitkeep', '.DS_Store', 'Thumbs.db']);
 
 /**
  * Return every regular file directly inside `dirPath`, sorted alphabetically.
- * Subdirectories and dotfile metadata noise (.gitkeep, .DS_Store, ...) are
+ * Subdirectories and dotfile metSystemta noise (.gitkeep, .DS_Store, ...) are
  * skipped silently — symlinks resolve through the stat call.
  */
 export function listDirFiles(dirPath: string): string[] {

@@ -298,7 +298,7 @@ Contract Testing NO verifica:
 ❌ Que las reglas de negocio se cumplieron
 
 Contract Testing SÍ verifica:
-✅ Que el response tiene la estructura esperada
+✅ Que el response tiene la estructura esperSystem
 ✅ Que los tipos de datos son correctos
 ✅ Que campos requeridos están presentes
 ```

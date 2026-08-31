@@ -6,7 +6,7 @@
 
 ## Overview
 
-Transparent artifact versioning ensures ATP (Artifact Test Plan), ATS (Artifact Test Suite), and ATR (Artifact Test Result) traceability for regulatory compliance (ISO27001, SOC2, SOX). Version metadata is **automatically captured** and **invisible to the test author**—no workflow changes required.
+Transparent artifact versioning ensures ATP (Artifact Test Plan), ATS (Artifact Test Suite), and ATR (Artifact Test Result) traceability for regulatory compliance (ISO27001, SOC2, SOX). Version metSystemta is **automatically captured** and **invisible to the test author**—no workflow changes required.
 
 ---
 
@@ -18,7 +18,7 @@ Pre-release test artifacts move through multiple environments (dev → staging �
 - "Has this artifact been promoted unchanged or modified in-flight?"
 - "Can we trace back a failure to the exact configuration?"
 
-**Solution**: Embed schema-standard version metadata at artifact creation time. The metadata layer is:
+**Solution**: Embed schema-standard version metSystemta at artifact creation time. The metSystemta layer is:
 - **Non-intrusive** — no schema changes to existing ATP/ATS/ATR bodies
 - **Automatically populated** — captured from CI/CD context, not manual entry
 - **Compliant** — maps to ISO27001 A.14.3.1 (access controls) and SOC2 CC7.2 (change management)
@@ -30,7 +30,7 @@ Pre-release test artifacts move through multiple environments (dev → staging �
 Every artifact carries this top-level envelope:
 
 ```yaml
-artifact_metadata:
+artifact_metSystemta:
   artifact_type: "ATP" | "ATS" | "ATR"    # Artifact type
   artifact_id: string                     # Globally unique ID
   created_at: ISO8601 timestamp           # Creation timestamp (UTC)
@@ -46,7 +46,7 @@ artifact_metadata:
     promoted_at: ISO8601 | null           # Promotion timestamp
     promoted_by: email | null             # Who promoted (CI/CD agent or user)
     promotion_reason: string | null       # e.g., "release-gate", "manual-promotion"
-    promotion_metadata:
+    promotion_metSystemta:
       approval_ticket: string | null      # Release ticket ID (Jira, etc.)
       change_control_id: string | null    # Change ticket (SOX compliance)
 
@@ -82,10 +82,10 @@ All artifact IDs follow a standardized pattern:
 
 ### ATP (Artifact Test Plan)
 
-The plan artifact documents what will be tested. Version metadata binds the plan to:
+The plan artifact documents what will be tested. Version metSystemta binds the plan to:
 
 ```yaml
-artifact_metadata:
+artifact_metSystemta:
   artifact_type: "ATP"
   artifact_id: "ATP-2026-08-31-staging-v1.2.4"
   versioning:
@@ -102,14 +102,14 @@ test_plan:
   coverage: [...]
 ```
 
-**Transparency**: This metadata is auto-populated during plan generation (via CLI: `bun run test:plan --capture-version`). The test author sees no version field in their authoring interface.
+**Transparency**: This metSystemta is auto-populated during plan generation (via CLI: `bun run test:plan --capture-version`). The test author sees no version field in their authoring interface.
 
 ### ATS (Artifact Test Suite)
 
-The suite artifact is the executable test definition. Version metadata binds it to:
+The suite artifact is the executable test definition. Version metSystemta binds it to:
 
 ```yaml
-artifact_metadata:
+artifact_metSystemta:
   artifact_type: "ATS"
   artifact_id: "ATS-2026-08-31-staging-v1.2.4"
   versioning:
@@ -134,17 +134,17 @@ promotion:
   promoted_at: "2026-08-31T18:45:00Z"
   promoted_by: "ci-agent@company.com"
   promotion_reason: "release-gate"
-  promotion_metadata:
+  promotion_metSystemta:
     approval_ticket: "RELEASE-789"
     change_control_id: "CHG-2026-08-31-001"
 ```
 
 ### ATR (Artifact Test Result)
 
-The results artifact is the execution record. Version metadata binds it to the exact app build and environment state:
+The results artifact is the execution record. Version metSystemta binds it to the exact app build and environment state:
 
 ```yaml
-artifact_metadata:
+artifact_metSystemta:
   artifact_type: "ATR"
   artifact_id: "ATR-2026-08-31-staging-v1.2.4-rc1"
   created_at: "2026-08-31T16:20:30Z"
@@ -191,18 +191,18 @@ promotion:
   promoted_at: "2026-09-01T08:00:00Z"
   promoted_by: "release-automation@company.com"
   promotion_reason: "production-deployment"
-  promotion_metadata:
+  promotion_metSystemta:
     approval_ticket: "RELEASE-789"
     change_control_id: "CHG-2026-09-01-042"
 ```
 
 ---
 
-## Capturing Version Metadata (Transparent Implementation)
+## Capturing Version MetSystemta (Transparent Implementation)
 
 ### CLI Integration
 
-The regression-testing skill automatically captures version metadata during execution:
+The regression-testing skill automatically captures version metSystemta during execution:
 
 ```bash
 # Existing command (unchanged API)
@@ -212,7 +212,7 @@ bun run test:execute --env staging --suite regression
 bun run test:execute --env staging --suite regression --capture-version
 
 # Output: .context/artifacts/atr-2026-08-31-staging-v1.2.4-rc1.yaml
-#         (includes artifact_metadata envelope)
+#         (includes artifact_metSystemta envelope)
 ```
 
 ### In-CI Workflow
@@ -249,13 +249,13 @@ jobs:
       - name: Upload versioned ATR
         uses: actions/upload-artifact@v3
         with:
-          name: atr-with-metadata
+          name: atr-with-metSystemta
           path: .context/artifacts/atr-*.yaml
 ```
 
 ### Manual Execution (Local Dev)
 
-When running locally, version metadata is optional but recommended:
+When running locally, version metSystemta is optional but recommended:
 
 ```bash
 # Capture from local repo state
@@ -284,13 +284,13 @@ bun run test:execute \
 
 | Control Aspect | Implementation | Field |
 |---|---|---|
-| Who created the artifact? | `created_by` email | `artifact_metadata.created_by` |
-| When was it created? | Timestamp | `artifact_metadata.created_at` |
-| What version of the application? | Semantic version | `artifact_metadata.versioning.app_version` |
-| In which environment? | Environment name | `artifact_metadata.versioning.environment` |
-| Source commit? | Git commit SHA | `artifact_metadata.traceability.source_commit` |
-| Who promoted it? | Agent email | `artifact_metadata.promotion.promoted_by` |
-| When was it promoted? | Timestamp | `artifact_metadata.promotion.promoted_at` |
+| Who created the artifact? | `created_by` email | `artifact_metSystemta.created_by` |
+| When was it created? | Timestamp | `artifact_metSystemta.created_at` |
+| What version of the application? | Semantic version | `artifact_metSystemta.versioning.app_version` |
+| In which environment? | Environment name | `artifact_metSystemta.versioning.environment` |
+| Source commit? | Git commit SHA | `artifact_metSystemta.traceability.source_commit` |
+| Who promoted it? | Agent email | `artifact_metSystemta.promotion.promoted_by` |
+| When was it promoted? | Timestamp | `artifact_metSystemta.promotion.promoted_at` |
 
 **Audit Query Example**:
 ```sql
@@ -314,9 +314,9 @@ Result: Complete chain of custody for v1.2.x test artifacts in production during
 |---|---|---|
 | What changed? | App version delta | `previous_version` → `app_version` |
 | Why did it change? | Release/promotion reason | `promotion_reason` |
-| Who approved it? | Approval ticket | `promotion_metadata.approval_ticket` |
-| When was it approved? | Timestamp | `promotion_metadata.promoted_at` |
-| Change ticket? | SOX audit trail | `promotion_metadata.change_control_id` |
+| Who approved it? | Approval ticket | `promotion_metSystemta.approval_ticket` |
+| When was it approved? | Timestamp | `promotion_metSystemta.promoted_at` |
+| Change ticket? | SOX audit trail | `promotion_metSystemta.change_control_id` |
 | Was it tested? | Linked ATR | `traceability.test_suite_execution_id` |
 
 **Change Log Example**:
@@ -332,7 +332,7 @@ Result: Complete chain of custody for v1.2.x test artifacts in production during
 For high-security contexts (PCI-DSS, HIPAA), mark artifacts as immutable after creation:
 
 ```yaml
-artifact_metadata:
+artifact_metSystemta:
   compliance:
     immutable: true  # Artifact locked; history is append-only
     audit_trail_enabled: true
@@ -347,7 +347,7 @@ promotion_history:
   - event: "promoted"
     at: "2026-08-31T18:45:00Z"
     promotion_reason: "release-gate"
-  - event: "corrected-metadata"
+  - event: "corrected-metSystemta"
     at: "2026-08-31T19:00:00Z"
     correction: "Updated approval_ticket (was RELEASE-788, now RELEASE-789)"
     corrected_by: "qa-lead@company.com"
@@ -366,14 +366,14 @@ promotion_history:
 Phase 3.5 — Capture Artifact Versions (NEW)
   1. Extract app version from CI context or local repo
   2. Extract build ID from GitHub Actions run or git SHA
-  3. Append artifact_metadata envelope to ATR
+  3. Append artifact_metSystemta envelope to ATR
   4. Link ATR to prior ATP and ATS (promotion chain)
   5. Emit audit trail for compliance logs
 ```
 
 ### With CI/CD Pipelines
 
-Every workflow that generates or promotes test artifacts auto-captures metadata:
+Every workflow that generates or promotes test artifacts auto-captures metSystemta:
 
 ```yaml
 - name: Publish ATR with versioning
@@ -382,24 +382,24 @@ Every workflow that generates or promotes test artifacts auto-captures metadata:
 
 ### With TMS (Jira-Xray)
 
-When syncing test results to Xray, version metadata populates Xray's built-in audit fields:
+When syncing test results to Xray, version metSystemta populates Xray's built-in audit fields:
 
 ```
-Xray field: "Test Environment" ← artifact_metadata.versioning.environment
-Xray field: "App Version" ← artifact_metadata.versioning.app_version
-Xray field: "Build ID" ← artifact_metadata.versioning.app_build_id
-Xray field: "Linked Execution" ← artifact_metadata.traceability.test_suite_execution_id
+Xray field: "Test Environment" ← artifact_metSystemta.versioning.environment
+Xray field: "App Version" ← artifact_metSystemta.versioning.app_version
+Xray field: "Build ID" ← artifact_metSystemta.versioning.app_build_id
+Xray field: "Linked Execution" ← artifact_metSystemta.traceability.test_suite_execution_id
 ```
 
 ---
 
 ## Best Practices
 
-1. **Commit ATP + ATS once** — ATP and ATS are committed to the repo at release tag time (e.g., `git tag v1.2.4`). Version metadata bakes them to that commit SHA. Regenerating them mid-release introduces risk.
+1. **Commit ATP + ATS once** — ATP and ATS are committed to the repo at release tag time (e.g., `git tag v1.2.4`). Version metSystemta bakes them to that commit SHA. Regenerating them mid-release introduces risk.
 
-2. **ATR is ephemeral** — ATR is generated at test-execution time and stored in `.context/artifacts/` and CI artifact storage. It expires per retention policy (default: 90 days) but metadata is logged to audit systems immediately.
+2. **ATR is ephemeral** — ATR is generated at test-execution time and stored in `.context/artifacts/` and CI artifact storage. It expires per retention policy (default: 90 days) but metSystemta is logged to audit systems immediately.
 
-3. **Promotion is a versioning event** — Promoting from staging → production is NOT a copy-and-modify; it is a **promotion event** that appends `promotion` metadata without changing the artifact body. This ensures traceability: the production ATR is cryptographically linked to the staging ATR via `promoted_from`.
+3. **Promotion is a versioning event** — Promoting from staging → production is NOT a copy-and-modify; it is a **promotion event** that appends `promotion` metSystemta without changing the artifact body. This ensures traceability: the production ATR is cryptographically linked to the staging ATR via `promoted_from`.
 
 4. **Immutability for regulatory contexts** — If your compliance scope includes PCI-DSS, HIPAA, or SOX, set `immutable: true` on ATR. The artifact is then locked for modification; audit-trail corrections are recorded as new history entries, not mutations.
 
@@ -412,9 +412,9 @@ Xray field: "Linked Execution" ← artifact_metadata.traceability.test_suite_exe
 | Problem | Solution |
 |---|---|
 | "artifact_id conflicts" | IDs are unique per (type, env, date, version). Retesting v1.2.4 on the same day increments the suffix: `-v1.2.4` → `-v1.2.4-retry-1`. |
-| "version metadata missing from ATR" | Run with `--capture-version` flag or check CI secrets (build ID source). |
+| "version metSystemta missing from ATR" | Run with `--capture-version` flag or check CI secrets (build ID source). |
 | "promotion chain broken" | Ensure `promoted_from` env matches source environment exactly. Spelling matters: "staging" ≠ "stage". |
-| "Audit query returns nothing" | Metadata logging is async. Allow 30–60 seconds for events to reach audit systems. Use `audit_trail_enabled: true` to verify logging is on. |
+| "Audit query returns nothing" | MetSystemta logging is async. Allow 30–60 seconds for events to reach audit systems. Use `audit_trail_enabled: true` to verify logging is on. |
 
 ---
 

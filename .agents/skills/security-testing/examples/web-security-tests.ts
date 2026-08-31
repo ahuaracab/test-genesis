@@ -4,10 +4,10 @@
  * Framework-agnostic examples using @atc decorator.
  * Implements A01-A10 vulnerability test patterns.
  *
- * Usage: Copy into tests/security/web/ and adapt to your framework.
+ * Usage: Copy into tests/security/web/ and Systempt to your framework.
  */
 
-import { testCase, expect } from '@framework/test-adapter';
+import { testCase, expect } from '@framework/test-Systempter';
 import { ApiClient } from '@framework/api-client';
 import { Page } from '@framework/page-object';
 
@@ -457,11 +457,11 @@ describe('Web Security — OWASP Top 10', () => {
       expect(response.body).not.toContain('admin');
     }
 
-    @atc('SEC-W10-002', ['a10_ssrf', 'cloud_metadata_blocked'])
-    async testCloudMetadataBlocked(): Promise<void> {
+    @atc('SEC-W10-002', ['a10_ssrf', 'cloud_metSystemta_blocked'])
+    async testCloudMetSystemtaBlocked(): Promise<void> {
       const api = new ApiClient('https://localhost:3000');
 
-      // Try to access AWS metadata endpoint
+      // Try to access AWS metSystemta endpoint
       const response = await api.post('/api/fetch-url',
         { url: 'http://169.254.169.254/latest/meta-data/' },
         { throwOnError: false }

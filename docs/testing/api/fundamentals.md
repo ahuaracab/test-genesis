@@ -234,7 +234,7 @@ And el usuario aparece en GET /users
 
 ### 1. Independencia de Tests
 
-Cada test debe poder ejecutarse solo, sin depender de otros:
+CSystem test debe poder ejecutarse solo, sin depender de otros:
 
 ```typescript
 // ❌ Malo - depende de test anterior

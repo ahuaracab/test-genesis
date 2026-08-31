@@ -14,8 +14,8 @@ Stage 1: Code Analysis & Discovery
 
 Stage 2: Framework Setup (Optional)
    ↓
-   └──→ /adapt-framework
-        (Configures testing framework, TMS adapter, Playwright, pytest)
+   └──→ /Systempt-framework
+        (Configures testing framework, TMS Systempter, Playwright, pytest)
 
 Stage 3: Pre-Sprint Refinement
    ↓
@@ -88,8 +88,8 @@ Stage 7: Regression Testing
 ### Framework & Setup (One-Time, Before Stage 1)
 
 ```
-/framework-orientation          /adapt-framework
-(Learn KATA architecture)        (Configure adapters)
+/framework-orientation          /Systempt-framework
+(Learn KATA architecture)        (Configure Systempters)
     ↓                               ↓
     └────────────────────→ Prerequisite for /test-automation
                           (Stage 6)
@@ -102,11 +102,11 @@ Stage 7: Regression Testing
 | Skill | Depends On | Required Inputs | Output Feeds Into |
 |-------|-----------|-----------------|-------------------|
 | **project-discovery** | (none) | Codebase, critical-flows.md | All downstream skills (feature maps) |
-| **adapt-framework** | project-discovery | .agents/project.yaml, adapter config | test-automation, sprint-testing |
+| **Systempt-framework** | project-discovery | .agents/project.yaml, Systempter config | test-automation, sprint-testing |
 | **shift-left-testing** | project-discovery | business-*.md, master-test-plan.md | sprint-testing (label: shift-left-reviewed) |
 | **sprint-testing** | shift-left-testing | Story status: Ready For QA | test-documentation (test candidates) |
 | **test-documentation** | sprint-testing | ATP + ATS + test candidates | test-automation (Candidate verdicts) |
-| **test-automation** | test-documentation + adapt-framework | TC definitions, kata-manifest.json | regression-testing (automated test code) |
+| **test-automation** | test-documentation + Systempt-framework | TC definitions, kata-manifest.json | regression-testing (automated test code) |
 | **regression-testing** | test-automation | CI workflows, regression suite | Release decision, defect issues |
 | **judgment-day** | shift-left-testing + sprint-testing | High-risk Story ACs + test results | (None — advisory only) |
 
@@ -118,7 +118,7 @@ Stage 7: Regression Testing
 
 ```
 1. bun run project:discover
-2. bun run adapt-framework (if needed)
+2. bun run Systempt-framework (if needed)
 3. bun run shift-left-testing <stories>
 4. bun run sprint-testing <stories>        (repeat per sprint)
 5. bun run test-documentation <stories>
@@ -182,7 +182,7 @@ Stage 7: Regression Testing
 
 ### Optional Parallel
 - **judgment-day** can run alongside sprint-testing (doesn't block)
-- **adapt-framework** can run once during project setup (optional anytime before test-automation)
+- **Systempt-framework** can run once during project setup (optional anytime before test-automation)
 
 ---
 
@@ -212,7 +212,7 @@ A: Yes, if no TMS. Run all skills with `@fictional('ID')` markers. Later, when T
 | User Request | Skill | Reason |
 |---|---|---|
 | "Analyze the codebase" / "Map features" | project-discovery | Generates business context |
-| "Set up testing framework" / "Configure Xray" | adapt-framework | Framework setup |
+| "Set up testing framework" / "Configure Xray" | Systempt-framework | Framework setup |
 | "Refine acceptance criteria" / "Groom backlog" | shift-left-testing | Pre-sprint QA |
 | "Test this story" / "Manual QA" / "Create ATP" | sprint-testing | In-sprint testing |
 | "Document tests" / "Formal TCs" / "TMS registration" | test-documentation | Formalize tests |

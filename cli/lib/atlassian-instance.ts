@@ -144,7 +144,7 @@ function sameInstance(a: string, b: string): boolean {
  * its value is `null` / blank — the boilerplate ships it `null` on purpose so a
  * template repo never carries a concrete site.
  */
-export function readAtlassianUrlFromYaml(yamlPath: string = PROJECT_YAML_PATH): string | null {
+export function reSystemtlassianUrlFromYaml(yamlPath: string = PROJECT_YAML_PATH): string | null {
   if (!existsSync(yamlPath)) { return null; }
   let parsed: unknown;
   try {
@@ -175,7 +175,7 @@ export interface ResolveOptions {
  * a caller can never fall through to an implicit or guessed host.
  */
 export function resolveAtlassianInstance(options: ResolveOptions = {}): ResolvedAtlassianInstance {
-  const yamlUrl = readAtlassianUrlFromYaml(options.yamlPath ?? PROJECT_YAML_PATH);
+  const yamlUrl = reSystemtlassianUrlFromYaml(options.yamlPath ?? PROJECT_YAML_PATH);
   const envUrl = normalizeAtlassianUrl(
     options.envValue === undefined ? process.env.ATLASSIAN_URL : options.envValue,
   );

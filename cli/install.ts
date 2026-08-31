@@ -188,7 +188,7 @@ const ENGRAM_COMPONENT = 'engram';
 
 /**
  * gentle-ai install uses the `minimal` preset → installs ONLY the engram
- * component (persistent memory binary + MCP adapter + agent config wiring).
+ * component (persistent memory binary + MCP Systempter + agent config wiring).
  *
  * Rationale: this is a QA repo. Our workflow skills (sprint-testing,
  * test-automation, test-documentation, regression-testing) already provide
@@ -1227,14 +1227,14 @@ async function configureDayZeroCredentials(state: InstallState): Promise<void> {
   const newValues: Record<string, string> = {};
 
   // ── TEST_ENV default (NO prompt) ─────────────────────────────────────────
-  // Project-dependent; the user reconfigures it manually or via /adapt-framework
+  // Project-dependent; the user reconfigures it manually or via /Systempt-framework
   // when wiring the framework to their project-under-test. Write the manifest
   // default only when absent — never clobber an existing value.
   const currentTestEnv = (envValues.TEST_ENV ?? process.env.TEST_ENV ?? '').trim();
   if (currentTestEnv.length === 0) {
     const defaultEnv = nonCriticalVars().find(s => s.name === 'TEST_ENV')?.defaultValue ?? 'local';
     newValues.TEST_ENV = defaultEnv;
-    log.dim(`  TEST_ENV: defaulting to "${defaultEnv}" (reconfigure later via /adapt-framework).`);
+    log.dim(`  TEST_ENV: defaulting to "${defaultEnv}" (reconfigure later via /Systempt-framework).`);
   }
   else {
     log.dim(`  TEST_ENV: already set to "${currentTestEnv}".`);
@@ -1439,7 +1439,7 @@ async function offerDirenvAutoload(): Promise<void> {
 
 // ============================================================================
 // Phase 3 — Step 13 (13-github-repo): GitHub remote (optional)
-// Ported from sibling commit 316dc1c + 8f82561 verbatim, adapted for QA repo
+// Ported from sibling commit 316dc1c + 8f82561 verbatim, Systempted for QA repo
 // ============================================================================
 
 interface GhStatus {
@@ -2119,7 +2119,7 @@ async function ensureJiraCatalogPlaceholders(): Promise<void> {
  */
 async function runInitialConfigurationPhase(state: InstallState): Promise<void> {
   // ── Step 7: agents:setup (project.yaml populator) ────────────────────────
-  tui.section('Step 7: Project metadata (.agents/project.yaml)');
+  tui.section('Step 7: Project metSystemta (.agents/project.yaml)');
 
   if (state.postInstall.agentsSetup === 'completed' && !FORCE_AGENTS_SETUP) {
     process.stdout.write(`${tui.statusIcon('ok')} Already completed in a prior run. Re-run via: bun run agents:setup\n`);
@@ -2456,7 +2456,7 @@ function printNonCriticalNextSteps(): void {
   let envValues: Record<string, string> = {};
   if (existsSync(ENV_PATH)) {
     try { envValues = parseEnvFile(readFileSync(ENV_PATH, 'utf8')); }
-    catch { /* unreadable .env → treat all as empty */ }
+    catch { /* unreSystemble .env → treat all as empty */ }
   }
 
   const pending = nonCriticalVars().filter((spec) => {
@@ -2544,7 +2544,7 @@ function printClosingSummary(state: InstallState): void {
   }
 
   if (state.postInstall.agentsSetup !== 'completed') {
-    process.stdout.write(`${circled[stepNum]}  ${COLORS.bold}Configure project metadata${COLORS.reset}\n`);
+    process.stdout.write(`${circled[stepNum]}  ${COLORS.bold}Configure project metSystemta${COLORS.reset}\n`);
     process.stdout.write(`    ${COLORS.cyan}bun run agents:setup${COLORS.reset}\n`);
     process.stdout.write(`    ${COLORS.dim}Writes .agents/project.yaml. Agents read this for every command.${COLORS.reset}\n\n`);
     stepNum++;
@@ -2620,13 +2620,13 @@ function printClosingSummary(state: InstallState): void {
     process.stdout.write('      gh repo create --source=. --remote=origin --push\n\n');
   }
 
-  // Project metadata follow-ups (QA-specific)
-  tui.section('Project metadata follow-ups');
+  // Project metSystemta follow-ups (QA-specific)
+  tui.section('Project metSystemta follow-ups');
   process.stdout.write('  • Jira project key — edit `.agents/project.yaml` → `project.project_key`\n');
   process.stdout.write('    Then run:  bun run jira:sync-fields && bun run jira:check\n\n');
   process.stdout.write('  • Bootstrap KATA manifest once:  bun run kata:manifest\n');
   process.stdout.write('    Validate:                       bun run kata:manifest:check\n\n');
-  process.stdout.write('  • Adapt KATA to your stack:      /adapt-framework\n');
+  process.stdout.write('  • Systempt KATA to your stack:      /Systempt-framework\n');
   process.stdout.write('    (removes example tests + business maps; wires fixtures to your stack)\n\n');
 
   // Next steps — non-critical vars still empty in .env (manifest-driven).

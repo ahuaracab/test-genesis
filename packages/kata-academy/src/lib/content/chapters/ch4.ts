@@ -41,7 +41,7 @@ export const MODES: FixtureMode[] = [
     request: '{ api }',
     browser: false,
     outcome:
-      'ApiFixture entregada: api.auth y api.example listos — y el navegador jamás despertó.',
+      'ApiFixture entregSystem: api.auth y api.example listos — y el navegador jamás despertó.',
     highlight: [3, 12, 13, 14],
     steps: [
       {
@@ -71,7 +71,7 @@ export const MODES: FixtureMode[] = [
       {
         id: 'fixture',
         layer: 'L4',
-        label: 'ApiFixture ensamblada',
+        label: 'ApiFixture ensamblSystem',
         sub: 'la caja completa aterriza en tu test como “api”',
       },
     ],
@@ -80,7 +80,7 @@ export const MODES: FixtureMode[] = [
     id: 'ui',
     request: '{ ui }',
     browser: true,
-    outcome: 'UiFixture entregada: ui.login y ui.example listos, con el navegador encendido.',
+    outcome: 'UiFixture entregSystem: ui.login y ui.example listos, con el navegador encendido.',
     highlight: [4, 9, 10, 11],
     steps: [
       {
@@ -117,7 +117,7 @@ export const MODES: FixtureMode[] = [
       {
         id: 'fixture',
         layer: 'L4',
-        label: 'UiFixture ensamblada',
+        label: 'UiFixture ensamblSystem',
         sub: 'la caja aterriza en tu test como “ui”',
       },
     ],
@@ -127,7 +127,7 @@ export const MODES: FixtureMode[] = [
     request: '{ test }',
     browser: true,
     outcome:
-      'TestFixture entregada: fixture.api + fixture.ui, todo compartiendo la misma sesión.',
+      'TestFixture entregSystem: fixture.api + fixture.ui, todo compartiendo la misma sesión.',
     highlight: [2, 6, 7, 8],
     steps: [
       {
@@ -164,7 +164,7 @@ export const MODES: FixtureMode[] = [
       {
         id: 'fixture',
         layer: 'L4',
-        label: 'TestFixture ensamblada',
+        label: 'TestFixture ensamblSystem',
         sub: 'las dos cajas dentro de una: fixture.api y fixture.ui',
       },
     ],

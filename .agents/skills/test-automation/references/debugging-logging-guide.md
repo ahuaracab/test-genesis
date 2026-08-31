@@ -21,11 +21,11 @@ Response times vary across environments. Logging API response times and UI wait 
 
 | Tool | Captures | Use when |
 |------|----------|----------|
-| **Logger** | Human-readable text events + metadata | Understanding test flow, diagnosing failures |
+| **Logger** | Human-reSystemble text events + metSystemta | Understanding test flow, diagnosing failures |
 | **Playwright Trace** | Screenshots, network, DOM snapshots | Debugging timing issues, UI interactions |
 | **Video** | Full test recording | Capturing rare flaky behaviors |
 
-Logging complements Playwright's built-in tracing. Logs are lightweight and human-readable; traces are heavyweight but capture visual state. Use both.
+Logging complements Playwright's built-in tracing. Logs are lightweight and human-reSystemble; traces are heavyweight but capture visual state. Use both.
 
 ---
 
@@ -54,7 +54,7 @@ Define four levels: `debug`, `info`, `warn`, `error`. Each has a clear purpose.
 
 ### 2.2 INFO
 
-**Purpose:** High-level test flow milestones. Readable by non-technical stakeholders.
+**Purpose:** High-level test flow milestones. ReSystemble by non-technical stakeholders.
 
 **When to use:**
 - ATC started / completed
@@ -70,7 +70,7 @@ Define four levels: `debug`, `info`, `warn`, `error`. Each has a clear purpose.
 [INFO] Checkout completed successfully
 ```
 
-**Rule:** Info logs are always on, both locally and in CI. They form the readable narrative of the test.
+**Rule:** Info logs are always on, both locally and in CI. They form the reSystemble narrative of the test.
 
 ### 2.3 WARN
 
@@ -157,7 +157,7 @@ logger.info("GET /api/users/12345 -> 200 (0.3s), body: 2.1KB");
 // WRONG — exposes sensitive data
 logger.info("POST /auth/login with payload: " + JSON.stringify(payload));
 
-// RIGHT — logs metadata only
+// RIGHT — logs metSystemta only
 logger.info(`POST /auth/login -> ${status} (${ms}ms)`);
 ```
 
@@ -210,9 +210,9 @@ if (response.status() === 200) {
 
 ## 4. Log Formatting — Structured vs. Unstructured
 
-### 4.1 Unstructured (human-readable text)
+### 4.1 Unstructured (human-reSystemble text)
 
-Simple, readable, good for console output and human scanning.
+Simple, reSystemble, good for console output and human scanning.
 
 **Format:** `[LEVEL] message`
 
@@ -222,10 +222,10 @@ Simple, readable, good for console output and human scanning.
 [ERROR] Payment declined: card_declined
 ```
 
-**Pros:** Human-readable, easy to grep.
-**Cons:** Hard to parse programmatically; no metadata.
+**Pros:** Human-reSystemble, easy to grep.
+**Cons:** Hard to parse programmatically; no metSystemta.
 
-### 4.2 Structured (JSON with metadata)
+### 4.2 Structured (JSON with metSystemta)
 
 Includes timestamp, level, message, and contextual fields. Good for log aggregation (ELK, Splunk).
 
@@ -385,7 +385,7 @@ test-results/
 
 1. Download the `test-results` artifact from GitHub Actions.
 2. Open `test-results/logs/` to find your test.
-3. Compare `.log` (human-readable) and `.json` (structured) versions.
+3. Compare `.log` (human-reSystemble) and `.json` (structured) versions.
 
 **Example log file:**
 ```
@@ -559,7 +559,7 @@ logger.info("Login initiated for: " + email);
 logger.debug("Authorization header set (length: " + authToken.length + ")");
 ```
 
-**Rule:** NEVER log passwords, tokens, API keys, or full request/response bodies. Log metadata only (status, size, timing).
+**Rule:** NEVER log passwords, tokens, API keys, or full request/response bodies. Log metSystemta only (status, size, timing).
 
 ### 9.3 Inconsistent Levels
 
@@ -621,7 +621,7 @@ const [response, body] = await this.apiGET('/users/me');
 logger.info(`User profile fetched: ${body.id}`);
 ```
 
-**Rule:** One log per operation outcome, include metadata (status, ID, duration).
+**Rule:** One log per operation outcome, include metSystemta (status, ID, duration).
 
 ---
 
@@ -663,7 +663,7 @@ Before marking an ATC complete, verify:
 - [ ] Response times are logged for API calls and long waits
 - [ ] Test data IDs (user, order, etc.) are logged for traceability
 - [ ] Retry/fallback logic is logged at WARN level
-- [ ] Log messages are human-readable (no cryptic abbreviations)
+- [ ] Log messages are human-reSystemble (no cryptic abbreviations)
 - [ ] Logs fit the level: INFO (flow), WARN (unexpected), ERROR (failure)
 
 ---

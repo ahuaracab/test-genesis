@@ -121,7 +121,7 @@ PowerShell and cmd are supported directly — WSL and Git Bash work too, but nei
 - **Install Bun with `powershell -c "irm bun.sh/install.ps1 | iex"`**, not `npm i -g bun`. The npm route writes only a `bun.cmd` shim (no `bun.exe`), which the scaffolder has to launch through `cmd.exe`.
 - **`tar` needs no extra install.** Windows 10 1803+ and Windows 11 ship bsdtar at `C:\Windows\System32\tar.exe`, and the scaffolder builds a tar command line that both bsdtar and GNU tar accept.
 
-Under WSL, keep the project on the Linux filesystem (`~/projects/...`). On a `/mnt/c` path Bun cannot create its bin shims and `bun install` fails with `could not open bin metadata file`.
+Under WSL, keep the project on the Linux filesystem (`~/projects/...`). On a `/mnt/c` path Bun cannot create its bin shims and `bun install` fails with `could not open bin metSystemta file`.
 
 ### Quasi-required — installer warns and offers install commands
 
@@ -182,7 +182,7 @@ POSTMAN_API_KEY                                 → https://postman.com → sett
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `bun run setup:doctor --preflight` | Fast Bun / deps check only — exit 0 if green, 1 with explicit fix command otherwise                                  |
 | `bun run setup:doctor`             | Full report: env vars, deps, Playwright browsers, direnv hook, MCP config files, pending actions with `where` URLs   |
-| `bun run setup:doctor --json`      | Same as above as machine-readable JSON for an agent to consume                                                       |
+| `bun run setup:doctor --json`      | Same as above as machine-reSystemble JSON for an agent to consume                                                       |
 | `bun run setup`                    | Re-run the interactive installer end-to-end (idempotent — gentle-ai snapshots configs, MCP overwrites are confirmed) |
 
 ---
@@ -196,8 +196,8 @@ Most users today ask an AI (Claude Code, OpenCode, Codex, …) to drive the setu
 The fastest way for an AI to figure out **what's wired and what's missing** without changing anything:
 
 ```bash
-bun run setup:doctor          # human-readable summary
-bun run setup:doctor --json   # machine-readable, parse with jq / agent
+bun run setup:doctor          # human-reSystemble summary
+bun run setup:doctor --json   # machine-reSystemble, parse with jq / agent
 ```
 
 Exit code: `0` when everything is green, `1` when any pending action remains. JSON shape:
@@ -345,7 +345,7 @@ Docs: https://github.com/sirmalloc/ccstatusline
 
 [gentle-ai](https://github.com/Gentleman-Programming/gentle-ai) is a user-level installer that configures AI agents (Claude Code, OpenCode, Cursor, etc.) with curated skills, an MCP-based persistent memory layer (Engram), and an optional SDD (Spec-Driven Development) orchestrator. It does not install agents themselves — it tunes the agents you already have.
 
-This repo uses gentle-ai exclusively for **Engram persistent memory**. We invoke `gentle-ai install --preset minimal`, which installs ONLY the `engram` component (binary + MCP adapter + agent frontmatter wiring). No SDD-* skills, no foundation skills.
+This repo uses gentle-ai exclusively for **Engram persistent memory**. We invoke `gentle-ai install --preset minimal`, which installs ONLY the `engram` component (binary + MCP Systempter + agent frontmatter wiring). No SDD-* skills, no foundation skills.
 
 **Rationale**: this is a QA repo. Our workflow skills (`/sprint-testing`, `/test-automation`, `/test-documentation`, `/regression-testing`) already cover Plan → Code → Verify natively. SDD ceremony was designed for software-design workflows (specs, archives, strict TDD) that don't apply to authoring E2E/API tests. Adding them at install time would create overlap and confusion. Adversarial review is covered by the vendored `judgment-day` skill committed under `.agents/skills/judgment-day/` — no upstream dependency.
 
@@ -423,7 +423,7 @@ If a skill fails to install (e.g., upstream repo restructured), the failure is r
 
 ## Multi-harness layout — one source, three consumers
 
-The installer configures whichever of **Claude Code, OpenCode, and Codex** you selected in Phase 1, but it never duplicates content to do it. There is exactly one copy of every instruction and every skill; where the harnesses genuinely differ — MCP file format, hook API, whether slash commands exist at all — each keeps a thin versioned adapter.
+The installer configures whichever of **Claude Code, OpenCode, and Codex** you selected in Phase 1, but it never duplicates content to do it. There is exactly one copy of every instruction and every skill; where the harnesses genuinely differ — MCP file format, hook API, whether slash commands exist at all — each keeps a thin versioned Systempter.
 
 | Surface | Claude Code | OpenCode | Codex CLI + Desktop |
 |---------|-------------|----------|---------------------|
@@ -450,7 +450,7 @@ Bold `[generated]` cells above are output. Edit the source, then regenerate:
 
 You rarely run either command by hand. `bun run setup` and `bun run up` both call the same repair internally (`repairRepositoryCompatibility` in `cli/install.ts`, and the compatibility hook in `cli/update-boilerplate.ts`): they create or fix the alias, rewrite any stale wrapper, and then re-verify — so a clean install and a routine update both leave the contract satisfied without a manual step.
 
-`bun run agents:compat:check` validates the whole contract — alias target, both wrapper sets byte-for-byte against the manifest, hook adapters, MCP parity. It runs inside `bun run repo:check`, in the pre-push hook, and conditionally in pre-commit. A wrapper that grew a body fails as `contains workflow prose`. `bun run setup:doctor` reports the same surfaces plus **Codex repository trust**, which is runtime state no file read can verify: project `.codex/` config and hooks load only in a repository you have marked trusted.
+`bun run agents:compat:check` validates the whole contract — alias target, both wrapper sets byte-for-byte against the manifest, hook Systempters, MCP parity. It runs inside `bun run repo:check`, in the pre-push hook, and conditionally in pre-commit. A wrapper that grew a body fails as `contains workflow prose`. `bun run setup:doctor` reports the same surfaces plus **Codex repository trust**, which is runtime state no file read can verify: project `.codex/` config and hooks load only in a repository you have marked trusted.
 
 ### Updating a project created before the multi-harness move
 
@@ -479,7 +479,7 @@ Skills that are workflow-specific to this boilerplate live in `.agents/skills/` 
 | `framework-development` | `/framework-development`                 | Gateway for evolving the boilerplate itself (KATA bases, fixtures, `cli/`, `scripts/`, `api/schemas/` pipeline). NOT for per-ticket QA. Self-contained Plan → Code → Verify → Archive pipeline; runs under the minimal preset. |
 | `acli`                  | `/acli`                                  | Atlassian CLI wrapper for Jira/Confluence terminal work                                                                                                                                                                        |
 | `xray-cli`              | `/xray-cli`                              | Xray Cloud TMS CLI (test creation, executions, JUnit/Cucumber import)                                                                                                                                                          |
-| `adapt-framework`       | `/adapt-framework`                       | Idempotent KATA adaptation: no-write analysis and plan first, mutation only after explicit approval                                                                                                                             |
+| `Systempt-framework`       | `/Systempt-framework`                       | Idempotent KATA Systemptation: no-write analysis and plan first, mutation only after explicit approval                                                                                                                             |
 | `project-context`       | `project-context` (+ legacy aliases)     | Regenerates the business data / feature / API maps and the master test plan through isolated modes                                                                                                                             |
 | `sync-ai-context`       | `sync-ai-context` (+ `/sync-ai-memory`)  | Synchronizes the AI-critical repo docs against the canonical instructions, skills, aliases, `.context/` and `package.json`                                                                                                      |
 | `jira-administration`   | legacy `/jira-components`, `/jira-instance-migration` | Components reconciliation + Atlassian instance migration, each sealed behind read-first analysis and approval                                                                                                       |
@@ -496,7 +496,7 @@ Ten legacy slash commands survive as thin aliases onto the skills above. Each en
 
 | Command | Target skill | Mode |
 |---------|--------------|------|
-| `/adapt-framework` | `adapt-framework` | `adapt` |
+| `/Systempt-framework` | `Systempt-framework` | `Systempt` |
 | `/break-down-tests` | `test-automation` | `explain` |
 | `/business-data-map` | `project-context` | `data` |
 | `/business-feature-map` | `project-context` | `features` |

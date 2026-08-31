@@ -57,7 +57,7 @@ Benefits:
 
 ### Maintainability
 
-Single source of truth: change data shape once in `DataFactory`, all tests adapt automatically.
+Single source of truth: change data shape once in `DataFactory`, all tests Systempt automatically.
 
 ```typescript
 // If you add a phone field:
@@ -141,7 +141,7 @@ const order = api.data.createOrder({ quantity: 2 });
 
 ## 3. Implementation Patterns
 
-KATA supports three factory patterns, each with different use cases. Pick based on readability and customization needs.
+KATA supports three factory patterns, each with different use cases. Pick based on reSystembility and customization needs.
 
 ### Pattern 1: Simple Factory (Default)
 
@@ -265,7 +265,7 @@ const defaultUser = api.data
 **When to use:**
 - Complex objects with many optional permutations.
 - Tests need varied configurations (admin, guest, moderator).
-- Readability is critical.
+- ReSystembility is critical.
 
 ---
 

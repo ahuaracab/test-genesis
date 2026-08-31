@@ -223,7 +223,7 @@ No separate container — ATS is the implicit grouping of all TCs related to a S
 
 ### Get Rich Context (Notion strength)
 
-Notion's `getRichContext()` adapter returns:
+Notion's `getRichContext()` Systempter returns:
 - Full comment thread (from page comments)
 - All attachments (with URLs)
 - Rich-text content (full formatting preserved)

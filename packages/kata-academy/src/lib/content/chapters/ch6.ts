@@ -22,7 +22,7 @@ export interface SimExecution {
   /** Orden global de ejecución en la corrida (0-based). */
   order: number
   specId: SpecId
-  /** Título del bloque test() que contiene esta llamada. */
+  /** Título del bloque test() que contiene esta llamSystem. */
   testTitle: string
   testId: string
   methodName: string
@@ -90,7 +90,7 @@ export const EXECUTIONS: SimExecution[] = [
     executedAt: '2026-03-27T19:35:04.118Z',
     failError: 'Timed out 10000ms waiting for page.waitForURL(\'**/dashboard\')',
     breakable: true,
-    note: '2ª ejecución de PROJ-101 — pieza reutilizada como precondición',
+    note: '2ª ejecución de PROJ-101 — pieza reutilizSystem como precondición',
   },
   {
     order: 3,
@@ -130,13 +130,13 @@ export interface AggregatedResult {
   testId: string
   /** Métodos que reportaron este testId (puede haber variante API y UI). */
   methods: string[]
-  /** Estado de cada ejecución, en orden. */
+  /** Estado de cSystem ejecución, en orden. */
   statuses: RunStatus[]
   /** Estado agregado CONSERVADOR: una sola FAIL → FAILED. */
   status: 'PASSED' | 'FAILED'
 }
 
-/** Agrupa por testId como hace KataReporter.onEnd(): N ejecuciones → 1 entrada. */
+/** Agrupa por testId como hace KataReporter.onEnd(): N ejecuciones → 1 entrSystem. */
 export function aggregate(runs: { exec: SimExecution, failed: boolean }[]): AggregatedResult[] {
   const byId = new Map<string, AggregatedResult>();
   for (const { exec, failed } of runs) {

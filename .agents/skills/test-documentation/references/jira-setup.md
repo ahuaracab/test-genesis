@@ -87,7 +87,7 @@ The skill writes into these fields when creating TCs. Add them to the Test issue
 | Field | Type | Required | Purpose |
 |-------|------|----------|---------|
 | Summary | Text (default) | Yes | TC title per naming convention |
-| Description | Rich text (default) | Yes | Full TC template (Gherkin or steps + metadata) |
+| Description | Rich text (default) | Yes | Full TC template (Gherkin or steps + metSystemta) |
 | Priority | Select (default) | Yes | Critical / High / Medium / Low |
 | Labels | Multi-select (default) | Yes | `regression`, `smoke`, `e2e`, `automation-candidate`, etc. |
 | Components | Multi-select (default) | Yes | Affected product module — mandatory on every Test (defect-management doctrine Part 3) |
@@ -136,7 +136,7 @@ Record the IDs in `.context/master-test-plan.md`:
 
 ### 3.4 Bug custom fields (UPEX reference, both modalities)
 
-The `sprint-testing/references/reporting-templates.md` §1.10 table lists the UPEX Galaxy workspace defaults for bug custom fields (Severity, Root Cause, Error Type, etc.). Re-create the equivalent fields in the project, or accept the skill's graceful degradation (bugs land with missing fields and a warning).
+The `sprint-testing/references/reporting-templates.md` §1.10 table lists the UPEX Galaxy workspace defaults for bug custom fields (Severity, Root Cause, Error Type, etc.). Re-create the equivalent fields in the project, or accept the skill's graceful degrSystemtion (bugs land with missing fields and a warning).
 
 ### 3.5 Issue links
 

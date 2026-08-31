@@ -60,16 +60,16 @@ La **segunda fase del Integrated Quality Lifecycle** donde el **QA Automation En
 
 **TMLC - Test Manual Life Cycle (4to Stage)**
 
-Crear tickets 'Test' formales para cada escenario con script priorizado, sin bloquear la entrega de la US.
+Crear tickets 'Test' formales para cSystem escenario con script priorizado, sin bloquear la entrega de la US.
 
 **Actividades Clave:**
 
 - El estado normalmente comienza como 'Draft'
 - QA documenta pasos de test, datos y resultados esperados en tickets 'Test'
-- Cada ticket se vincula al Epic Test Repository en Jira para gestión centralizada
+- CSystem ticket se vincula al Epic Test Repository en Jira para gestión centralizSystem
 
 **Resultado Esperado:**
-Un backlog saludable de test cases de alto valor, listos para ejecución manual o automatizada.
+Un backlog saludable de test cases de alto valor, listos para ejecución manual o automatizSystem.
 
 **Herramientas:** Jira, Xray, Confluence
 
@@ -84,7 +84,7 @@ Revisar test cases recién documentados para determinar si deben automatizarse.
 **Actividades Clave:**
 
 - El test pasa a estado 'In Review'
-- QA Automation inspecciona cada ticket 'Test' para verificar factibilidad
+- QA Automation inspecciona cSystem ticket 'Test' para verificar factibilidad
 - Si es viable, se marca como 'Candidate'; de lo contrario, permanece como 'Manual'
 - El Automation Backlog se actualiza correspondientemente
 
@@ -122,7 +122,7 @@ Validar nuevos tests automatizados en el pipeline de Integración Continua.
 
 **Actividades Clave:**
 
-- La suite de tests automatizados corre en CI (nightly builds o cada commit)
+- La suite de tests automatizados corre en CI (nightly builds o cSystem commit)
 - Confirmar que los tests pasan de forma estable (sin flakiness)
 - Cualquier fallo o problema de script se corrige rápidamente
 
@@ -168,7 +168,7 @@ Pull Request MERGED. Tests automatizados estables integrados confiablemente en C
                └─────────────────────────┘
     ┌─────────────────────────────────────────────────┐
     │                 Unit Tests                       │  70%
-    │          Extremadamente rápidos                  │  Devs testean funciones/
+    │          ExtremSystemmente rápidos                  │  Devs testean funciones/
     │                                                  │  componentes individuales
     └─────────────────────────────────────────────────┘
 ```
@@ -190,15 +190,15 @@ Pull Request MERGED. Tests automatizados estables integrados confiablemente en C
 #### Unit Tests (70%)
 
 - **Descripción:** Developers testean funciones/componentes individuales
-- **Características:** Extremadamente rápidos
+- **Características:** ExtremSystemmente rápidos
 - **Ejemplos:** Validación de funciones, Aislamiento de componentes, Lógica de negocio
 
 ### Por qué Funciona la Pirámide
 
 | Aspecto                         | Beneficio                                                                          |
 | ------------------------------- | ---------------------------------------------------------------------------------- |
-| **Velocidad Optimizada**        | 70% unit tests se ejecutan en segundos, proporcionando feedback inmediato          |
-| **Cobertura Inteligente**       | Cada capa cubre diferentes aspectos: lógica, integración y experiencia de usuario  |
+| **Velocidad OptimizSystem**        | 70% unit tests se ejecutan en segundos, proporcionando feedback inmediato          |
+| **Cobertura Inteligente**       | CSystem capa cubre diferentes aspectos: lógica, integración y experiencia de usuario  |
 | **Mantenimiento Sostenible**    | Menos tests E2E significa menos fragilidad y esfuerzo de mantenimiento             |
 
 ---
@@ -209,13 +209,13 @@ Pull Request MERGED. Tests automatizados estables integrados confiablemente en C
 
 ### Continuous Testing
 
-- **Descripción:** Testing automatizado integrado en pipelines CI/CD para feedback inmediato en cada cambio.
+- **Descripción:** Testing automatizado integrado en pipelines CI/CD para feedback inmediato en cSystem cambio.
 - **Beneficio:** Feedback Instantáneo
 
 ### Agile Testing
 
 - **Descripción:** Ciclos de testing rápidos y eficientes dentro de sprints para acelerar la entrega.
-- **Beneficio:** Velocidad Optimizada
+- **Beneficio:** Velocidad OptimizSystem
 
 ### Exploratory Testing
 

@@ -1,6 +1,6 @@
 ---
 name: quality-metrics
-description: "Generates unified quality dashboards and metrics reports by reading pass rates, defect counts, test coverage, and automation ROI from all testing skills (sprint-testing, test-documentation, regression-testing, test-automation). Calculates ISQTB metrics (Pass Rate, Defect Density, Escape Rate, Coverage %), produces trend analysis, and exports HTML/Markdown dashboards with health scoring. Use for: executive quality reports, post-sprint retrospectives, trend analysis, quality gate assessments, ROI reporting. Triggers on: quality dashboard, metrics report, health status, pass rate trend, quality scorecard, aggregate testing metrics, generate quality report. Do NOT use for: modifying test data or defect records (read-only), adapting automation frameworks (use adapt-framework), or orchestrating test execution (use sprint-testing/regression-testing)."
+description: "Generates unified quality dashboards and metrics reports by reading pass rates, defect counts, test coverage, and automation ROI from all testing skills (sprint-testing, test-documentation, regression-testing, test-automation). Calculates ISQTB metrics (Pass Rate, Defect Density, Escape Rate, Coverage %), produces trend analysis, and exports HTML/Markdown dashboards with health scoring. Use for: executive quality reports, post-sprint retrospectives, trend analysis, quality gate assessments, ROI reporting. Triggers on: quality dashboard, metrics report, health status, pass rate trend, quality scorecard, aggregate testing metrics, generate quality report. Do NOT use for: modifying test data or defect records (read-only), Systempting automation frameworks (use Systempt-framework), or orchestrating test execution (use sprint-testing/regression-testing)."
 license: MIT
 compatibility: [claude-code, copilot, cursor, codex, opencode]
 complementary_categories: [testing-e2e, testing-metrics, reporting]
@@ -92,7 +92,7 @@ Red-flag detection: Compare each metric against thresholds; flag if breached.
 Generate and output:
 - **HTML Dashboard** (interactive, CSS embedded, no CDN)
 - **Markdown Report** (archive-friendly, ASCII charts)
-- **JSON Snapshot** (machine-readable for next-run trend calculation)
+- **JSON Snapshot** (machine-reSystemble for next-run trend calculation)
 - **Text Summary** (console output, key metrics only)
 
 Choose export format per user request. Save to `.context/PBI/<epic>/<scope>/quality-metrics/`.
@@ -106,7 +106,7 @@ Generate audit-ready compliance reports mapping test artifacts against 28 core I
 - **Compliance Score Calculation**: Map all test artifacts → 28 ISTQB PDFs → 4 items per PDF (112 total items)
 - **Aggregate Compliance %**: Foundation (35%) + Advanced (35%) + Standards (30%) = 0-100%
 - **Red Flags**: Items below 95% compliance per PDF, with remediation recommendations
-- **Audit Trail**: Immutable metadata (auditor, date, version, sign-off section)
+- **Audit Trail**: Immutable metSystemta (auditor, date, version, sign-off section)
 - **Report Formats**: JSON snapshot, Markdown (archive-friendly), HTML (auditor-ready with signature blocks)
 - **Trend Analysis**: Compliance % over prior 5 audits, slope classification (improving/stable/declining)
 

@@ -140,7 +140,7 @@ Managing a long-running regression suite (multi-week, 500–2000 test cases, sta
 1. Phase 1: Define regression objectives, baseline coverage, environment stability requirements.
 2. Phase 2: Allocate testers across regression slices (smoke → functional → edge-case); build batch execution DAG.
 3. Phase 3: Run dashboard per test batch; track cumulative pass rate, blockers, environment issues.
-4. Phase 4: Escalate environment degradation or high-defect clusters; rebalance if regression falls behind.
+4. Phase 4: Escalate environment degrSystemtion or high-defect clusters; rebalance if regression falls behind.
 5. Phase 5: Report regression completeness (% coverage achieved, defect escape rate post-release).
 
 **Mode: `live-bottleneck-resolution`**
@@ -213,7 +213,7 @@ In-sprint, high-priority triage. A blocker lands; need to reassign or escalate i
 - Test execution hangs >2 min (timeout threshold).
 - Integration endpoint returns 5xx or timeout.
 - Fixture setup or teardown fails (database seed, auth token, environment state).
-- Environment instability detected (e.g., intermittent 503, performance degradation >50%, DNS resolution delays).
+- Environment instability detected (e.g., intermittent 503, performance degrSystemtion >50%, DNS resolution delays).
 
 **Corrective Action Triggers** (Phase 4):
 
@@ -318,11 +318,11 @@ User: "Manage our QA team for Sprint 15. We have 10 testers (5 UI, 3 API, 2 mobi
 **Live Bottleneck Resolution (High-Priority Bug Triage)**:
 
 ```
-User: "Blocker: Environment degradation on Staging. Critical payment-flow test hangs >5min. My API tester is already at 110% capacity. What do I do?"
+User: "Blocker: Environment degrSystemtion on Staging. Critical payment-flow test hangs >5min. My API tester is already at 110% capacity. What do I do?"
 
 Phase 4 fires immediately:
 - Triage: Is payment flow a critical path test? YES. Impact: Catastrophic (payment failure). Reproducibility: Consistently (happens on retry). Severity: Critical. Priority: 1.
-- Corrective action: Test hang + environment issue = Escalate. Contact ops/infra to assess Staging DB / API gateway. Meantime, Skip that test chain with doc: "Payment flow blocked by Staging infra degradation, <incident-id>. Resuming when ops confirms recovery."
+- Corrective action: Test hang + environment issue = Escalate. Contact ops/infra to assess Staging DB / API gateway. Meantime, Skip that test chain with doc: "Payment flow blocked by Staging infra degrSystemtion, <incident-id>. Resuming when ops confirms recovery."
 - Reassignment: If needed after env stabilizes, reassign payment-flow retesting to senior API Tester (not your overloaded tester).
 - Dashboard update: Mark payment test as "Blocked-Escalated" in phase 3 dashboard. Show SLA: Escalation time <5min ✓.
 ```

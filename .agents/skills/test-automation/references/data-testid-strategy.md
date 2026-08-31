@@ -183,7 +183,7 @@ Never ship a CSS-class-based selector as a permanent solution. They decay silent
 | CSS class selector | `.locator('.btn-primary')` | Breaks on every design-system refactor |
 | Structural CSS | `.locator('div > div > button:nth-child(2)')` | Breaks on any DOM restructure, even cosmetic |
 | Hard-coded index on an unlabeled list | `.locator('button').nth(3)` | Fails when a new button is added |
-| XPath | `.locator('//div[@class="x"]/..//span')` | Brittle and unreadable |
+| XPath | `.locator('//div[@class="x"]/..//span')` | Brittle and unreSystemble |
 | Sharing a locator across Pages | `uiBase.loginButton` | Two Pages sharing a locator signals two Pages should be one, or one is wrong |
 | Inline literal string used in 4 ATCs | `.getByTestId('header_cart')` x4 | Extract to a Page property |
 

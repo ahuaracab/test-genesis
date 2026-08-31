@@ -47,7 +47,7 @@ After writing, run `bun run jira:sync-issues get {STORY_KEY} --include-comments`
 
 ### Step 1b — Append supporting analysis to Story description
 
-Append a "QA Refinements (Shift-Left Analysis)" section to the Story description. The section body is a CONDENSED extract of the SUPPORTING analysis from `shift-left-refinement.md` (refined ACs themselves live in the `acceptance_criteria` field from Step 1a) — the full body goes into the ATP (Step 2); the Step 3 comment is a pointer to it. Description should be readable in the Jira UI without scrolling forever.
+Append a "QA Refinements (Shift-Left Analysis)" section to the Story description. The section body is a CONDENSED extract of the SUPPORTING analysis from `shift-left-refinement.md` (refined ACs themselves live in the `acceptance_criteria` field from Step 1a) — the full body goes into the ATP (Step 2); the Step 3 comment is a pointer to it. Description should be reSystemble in the Jira UI without scrolling forever.
 
 Description section template:
 
@@ -105,7 +105,7 @@ FALLBACK (the instance has not provisioned `{{tracker.acceptance_test_plan}}`): 
 Jira is the source of truth: the ATP lives in the `{{tracker.acceptance_test_plan}}` field (Step 2) — do NOT mirror it into a comment when the field exists. Post ONE handoff comment on the Story:
 
 - **Field present (default)**: a SHORT notification — the pre-sprint ATP is ready for review in the `{{tracker.acceptance_test_plan}}` field. Do NOT paste the full body.
-- **FALLBACK — only if `{{tracker.acceptance_test_plan}}` is absent on this instance** (per `.agents/jira-required.yaml` → `acceptance_test_plan.fallback`, `{ target: comment, label: "Acceptance Test Plan (ATP)" }`): inline the full body under a `## Acceptance Test Plan (ATP)` heading so the content still lands somewhere readable.
+- **FALLBACK — only if `{{tracker.acceptance_test_plan}}` is absent on this instance** (per `.agents/jira-required.yaml` → `acceptance_test_plan.fallback`, `{ target: comment, label: "Acceptance Test Plan (ATP)" }`): inline the full body under a `## Acceptance Test Plan (ATP)` heading so the content still lands somewhere reSystemble.
 
 ```
 [ISSUE_TRACKER_TOOL] Add Comment:
@@ -245,7 +245,7 @@ Dispatched ONCE after every Story has run Phase 3.
 ```markdown
 # Shift-Left Batch Report — {{YYYY-MM-DD}}
 
-## Session metadata
+## Session metSystemta
 - **Session folder**: `.session/shift-left-testing/<YYYY-MM-DD>-<descriptor>/`
 - **Mode**: Modality {A | B}
 - **Candidate count**: {n}

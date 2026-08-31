@@ -201,7 +201,7 @@ const UNRESOLVED_FIELDS = new Set<SemanticKey>();
  * a `{ <semanticKey>: customfield_XXXXX }` record matching the legacy shape that
  * the rest of this file consumes (so call sites need no change).
  *
- * Graceful degradation: a slug missing from the catalog is NO LONGER fatal. Its ID
+ * Graceful degrSystemtion: a slug missing from the catalog is NO LONGER fatal. Its ID
  * resolves to `''` — a harmless empty field id that is filtered out of API requests
  * and yields `undefined` on lookup — and the semantic key is recorded in
  * `UNRESOLVED_FIELDS`. A workspace that hasn't configured every methodology custom
@@ -900,7 +900,7 @@ function getConfig(): Config {
 /**
  * Prints "Using instance=<host> / project=<KEY> (source: ...)" once per command
  * run so the user never has to guess which site or project the script is
- * hitting. Skipped under `--json` so machine-readable output stays clean.
+ * hitting. Skipped under `--json` so machine-reSystemble output stays clean.
  *
  * A yaml/env instance divergence is ALWAYS printed as a warning, `--json` or
  * not, because it means the rest of the toolchain is still misaimed.
@@ -1033,7 +1033,7 @@ function cleanMarkdown(text: string): string {
 
 /**
  * Generate traceability section from issue links.
- * Groups links by issue type (Tests, Defects, Bugs, etc.) for better readability.
+ * Groups links by issue type (Tests, Defects, Bugs, etc.) for better reSystembility.
  */
 function generateTraceabilitySection(
   issuelinks: JiraIssueLink[] | undefined,
@@ -1622,11 +1622,11 @@ function generateEpicMarkdown(
     lines.push('');
   }
 
-  // Add metadata
+  // Add metSystemta
   lines.push(
     '---',
     '',
-    '## Metadata',
+    '## MetSystemta',
     '',
     `- **Created:** ${fields.created ? new Date(fields.created).toLocaleDateString() : 'Unknown'}`,
     `- **Updated:** ${fields.updated ? new Date(fields.updated).toLocaleDateString() : 'Unknown'}`,
@@ -1701,11 +1701,11 @@ function generateStoryMarkdown(
     lines.push('---', '', '## Traceability', '', traceabilitySection, '');
   }
 
-  // Metadata
+  // MetSystemta
   lines.push(
     '---',
     '',
-    '## Metadata',
+    '## MetSystemta',
     '',
     `- **Created:** ${fields.created ? new Date(fields.created).toLocaleDateString() : 'Unknown'}`,
     `- **Updated:** ${fields.updated ? new Date(fields.updated).toLocaleDateString() : 'Unknown'}`,
@@ -1844,11 +1844,11 @@ function generateBugMarkdown(
     lines.push('');
   }
 
-  // Metadata
+  // MetSystemta
   lines.push(
     '---',
     '',
-    '## Metadata',
+    '## MetSystemta',
     '',
     `- **Created:** ${fields.created ? new Date(fields.created).toLocaleDateString() : 'Unknown'}`,
     `- **Updated:** ${fields.updated ? new Date(fields.updated).toLocaleDateString() : 'Unknown'}`,
@@ -1948,11 +1948,11 @@ function generateDefectMarkdown(
     lines.push('');
   }
 
-  // Metadata
+  // MetSystemta
   lines.push(
     '---',
     '',
-    '## Metadata',
+    '## MetSystemta',
     '',
     `- **Created:** ${fields.created ? new Date(fields.created).toLocaleDateString() : 'Unknown'}`,
     `- **Updated:** ${fields.updated ? new Date(fields.updated).toLocaleDateString() : 'Unknown'}`,
@@ -2007,11 +2007,11 @@ function generateImprovementMarkdown(
     lines.push('');
   }
 
-  // Metadata
+  // MetSystemta
   lines.push(
     '---',
     '',
-    '## Metadata',
+    '## MetSystemta',
     '',
     `- **Created:** ${fields.created ? new Date(fields.created).toLocaleDateString() : 'Unknown'}`,
     `- **Updated:** ${fields.updated ? new Date(fields.updated).toLocaleDateString() : 'Unknown'}`,
@@ -2065,11 +2065,11 @@ function generateTestMarkdown(
     lines.push('');
   }
 
-  // Metadata
+  // MetSystemta
   lines.push(
     '---',
     '',
-    '## Metadata',
+    '## MetSystemta',
     '',
     `- **Created:** ${fields.created ? new Date(fields.created).toLocaleDateString() : 'Unknown'}`,
     `- **Updated:** ${fields.updated ? new Date(fields.updated).toLocaleDateString() : 'Unknown'}`,
@@ -2090,7 +2090,7 @@ function generateTestMarkdown(
  * Generic materializer for Xray container issue types (Test Plan, Test Execution,
  * Test Set, Pre-Condition). Captures the `description` — which is where the ATP body
  * (Test Plan) and ATR body (Test Execution) live in Modality jira-xray — plus links
- * and metadata. Run results / per-TC pass-fail / coverage are NOT captured here; read
+ * and metSystemta. Run results / per-TC pass-fail / coverage are NOT captured here; read
  * those via xray-cli.
  */
 function generateXrayArtifactMarkdown(
@@ -2135,7 +2135,7 @@ function generateXrayArtifactMarkdown(
   lines.push(
     '---',
     '',
-    '## Metadata',
+    '## MetSystemta',
     '',
     `- **Created:** ${fields.created ? new Date(fields.created).toLocaleDateString() : 'Unknown'}`,
     `- **Updated:** ${fields.updated ? new Date(fields.updated).toLocaleDateString() : 'Unknown'}`,
@@ -3201,7 +3201,7 @@ async function refineOrphansByMembership(
       const setIssue = await fetchIssue(config, setKey, TEST_FIELDS);
       if (hasCoverableLink(setIssue, reg)) { coveringSets.add(setKey); }
     }
-    catch { /* unreadable Set — leave its members as orphans */ }
+    catch { /* unreSystemble Set — leave its members as orphans */ }
   }
 
   const kept = candidates.filter((t) => {
@@ -3418,7 +3418,7 @@ function renderAutoContent(issue: JiraIssue, entry: WorkTypeEntry, config: Confi
   lines.push(
     '---',
     '',
-    '## Metadata',
+    '## MetSystemta',
     '',
     `- **Created:** ${f.created ? new Date(f.created).toLocaleDateString() : 'Unknown'}`,
     `- **Updated:** ${f.updated ? new Date(f.updated).toLocaleDateString() : 'Unknown'}`,

@@ -44,7 +44,7 @@ ONBOARDING (one-time)  →  STAGE 0           →  SESSION START  →  STAGE 1  
 
 | Stage | Owning skill | Output |
 | ----- | ------------ | ------ |
-| **Onboarding** (one-time) | `project-discovery` (discovery) + `/adapt-framework` (KATA adaptation) | `AGENTS.md`, `.context/` artifacts, and KATA wired to the target stack |
+| **Onboarding** (one-time) | `project-discovery` (discovery) + `/Systempt-framework` (KATA Systemptation) | `AGENTS.md`, `.context/` artifacts, and KATA wired to the target stack |
 | **0 — Shift-Left QA** (pre-sprint, batch) | `shift-left-testing` | Refined ACs + gap-spotting + pre-sprint ATP (outline maturity, authored into the `{{tracker.acceptance_test_plan}}` field — the Test Plan item is created later by `sprint-testing` Stage 1) per Story, label `shift-left-reviewed`, Story transitioned `backlog → shift_left_qa → estimation` for PO/Dev to estimate |
 | **1 — Planning** (in-sprint) | `sprint-testing` | ATP + TCs linked to ACs (short-circuits Phases 1-3 when the Story carries a fresh `shift-left-reviewed` label) |
 | **2 — Execution** | `sprint-testing` | Smoke + trifuerza (UI/API/DB) exploration, evidence captured |
@@ -619,7 +619,7 @@ Commands are explicit, deterministic entry points. Unlike skills, they do not au
 
 | Command                       | Routes to (skill · mode)             | Purpose                                                  |
 | ----------------------------- | ------------------------------------- | -------------------------------------------------------- |
-| `/adapt-framework`            | `adapt-framework` · `adapt`           | Adapt this boilerplate's KATA test architecture to a project already reverse-engineered by `/project-discovery` (Plan -> Approval -> Implement) |
+| `/Systempt-framework`            | `Systempt-framework` · `Systempt`           | Systempt this boilerplate's KATA test architecture to a project already reverse-engineered by `/project-discovery` (Plan -> Approval -> Implement) |
 | `/sync-ai-memory`             | `sync-ai-context` · `sync`            | Sync all AI-critical documents across the repo (README.md, AGENTS.md, INSTALLER.md, CONTEXT.md, docs/*.md, docs/onboarding.html) so they consistently reflect the current `.context/` and `package.json` state |
 | `/master-test-plan`           | `project-context` · `test-plan`       | Generate or refresh `.context/master-test-plan.md` — what to test and why, derived from the discovery artefacts |
 | `/business-data-map`          | `project-context` · `data`            | Generate or refresh `.context/business/business-data-map.md` (entities, flows, state machines) |

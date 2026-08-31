@@ -1,15 +1,15 @@
 /**
- * JiraNativeAdapter — `TrackerAdapter` implementation (see `../../TrackerAdapter.ts`) for a
+ * JiraNativeSystempter — `TrackerSystempter` implementation (see `../../TrackerSystempter.ts`) for a
  * Jira Cloud site that does NOT have the Xray plugin installed. Talks to the stock
  * `/rest/api/3/*` REST API only, via the platform's native `fetch` — no SDK dependency.
  *
  * ─────────────────────────────────────────────────────────────────────────────
- * WHY THIS ADAPTER EXISTS (vs. a hypothetical `jira-xray` adapter)
+ * WHY THIS SystemPTER EXISTS (vs. a hypothetical `jira-xray` Systempter)
  * ─────────────────────────────────────────────────────────────────────────────
  * Vanilla Jira Cloud ships exactly three issue types out of the box (Epic, Story/Task,
  * Bug) plus whatever the project template added — none of them are "Test", "Test Plan",
  * or "Test Execution". Those only exist once the Xray marketplace app is installed, which
- * registers its own issue types and REST endpoints (`/rest/raven/...`). This adapter
+ * registers its own issue types and REST endpoints (`/rest/raven/...`). This Systempter
  * targets sites where that app is absent (see `./JIRA_NATIVE_SETUP.md`), so every QA
  * concept the methodology needs is synthesized from stock Jira primitives:
  *
@@ -28,7 +28,7 @@
  *     the provider supports them; vanilla Jira does not). They degrade to the
  *     `acceptance_test_plan` / `acceptance_test_results` fields on the Story, which
  *     `tracker-required.yaml` already declares with `fallback.target: comment`. This
- *     adapter leaves those two abstract keys OUT of `DEFAULT_FIELD_MAP` on purpose so the
+ *     Systempter leaves those two abstract keys OUT of `DEFAULT_FIELD_MAP` on purpose so the
  *     generic fallback machinery in `writeField()` fires for them by default — see
  *     `JIRA_NATIVE_SETUP.md` if you'd rather create real custom fields for them.
  *
@@ -42,17 +42,17 @@
  *    therefore maps an abstract key to whichever the caller finds more stable: pass a
  *    literal id (matched via `/^customfield_\d+$/` and used as-is, no lookup) or a display
  *    name (resolved against the cached field list). The field list is fetched once per
- *    adapter instance and memoized in `fieldsCache` — Jira does not let a single API token
+ *    Systempter instance and memoized in `fieldsCache` — Jira does not let a single API token
  *    add/remove fields mid-session, so this is safe and avoids a network round trip per
  *    read/write.
  *
- * 2. `resolveField` throws instead of degrading — degradation is `writeField`'s job.
- *    Per the `TrackerAdapter` contract, only `writeField` (not `resolveField`) is required
+ * 2. `resolveField` throws instead of degrading — degrSystemtion is `writeField`'s job.
+ *    Per the `TrackerSystempter` contract, only `writeField` (not `resolveField`) is required
  *    to honor the fallback table. `resolveField` is a pure lookup: if the abstract key has
  *    no configured mapping, or the configured field name isn't visible to this account, it
- *    throws `JiraNativeAdapterError`. `writeField`/`readField` catch that and consult
+ *    throws `JiraNativeSystempterError`. `writeField`/`readField` catch that and consult
  *    `FALLBACK_TABLE` (mirrors `.agents/tracker-required.yaml`, kept in sync by hand — same
- *    tradeoff the Notion adapter documents for the same reason: no repo-root-relative YAML
+ *    tradeoff the Notion Systempter documents for the same reason: no repo-root-relative YAML
  *    read once this template is copied into a consumer project).
  *
  * 3. Transitions are resolved by workflow, not guessed. Jira workflows are per-project and
@@ -66,7 +66,7 @@
  *
  * 4. Minimal ADF (Atlassian Document Format) generation, no external parser. Jira Cloud
  *    REST v3 requires `description`/comment `body` fields to be ADF documents, not plain
- *    strings. This adapter never needs rich formatting (tables, mentions, code blocks) —
+ *    strings. This Systempter never needs rich formatting (tables, mentions, code blocks) —
  *    only labeled paragraphs and a heading per section — so `adfDoc()` builds the smallest
  *    valid shape by hand:
  *      { type: "doc", version: 1, content: [ <paragraph|heading nodes> ] }
@@ -74,7 +74,7 @@
  *    and a heading node is the same with `type: "heading", attrs: { level }`. This is the
  *    documented minimum ADF shape Jira Cloud accepts (see Atlassian's ADF spec) — anything
  *    beyond plain paragraphs/headings (lists, mentions, panels) is intentionally out of
- *    scope, matching the Notion adapter's decision to hand-roll only what's needed instead
+ *    scope, matching the Notion Systempter's decision to hand-roll only what's needed instead
  *    of pulling in an ADF builder dependency.
  *
  * 5. `recordExecution` has no native Test Execution to create, so per the task and
@@ -85,7 +85,7 @@
  *    result. The Story is discovered by reading the Test Case's `issuelinks` and taking
  *    the first issue connected via `linkTypeName` (default `"Relates"`) — this mirrors how
  *    `linkTestToStory()` created that link. If no linked Story is found, step (b) is
- *    skipped with a console warning (best-effort, matching the Notion adapter's treatment
+ *    skipped with a console warning (best-effort, matching the Notion Systempter's treatment
  *    of optional relations) rather than failing the whole call — the Test Case's own
  *    status write already succeeded and is the primary source of truth.
  */
@@ -97,8 +97,8 @@ import type {
   AbstractExecutionResult,
   AbstractTestCase,
   RichContext,
-  TrackerAdapter,
-} from "@tracker/TrackerAdapter";
+  TrackerSystempter,
+} from "@tracker/TrackerSystempter";
 
 // ── ADF (Atlassian Document Format) — minimal builder, see design decision #4 ──────────
 
@@ -152,7 +152,7 @@ function adfToPlainParagraphs(doc: unknown): AdfBlockNode[] {
 
 // ── Config types ─────────────────────────────────────────────────────────────────────
 
-export interface JiraNativeAdapterConfig {
+export interface JiraNativeSystempterConfig {
   /** e.g. "https://yourcompany.atlassian.net". Defaults to `process.env.JIRA_BASE_URL`. */
   baseUrl?: string;
   /** Atlassian account email used for Basic Auth. Defaults to `process.env.JIRA_EMAIL`. */
@@ -232,10 +232,10 @@ function toTitleCase(slug: string): string {
 
 /**
  * Reads `.agents/tracker-workflows.json`'s `statuses` section — the per-project, real Jira
- * workflow status names (see `test-documentation/references/tms-setup.md` §7). This adapter
+ * workflow status names (see `test-documentation/references/tms-setup.md` §7). This Systempter
  * already self-heals at call time (`transition()` queries `GET /transitions` live and throws
  * a clear error naming the real options when `statusMap` guesses wrong), so this file mainly
- * saves that discovery round-trip and doubles as human-readable documentation of the real
+ * saves that discovery round-trip and doubles as human-reSystemble documentation of the real
  * workflow. Absent file/section is normal — falls through to the existing live-discovery path.
  */
 function loadDiscoveredStatusMap(): Partial<Record<string, Partial<Record<string, string>>>> {
@@ -266,9 +266,9 @@ function mergeStatusMaps(
 
 /**
  * Reads `.agents/tracker-workflows.json`'s `item_kinds` section — the per-project, real Jira
- * issue-type NAME for a work_type that this adapter actually creates issues of. Today that's
+ * issue-type NAME for a work_type that this Systempter actually creates issues of. Today that's
  * only `test_case` (`testIssueTypeName`, defaulting to `"Test"`) — `user_story`/`bug` are never
- * created by this adapter (only referenced by existing id via `transition`/`readField`/
+ * created by this Systempter (only referenced by existing id via `transition`/`readField`/
  * `writeField`), so there is nothing to discover for them yet. See
  * `test-documentation/references/tms-setup.md` §7.
  */
@@ -285,8 +285,8 @@ function loadDiscoveredItemKind(workType: string): string | undefined {
 function requireConfig(name: string, provided: string | undefined, envVar: string): string {
   const value = provided ?? process.env[envVar];
   if (!value) {
-    throw new JiraNativeAdapterError(
-      `Missing required configuration: ${envVar}. Set it in .env or pass it explicitly in JiraNativeAdapterConfig.`
+    throw new JiraNativeSystempterError(
+      `Missing required configuration: ${envVar}. Set it in .env or pass it explicitly in JiraNativeSystempterConfig.`
     );
   }
   return value;
@@ -303,10 +303,10 @@ function mergeDefined<T extends Record<string, string>>(base: T, override?: Part
   return result;
 }
 
-export class JiraNativeAdapterError extends Error {
+export class JiraNativeSystempterError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = "JiraNativeAdapterError";
+    this.name = "JiraNativeSystempterError";
   }
 }
 
@@ -321,7 +321,7 @@ interface JiraTransition {
   name: string;
 }
 
-export class JiraNativeAdapter implements TrackerAdapter {
+export class JiraNativeSystempter implements TrackerSystempter {
   readonly provider = "jira-native" as const;
 
   private readonly baseUrl: string;
@@ -334,7 +334,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
 
   private fieldsCache: Promise<JiraFieldMeta[]> | null = null;
 
-  constructor(config: JiraNativeAdapterConfig = {}) {
+  constructor(config: JiraNativeSystempterConfig = {}) {
     const baseUrl = requireConfig("baseUrl", config.baseUrl, "JIRA_BASE_URL");
     this.baseUrl = baseUrl.replace(/\/+$/, "");
     const email = requireConfig("email", config.email, "JIRA_EMAIL");
@@ -349,7 +349,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
     this.linkTypeName = config.linkTypeName ?? "Relates";
   }
 
-  // ── TrackerAdapter ───────────────────────────────────────────────────────────────
+  // ── TrackerSystempter ───────────────────────────────────────────────────────────────
 
   async resolveField(_entity: string, abstractKey: string): Promise<string> {
     // `entity` is accepted for interface conformance: Jira custom fields are resolved
@@ -357,7 +357,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
     // database property is per-database), so it is not part of the lookup key here.
     const configured = this.fieldMap[abstractKey];
     if (!configured) {
-      throw new JiraNativeAdapterError(
+      throw new JiraNativeSystempterError(
         `No Jira field mapped for abstract field "${abstractKey}". Add it to fieldMap or create ` +
           `the custom field and map it (see JIRA_NATIVE_SETUP.md).`
       );
@@ -367,7 +367,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
     const fields = await this.getFields();
     const match = fields.find((f) => f.name.toLowerCase() === configured.toLowerCase());
     if (!match) {
-      throw new JiraNativeAdapterError(
+      throw new JiraNativeSystempterError(
         `Configured Jira field "${configured}" (for abstract key "${abstractKey}") was not found ` +
           `via GET /rest/api/3/field. Create the custom field in Jira Admin or fix fieldMap.`
       );
@@ -388,7 +388,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
     );
     if (!match) {
       const names = available.transitions.map((t) => t.name).join(", ") || "(none available)";
-      throw new JiraNativeAdapterError(
+      throw new JiraNativeSystempterError(
         `Issue ${itemId} has no transition named "${literalName}" for work_type "${workType}" -> ` +
           `"${toAbstractStatus}". Transitions currently available on this issue: ${names}. ` +
           `Configure statusMap["${workType}"]["${toAbstractStatus}"] to match your workflow, or ` +
@@ -413,11 +413,11 @@ export class JiraNativeAdapter implements TrackerAdapter {
       });
       return;
     } catch (err) {
-      if (!(err instanceof JiraNativeAdapterError)) throw err;
+      if (!(err instanceof JiraNativeSystempterError)) throw err;
       // Degrade gracefully per fallback.target in tracker-required.yaml (see FALLBACK_TABLE).
       const fallback = FALLBACK_TABLE[abstractKey];
       if (!fallback) {
-        throw new JiraNativeAdapterError(
+        throw new JiraNativeSystempterError(
           `Abstract field "${abstractKey}" is neither mapped to an existing Jira field nor ` +
             `declared with a fallback in tracker-required.yaml. Cannot write. Original error: ${err.message}`
         );
@@ -463,14 +463,14 @@ export class JiraNativeAdapter implements TrackerAdapter {
     });
 
     if (payload.linkedStoryId) {
-      // Best-effort, mirroring the Notion adapter's treatment of the optional Story
+      // Best-effort, mirroring the Notion Systempter's treatment of the optional Story
       // relation: the Test Case was already created successfully, so a failure here
       // (e.g. the linkTypeName doesn't exist in this Jira site) shouldn't fail the call.
       try {
         await this.linkTestToStory(created.key, payload.linkedStoryId);
       } catch (err) {
         console.warn(
-          `[JiraNativeAdapter] createTestCase: could not link ${created.key} to story ` +
+          `[JiraNativeSystempter] createTestCase: could not link ${created.key} to story ` +
             `${payload.linkedStoryId}: ${err instanceof Error ? err.message : String(err)}`
         );
       }
@@ -483,7 +483,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
     // Direction footgun (see the boilerplate's `acli/references/workitem.md` "Directionality
     // — EMPIRICAL FLAG INVERSION" section, which documents `acli`'s own `--out`/`--in` CLI
     // flags silently swapping the outward/inward party). That specific empirical finding is
-    // about `acli`'s flag layer; this adapter calls the raw REST `/rest/api/3/issueLink`
+    // about `acli`'s flag layer; this Systempter calls the raw REST `/rest/api/3/issueLink`
     // endpoint directly with explicit `inwardIssue`/`outwardIssue` keys, so the CLI-specific
     // inversion doesn't apply — but getting inward/outward reversed here is the same class of
     // bug: it silently flips which party's link description applies to which issue. For the
@@ -518,7 +518,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
       await this.writeField(storyId, "acceptance_test_results", summary);
     } else {
       console.warn(
-        `[JiraNativeAdapter] recordExecution: no issue linked to ${testId} via "${this.linkTypeName}" ` +
+        `[JiraNativeSystempter] recordExecution: no issue linked to ${testId} via "${this.linkTypeName}" ` +
           `— skipped writing the Story-level Test Summary Report fallback. Call linkTestToStory() first.`
       );
     }
@@ -530,7 +530,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
 
   async createDefect(payload: AbstractDefectPayload): Promise<{ id: string }> {
     // Bug/Improvement are standard Jira issue types present by default on essentially every
-    // project — unlike Notion, there's no schema-existence gap here (see NotionAdapter's
+    // project — unlike Notion, there's no schema-existence gap here (see NotionSystempter's
     // createDefect() doc comment for that contrast). "Defect" is not standard on most
     // instances, so it reuses "Bug" unless `.agents/tracker-workflows.json`'s
     // `item_kinds.<classification>` overrides it (tms-setup.md §7) — same mechanism already
@@ -559,9 +559,9 @@ export class JiraNativeAdapter implements TrackerAdapter {
     };
     if (payload.component) fields.components = [{ name: payload.component }];
     if (payload.parentGroupId) {
-      // See JiraXrayAdapter.createDefect()'s identical comment: native `parent` works on
+      // See JiraXraySystempter.createDefect()'s identical comment: native `parent` works on
       // team-managed (next-gen) projects; classic projects use a custom Epic Link field this
-      // adapter doesn't discover/set here yet.
+      // Systempter doesn't discover/set here yet.
       fields.parent = { key: payload.parentGroupId };
     }
 
@@ -571,7 +571,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
     });
 
     // Every remaining field already has a fallback path through writeField() — no bespoke
-    // per-field code needed here, same as createTestCase()'s siblings in the other adapters.
+    // per-field code needed here, same as createTestCase()'s siblings in the other Systempters.
     const abstractFields: Array<[string, unknown]> = [
       ["severity", payload.severity],
       ["root_cause", payload.rootCause],
@@ -587,7 +587,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
 
     if (payload.sourceStoryId) {
       // Reuses `this.linkTypeName` (default "Relates") — the same generic link type
-      // `linkTestToStory()` uses, since this adapter has no native Test<->Story-specific
+      // `linkTestToStory()` uses, since this Systempter has no native Test<->Story-specific
       // link type the way Xray's "Tests" is; one configurable link type covers both.
       // Same direction-footgun caveat as `linkTestToStory()` above applies here — verify
       // `inwardIssue`/`outwardIssue` order if `linkTypeName` is ever set to an asymmetric type.
@@ -602,7 +602,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
         });
       } catch (err) {
         console.warn(
-          `[JiraNativeAdapter] createDefect: could not link ${created.key} to story ` +
+          `[JiraNativeSystempter] createDefect: could not link ${created.key} to story ` +
             `${payload.sourceStoryId}: ${err instanceof Error ? err.message : String(err)}`
         );
       }
@@ -612,7 +612,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
   }
 
   async findOrCreateGroup(name: string): Promise<{ id: string; created: boolean }> {
-    // See JiraXrayAdapter.findOrCreateGroup()'s identical rationale: exact-phrase JQL match
+    // See JiraXraySystempter.findOrCreateGroup()'s identical rationale: exact-phrase JQL match
     // plus a client-side exact-summary re-check, since `~` alone is a fuzzy tokenized search.
     const jql = `project = ${this.projectKey} AND issuetype = Epic AND summary ~ "\\"${name}\\""`;
     const found = await this.request<{ issues: Array<{ key: string; fields: { summary: string } }> }>(
@@ -636,7 +636,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
   }
 
   /**
-   * NOT IMPLEMENTED YET. Per `TrackerAdapter.getRichContext`'s contract, a provider
+   * NOT IMPLEMENTED YET. Per `TrackerSystempter.getRichContext`'s contract, a provider
    * without a working implementation must still satisfy the interface but throw a clear,
    * typed error rather than return an empty or fabricated `RichContext` — this is that
    * throw. A real implementation for vanilla Jira Cloud would need:
@@ -651,17 +651,17 @@ export class JiraNativeAdapter implements TrackerAdapter {
    *      above) for a best-effort flatten to plain text; extend it (or add a sibling
    *      walker) to ALSO collect every `type: "text"` node whose `marks` include a `link`
    *      mark (`{ type: "link", attrs: { href } }`) into `externalLinks`, plus scan plain
-   *      text runs for raw (non-hyperlinked) URLs the way the Notion adapter's
+   *      text runs for raw (non-hyperlinked) URLs the way the Notion Systempter's
    *      `collectLinks()` does.
    *   3. `figmaLinks` is then just `externalLinks.filter(url => /figma\.com\/(file|design|proto)\//i.test(url))`
-   *      — no separate fetch, same as the Notion adapter.
+   *      — no separate fetch, same as the Notion Systempter.
    *   4. Each attachment's `content` field from step 1 is a REST URL requiring the same
-   *      auth header as any other call in this adapter (`this.authHeader`), not a public
-   *      URL — document that for callers the way Notion's adapter documents its own
+   *      auth header as any other call in this Systempter (`this.authHeader`), not a public
+   *      URL — document that for callers the way Notion's Systempter documents its own
    *      URL-expiry caveat.
    */
   async getRichContext(_itemId: string): Promise<RichContext> {
-    throw new JiraNativeAdapterError(
+    throw new JiraNativeSystempterError(
       "getRichContext() is not implemented for jira-native yet. A real implementation " +
         "needs GET /rest/api/3/issue/{key}?fields=comment,attachment plus ADF traversal " +
         "of the description and each comment body for embedded links (reusing/extending " +
@@ -784,7 +784,7 @@ export class JiraNativeAdapter implements TrackerAdapter {
 
     if (!res.ok) {
       const bodyText = await res.text().catch(() => "");
-      throw new JiraNativeAdapterError(
+      throw new JiraNativeSystempterError(
         `Jira API ${init.method} ${path} failed: ${res.status} ${res.statusText}${
           bodyText ? ` — ${bodyText}` : ""
         }`

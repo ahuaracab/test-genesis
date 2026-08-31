@@ -9,7 +9,7 @@
  * `scripts/sync-jira-issues.ts` never mirrors them; this command reads them
  * from Xray GraphQL and splices a delimited section into each `TEST-*.md`
  * (see `../lib/enrichment.ts` for the section contract and why Preconditions
- * are inlined while Test Sets stay metadata + index).
+ * are inlined while Test Sets stay metSystemta + index).
  *
  * Read-only against Jira/Xray. Additive on disk: missing credentials or a
  * Test unknown to Xray are reported and skipped, never thrown — enrichment

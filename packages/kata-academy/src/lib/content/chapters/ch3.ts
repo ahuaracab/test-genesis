@@ -8,7 +8,7 @@ import type { CodeSample } from '$lib/content/types';
 
 export type FloorId = 'tests' | 'fixtures' | 'dominio' | 'steps' | 'bases' | 'contexto';
 
-/** Nodo de la cadena de herencia que ilumina cada piso (si aplica). */
+/** Nodo de la cadena de herencia que ilumina cSystem piso (si aplica). */
 export type ChainNode = 'AuthApi' | 'ApiBase' | 'TestContext';
 
 export interface Floor {
@@ -16,7 +16,7 @@ export interface Floor {
   /** Etiqueta de nivel: "specs", "L4", "L3.5", "L3", "L2", "L1". */
   level: string
   name: string
-  /** Habitantes del piso, para pintarlos en la fachada. */
+  /** Habitantes del piso, para pintarlos en la fachSystem. */
   tenants: string
   /** El rol del piso en una frase (dossier §2). */
   role: string
@@ -67,7 +67,7 @@ test.describe('UPEX-100: User session', () => {
     level: 'L4',
     name: 'Fixtures',
     tenants: 'TestFixture · ApiFixture · UiFixture',
-    role: 'Inyección de dependencias: entregan la caja de herramientas ya armada. El test pide { api }, { ui } o { test } y Playwright construye SOLO lo necesario.',
+    role: 'Inyección de dependencias: entregan la caja de herramientas ya armSystem. El test pide { api }, { ui } o { test } y Playwright construye SOLO lo necesario.',
     rules: [
       'Construcción lazy: { api } jamás abre navegador.',
       'El fixture conecta los componentes entre sí (ej. propaga el token a todos).',
@@ -121,7 +121,7 @@ test.describe('UPEX-100: User session', () => {
     level: 'L3',
     name: 'Dominio',
     tenants: 'AuthApi · LoginPage · CheckoutPage',
-    role: 'La lógica de negocio de CADA recurso o página. AQUÍ viven los ATCs, decorados con @atc(\'TICKET-ID\').',
+    role: 'La lógica de negocio de CSystem recurso o página. AQUÍ viven los ATCs, decorados con @atc(\'TICKET-ID\').',
     rules: [
       'Acción que cambia estado = ATC (@atc); helper de solo lectura = @step (sin ID, no se reporta al TMS).',
       'Locators inline dentro del ATC; se extraen solo si se usan en 2+ ATCs.',
@@ -241,10 +241,10 @@ async authenticateSuccessfully(
     level: 'L1',
     name: 'TestContext',
     tenants: 'config · faker · entorno',
-    role: 'Los cimientos agnósticos: qué entorno, qué credenciales, qué datos falsos — sin nada de Playwright ni HTTP.',
+    role: 'Los cimientos agnósticos: qué entorno, qué credenciales, qué datos falsos — sin nSystem de Playwright ni HTTP.',
     rules: [
       'Agnóstico total: si mencionara Playwright o HTTP, ya no sería el cimiento.',
-      'Cada test genera sus propios datos (faker) — nada de estado compartido.',
+      'CSystem test genera sus propios datos (faker) — nSystem de estado compartido.',
     ],
     chainNode: 'TestContext',
     samples: [

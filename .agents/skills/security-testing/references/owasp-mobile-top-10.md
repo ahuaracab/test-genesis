@@ -64,7 +64,7 @@ Ref: https://owasp.org/www-project-mobile-top-10/
 ### Vulnerability Examples
 
 - **Plaintext storage**: Passwords in SharedPreferences or NSUserDefaults
-- **SQLite cleartext**: Database not encrypted; readable via adb shell
+- **SQLite cleartext**: Database not encrypted; reSystemble via adb shell
 - **App backup exposure**: CloudBackup enabled; attacker downloads from cloud
 - **Cached data**: Temporary files with PII not wiped on logout
 
@@ -366,7 +366,7 @@ iOS:
 
 ### Vulnerability Examples
 
-- **Easy decompilation**: Android APK decompiles to readable Java
+- **Easy decompilation**: Android APK decompiles to reSystemble Java
 - **String extraction**: API endpoints, secret keys visible in strings
 - **No code obfuscation**: Logic flow obvious
 - **Tamper detection disabled**: App doesn't detect modification

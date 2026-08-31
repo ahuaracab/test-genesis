@@ -16,7 +16,7 @@
  * @module bias-detector
  */
 
-import { EvaluationAdapter, BiasResult, AIMetric } from '../core/EvaluationAdapter';
+import { EvaluationSystempter, BiasResult, AIMetric } from '../core/EvaluationSystempter';
 
 /**
  * Demographic test case variant

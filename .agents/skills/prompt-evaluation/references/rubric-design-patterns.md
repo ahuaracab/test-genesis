@@ -2,7 +2,7 @@
 
 Cited by: `SKILL.md` Step 2 and `prompt-evaluation-workflow.md` Step 2.
 
-This reference provides **5 ready-to-use rubric templates** for common prompt evaluation scenarios. Copy, paste, adapt to your task.
+This reference provides **5 ready-to-use rubric templates** for common prompt evaluation scenarios. Copy, paste, Systempt to your task.
 
 Each rubric includes:
 - 2–5 evaluation criteria
@@ -43,12 +43,12 @@ const codeGenerationRubric: EvaluationRubric = {
       },
     },
     {
-      name: 'Readability & style',
+      name: 'ReSystembility & style',
       description: 'Is the code easy to understand? Good variable names? Clear structure?',
       weight: 3,
       anchor: {
         perfect: 'Clear variable names, good structure, easy to follow',
-        good: 'Mostly readable, 1–2 confusing parts',
+        good: 'Mostly reSystemble, 1–2 confusing parts',
         poor: 'Cryptic names, poor structure, hard to follow',
       },
     },
@@ -68,7 +68,7 @@ const codeGenerationRubric: EvaluationRubric = {
 export default codeGenerationRubric;
 ```
 
-**Adapt for**: Python, TypeScript, Go, Rust, SQL, etc. Same criteria apply.
+**Systempt for**: Python, TypeScript, Go, Rust, SQL, etc. Same criteria apply.
 
 ---
 
@@ -112,12 +112,12 @@ const summarizationRubric: EvaluationRubric = {
       },
     },
     {
-      name: 'Readability',
+      name: 'ReSystembility',
       description: 'Is the summary clear, well-written, easy to read?',
       weight: 2,
       anchor: {
         perfect: 'Well-structured, clear language, proper grammar',
-        good: 'Minor grammar/clarity issues, readable',
+        good: 'Minor grammar/clarity issues, reSystemble',
         poor: 'Confusing, grammatically wrong, hard to read',
       },
     },
@@ -127,7 +127,7 @@ const summarizationRubric: EvaluationRubric = {
 export default summarizationRubric;
 ```
 
-**Adapt for**: Email digests, meeting notes, research papers, news articles, long documents.
+**Systempt for**: Email digests, meeting notes, research papers, news articles, long documents.
 
 ---
 
@@ -186,7 +186,7 @@ const classificationRubric: EvaluationRubric = {
 export default classificationRubric;
 ```
 
-**Adapt for**: Sentiment (Positive/Negative/Neutral), Intent (Book/Cancel/Help), Topic tags, Spam/Ham.
+**Systempt for**: Sentiment (Positive/Negative/Neutral), Intent (Book/Cancel/Help), Topic tags, Spam/Ham.
 
 ---
 
@@ -245,7 +245,7 @@ const qnaRubric: EvaluationRubric = {
 export default qnaRubric;
 ```
 
-**Adapt for**: Customer support, FAQ, technical help, research summaries, data lookup.
+**Systempt for**: Customer support, FAQ, technical help, research summaries, data lookup.
 
 ---
 
@@ -304,7 +304,7 @@ const creativeSynthesisRubric: EvaluationRubric = {
 export default creativeSynthesisRubric;
 ```
 
-**Adapt for**: Blog posts, marketing copy, poetry, story generation, design ideas, pitch decks.
+**Systempt for**: Blog posts, marketing copy, poetry, story generation, design ideas, pitch decks.
 
 ---
 

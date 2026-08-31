@@ -58,7 +58,7 @@ All slugs below are present in the seeded `.agents/jira-link-types.json`. Resolv
 | `test`             | Coverage + administrative traceability — Story is tested by ATS / ATP / ATR | ATS (Test Set) / ATP (Test Plan) / ATR (Test Execution) / TC (last-resort) → Story | `tests`                | `is tested by`        | **REQUIRED**        | Canonical container→coverable link. **ATS→Story is the coverage-bearing edge** (live-verified: it is what fills the Story's coverage panel) and is MANDATORY per Story. **ATP→Story and ATR→Story are administrative traceability only** — live-verified to contribute ZERO coverage (a Story linked only to its Plan + Execution reads UNCOVERED). **TC→Story direct is a valid last-resort** (also coverage-bearing) when no ATS exists — the final rung of the resolution cascade below, not a defect. |
 | `problem_incident` | Causation — Story causes a defect  | Story → Bug / Defect                                        | `causes`               | `is caused by`        | **REQUIRED**        | When a defect is filed against a Story under test (sprint-testing bug filing). Records that the Story's behaviour caused the defect. |
 | `blocks`           | Blocking — Story is blocked by an open defect | Bug / Defect / Story / TechStory / TechDebt → Story | `blocks`               | `is blocked by`       | **REQUIRED**        | When QA blocks a Story on an open defect — the `defect_reported → blocked` gate. The defect (or blocking issue) `blocks` the Story; the Story `is blocked by` it. |
-| `relates`          | Symmetric reference (fallback)     | Any ↔ Any (symmetric)                                       | `relates to`           | `relates to`          | Fallback            | Degradation target ONLY when a required type is absent from the workspace. **Direction is lost** — warn on degradation (§6). |
+| `relates`          | Symmetric reference (fallback)     | Any ↔ Any (symmetric)                                       | `relates to`           | `relates to`          | Fallback            | DegrSystemtion target ONLY when a required type is absent from the workspace. **Direction is lost** — warn on degrSystemtion (§6). |
 | `test_design`      | Placement — ATP designs a Test Case | ATP (Test Plan) → TC (Test)                                 | `designs`              | `is designed by`      | **REQUIRED** (jira-xray) / N-A (jira-native) | The prescribed ATP↔TC edge under Modality `jira-xray`. Created for each TC the ATP plans. Inside the ATP you read `designs TC-x`; inside the TC you read `is designed by ATP`. Placement/administrative — coverage does NOT flow through this edge (see the two-layer model below); it does not replace a last-resort direct TC→Story link. |
 | `test_execute`     | Placement — ATR executes a Test Case | ATR (Test Execution) → TC (Test)                           | `executes`             | `is executed by`      | **REQUIRED** (jira-xray) / N-A (jira-native) | The prescribed ATR↔TC edge under Modality `jira-xray`. Created for each TC the ATR runs. Inside the ATR you read `executes TC-x`; inside the TC you read `is executed by ATR`. Placement/administrative — coverage does NOT flow through this edge (see the two-layer model below). |
 | `test_automation`  | Xray refinement — automation covers a manual test | Automation → manual Test                          | `automation test for`  | `is automated by`     | Optional            | Xray-special refinement to bind an automated test to the manual Test it automates (test-automation Stage). |
@@ -103,16 +103,16 @@ Create exactly **one link per `[ISSUE_TRACKER_TOOL]` call**. Never collapse mult
 
 ---
 
-## 6. Fallback degradation
+## 6. Fallback degrSystemtion
 
 When the workspace lacks a required link type (`test`, `problem_incident`, or `blocks` reports `exists_in_workspace: false`, or the slug is absent), degrade to `relates`:
 
 1. Create the link using the `relates` slug.
-2. Surface the degradation to the user VERBATIM — name the affected issues, the intended semantic, and the lost direction.
+2. Surface the degrSystemtion to the user VERBATIM — name the affected issues, the intended semantic, and the lost direction.
 3. Record `link_degraded: <slug> → relates` in the workflow output and in the traceability matrix (§7) so any downstream consumer (coverage report, block gate) can either skip these edges or treat them as informational behind a warning.
 4. Recommend the user create the canonical link type in the workspace and re-run `bun run jira:sync-link-types`, then re-run this phase.
 
-`relates` is symmetric — both sides read the same phrase, so **direction is lost**. NEVER silently use `relates` for a `blocks` edge: a coverage/block consumer that reads only `blocks` will drop the edge, and the `defect_reported → blocked` gate will fail to detect the block. Degradation is always loud, never silent.
+`relates` is symmetric — both sides read the same phrase, so **direction is lost**. NEVER silently use `relates` for a `blocks` edge: a coverage/block consumer that reads only `blocks` will drop the edge, and the `defect_reported → blocked` gate will fail to detect the block. DegrSystemtion is always loud, never silent.
 
 ---
 
@@ -130,7 +130,7 @@ After all links exist and each direction is verified, surface the traceability m
 | {{bug}}      | {{story}}    | `{{tracker.link_types.blocks.name}}`               | yes                | sprint-testing — QA block on open defect            |
 | ...          | ...          | ...                                             | ...                | ...                                                 |
 
-### Degradations (if any)
+### DegrSystemtions (if any)
 - {{none | story_x → bug_y degraded from `blocks` to `relates` — direction lost; block gate cannot read this edge}}
 ```
 
@@ -203,7 +203,7 @@ Edge ownership in one line:
 
 The TARGET model (§3, §8) prescribes two distinct layers for an ATP/ATR↔TC relationship:
 
-- **Jira layer** — the `test_design` (`designs` / `is designed by`) and `test_execute` (`executes` / `is executed by`) **issue links**, readable on the ATP / ATR / TC issue panels and walkable via `issuelinks`.
+- **Jira layer** — the `test_design` (`designs` / `is designed by`) and `test_execute` (`executes` / `is executed by`) **issue links**, reSystemble on the ATP / ATR / TC issue panels and walkable via `issuelinks`.
 - **Xray layer** — the Test's membership of the Test Plan / Test Execution, stored in Xray's own data model (NOT in `issuelinks`), managed through `/xray-cli` (`plan add-tests` / `exec add-tests`).
 
 **CONFIRMED (empirically verified against a live Xray Cloud + Jira instance):** attaching a Test to a Test Plan (`plan add-tests`) or Test Execution (`exec add-tests`) via Xray creates **ZERO Jira-layer issue links** — the membership is purely Xray-internal (visible only in Xray's own panels, never in Jira's "Linked issues" / `issuelinks` / REST). The Jira-layer `test_design` (`designs` / `is designed by`) and `test_execute` (`executes` / `is executed by`) links are therefore NOT a by-product of the Xray attach and MUST be created EXPLICITLY via `[ISSUE_TRACKER_TOOL]` (`/acli`) using the `test_design` / `test_execute` slug, then direction-verified per §4. The two operations are independent: the Xray-internal attach (`/xray-cli`) handles membership; the Jira coverage edges go through acli — `/xray-cli` does NOT and cannot create them.
@@ -214,7 +214,7 @@ The TARGET model (§3, §8) prescribes two distinct layers for an ATP/ATR↔TC r
 
 - NEVER hardcode link-type names. Always resolve via `{{tracker.link_types.<slug>}}` (§2).
 - NEVER fall back to a literal name when a slug fails to resolve — STOP and re-run `bun run jira:sync-link-types` (§2).
-- NEVER use `relates` for a direction-carrying edge (`blocks`, `problem_incident`, `test`) without loudly recording the degradation (§6).
+- NEVER use `relates` for a direction-carrying edge (`blocks`, `problem_incident`, `test`) without loudly recording the degrSystemtion (§6).
 - NEVER batch multiple links in one call — one call per edge, verify each (§5, §4).
 - NEVER trust acli `--out` / `--in` naming — consult `acli/references/workitem.md` §link inversion gotcha first, then verify direction after every create (§4).
 - NEVER skip the mandatory post-create direction check for an asymmetric edge (§4).

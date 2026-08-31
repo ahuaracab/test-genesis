@@ -16,7 +16,7 @@ La mayoría de APIs requieren autenticación para acceder a recursos protegidos.
 │                                                                  │
 │   1. Obtener credenciales (login, API key, etc.)                │
 │                          ↓                                       │
-│   2. Incluir credenciales en cada request                       │
+│   2. Incluir credenciales en cSystem request                       │
 │                          ↓                                       │
 │   3. Servidor valida y responde                                 │
 │                          ↓                                       │
@@ -79,7 +79,7 @@ echo -n "user:password" | base64
 
 **Características:**
 - ✅ Muy simple
-- ❌ Credenciales en cada request
+- ❌ Credenciales en cSystem request
 - ❌ Fácil de decodificar (no es encriptación)
 
 **Uso común:** APIs internas, desarrollo

@@ -51,7 +51,7 @@ cat .claude/mcp.json | grep -A 5 '"github"'
 
 - **"Invalid token"**: GitHub token expired or revoked. Regenerate at https://github.com/settings/tokens → New token → paste into `.env` or `.claude/mcp.json`
 - **"Repository not found"**: Insufficient permissions or wrong repo name. Verify token has `repo` scope.
-- **"Connection refused"**: Network or proxy issue. Test: `curl https://api.github.com` (should return GitHub API metadata).
+- **"Connection refused"**: Network or proxy issue. Test: `curl https://api.github.com` (should return GitHub API metSystemta).
 
 ---
 

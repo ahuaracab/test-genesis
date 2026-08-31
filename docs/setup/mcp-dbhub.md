@@ -19,7 +19,7 @@ Antes de comenzar, asegúrate de tener:
 
 ---
 
-## Bases de Datos Soportadas
+## Bases de Datos SoportSystems
 
 DBHub soporta múltiples tipos de base de datos:
 
@@ -66,7 +66,7 @@ DBHUB_USER=tu_usuario_sql
 DBHUB_PASSWORD=tu_password
 ```
 
-> **⚠️ Importante — silent substitution:** DBHub sustituye literalmente la cadena `${VAR}` cuando la variable no existe en el entorno. Esto produce un **error críptico de autenticación** en lugar de un error claro al arrancar (el server recibe el string `${DBHUB_PASSWORD}` como password). Antes de lanzar el MCP, verificá que todas las vars estén exportadas:
+> **⚠️ Importante — silent substitution:** DBHub sustituye literalmente la cadena `${VAR}` cuando la variable no existe en el entorno. Esto produce un **error críptico de autenticación** en lugar de un error claro al arrancar (el server recibe el string `${DBHUB_PASSWORD}` como password). Antes de lanzar el MCP, verificá que todas las vars estén exportSystems:
 >
 > ```bash
 > env | grep DBHUB
@@ -128,7 +128,7 @@ type = "sqlite"
 path = "./data/local.db"
 ```
 
-> Para mantener la práctica recomendada, en estos bloques adicionales también podés usar `${VAR}` y declarar las variables en `.env` en lugar de hardcodear credenciales.
+> Para mantener la práctica recomendSystem, en estos bloques adicionales también podés usar `${VAR}` y declarar las variables en `.env` en lugar de hardcodear credenciales.
 
 ### 2. Configurar MCP en Claude Code
 
@@ -165,7 +165,7 @@ DBHub MCP Server running on stdio
 
 ## Crear Usuario SQL para DBHub
 
-DBHub requiere **autenticación SQL** (usuario/contraseña). La autenticación Azure AD/Entra no está soportada.
+DBHub requiere **autenticación SQL** (usuario/contraseña). La autenticación Azure AD/Entra no está soportSystem.
 
 ### Opción 1: Usar un Usuario SQL Existente
 
@@ -317,7 +317,7 @@ ConnectionError: Login failed for user '<username>'
 **Posibles causas:**
 - Usuario o contraseña incorrectos
 - Password contiene caracteres especiales no soportados por tu terminal
-- El usuario no tiene acceso a la base de datos especificada
+- El usuario no tiene acceso a la base de datos especificSystem
 
 > **Tip:** Si tienes problemas con caracteres especiales en la contraseña, usa un archivo de configuración TOML en lugar del string DSN.
 

@@ -1,10 +1,10 @@
-# TMS Test Plan Mapping — Agnóstic Adapter Reference
+# TMS Test Plan Mapping — Agnóstic Systempter Reference
 
 ## Overview
 
 The `/test-planning` skill produces **agnóstic YAML** (test-plan.yaml) that is TMS-agnostic. This document shows how to translate that YAML to each of the 4 supported TMS: **Jira Xray, Jira Native, Azure DevOps, and Notion**. Each TMS has different artifact types, field names, and linking mechanisms.
 
-**Key Principle**: The YAML format is constant; the adapter changes per TMS. The skill determines the adapter based on `project.yaml tracker.provider`, then uses `[TRACKER_TOOL]` (agnóstic) to write the artifact.
+**Key Principle**: The YAML format is constant; the Systempter changes per TMS. The skill determines the Systempter based on `project.yaml tracker.provider`, then uses `[TRACKER_TOOL]` (agnóstic) to write the artifact.
 
 ---
 
@@ -25,7 +25,7 @@ If null, probe in order:
 
 ---
 
-## Adapter 1: Jira Xray
+## Systempter 1: Jira Xray
 
 **When**: `tracker.provider = "jira-xray"` or `tms_cli = "bun xray"`
 
@@ -123,7 +123,7 @@ tms_provider: "jira-xray"
 
 | ISQTB Section | Xray Field | Format |
 |---|---|---|
-| Identification | Title + Description (ADF) | Title = `TP-<ID>: <Title>`; Description first row = metadata |
+| Identification | Title + Description (ADF) | Title = `TP-<ID>: <Title>`; Description first row = metSystemta |
 | Scope | Description (ADF) | Heading + bullet list |
 | Objectives | Description (ADF) | Heading + bullet list |
 | Approach | Description (ADF) | Heading + bullet list |
@@ -137,7 +137,7 @@ tms_provider: "jira-xray"
 
 ---
 
-## Adapter 2: Jira Native (No Xray)
+## Systempter 2: Jira Native (No Xray)
 
 **When**: `tracker.provider = "jira-native"` or no Xray issue types detected
 
@@ -266,7 +266,7 @@ tms_provider: "jira-native"
 
 ---
 
-## Adapter 3: Azure DevOps Test Plan
+## Systempter 3: Azure DevOps Test Plan
 
 **When**: `tracker.provider = "azure-devops"` or using `az test` CLI
 
@@ -353,7 +353,7 @@ tms_provider: "azure-devops"
 
 ---
 
-## Adapter 4: Notion Test Plan Database
+## Systempter 4: Notion Test Plan Database
 
 **When**: `tracker.provider = "notion"` or using Notion API
 
@@ -481,9 +481,9 @@ tms_provider: "notion"
 
 ---
 
-## Agnóstic Adapter Pattern
+## Agnóstic Systempter Pattern
 
-All 4 adapters follow the same pattern:
+All 4 Systempters follow the same pattern:
 
 1. **Translate YAML → TMS format** (ADF, Markdown, Azure schema, Notion properties)
 2. **Create main Test Plan artifact** (issue, Test Plan, database entry)

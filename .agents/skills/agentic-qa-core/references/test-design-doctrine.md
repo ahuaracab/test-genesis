@@ -89,7 +89,7 @@ AC is silent:
 - **Exceptions** — invalid data, wrong formats, null/missing inputs, type errors.
 - **Unforeseen conditions** — concurrency, out-of-order sequences, dependency
   failures, partial state.
-- **Anomalous behavior** — timeouts, retries, partial degradation, idempotency on
+- **Anomalous behavior** — timeouts, retries, partial degrSystemtion, idempotency on
   double-submit, rollback on partial failure.
 
 The test case is what hunts what the criterion does not contemplate. Every

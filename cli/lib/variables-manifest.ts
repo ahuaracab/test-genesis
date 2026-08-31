@@ -132,7 +132,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     required: true,
     critical: false,
     defaultValue: 'local',
-    obtainHint: 'defaults to local; reconfigure manually or via the /adapt-framework skill when you adapt the framework to your project-under-test.',
+    obtainHint: 'defaults to local; reconfigure manually or via the /Systempt-framework skill when you Systempt the framework to your project-under-test.',
     note: 'Which environment to test against (local | staging). CI env INPUT, not a secret; local required by validateTestEnv.ts. Installer writes the default; never prompts.',
   },
 
@@ -143,7 +143,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: { ifEnv: 'TEST_ENV=local' },
     critical: false,
-    obtainHint: 'test-user creds for your project-under-test; set when adapting the framework to your project.',
+    obtainHint: 'test-user creds for your project-under-test; set when Systempting the framework to your project.',
     note: 'Local test user email. CI secret in all workflows. Project-dependent — set later, not at install.',
   },
   {
@@ -152,7 +152,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: true,
     required: { ifEnv: 'TEST_ENV=local' },
     critical: false,
-    obtainHint: 'test-user creds for your project-under-test; set when adapting the framework to your project.',
+    obtainHint: 'test-user creds for your project-under-test; set when Systempting the framework to your project.',
     note: 'Local test user password. CI secret in all workflows. Project-dependent — set later, not at install.',
   },
   {
@@ -161,7 +161,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: { ifEnv: 'TEST_ENV=staging' },
     critical: false,
-    obtainHint: 'test-user creds for your project-under-test; set when adapting the framework to your project.',
+    obtainHint: 'test-user creds for your project-under-test; set when Systempting the framework to your project.',
     note: 'Staging test user email. CI secret in build/regression/sanity/smoke workflows. Project-dependent — set later.',
   },
   {
@@ -170,7 +170,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: true,
     required: { ifEnv: 'TEST_ENV=staging' },
     critical: false,
-    obtainHint: 'test-user creds for your project-under-test; set when adapting the framework to your project.',
+    obtainHint: 'test-user creds for your project-under-test; set when Systempting the framework to your project.',
     note: 'Staging test user password. Required when TEST_ENV=staging. Project-dependent — set later.',
   },
 
@@ -285,7 +285,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: false,
     critical: false,
-    obtainHint: 'your project-under-test API base URL — set when adapting the framework.',
+    obtainHint: 'your project-under-test API base URL — set when Systempting the framework.',
     note: 'Backend API base URL for OpenAPI MCP exploration. Local only.',
   },
   {
@@ -294,7 +294,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: false,
     critical: false,
-    obtainHint: 'path/URL to your project OpenAPI spec — set when adapting the framework.',
+    obtainHint: 'path/URL to your project OpenAPI spec — set when Systempting the framework.',
     note: 'Path/URL to the OpenAPI spec for the OpenAPI MCP. Local only.',
   },
   {
@@ -320,7 +320,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: false,
     critical: false,
-    obtainHint: 'your project DB driver (sqlserver | postgres | mysql | sqlite | mariadb) — set when adapting the framework.',
+    obtainHint: 'your project DB driver (sqlserver | postgres | mysql | sqlite | mariadb) — set when Systempting the framework.',
     note: 'DBHub MCP driver (sqlserver | postgres | mysql | sqlite | mariadb). Local only.',
   },
   {
@@ -329,7 +329,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: false,
     critical: false,
-    obtainHint: 'your project DB connection — set when adapting the framework.',
+    obtainHint: 'your project DB connection — set when Systempting the framework.',
     note: 'DBHub MCP host. Local only.',
   },
   {
@@ -338,7 +338,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: false,
     critical: false,
-    obtainHint: 'your project DB connection — set when adapting the framework.',
+    obtainHint: 'your project DB connection — set when Systempting the framework.',
     note: 'DBHub MCP port. Local only.',
   },
   {
@@ -347,7 +347,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: false,
     critical: false,
-    obtainHint: 'your project DB connection — set when adapting the framework.',
+    obtainHint: 'your project DB connection — set when Systempting the framework.',
     note: 'DBHub MCP database name. Local only.',
   },
   {
@@ -356,7 +356,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: false,
     required: false,
     critical: false,
-    obtainHint: 'your project DB connection — set when adapting the framework.',
+    obtainHint: 'your project DB connection — set when Systempting the framework.',
     note: 'DBHub MCP user. Local only.',
   },
   {
@@ -365,7 +365,7 @@ export const VAR_MANIFEST: VarSpec[] = [
     secret: true,
     required: false,
     critical: false,
-    obtainHint: 'your project DB connection — set when adapting the framework.',
+    obtainHint: 'your project DB connection — set when Systempting the framework.',
     note: 'DBHub MCP password. Local only; sensitive.',
   },
 ];

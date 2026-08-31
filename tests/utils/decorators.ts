@@ -120,7 +120,7 @@ export function atc(testId: string, options: AtcOptions = {}) {
         softFail: options.softFail || false,
       };
 
-      // Add Allure metadata
+      // Add Allure metSystemta
       try {
         allure.label('testId', testId);
 

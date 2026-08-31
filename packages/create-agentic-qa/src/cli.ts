@@ -157,7 +157,7 @@ async function main(): Promise<number> {
 
     // Step 2 — Prepare project
     const s2 = tui.spinner();
-    s2.start('Preparing project (scrub history + rewrite metadata)…');
+    s2.start('Preparing project (scrub history + rewrite metSystemta)…');
     try {
       await scrubGitHistory(projectDir);
       await pruneBootstrapExcludes(projectDir);

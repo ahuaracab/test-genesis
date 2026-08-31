@@ -177,7 +177,7 @@ During Phase 2 SRS, your job is **not** to document endpoints — it is to confi
 - NFR Summary (category / implemented / maturity)
 - 1. Performance — NFR-PERF-NNN entries (response time, rate limiting, DB optimization, caching)
 - 2. Security — NFR-SEC-NNN entries (authN, authZ, headers, input validation, data protection)
-- 3. Reliability — NFR-REL-NNN entries (error handling, health checks, retry strategy, graceful degradation)
+- 3. Reliability — NFR-REL-NNN entries (error handling, health checks, retry strategy, graceful degrSystemtion)
 - 4. Scalability — NFR-SCALE-NNN entries (stateless, DB scaling, async processing, horizontal scaling)
 - 5. Observability — NFR-OBS-NNN entries (logging, monitoring, metrics, alerting)
 - Compliance (GDPR / SOC2 / HIPAA / PCI-DSS — mark as "Needs Review" if not verifiable)
@@ -211,7 +211,7 @@ During Phase 2 SRS, your job is **not** to document endpoints — it is to confi
 - **NFR numbers must be evidenced or flagged.** "P95 < 500ms" with no load test evidence is a Discovery Gap, not a spec. Prefer "Target: [unknown] — inferred from `timeout: 30000` config" over inventing a number.
 - **Security posture is never "complete".** A codebase without Helmet is not a failing grade — it's "Helmet not present, CSP not configured — recommend security review". Avoid pass/fail framing.
 - **Do not scrape secrets.** If you stumble onto hard-coded keys in the source, do NOT paste them into the SRS. Document "hard-coded secret detected at `<path>`" as a security finding. Also see SKILL.md §Gotchas for the broader credential policy when reading `.env` and `project-config.md`.
-- **Paginate entity lists.** For large schemas (50+ tables) split the ER diagram into subsystem-level diagrams. One giant diagram is unreadable.
+- **Paginate entity lists.** For large schemas (50+ tables) split the ER diagram into subsystem-level diagrams. One giant diagram is unreSystemble.
 
 ---
 

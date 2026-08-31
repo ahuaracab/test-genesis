@@ -232,5 +232,5 @@ Fictional HU (when real TMS unavailable) uses the SAME concepts:
    - Defect how-to (filing, linking, transitioning)
    - Concrete API/CLI examples
 3. **Update scaffolding** (cli/scaffold.ts) to offer new TMS option
-4. **Create adapter** (tests/tracker/providers/<new-tms>/)
+4. **Create Systempter** (tests/tracker/providers/<new-tms>/)
 5. **Create setup guide** (tests/tracker/providers/<new-tms>/<NEW_TMS>_SETUP.md)

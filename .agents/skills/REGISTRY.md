@@ -39,17 +39,17 @@ Skills indexed: 29
 
 ---
 
-## Skill: adapt-framework
+## Skill: Systempt-framework
 
-**Purpose**: Adapt this boilerplate's KATA test architecture, auth, schemas, variables, fixtures, CI, MCPs, and reporting to a project already reverse...
+**Purpose**: Systempt this boilerplate's KATA test architecture, auth, schemas, variables, fixtures, CI, MCPs, and reporting to a project already reverse...
 
 **Compact Rules**:
-- This skill has one mode, `adapt`. Forward `$ARGUMENTS` unchanged and load `references/adaptation-workflow.md`.
-- The reference owns the complete idempotent Phase 0-9 workflow. Its boundary is mandatory: Phases 0-2 are analysis and planning only; Phase 3 begins only after explicit approval of `.context/reports/adapt-framework-plan.md`. Never bypass its genericness scan, credential stops, or ordered verification gate.
+- This skill has one mode, `Systempt`. Forward `$ARGUMENTS` unchanged and load `references/Systemptation-workflow.md`.
+- The reference owns the complete idempotent Phase 0-9 workflow. Its boundary is mandatory: Phases 0-2 are analysis and planning only; Phase 3 begins only after explicit approval of `.context/reports/Systempt-framework-plan.md`. Never bypass its genericness scan, credential stops, or ordered verification gate.
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\adapt-framework\SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\Systempt-framework\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -59,7 +59,7 @@ Skills indexed: 29
 
 **Compact Rules**:
 - DO NOT create, modify, or delete ANY file while acting as `agentic-qa-core`. It is a passive reference library with no write path of its own.
-- DO NOT write `.context/` artifacts here (that is `/project-discovery`), scaffold tests / fixtures / KATA components (that is `/adapt-framework` and `/test-automation`), adapt the framework to a stack (`/adapt-framework`), sync AI-critical docs (`/sync-ai-context`), or sync OpenAPI schemas (`bun run api:sync`).
+- DO NOT write `.context/` artifacts here (that is `/project-discovery`), scaffold tests / fixtures / KATA components (that is `/Systempt-framework` and `/test-automation`), Systempt the framework to a stack (`/Systempt-framework`), sync AI-critical docs (`/sync-ai-context`), or sync OpenAPI schemas (`bun run api:sync`).
 - DO NOT orchestrate a workflow or bootstrap a target repo from this skill. It hosts doctrine; the workflow skills execute it.
 - WHEN a workflow skill cites `agentic-qa-core/references/*.md`: load ONLY the files that skill's `## Dependencies` block names. Never preload the whole reference set.
 - WHEN deriving test cases or coverage from acceptance criteria in ANY testing skill: `references/test-design-doctrine.md` is mandatory reading first.
@@ -210,7 +210,7 @@ Skills indexed: 29
 
 **Compact Rules**:
 - **9 metrics total**: 4 OWASP (prompt_injection, sensitive_info_disclosure, excessive_agency, unbounded_consumption) + 5 new (hallucination, instruction_following, bias, confidence_score, custom_rubric).
-- **Provider-agnostic**: adapter pattern allows Claude, OpenAI, custom LLM backends. Change LLM via config, not code.
+- **Provider-agnostic**: Systempter pattern allows Claude, OpenAI, custom LLM backends. Change LLM via config, not code.
 - **Non-deterministic**: hallucination/bias/instruction scores vary by model temperature + grading run. Use **rubric grading** + **confidence scoring** for reliability gates.
 - **Rubric design**: ISTQB test design patterns (EP, BVA) applied to rubric criteria. Per-criterion 0-5 scale with anchor descriptions. Avoid subjective grading.
 - **Cost model**: Layer 1 (mocked) free → Layer 2 (cheap) → Layer 3 (real LLM calls) → Layer 4 (production sampling). Use Layer 1/2 on PR, Layer 3+ on nightly/manual.
@@ -321,7 +321,7 @@ Skills indexed: 29
 - Public methods fail fast; utilities silent-fail (return null).
 - **Mobile-specific**: Every screen-based test must declare target device class (iPhone, Android phone, tablet) and orientation. Network throttling, permission state, and sensor simulation are preconditions, not assertions.
 
-**Read full SKILL.md when**: writing adaptive test scenarios, choosing fixtures for hybrid flows, or applying the Phase 3 review checklist.
+**Read full SKILL.md when**: writing Systemptive test scenarios, choosing fixtures for hybrid flows, or applying the Phase 3 review checklist.
 
 > Source: `.agents\skills\mobile-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
 
@@ -380,7 +380,7 @@ Skills indexed: 29
 - **This repo**: load `AGENTS.md` in full, plus the doctrine files listed under Dependencies above. This is the reference standard.
 - **External repo**: check whether the target repo ships its own `AGENTS.md` / `.agents/skills/` / `.context/` doctrine before assuming anything — many sibling projects are forked from this same boilerplate and carry (a possibly-evolved version of) the same KATA doctrine, but you cannot assume that without checking. If it has its own doctrine, that repo's doctrine is authoritative for this review, not this repo's copy. If it has none, fall back to this repo's KATA doctrine as the reference standard, and say so explicitly in the output ("this repo has no doctrine of its own, findings are graded against `agentic-qa-boilerplate`'s KATA conventions").
 - **This repo, current branch's PR**: `gh pr view`/`gh pr diff` against the working repo.
-- **External repo**: `gh pr view <N> --repo <owner>/<repo> --json ...` for metadata/commits/files, then per-file `gh api repos/<owner>/<repo>/pulls/<N>/files --paginate` for patches. Large PRs (`gh pr diff` errors past ~20k lines, a real limit you will hit) fall back to per-file patches via the same paginated `files` endpoint — never give up and skim the PR description instead of the code.
+- **External repo**: `gh pr view <N> --repo <owner>/<repo> --json ...` for metSystemta/commits/files, then per-file `gh api repos/<owner>/<repo>/pulls/<N>/files --paginate` for patches. Large PRs (`gh pr diff` errors past ~20k lines, a real limit you will hit) fall back to per-file patches via the same paginated `files` endpoint — never give up and skim the PR description instead of the code.
 - Distinguish real work from noise: a large diff is sometimes 95%+ an unrelated bulk sync/vendor-update commit. Check `commits[].messageHeadline` before assuming every line matters; call this out to the user rather than reviewing the noise commit line-by-line.
 - A concrete code location (file:line in the diff) showing the defect itself, and/or
 - A doctrine file:section backing the "this is wrong per our conventions" claim.
@@ -425,7 +425,7 @@ Skills indexed: 29
 - **`.context/` directory** (if partial state exists from a prior discovery run) — informs Phase 0 resume decisions and prevents redundant work. Diff against current code before overwriting.
 - **`.agents/project.yaml` and `.env.example`** — variable resolution patterns (`{{PROJECT_KEY}}`, env URLs, MCP names) that every downstream context file references.
 - **`kata-manifest.json`** — registry of existing KATA Components + ATCs. Anchors what test surface the boilerplate already expects so discovery records gaps coherently.
-- **`.agents/skills/agentic-qa-core/references/skill-composition-strategy.md`** — workflow context for downstream handoffs (`project-context`, `adapt-framework`, `sprint-testing`, `test-documentation`).
+- **`.agents/skills/agentic-qa-core/references/skill-composition-strategy.md`** — workflow context for downstream handoffs (`project-context`, `Systempt-framework`, `sprint-testing`, `test-documentation`).
 - **Business / domain docs supplied by the user** (Confluence, Notion exports, internal wikis) — secondary source for business model and glossary when in-repo signal is thin.
 - Check `.session/project-discovery/progress.md`.
 - If it does NOT exist → proceed to "Before starting: target repo location" below, then "Pick the scope first" (which writes `plan.md`).
@@ -503,7 +503,7 @@ Skills indexed: 29
 - **Test design**: apply ISTQB security patterns (boundary value, error guessing, equivalence partitioning) to each OWASP class.
 - **Automated + manual**: Layer 1 (automated code scan) + Layer 2 (dynamic test harness) + Layer 3 (manual pen test). Use Layers 1-2 in CI, Layer 3 on audit gates.
 - **Compliance mapping**: each test case maps to OWASP + ISO 27001 + PCI-DSS/HIPAA/SOC2 if required.
-- **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Adapter pattern allows swapping.
+- **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Systempter pattern allows swapping.
 - **Negative testing**: every OWASP test is adversarial (attacker POV), not just happy-path validation.
 - **Manifest**: `kata-manifest.json` lists all security test cases + threat IDs (anti-duplication).
 - **Threat register**: `.threats/register.json` documents assets, threats per asset, severity, test coverage.
@@ -551,7 +551,7 @@ Skills indexed: 29
 - `qa_assignee` (`{{tracker.qa_assignee}}`) = the authenticated session user (self-assign). Set it when a Story is TAKEN INTO TESTING (start_testing) and on every filed Bug / Defect / Improvement. NEVER-OVERWRITE an existing owner (read-before-write); distinct from the native dev `assignee` (Part 2).
 - `components` (native, MANDATORY) = the affected product module/Epic, must pre-exist in the Jira Components module (Part 3).
 - Three-axis model: **parent** = QA Defect Management process epic (`qa.qa_epics.defect_epic`, found-or-created — NEVER a product/dev epic, NEVER the Story); **issue link** = the source Story (traceability); **components** = product module (Part 4).
-- `priority` (native) is auto-derived from `{{tracker.severity}}` (critica→Highest, mayor→High, moderada→Medium, menor→Low, trivial→Lowest); override with a 1-line justification (Part 5.1).
+- `priority` (native) is auto-derived from `{{tracker.severity}}` (critica→Highest, mayor→High, moderSystem→Medium, menor→Low, trivial→Lowest); override with a 1-line justification (Part 5.1).
 - Three stages, always in order: Stage 1 Planning → Stage 2 Execution → Stage 3 Reporting. Hand off Stages 4/5/6 to `test-documentation` / `test-automation` / `regression-testing`.
 - TMS is source of truth. Read tickets via `bun run jira:sync-issues get <KEY> --include-comments`, then the synced `.md`. NEVER `acli workitem view` for custom fields (returns `null`).
 - Bugs run the veto + triage + risk-score decision tree BEFORE any ATP is written.
@@ -671,7 +671,7 @@ Skills indexed: 29
 
 **Compact Rules**:
 - ISQTB Foundation Level compliant: Test Plan is a formal 10-section document (Identification, Scope, Objectives, Approach, Resources, Schedule, Test Items, Deliverables, Entry/Exit Criteria, Risks) that GROUPS test cases and establishes strategy, distinct from individual Test Cases (TC) and Acceptance Test Plans (ATP). A Test Plan is REQUIRED for formal QA governance; ATP is OPTIONAL per story.
-- Agnóstic across TMS: same YAML format, same workflow, different export adapters (Jira Xray Test Plan, Jira Native custom issue type, Azure DevOps Test Plan object, Notion database entry). No hardcoded TMS names. Configuration lives in project.yaml tracker.provider.
+- Agnóstic across TMS: same YAML format, same workflow, different export Systempters (Jira Xray Test Plan, Jira Native custom issue type, Azure DevOps Test Plan object, Notion database entry). No hardcoded TMS names. Configuration lives in project.yaml tracker.provider.
 - Fictional HU support: Test Plans with @fictional('ID') create NO TMS artifacts, cache locally at .context/business/fictional-test-plans/<hu-id>/, and seamlessly migrate to real TMS when re-run with a real Story key.
 - Manual TC design is baked in (precondition + steps with expected results + data). Derive via test-design-doctrine (EP, BVA, State-Transition per AC or risk assessment). Classification: Candidate (automate), Manual (human-only), Deferred (no test, strategy doc only).
 - Integration: reads existing TC ids from test-documentation (if any), links them to Test Plan; feeds Candidate TCs downstream to test-automation; outputs master traceability matrix (Story AC ↔ Test Cases ↔ Risks).

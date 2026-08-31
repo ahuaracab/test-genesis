@@ -366,10 +366,10 @@ export function validateHookCompatibility(root = process.cwd()): string[] {
       errors.push('Shared personality hook must reference AGENTS.md and must not treat CLAUDE.md as canonical.');
     }
     if (!plugin.includes('../../.agents/hooks/personality-reinject.mjs')) {
-      errors.push('OpenCode personality adapter must import the shared hook contract.');
+      errors.push('OpenCode personality Systempter must import the shared hook contract.');
     }
     if (plugin.includes('output.system =')) {
-      errors.push('OpenCode personality adapter must mutate output.system in place.');
+      errors.push('OpenCode personality Systempter must mutate output.system in place.');
     }
     for (const duplicate of ['.claude/hooks/personality-reinject.js', '.codex/hooks/personality-reinject.js']) {
       if (existsSync(join(resolvedRoot, duplicate))) {

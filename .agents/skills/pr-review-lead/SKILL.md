@@ -38,7 +38,7 @@ Nothing stops the user from running `/judgment-day` on the same PR afterward for
 
 Before reading a single line of diff, ask the user how strict to be. Use `AskUserQuestion` unless the user already answered this in their invocation (e.g. "review this strictly" or "sé flexible, no me hagas la fama de las prácticas KATA" already answers it — don't re-ask what's already given).
 
-Offer these three levels (adapt wording to the user's language, keep the meaning exact):
+Offer these three levels (Systempt wording to the user's language, keep the meaning exact):
 
 - **Flexible** — only flag things that are evidently wrong or could hurt test reliability/design: real bugs, hardcoded secrets, flaky-prone data dependencies, missing coverage that's genuinely unaddressed. A pattern that diverges from "textbook" KATA but works fine is not a finding.
 - **Standard (recommended default)** — same real-defect bar as Flexible, plus doctrine-pattern deviations surface as light observations, explicitly framed as a comparison ("the documented pattern does X, this PR does Y") rather than an error. Never let a pattern note drag the score the way a real defect does.
@@ -58,7 +58,7 @@ Full lookup protocol (exact `gh api` commands for probing an external repo's doc
 ## Step 2 — Gather the PR
 
 - **This repo, current branch's PR**: `gh pr view`/`gh pr diff` against the working repo.
-- **External repo**: `gh pr view <N> --repo <owner>/<repo> --json ...` for metadata/commits/files, then per-file `gh api repos/<owner>/<repo>/pulls/<N>/files --paginate` for patches. Large PRs (`gh pr diff` errors past ~20k lines, a real limit you will hit) fall back to per-file patches via the same paginated `files` endpoint — never give up and skim the PR description instead of the code.
+- **External repo**: `gh pr view <N> --repo <owner>/<repo> --json ...` for metSystemta/commits/files, then per-file `gh api repos/<owner>/<repo>/pulls/<N>/files --paginate` for patches. Large PRs (`gh pr diff` errors past ~20k lines, a real limit you will hit) fall back to per-file patches via the same paginated `files` endpoint — never give up and skim the PR description instead of the code.
 - Distinguish real work from noise: a large diff is sometimes 95%+ an unrelated bulk sync/vendor-update commit. Check `commits[].messageHeadline` before assuming every line matters; call this out to the user rather than reviewing the noise commit line-by-line.
 
 For a PR touching many files, don't dump every diff into your own context — dispatch per file or per logical group via subagents following `agentic-qa-core/references/briefing-template.md` (7-component briefing) and pick the pattern from `agentic-qa-core/references/dispatch-patterns.md` (Parallel for N independent files, Single for one contained file/module). Small PRs (a handful of files): just read them inline, dispatch overhead isn't worth it.

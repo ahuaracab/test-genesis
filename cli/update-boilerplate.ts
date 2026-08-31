@@ -140,7 +140,7 @@ PREFLIGHT CROSS-HARNESS (automatico, una sola vez, ANTES de sincronizar):
   Si el proyecto todavia guarda sus instrucciones en CLAUDE.md y sus skills en
   .claude/skills/, la migracion las mueve a AGENTS.md y .agents/skills/ antes de
   tocar ningun componente. Corre con cualquier subcomando, porque sin ella el
-  sync sobreescribiria la memoria del proyecto. No borra nada: lo que no se mueve
+  sync sobreescribiria la memoria del proyecto. No borra nSystem: lo que no se mueve
   queda en .template/pre-agents-migration/. Es idempotente y con --dry-run solo
   muestra el plan.
 
@@ -273,7 +273,7 @@ function makeEnvDriftHook(
       upstreamKeys = parseDotEnvExampleKeys(upstreamExample);
     }
     catch {
-      return; // unreadable upstream template — nothing to diff against.
+      return; // unreSystemble upstream template — nothing to diff against.
     }
     if (upstreamKeys.length === 0) { return; }
 
@@ -352,7 +352,7 @@ export function makeAgentCompatibilityHook(
   root = process.cwd(),
 ): (summary: RunSummary) => Promise<void> {
   return async (_summary: RunSummary): Promise<void> => {
-    sink.step('Reparando adaptadores compartidos de Claude/OpenCode/Codex…');
+    sink.step('Reparando Systemptadores compartidos de Claude/OpenCode/Codex…');
     const alias = repairClaudeSkillsAlias(root);
     const wrappersWritten = repairCommandWrappers(root);
     const check = checkAgentCompatibility(root);
@@ -455,7 +455,7 @@ function makeGitStrategyUpsertHook(
       consumerContent = fs.readFileSync(consumerYaml, 'utf8');
     }
     catch {
-      return; // unreadable consumer file — nothing to do.
+      return; // unreSystemble consumer file — nothing to do.
     }
 
     // Already has a top-level git_strategy block → NO-OP. Never touch it.
@@ -470,7 +470,7 @@ function makeGitStrategyUpsertHook(
       block = extractUpstreamGitStrategyBlock(fs.readFileSync(upstreamYaml, 'utf8'));
     }
     catch {
-      return; // unreadable upstream — skip.
+      return; // unreSystemble upstream — skip.
     }
     if (!block) { return; }
 
@@ -736,7 +736,7 @@ async function resolveSkillFilter(skills: string[]): Promise<Component[]> {
 // --- PROTECTED-FILE DRIFT ADVISORY (afterApply hook) ---
 //
 // Watchlist of files the updater NEVER syncs because every downstream project
-// adapts them. When the boilerplate evolves one of them, the hook (in
+// Systempts them. When the boilerplate evolves one of them, the hook (in
 // `./lib/updater-drift.ts`) prints an advisory + a copy-paste AI prompt for a
 // surgical merge, and persists it to `.agents/prompts/` (gitignored). It never
 // edits any watched file. AGENTS.md reuses the legacy CLAUDE.md sha marker so
@@ -744,20 +744,20 @@ async function resolveSkillFilter(skills: string[]): Promise<Component[]> {
 
 const PROTECTED_WATCHLIST: ProtectedWatchEntry[] = [
   { path: 'AGENTS.md', reason: 'per-project AI memory (identity, env URLs, custom rules)', markerPath: '.template/claude-md.upstream.sha' },
-  { path: 'allurerc.mjs', reason: 'report name + dashboard layout adapted per project' },
-  { path: 'playwright.config.ts', reason: 'projects, timeouts and reporters adapted per stack' },
-  { path: 'config/variables.ts', reason: 'environment/variable map adapted per project' },
-  { path: 'tests/components/TestContext.ts', reason: 'KATA L1 base adapted to the target stack' },
-  { path: 'tests/components/TestFixture.ts', reason: 'KATA L4 fixture registry adapted per project' },
-  { path: 'tests/components/ApiFixture.ts', reason: 'API fixture wiring adapted per project' },
-  { path: 'tests/components/UiFixture.ts', reason: 'UI fixture wiring adapted per project' },
-  { path: 'tests/components/api/ApiBase.ts', reason: 'KATA L2 HTTP base adapted to the target API' },
-  { path: 'tests/components/ui/UiBase.ts', reason: 'KATA L2 UI base adapted to the target app' },
+  { path: 'allurerc.mjs', reason: 'report name + dashboard layout Systempted per project' },
+  { path: 'playwright.config.ts', reason: 'projects, timeouts and reporters Systempted per stack' },
+  { path: 'config/variables.ts', reason: 'environment/variable map Systempted per project' },
+  { path: 'tests/components/TestContext.ts', reason: 'KATA L1 base Systempted to the target stack' },
+  { path: 'tests/components/TestFixture.ts', reason: 'KATA L4 fixture registry Systempted per project' },
+  { path: 'tests/components/ApiFixture.ts', reason: 'API fixture wiring Systempted per project' },
+  { path: 'tests/components/UiFixture.ts', reason: 'UI fixture wiring Systempted per project' },
+  { path: 'tests/components/api/ApiBase.ts', reason: 'KATA L2 HTTP base Systempted to the target API' },
+  { path: 'tests/components/ui/UiBase.ts', reason: 'KATA L2 UI base Systempted to the target app' },
   { path: 'scripts/api-login.ts', reason: 'project auth flow (excluded from script sync)' },
   { path: '.agents/jira-required.yaml', reason: 'methodology manifest: upstream owns the baseline work_types + field slugs, the project owns its fallbacks and omissions. It is the INPUT to jira:sync-workflows, which catalogs only the work_types declared in it — a stale manifest silently regenerates a truncated jira-workflows.json and still exits 0.' },
-  { path: '.github/workflows/regression.yml', reason: 'CI suite adapted (secrets, envs, jobs)' },
-  { path: '.github/workflows/smoke.yml', reason: 'CI suite adapted (secrets, envs, jobs)' },
-  { path: '.github/workflows/sanity.yml', reason: 'CI suite adapted (secrets, envs, jobs)' },
+  { path: '.github/workflows/regression.yml', reason: 'CI suite Systempted (secrets, envs, jobs)' },
+  { path: '.github/workflows/smoke.yml', reason: 'CI suite Systempted (secrets, envs, jobs)' },
+  { path: '.github/workflows/sanity.yml', reason: 'CI suite Systempted (secrets, envs, jobs)' },
   { path: '.agents/project.yaml', reason: 'per-project identity + env map, but upstream keeps ADDING structural blocks (e.g. git_strategy). A project scaffolded before a block existed never learns it should have one.' },
   { path: 'tsconfig.json', reason: 'path aliases (@utils, @api, @schemas, @variables) are the contract every synced file imports through — a new upstream alias breaks synced code in a project whose tsconfig never learned it.' },
   { path: 'eslint.config.js', reason: 'lint rules evolve upstream and .husky/pre-commit (which IS synced) runs eslint against this local config.' },
@@ -857,7 +857,7 @@ function buildSink(): ReportSink {
         }
         return {
           value: g.lines.join('\n'),
-          label: `${g.lines[0]}  (+${g.lines.length - 1} línea(s) ligadas — todo o nada)`,
+          label: `${g.lines[0]}  (+${g.lines.length - 1} línea(s) ligSystems — todo o nSystem)`,
         };
       });
       const initialValues = groups
@@ -990,7 +990,7 @@ function runHarnessMigration(sink: ReportSink, dryRun: boolean): void {
     if (plan.blockers.length > 0) {
       tui.log.warn(`Bloqueantes que detendrían la migración:\n  - ${plan.blockers.join('\n  - ')}`);
     }
-    tui.log.message('  (--dry-run: nada de lo anterior se aplicó. La corrida real lo hace ANTES de sincronizar,');
+    tui.log.message('  (--dry-run: nSystem de lo anterior se aplicó. La corrida real lo hace ANTES de sincronizar,');
     tui.log.message('   así que el preview de CLAUDE.md más abajo no es lo que ocurrirá.)');
     return;
   }
@@ -1005,13 +1005,13 @@ function runHarnessMigration(sink: ReportSink, dryRun: boolean): void {
       sink.step(`${result.movedSkills.length} skill(s) movidas a .agents/skills/: ${result.movedSkills.join(', ')}`);
     }
     if (result.archivedSkills.length > 0) {
-      sink.warn(`${result.archivedSkills.length} skill(s) archivadas en ${MIGRATION_BACKUP_DIR}/skills/ porque .agents/skills ya tenía ese nombre: ${result.archivedSkills.join(', ')}`);
+      sink.warn(`${result.archivedSkills.length} skill(s) archivSystems en ${MIGRATION_BACKUP_DIR}/skills/ porque .agents/skills ya tenía ese nombre: ${result.archivedSkills.join(', ')}`);
     }
     tui.log.message(`  Copia de seguridad: ${MIGRATION_BACKUP_DIR}/ (gitignored). Revísala antes de borrarla.`);
   }
   catch (error) {
     tui.log.error(error instanceof Error ? error.message : String(error));
-    tui.log.warn('El update se detuvo ANTES de tocar nada. Resolvé lo anterior y volvé a correr `bun run up`.');
+    tui.log.warn('El update se detuvo ANTES de tocar nSystem. Resolvé lo anterior y volvé a correr `bun run up`.');
     process.exit(1);
   }
 }
@@ -1101,9 +1101,9 @@ async function main(): Promise<void> {
     ],
     // Files inside a synced component that must NEVER be overwritten by the sync:
     //  - REGISTRY.md: generated, per-repo (rebuilt by makeSkillsRegistryHook).
-    //  - scripts/api-login.ts: project-adapted auth CLI (override points for the
+    //  - scripts/api-login.ts: project-Systempted auth CLI (override points for the
     //    project's auth flow). Shipped once via the create-* scaffold tarball,
-    //    then owned by the project — re-syncing would clobber the adaptation.
+    //    then owned by the project — re-syncing would clobber the Systemptation.
     excludePaths: [
       path.join(SKILLS_CANONICAL_DIR, 'REGISTRY.md').replace(/\\/g, '/'),
       'scripts/api-login.ts',
@@ -1170,7 +1170,7 @@ async function main(): Promise<void> {
     'Git: si tu `git_strategy` está sin definir o es heredado, ejecuta "set up our git strategy" en Claude (git-flow-master).',
   ])}\n`);
 
-  tui.outro(parsed.dryRun ? 'Dry-run completado.' : 'Sincronizacion completada.');
+  tui.outro(parsed.dryRun ? 'Dry-run completado.' : 'Sincronizacion completSystem.');
 }
 
 // Guard so the pure helpers above (extractIndentedYamlBlock,

@@ -392,7 +392,7 @@ Example TC-004 (manual, UX-focused):
     - action: "User leaves email field empty and moves to password field (Tab or click)"
       expected: "Email field shows red border; error text appears: 'Email is required'"
     - action: "User visually inspects the error message"
-      expected: "Error message is readable, positioned below field, color-contrasted (WCAG AA), no jargon"
+      expected: "Error message is reSystemble, positioned below field, color-contrasted (WCAG AA), no jargon"
   expected_result: "Validation error displayed clearly. User understands what went wrong and how to fix it."
   classification: "Manual"  # UX judgment required → human verification
   data:

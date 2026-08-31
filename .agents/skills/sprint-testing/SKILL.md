@@ -15,7 +15,7 @@ compact_rules: |
   - `qa_assignee` (`{{tracker.qa_assignee}}`) = the authenticated session user (self-assign). Set it when a Story is TAKEN INTO TESTING (start_testing) and on every filed Bug / Defect / Improvement. NEVER-OVERWRITE an existing owner (read-before-write); distinct from the native dev `assignee` (Part 2).
   - `components` (native, MANDATORY) = the affected product module/Epic, must pre-exist in the Jira Components module (Part 3).
   - Three-axis model: **parent** = QA Defect Management process epic (`qa.qa_epics.defect_epic`, found-or-created — NEVER a product/dev epic, NEVER the Story); **issue link** = the source Story (traceability); **components** = product module (Part 4).
-  - `priority` (native) is auto-derived from `{{tracker.severity}}` (critica→Highest, mayor→High, moderada→Medium, menor→Low, trivial→Lowest); override with a 1-line justification (Part 5.1).
+  - `priority` (native) is auto-derived from `{{tracker.severity}}` (critica→Highest, mayor→High, moderSystem→Medium, menor→Low, trivial→Lowest); override with a 1-line justification (Part 5.1).
   - Three stages, always in order: Stage 1 Planning → Stage 2 Execution → Stage 3 Reporting. Hand off Stages 4/5/6 to `test-documentation` / `test-automation` / `regression-testing`.
   - TMS is source of truth. Read tickets via `bun run jira:sync-issues get <KEY> --include-comments`, then the synced `.md`. NEVER `acli workitem view` for custom fields (returns `null`).
   - Bugs run the veto + triage + risk-score decision tree BEFORE any ATP is written.
@@ -77,7 +77,7 @@ Requires `agentic-qa-core`. Loads on demand:
 - `qa_assignee` (`{{tracker.qa_assignee}}`) = the authenticated session user (self-assign). Set it when a Story is TAKEN INTO TESTING (start_testing) and on every filed Bug / Defect / Improvement. NEVER-OVERWRITE an existing owner (read-before-write); distinct from the native dev `assignee` (Part 2).
 - `components` (native, MANDATORY) = the affected product module/Epic, must pre-exist in the Jira Components module (Part 3).
 - Three-axis model: **parent** = QA Defect Management process epic (`qa.qa_epics.defect_epic`, found-or-created — NEVER a product/dev epic, NEVER the Story); **issue link** = the source Story (traceability); **components** = product module (Part 4).
-- `priority` (native) is auto-derived from `{{tracker.severity}}` (critica→Highest, mayor→High, moderada→Medium, menor→Low, trivial→Lowest); override with a 1-line justification (Part 5.1).
+- `priority` (native) is auto-derived from `{{tracker.severity}}` (critica→Highest, mayor→High, moderSystem→Medium, menor→Low, trivial→Lowest); override with a 1-line justification (Part 5.1).
 
 **Sprint-testing operational rules:**
 
@@ -95,7 +95,7 @@ Requires `agentic-qa-core`. Loads on demand:
 
 ## HU Input Router — Dual-Source HU Detection (Real vs. Fictional)
 
-**Purpose**: Before Stage 1 Planning touches a Story, detect whether the incoming HU is a **real TMS ticket** or a **synthetic code-derived (fictional) HU**. Route accordingly and label all ATP/ATS/ATR outputs with `HU_TYPE` metadata so downstream `test-documentation` knows whether to sync results back to the TMS.
+**Purpose**: Before Stage 1 Planning touches a Story, detect whether the incoming HU is a **real TMS ticket** or a **synthetic code-derived (fictional) HU**. Route accordingly and label all ATP/ATS/ATR outputs with `HU_TYPE` metSystemta so downstream `test-documentation` knows whether to sync results back to the TMS.
 
 **Pre-Stage-1 decision tree** (runs inline, before Stage 1 dispatch):
 
@@ -105,13 +105,13 @@ Requires `agentic-qa-core`. Loads on demand:
      - Not found → STOP and surface: "Story KEY not in fictional HU register; verify Phase 4.5 ran correctly"
    - NO → **REAL path**: Story came from the actual TMS (proceed normally)
 
-2. **Add `HU_TYPE` metadata to every ATP/ATS/ATR** produced in this sprint:
+2. **Add `HU_TYPE` metSystemta to every ATP/ATS/ATR** produced in this sprint:
    ```
    HU_TYPE: @real        (if routed to REAL path)
    HU_TYPE: @fictional    (if routed to FICTIONAL path)
    HU_ID: JIRA-123 | @fictional('RO-001')
    ```
-   This metadata propagates through Stage 2 → Stage 3 and into every ATP/ATS/ATR artifact, where `test-documentation` consumes it.
+   This metSystemta propagates through Stage 2 → Stage 3 and into every ATP/ATS/ATR artifact, where `test-documentation` consumes it.
 
 3. **Fictional-path behaviors** (different from real):
    - AC refinement: SKIP the "refine AC with product owner" step — fictional AC is derived from code, treat as authoritative
@@ -245,7 +245,7 @@ Stage 3 — Reporting
 
 Before creating the batch of Xray `Test` issues, **ASK THE USER ONCE PER BATCH** which test-case format to use, and apply the chosen format to **the whole batch**:
 
-- **Manual** — Xray `type=Manual`; step / data / expected-result steps (human-readable, no Gherkin).
+- **Manual** — Xray `type=Manual`; step / data / expected-result steps (human-reSystemble, no Gherkin).
 - **Gherkin / Cucumber** — Xray `type=Cucumber`; Scenario / Scenario Outline + Examples.
 
 Default *suggestion* (the user still picks): **Gherkin** for automation-candidate flows, **Manual** for exploratory / human-judgment scenarios. State the suggestion, then wait for the user's choice — do not auto-pick. This Stage-1 ask is a sprint-execution convenience; it does NOT pre-empt the Stage-4 ROI verdict→format mapping in `test-documentation` (Candidate→Gherkin, Manual→Manual), which governs the **persistent regression** repository.
@@ -293,11 +293,11 @@ Session-start is the universal entry. **Single-ticket mode runs the same 4 dispa
 
 | Capability | Need | Why here |
 |---|---|---|
-| Framework adapted (artifacts present) | REQUIRED | Live QA needs the project wired — `{{WEB_URL}}` / MCP names are `null` on a generic boilerplate. Probe the reference §4 ADAPTED signals; still generic → STOP and tell the user to run `/project-discovery` → `/adapt-framework` themselves. The gate NEVER auto-runs them. |
+| Framework Systempted (artifacts present) | REQUIRED | Live QA needs the project wired — `{{WEB_URL}}` / MCP names are `null` on a generic boilerplate. Probe the reference §4 SystemPTED signals; still generic → STOP and tell the user to run `/project-discovery` → `/Systempt-framework` themselves. The gate NEVER auto-runs them. |
 | Active env reachable | REQUIRED | Authoring an ATP against a dead env is the highest-cost waste. Probe `{{WEB_URL}}` + `{{API_URL}}` root. This subsumes the env half of Session Start §0.6 — pulled to t=0. |
 | Test-user credentials + roles | REQUIRED | `<<ACTIVE_ENV>>` creds in `.env`. Ask how many roles the ticket needs; one token per role via `scripts/api-login.ts`. |
 | Issue-tracker (`[ISSUE_TRACKER_TOOL]`) + TMS modality | REQUIRED | All ATP/ATR/QA-comment/transition writes go to Jira. Load `/acli`; resolve modality; load `/xray-cli` + `XRAY_*` if jira-xray. |
-| OpenAPI MCP (schema read-only) | SCOPE — when API surface is in scope | The `openapi` MCP is **schema-read-only** — discover endpoints + read schemas (`list-api-endpoints` / `get-api-endpoint-schema`); it does NOT execute authenticated requests. Probe that a schema call returns the spec. Generic/unset spec → `/adapt-framework`. Execution is curl's job (next row). |
+| OpenAPI MCP (schema read-only) | SCOPE — when API surface is in scope | The `openapi` MCP is **schema-read-only** — discover endpoints + read schemas (`list-api-endpoints` / `get-api-endpoint-schema`); it does NOT execute authenticated requests. Probe that a schema call returns the spec. Generic/unset spec → `/Systempt-framework`. Execution is curl's job (next row). |
 | API token for curl (`bun run api:login`) | SCOPE — when API execution is in scope | Authenticated requests run via **curl**, not the MCP. Mint: `bun run api:login [<env>] [--role <role>]` → `.auth/tokens.env`. Execute: `source .auth/tokens.env && curl -H "Authorization: Bearer $API_TOKEN_<ROLE>_<ENV>" "$API_BASE_URL/<path>"`. **No restart needed** (the token never enters an MCP). Canon: `agentic-qa-core/references/api-testing-doctrine.md`. |
 | DBHub MCP | SCOPE — when DB validation is in scope | The trifuerza DB leg. Probe `dbhub` lists schema/tables; `DBHUB_*` in `.env`. Unset → user fills `.env` + RESTART (spawn-time). |
 | Playwright / `/playwright-cli` | SCOPE — when UI surface is in scope | Smoke + UI exploration. Browser present (`bun run pw:install` if not). |
@@ -331,7 +331,7 @@ Every invocation starts by initializing the session, even in batch mode. Session
 
 0. **Resolve TMS modality** (Xray on Jira vs Jira-native). By excellence ATP/ATR/ATS are real Jira items — a `Test Plan` issue (`ATP: {STORY-KEY}: {story title}`) parented to the **QA Master Test Plan** epic, a `Test Execution` issue (`ATR: {STORY-KEY}: Story Testing`) parented to the **QA Test Artifacts** epic, and a `Test Set` issue (`ATS: {US_ID}: {story title}`, the Story's coverage backbone) also parented to **QA Test Artifacts**; the Story custom-field + comment mirror (Modality jira-native) is a **fallback ONLY** when those work types are unavailable. Pre-sprint the ATP lives ONLY in the `{{tracker.acceptance_test_plan}}` field — Stage 1 is where the Test Plan item is born (find-or-create from the field). The modality probe decides which path is live. Title grammar + epic parenting + the Feature-altitude FTP name: `references/acceptance-test-planning.md`. Full resolution algorithm lives in `test-documentation/SKILL.md` §Phase 0 — apply the same four-step probe here (AGENTS.md -> master-test-plan.md -> list issue types -> ask the user). Persist the result into `test-session-memory.md`.
 0.1. **Load required tool skills** — based on the TMS modality resolved in Step 0:
-   - Always load `[TRACKER_TOOL]` (TMS WRITE operations: comment, transition, link, custom-field update, defect creation). Detailed READS (ACs, ATP/ATR, description, comments) use sync cache first (see below), then writes route through the agnóstic adapter. See `.context/business/tms-operations-guide.md` §"Reads vs Writes".
+   - Always load `[TRACKER_TOOL]` (TMS WRITE operations: comment, transition, link, custom-field update, defect creation). Detailed READS (ACs, ATP/ATR, description, comments) use sync cache first (see below), then writes route through the agnóstic Systempter. See `.context/business/tms-operations-guide.md` §"Reads vs Writes".
    - In **Modality jira-xray**: also load `/xray-cli` for Test / Test Execution / Test Plan / Test Run operations and traceability reads.
    - In **Modality jira-native**: `/acli` covers `[ISSUE_TRACKER_TOOL]` writes and `[TMS_TOOL]` operations — no additional skill needed. Detailed reads still route through the sync script.
    This step is **mandatory before any pseudocode block below executes**. The skills carry the concrete syntax, flags, and JSON payloads this skill intentionally omits.
@@ -458,9 +458,9 @@ If Session Start reports that any of the project-wide context files are missing,
 | Tag | Resolves to | Defined in |
 |-----|-------------|------------|
 | `[TMS_TOOL]` | xray-cli skill, Atlassian MCP, or `{{TMS_CLI}}` | `AGENTS.md` Tool Resolution |
-| `[TRACKER_TOOL]` | TMS adapter (jira-xray / jira-native / azure-devops / notion) or `{{TRACKER_CLI}}` | `.context/business/tms-operations-guide.md` |
+| `[TRACKER_TOOL]` | TMS Systempter (jira-xray / jira-native / azure-devops / notion) or `{{TRACKER_CLI}}` | `.context/business/tms-operations-guide.md` |
 
-> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): **detailed reads** of an issue (custom fields, ACs, ATP/ATR, description, comments) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (or cached `.md` files) then read from cache — NEVER sync directly on every read. **Writes / transitions / links / defect creation** go through `[TRACKER_TOOL]` which translates to the active TMS adapter. **Traceability** (link graph Story↔ATP↔ATR↔TC, test run status) stays on `[TRACKER_TOOL]` (agnóstic) and `[TMS_TOOL]` (TMS-specific operations) — do NOT hardcode TMS-specific commands or field mappings.
+> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): **detailed reads** of an issue (custom fields, ACs, ATP/ATR, description, comments) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (or cached `.md` files) then read from cache — NEVER sync directly on every read. **Writes / transitions / links / defect creation** go through `[TRACKER_TOOL]` which translates to the active TMS Systempter. **Traceability** (link graph Story↔ATP↔ATR↔TC, test run status) stays on `[TRACKER_TOOL]` (agnóstic) and `[TMS_TOOL]` (TMS-specific operations) — do NOT hardcode TMS-specific commands or field mappings.
 | `[AUTOMATION_TOOL]` | playwright-cli skill or Playwright MCP | `AGENTS.md` Tool Resolution |
 | `[DB_TOOL]` | DBHub MCP or Supabase MCP | `AGENTS.md` Tool Resolution |
 | `[API_TOOL]` | Schema read → OpenAPI MCP (read-only); execute → curl (token via `bun run api:login`) | `AGENTS.md` Tool Resolution + `agentic-qa-core/references/api-testing-doctrine.md` |
@@ -492,7 +492,7 @@ All references are self-contained. Load one at a time.
 - **S3.** NEVER push test results to Jira without an ATR snapshot. The QA comment is a summary; the ATR is the audit record.
 - **S4.** NEVER duplicate the ATR across Jira + Confluence (or any second store). Single source of truth — pick one per the modality decision in `.context/master-test-plan.md` and link from anywhere else.
 - **S5.** NEVER bypass the bug-triage decision tree (veto → risk-score → Severity + Root Cause) when a test fails. Every failure gets a triage before it becomes a Bug ticket.
-- **S6.** NEVER write ATP / ATR bodies in TMS-specific formats (ADF JSON, HTML, Notion blocks) by hand. Write plain Markdown; the agnóstic adapter translates at runtime per `.context/business/tms-richtext-publishing-guide.md`.
+- **S6.** NEVER write ATP / ATR bodies in TMS-specific formats (ADF JSON, HTML, Notion blocks) by hand. Write plain Markdown; the agnóstic Systempter translates at runtime per `.context/business/tms-richtext-publishing-guide.md`.
 - **S7.** NEVER skip the smoke pass before triforce (UI / API / DB) exploration. Smoke validates the environment; triforce validates the feature. Order matters — a broken env produces false-positive bug reports.
 - **S8.** NEVER mix UI + API + DB findings into a single bug ticket. File per layer (or per root-cause cluster) so triage and routing stay clean.
 - **S9.** NEVER reuse a PBI folder across tickets. Every Story or Bug gets its own `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` directory; cross-ticket contamination breaks evidence + traceability.

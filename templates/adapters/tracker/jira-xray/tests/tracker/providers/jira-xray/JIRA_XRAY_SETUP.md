@@ -1,20 +1,20 @@
-# Jira + Xray Cloud tracker adapter — setup
+# Jira + Xray Cloud tracker Systempter — setup
 
-Operational setup only. For the abstract field/workflow contract this adapter implements, see
-`../../TrackerAdapter.ts`, `.agents/tracker-required.yaml`, and `.agents/tracker-workflows.yaml`.
+Operational setup only. For the abstract field/workflow contract this Systempter implements, see
+`../../TrackerSystempter.ts`, `.agents/tracker-required.yaml`, and `.agents/tracker-workflows.yaml`.
 For the design decisions and known limitations (especially around Xray GraphQL), see the header
-comment in `JiraXrayAdapter.ts`.
+comment in `JiraXraySystempter.ts`.
 
-This adapter needs **two separate credential pairs** — Jira Cloud REST auth and Xray Cloud GraphQL
+This Systempter needs **two separate credential pairs** — Jira Cloud REST auth and Xray Cloud GraphQL
 auth are not the same system, even though Xray is a Jira app. Skipping the Xray pair still lets the
-adapter manage Test/Test Plan/Test Execution issues and every abstract field; you only lose
+Systempter manage Test/Test Plan/Test Execution issues and every abstract field; you only lose
 structured step import and native Test Run result import (both degrade to a plain-text
-representation — see `JiraXrayAdapter.ts`).
+representation — see `JiraXraySystempter.ts`).
 
 ## 1. Jira Cloud API token (REST auth)
 
 1. Log in to <https://id.atlassian.com/manage-profile/security/api-tokens> with the Atlassian
-   account you want the adapter to act as (a dedicated "QA automation" account is recommended over
+   account you want the Systempter to act as (a dedicated "QA automation" account is recommended over
    a personal one, so comments/created issues are attributed consistently).
 2. Click **Create API token**, name it (e.g. `test-genesis`), copy the value immediately — it is
    shown once.
@@ -38,7 +38,7 @@ projects sometimes need it added explicitly under **Project settings → Issue t
 ## 2. Jira base URL and project key
 
 - `JIRA_BASE_URL` — your site's root, e.g. `https://your-domain.atlassian.net` (no trailing slash,
-  no `/rest/...` suffix — the adapter appends REST paths itself).
+  no `/rest/...` suffix — the Systempter appends REST paths itself).
 - `JIRA_PROJECT_KEY` — the project key (e.g. `QA`) that Test and Test Execution issues get created
   under by `createTestCase()` / `recordExecution()`.
 
@@ -51,7 +51,7 @@ authenticated with its own API key, independent of the Jira account above.
    your Xray site admin if you don't have access).
 2. Click **Create API Key**, copy the **Client ID** and **Client Secret** — the secret is shown
    once.
-3. These are `XRAY_CLIENT_ID` and `XRAY_CLIENT_SECRET`. The adapter exchanges them at call time for
+3. These are `XRAY_CLIENT_ID` and `XRAY_CLIENT_SECRET`. The Systempter exchanges them at call time for
    a short-lived bearer token via `POST https://xray.cloud.getxray.app/api/v2/authenticate` — no
    separate manual token-refresh step is needed.
 
@@ -70,18 +70,18 @@ JIRA_EMAIL=qa-automation@your-domain.com
 JIRA_API_TOKEN=xxxxx...
 JIRA_PROJECT_KEY=QA
 
-# Optional — enables structured Xray step/result import (see JiraXrayAdapter.ts limitations)
+# Optional — enables structured Xray step/result import (see JiraXraySystempter.ts limitations)
 XRAY_CLIENT_ID=xxxxx...
 XRAY_CLIENT_SECRET=xxxxx...
 ```
 
-`JiraXrayAdapter`'s constructor reads all of these automatically when the corresponding
-`JiraXrayAdapterConfig` fields are omitted:
+`JiraXraySystempter`'s constructor reads all of these automatically when the corresponding
+`JiraXraySystempterConfig` fields are omitted:
 
 ```ts
-import { JiraXrayAdapter } from "@tracker/providers/jira-xray/JiraXrayAdapter";
+import { JiraXraySystempter } from "@tracker/providers/jira-xray/JiraXraySystempter";
 
-const tracker = new JiraXrayAdapter(); // reads all vars above from process.env
+const tracker = new JiraXraySystempter(); // reads all vars above from process.env
 ```
 
 ## 5. Field mapping (required — Jira has no safe default)
@@ -92,7 +92,7 @@ map, so `fieldMap` (abstractKey -> `customfield_XXXXX`) should be populated for 
 `tracker-required.yaml` field your project actually has a dedicated Jira field for:
 
 ```ts
-const tracker = new JiraXrayAdapter({
+const tracker = new JiraXraySystempter({
   fieldMap: {
     severity: "customfield_10041",
     root_cause: "customfield_10052",
@@ -104,7 +104,7 @@ const tracker = new JiraXrayAdapter({
 To find a field's id, call `GET /rest/api/3/field` (e.g. via `curl -u email:token
 https://your-domain.atlassian.net/rest/api/3/field`) and match by the `name` you see in the Jira
 UI. Any abstractKey left unmapped falls back to a **best-effort** name-based lookup at runtime (not
-guaranteed correct — see `JiraXrayAdapter.ts`), and finally to the `comment`/`description` fallback
+guaranteed correct — see `JiraXraySystempter.ts`), and finally to the `comment`/`description` fallback
 declared in `.agents/tracker-required.yaml` if no field is found at all.
 
 ## 6. Transition mapping (recommended)
@@ -114,7 +114,7 @@ Jira transition ids are assigned per-workflow and are not predictable from a sta
 (which only sees transitions reachable from the issue's *current* status and matches by name):
 
 ```ts
-const tracker = new JiraXrayAdapter({
+const tracker = new JiraXraySystempter({
   transitionMap: {
     bug: { triaged: "21", in_progress: "31", fixed: "41" },
   },

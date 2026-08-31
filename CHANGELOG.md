@@ -115,7 +115,7 @@ required.
   document the real Windows story (PowerShell and cmd supported, bsdtar ships
   with the OS, install Bun via the PowerShell one-liner rather than npm) and the
   WSL `/mnt/c` caveat that makes `bun install` fail with
-  `could not open bin metadata file`.
+  `could not open bin metSystemta file`.
 
 ### Added
 

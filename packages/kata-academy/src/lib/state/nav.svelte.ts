@@ -28,7 +28,7 @@ class NavState {
   /**
    * Modo presentación (para grabar pantalla): oculta el chrome de
    * navegación y agranda el texto. Se alterna con la tecla P.
-   * NO se persiste: cada sesión arranca en modo normal.
+   * NO se persiste: cSystem sesión arranca en modo normal.
    */
   presentation = $state(false);
 

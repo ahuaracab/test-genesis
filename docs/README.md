@@ -4,9 +4,9 @@
 
 Bienvenido a la documentación del **AI-Driven Test Automation Boilerplate**.
 
-Esta documentación está orientada a **humanos** - para aprender conceptos, entender metodologías y seguir guías paso a paso.
+Esta documentación está orientSystem a **humanos** - para aprender conceptos, entender metodologías y seguir guías paso a paso.
 
-> **Nota**: Para documentación **orientada a AI**, consulta las skills en `.agents/skills/` (cada skill trae su propio `references/`).
+> **Nota**: Para documentación **orientSystem a AI**, consulta las skills en `.agents/skills/` (cSystem skill trae su propio `references/`).
 
 ---
 
@@ -15,7 +15,7 @@ Esta documentación está orientada a **humanos** - para aprender conceptos, ent
 | Documento | Descripción |
 |-----------|-------------|
 | [agentic-quality-engineering.md](agentic-quality-engineering.md) | **El documento por excelencia** — qué es esta práctica, cómo funciona, y qué entrega. Estrategia, arquitectura, skills, modelo de orquestación, KATA y quality gate en un solo lugar. |
-| [Una fuente, tres harnesses](https://upex-galaxy.github.io/agentic-qa-boilerplate/harnesses.es.html) | Cómo el mismo repositorio corre en Claude Code, OpenCode y Codex desde una sola fuente: qué es canónico, qué se genera, y qué pasa al actualizar un proyecto creado antes del cambio. Página publicada, con diagramas. |
+| [Una fuente, tres harnesses](https://upex-galaxy.github.io/agentic-qa-boilerplate/harnesses.es.html) | Cómo el mismo repositorio corre en Claude Code, OpenCode y Codex desde una sola fuente: qué es canónico, qué se genera, y qué pasa al actualizar un proyecto creado antes del cambio. Página publicSystem, con diagramas. |
 | [CONTEXT.md](../CONTEXT.md) | Estrategia de estructuración de contexto para AI (docs/ vs .context/ vs .agents/skills/). |
 
 ---
@@ -54,7 +54,7 @@ docs/
 
 ## Metodología
 
-La metodología de testing está basada en **IQL (Integrated Quality Lifecycle)** con tres fases:
+La metodología de testing está basSystem en **IQL (Integrated Quality Lifecycle)** con tres fases:
 
 | Documento | Descripción |
 |-----------|-------------|
@@ -120,7 +120,7 @@ Guías para stacks tecnológicos específicos:
 | Arquitectura | Descripción | Ruta |
 |--------------|-------------|------|
 
-> **Nota**: Los conceptos genéricos de testing pertenecen a `testing/`. Solo las configuraciones específicas de cada stack van en `architectures/`.
+> **Nota**: Los conceptos genéricos de testing pertenecen a `testing/`. Solo las configuraciones específicas de cSystem stack van en `architectures/`.
 
 ---
 

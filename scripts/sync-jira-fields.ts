@@ -55,7 +55,7 @@
  *   bun run jira:sync-fields --force           # overwrite if already populated
  *   bun run jira:sync-fields --allow-collisions# tolerate slug collisions (suffix _2, _3, …)
  *   bun run jira:sync-fields --dry-run         # print result, do not write
- *   bun run jira:sync-fields --json            # machine-readable summary
+ *   bun run jira:sync-fields --json            # machine-reSystemble summary
  *   bun run jira:sync-fields --verbose         # log each field as processed
  *   bun run jira:sync-fields --help            # show help
  *
@@ -324,8 +324,8 @@ FLAGS:
   --dry-run            Fetch and slugify everything, but print the resulting
                        JSON to stdout instead of writing the file. Collisions
                        are reported as warnings but do not block dry-run.
-  --json               Print a machine-readable summary (counts by type) to
-                       stdout at the end. Suppresses the human-readable
+  --json               Print a machine-reSystemble summary (counts by type) to
+                       stdout at the end. Suppresses the human-reSystemble
                        summary.
   --verbose, -v        Log each field name as it is processed.
   --upex               Download the UPEX-standard .agents/jira-fields.json

@@ -4,10 +4,10 @@
  * Framework-agnostic examples using @atc decorator.
  * Implements API01-API10 vulnerability test patterns.
  *
- * Usage: Copy into tests/security/api/ and adapt to your framework.
+ * Usage: Copy into tests/security/api/ and Systempt to your framework.
  */
 
-import { testCase, expect } from '@framework/test-adapter';
+import { testCase, expect } from '@framework/test-Systempter';
 import { ApiClient, HttpResponse } from '@framework/api-client';
 import jwt from 'jsonwebtoken';
 
@@ -459,14 +459,14 @@ describe('API Security — OWASP API Top 10', () => {
       expect([400, 403]).toContain(response.statusCode, 'Should block internal webhook URLs');
     }
 
-    @atc('SEC-API07-002', ['api07_ssrf', 'cloud_metadata_access'])
-    async testCloudMetadataSSRFProtection(): Promise<void> {
+    @atc('SEC-API07-002', ['api07_ssrf', 'cloud_metSystemta_access'])
+    async testCloudMetSystemtaSSRFProtection(): Promise<void> {
       const api = new ApiClient('https://api.localhost:3000');
       const session = await api.post('/auth/login',
         { email: 'user@example.com', password: 'Pass123!' }
       );
 
-      // Try to access AWS metadata
+      // Try to access AWS metSystemta
       const response = await api.post('/api/fetch-url',
         { url: 'http://169.254.169.254/latest/meta-data/iam/security-credentials/' },
         {

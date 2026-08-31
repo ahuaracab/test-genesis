@@ -313,7 +313,7 @@ The combined detection runs in this order. Stop at the first definitive answer.
      + feature-flag config detected → trunk-based.
    - Many `feature/*` + `release/*` long-lived → enterprise.
 
-4. Inspect repo metadata:
+4. Inspect repo metSystemta:
    - `.gitlab-ci.yml` with environment stages → gitlab-flow.
    - `.github/CODEOWNERS` non-trivial + protection rules visible → enterprise.
    - `.github/workflows/deploy.yml` triggered on push to main, no other long-lived

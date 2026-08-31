@@ -28,7 +28,7 @@ Every TMS operation falls into one of two categories with different tool choices
 - **DO**: `bun run jira:sync-issues get STORY-123 --include-comments` → read `.context/PBI/stories/STORY-123-slug/story.md`
 - **DON'T**: `acli workitem view STORY-123` (Jira-only, slow, breaks with other TMS)
 
-**Why**: Once synced to markdown, ALL TMS adapters look identical downstream. Skills read the same `.md` format regardless of source.
+**Why**: Once synced to markdown, ALL TMS Systempters look identical downstream. Skills read the same `.md` format regardless of source.
 
 ---
 
@@ -52,8 +52,8 @@ Every TMS operation falls into one of two categories with different tool choices
 
 **How it works**:
 1. `.agents/project.yaml` declares `tracker.provider: notion` (or jira-xray, azure-devops, etc.)
-2. `[TRACKER_TOOL]` resolves to the correct adapter at runtime
-3. Each adapter translates the abstract operation to its native API
+2. `[TRACKER_TOOL]` resolves to the correct Systempter at runtime
+3. Each Systempter translates the abstract operation to its native API
 4. No skill knows or cares which TMS is active
 
 ---
@@ -107,7 +107,7 @@ grep -A 20 "## Acceptance Criteria" story.md
 ### Example 2: File a Defect (Notion or Azure DevOps)
 
 ```bash
-# IDENTICAL command — [TRACKER_TOOL] adapter translates to Notion/ADO native API
+# IDENTICAL command — [TRACKER_TOOL] Systempter translates to Notion/ADO native API
 [TRACKER_TOOL] Create Issue:
   type: Defect
   summary: "Login fails with empty password"
@@ -128,7 +128,7 @@ grep -A 20 "## Acceptance Criteria" story.md
 | Error | Cause | Fix |
 |-------|-------|-----|
 | "Project key not found" | Tracker not configured or {{PROJECT_KEY}} is wrong | Check `.agents/project.yaml` `tracker.provider` and `project_key` |
-| "Custom field not found" | TMS doesn't have that field (e.g. Notion DB is missing "Severity" property) | Check TMS field exists; add to adapter config if needed |
+| "Custom field not found" | TMS doesn't have that field (e.g. Notion DB is missing "Severity" property) | Check TMS field exists; add to Systempter config if needed |
 | "Rich-text format invalid" | ADF/Markdown/DB-property format mismatch | See tms-richtext-publishing-guide.md |
 | "Insufficient permissions" | Auth token expired or lacks required scope | Re-authenticate: `bun run agents:setup` → re-enter TMS credentials |
 

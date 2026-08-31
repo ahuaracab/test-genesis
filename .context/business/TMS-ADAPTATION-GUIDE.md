@@ -1,6 +1,6 @@
-# TMS Adaptation Guide — Mapping Jira Concepts to Other Trackers
+# TMS Systemptation Guide — Mapping Jira Concepts to Other Trackers
 
-**Purpose**: test-genesis ships with Jira as the reference implementation. This guide explains how to adapt skills, documentation, and fictional HU logic to Azure DevOps, Notion, or Xray.
+**Purpose**: test-genesis ships with Jira as the reference implementation. This guide explains how to Systempt skills, documentation, and fictional HU logic to Azure DevOps, Notion, or Xray.
 
 **Philosophy**: Concepts (ATP, ATS, ATR, TC, HU_TYPE) are agnóstic. The TMS provider determines HOW they're stored and updated.
 
@@ -60,11 +60,11 @@
 - Create a 5th Notion database: `Fictional HU Register`
 - `sprint-testing` reads from it instead of markdown
 - `test-documentation` writes results back to Notion
-- Requires adapter updates
+- Requires Systempter updates
 
 ---
 
-## Skills to Mark/Adapt
+## Skills to Mark/Systempt
 
 ### test-documentation/SKILL.md
 
@@ -83,7 +83,7 @@
 
 **Current state**: Uses `[TRACKER_TOOL]` abstraction ✅
 
-**No changes needed** — already agnóstic via adapter pattern
+**No changes needed** — already agnóstic via Systempter pattern
 
 ### project-discovery/SKILL.md
 
@@ -175,7 +175,7 @@ When using fictional HU:
 
 ---
 
-## Testing the Adaptation
+## Testing the Systemptation
 
 After switching to a different TMS:
 

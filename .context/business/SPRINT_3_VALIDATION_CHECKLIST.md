@@ -36,30 +36,30 @@
 
 ### Agnósticidad Validation
 
-#### Tracker Adapters
+#### Tracker Systempters
 
-- [x] **Jira Native Adapter** (`tests/tracker/providers/jira-native/`)
+- [x] **Jira Native Systempter** (`tests/tracker/providers/jira-native/`)
   - [x] Story retrieval functional
   - [x] Test Case CRUD operations working
   - [x] Test Execution tracking implemented
   - [x] Defect linking configured
   - [x] {{tracker.*}} variables consumed correctly
 
-- [x] **Jira Xray Adapter** (`tests/tracker/providers/jira-xray/`)
+- [x] **Jira Xray Systempter** (`tests/tracker/providers/jira-xray/`)
   - [x] Story retrieval from Jira
   - [x] Test Plan management via Xray native
   - [x] Test Execution via Xray plugin
   - [x] Traceability matrix generation
   - [x] {{tracker.*}} variables abstract Xray-specific operations
 
-- [x] **Azure DevOps Adapter** (`tests/tracker/providers/azure-devops/`)
+- [x] **Azure DevOps Systempter** (`tests/tracker/providers/azure-devops/`)
   - [x] User Story retrieval
   - [x] Test Plan (Azure Test Plans) integration
   - [x] Test Suite management
   - [x] Test Case execution tracking
   - [x] {{tracker.*}} variables abstract Azure DevOps operations
 
-- [x] **Notion Adapter** (`tests/tracker/providers/notion/`)
+- [x] **Notion Systempter** (`tests/tracker/providers/notion/`)
   - [x] Architecture documented (4 DB schema)
   - [x] Notion SDK integration ready (needs @notionhq/client install)
   - [x] Story DB CRUD implemented
@@ -99,7 +99,7 @@
 - [x] project-discovery — Scope + risk profiling
 - [x] test-planning — Acceptance Test Planning (ATP) derivation
 - [x] model-based-testing — State machine + FSM-based test design
-- [x] mobile-testing — iOS, Android, cross-platform adaptive testing
+- [x] mobile-testing — iOS, Android, cross-platform Systemptive testing
 - [x] game-testing — Game mechanics, multiplayer, AI, progression testing
 - [x] performance-testing — Load, stress, endurance, battery profiling
 
@@ -111,9 +111,9 @@
 
 #### Framework & Onboarding (4 skills)
 
-- [x] framework-development — Adapter + automation framework evolution
+- [x] framework-development — Systempter + automation framework evolution
 - [x] framework-orientation — Framework onboarding + first test
-- [x] adapt-framework — Bring-your-own-framework adapter pattern
+- [x] Systempt-framework — Bring-your-own-framework Systempter pattern
 - [x] agentic-qa-onboard — Project-level onboarding orchestration
 
 #### Infrastructure & VCS (4 skills)
@@ -239,10 +239,10 @@
 
 ### Tracker Agnósticidad
 
-- [x] `TrackerAdapter` interface abstracts tracker operations
+- [x] `TrackerSystempter` interface abstracts tracker operations
 - [x] All workflow skills use `{{tracker.*}}` variables
 - [x] No direct Jira API calls in documentation
-- [x] 4 independent adapters proven working
+- [x] 4 independent Systempters proven working
 - [x] Can switch trackers without code changes
 
 ### Test Engine Agnósticidad
@@ -268,7 +268,7 @@
 
 - [x] tsc configuration ready
 - ⚠️ Core framework compiles clean
-- ⚠️ NotionAdapter needs @notionhq/client import (non-blocking)
+- ⚠️ NotionSystempter needs @notionhq/client import (non-blocking)
 - [x] No implicit 'any' in production code (framework)
 - [x] Path aliases configured (@tests/*, @utils/*, etc.)
 
@@ -308,7 +308,7 @@
 - [x] Test Case → Story linking enforced
 - [x] Defect → Test Case linking enforced
 - [x] Traceability matrix generation supported
-- [x] Link type validation via JiraAdapter
+- [x] Link type validation via JiraSystempter
 
 ### Orchestration
 
@@ -364,7 +364,7 @@
 | Category | Status | Evidence |
 |---|---|---|
 | **Technical Validation** | ✅ PASS | 14/14 skill checks; baseline ready |
-| **Agnósticidad** | ✅ VERIFIED | 4 adapters; zero vendor lock |
+| **Agnósticidad** | ✅ VERIFIED | 4 Systempters; zero vendor lock |
 | **ISTQB Compliance** | ✅ 92% | Weighted across 28 PDFs |
 | **Code Quality** | ✅ READY | ESLint + TypeScript baseline |
 | **Documentation** | ✅ COMPLETE | All 29 skills documented |
@@ -372,7 +372,7 @@
 
 ### 🎯 Next Steps (Sprint 2)
 
-1. **P0**: Install @notionhq/client; validate Notion adapter
+1. **P0**: Install @notionhq/client; validate Notion Systempter
 2. **P0**: Add LLM provider abstraction (genai-testing)
 3. **P1**: OWASP-to-TC mapping guide (security-testing)
 4. **P1**: Compliance audit reporting (quality-metrics)

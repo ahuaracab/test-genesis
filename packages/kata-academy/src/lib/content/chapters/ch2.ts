@@ -54,7 +54,7 @@ export const atcParts: AtcPart[] = [
     name: 'Identidad',
     lines: [1],
     explain:
-      '@atc(\'PROJ-101\') es el carnet de la pieza: el ID de su ticket en el TMS. Cada vez que el método corre, su resultado se reporta con ese ID.',
+      '@atc(\'PROJ-101\') es el carnet de la pieza: el ID de su ticket en el TMS. CSystem vez que el método corre, su resultado se reporta con ese ID.',
   },
   {
     badge: '②',

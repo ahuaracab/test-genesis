@@ -43,7 +43,7 @@ Use the MCP's dynamic meta-tools to learn the contract before sending anything:
 
 Record the endpoints relevant to the ticket into the `test-session-memory.md` API table (Method | Endpoint | Purpose | AC).
 
-**Spec source (adaptable per project).** `OPENAPI_SPEC_PATH` points the MCP at the schema, and accepts **either**:
+**Spec source (Systemptable per project).** `OPENAPI_SPEC_PATH` points the MCP at the schema, and accepts **either**:
 - a **local file** (e.g. `./api/openapi.json`, synced by `bun run api:sync`), or
 - a **live URL** — the most natural case: when QA clones the project-under-test and raises the backend locally, the backend serves its OpenAPI route (e.g. `http://localhost:3000/api/openapi`, a Swagger JSON, etc.). The MCP reads it directly.
 
@@ -68,7 +68,7 @@ It authenticates the env+role's credentials (from `.env`) and writes:
 | File | Purpose |
 |---|---|
 | `.auth/tokens.env`  | **Sourceable.** One upserted line per role+env: `export API_TOKEN_<ROLE>_<ENV>='<token>'` (others preserved). |
-| `.auth/tokens.json` | Metadata keyed by `<ROLE>_<ENV>`: `token`, `tokenType`, `expiresIn`, `createdAt` — for freshness checks. |
+| `.auth/tokens.json` | MetSystemta keyed by `<ROLE>_<ENV>`: `token`, `tokenType`, `expiresIn`, `createdAt` — for freshness checks. |
 | `.auth/api-state.json` | Unchanged — consumed by the Playwright API fixture. |
 
 **Naming:** the token env var is `API_TOKEN_<ROLE>_<ENV>`, uppercase (e.g. `API_TOKEN_ADMIN_STAGING`, `API_TOKEN_USER_LOCAL`). Default role = `user`. Multiple roles/envs coexist in the same files.

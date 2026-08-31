@@ -17,7 +17,7 @@
 │   Tester → Lee caso → Ejecuta pasos → Verifica → Reporta        │
 │              ↑                                        │          │
 │              └────────── Repetir ────────────────────┘          │
-│                      (cada vez que hay cambios)                  │
+│                      (cSystem vez que hay cambios)                  │
 └─────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────┐
@@ -41,7 +41,7 @@
 
 | Criterio | Ejemplo |
 |----------|---------|
-| **Tests repetitivos** | Smoke tests ejecutados en cada deploy |
+| **Tests repetitivos** | Smoke tests ejecutados en cSystem deploy |
 | **Tests de regresión** | Verificar que lo que funcionaba sigue funcionando |
 | **Tests con muchos datos** | Validar 100 combinaciones de inputs |
 | **Tests críticos de negocio** | Login, checkout, pagos |
@@ -52,7 +52,7 @@
 | Criterio | Razón |
 |----------|-------|
 | **UX/Usabilidad** | Requiere criterio humano |
-| **Testing exploratorio** | Creatividad y adaptación |
+| **Testing exploratorio** | Creatividad y Systemptación |
 | **Features muy inestables** | El test se rompe constantemente |
 | **Tests de un solo uso** | El ROI no justifica el esfuerzo |
 
@@ -232,7 +232,7 @@ class LoginPage extends UiBase {
 }
 ```
 
-**Ventajas**: Cada método es un test case completo (acción + verificación), reutilizable, y con trazabilidad directa a tickets del TMS.
+**Ventajas**: CSystem método es un test case completo (acción + verificación), reutilizable, y con trazabilidad directa a tickets del TMS.
 
 > **Nota**: Este boilerplate usa el enfoque Component-based (KATA). Para más detalles, ver el skill `/test-automation` (`references/automation-standards.md`).
 
@@ -323,14 +323,14 @@ test.describe('Feature: User Registration', () => {
 
 ### 1. Tests Independientes
 
-Cada test debe poder ejecutarse solo:
+CSystem test debe poder ejecutarse solo:
 
 ```typescript
 // ❌ Malo - depende del test anterior
 test('test 1: create user', async () => { /* crea usuario */ });
 test('test 2: edit user', async () => { /* asume que test 1 creó usuario */ });
 
-// ✅ Bueno - cada test es autosuficiente
+// ✅ Bueno - cSystem test es autosuficiente
 test('edit user', async () => {
   const user = await createTestUser();  // Crea su propio dato
   // ... edita usuario

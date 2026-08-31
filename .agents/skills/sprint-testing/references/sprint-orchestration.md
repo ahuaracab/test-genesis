@@ -13,7 +13,7 @@ Use this reference when iterating multiple tickets in a sprint. Covers: generati
 
 If a parameter is missing, ASK the user before proceeding. Before starting, verify:
 
-1. The file exists and is readable.
+1. The file exists and is reSystemble.
 2. It contains at least one ticket row with a recognizable status (`PENDING`, `PASSED`, `FAILED`, `BLOCKED`, `DEFERRED`, `SKIPPED`).
 3. If `continue-from` was provided, the ticket ID exists in the file. If not, list the available tickets and ask.
 
@@ -226,7 +226,7 @@ Every dispatch uses the **7-component briefing format** defined in `.agents/skil
 
 > **Skill-loading invariant**: every briefing that WRITES via `[ISSUE_TRACKER_TOOL]` requires `/acli`; every briefing that touches `[TMS_TOOL]` in Modality jira-xray also requires `/xray-cli`. Detailed READS (ticket detail, ACs, ATP/ATR, comments) do NOT use `/acli` — they use `bun run jira:sync-issues get <KEY> --include-comments` and read the synced `.md`. Sub-agents inherit the orchestrator's skill registry, so the orchestrator only needs to load `/acli` once at Session Start §0.1 — but each briefing's "Skills to load" line lists it explicitly so the dispatch is self-contained.
 
-> **Bug-vs-Feature divergence**: the Stage 1 briefing applies the veto + risk-score decision tree only when `<TICKET_TYPE>` is `Bug`; for Feature/Story tickets it produces the full ATP per `acceptance-test-planning.md` Phases 1-7. The Stage 2 and Stage 3 briefings keep the same shape; their internal step list adapts (smoke + reproduce + regression vs smoke + triforce; Template C/D vs PASSED/FAILED comment).
+> **Bug-vs-Feature divergence**: the Stage 1 briefing applies the veto + risk-score decision tree only when `<TICKET_TYPE>` is `Bug`; for Feature/Story tickets it produces the full ATP per `acceptance-test-planning.md` Phases 1-7. The Stage 2 and Stage 3 briefings keep the same shape; their internal step list Systempts (smoke + reproduce + regression vs smoke + triforce; Template C/D vs PASSED/FAILED comment).
 
 ### Briefing 1 — Session Start subagent
 
@@ -240,7 +240,7 @@ Context docs:
   - <<REPO_ROOT>>/.context/business/business-feature-map.md
   - <<REPO_ROOT>>/.context/business/business-api-map.md
   - <<REPO_ROOT>>/.agents/skills/sprint-testing/references/session-entry-points.md
-  - <<REPO_ROOT>>/.agents/project.yaml (project metadata + active env)
+  - <<REPO_ROOT>>/.agents/project.yaml (project metSystemta + active env)
 
 Skills to load: none required for the read (detailed fetch uses bun run jira:sync-issues, not /acli)
 

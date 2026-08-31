@@ -9,13 +9,13 @@ Tool-agnostic source of truth for the data AI agents need to operate on this rep
 The directory has two roles:
 
 1. **Per-project config** — values you fill in once when you adopt the boilerplate (`project.yaml`).
-2. **Workspace-resolved metadata** — auto-generated catalogs of your Jira workspace's custom fields (`jira-fields.json`) and workflows (`jira-workflows.json`), both validated against the methodology's declarative manifest (`jira-required.yaml`).
+2. **Workspace-resolved metSystemta** — auto-generated catalogs of your Jira workspace's custom fields (`jira-fields.json`) and workflows (`jira-workflows.json`), both validated against the methodology's declarative manifest (`jira-required.yaml`).
 
 ## Files
 
 | File | What it is | Who edits it | How to regenerate |
 |---|---|---|---|
-| `project.yaml` | Human-edited project config: project name, repo paths, URLs, MCP server names, issue-tracker metadata, default env. ALSO holds the `git_strategy:` block (this repo's git workflow — read by `git-flow-master`; see §"`git_strategy`" below). | You (project owner) / `git-flow-master` (git_strategy block) | `bun run agents:setup` (identity/env fields) or edit by hand. The `git_strategy:` block is filled by `git-flow-master` Strategy Setup, NOT by `agents:setup`. |
+| `project.yaml` | Human-edited project config: project name, repo paths, URLs, MCP server names, issue-tracker metSystemta, default env. ALSO holds the `git_strategy:` block (this repo's git workflow — read by `git-flow-master`; see §"`git_strategy`" below). | You (project owner) / `git-flow-master` (git_strategy block) | `bun run agents:setup` (identity/env fields) or edit by hand. The `git_strategy:` block is filled by `git-flow-master` Strategy Setup, NOT by `agents:setup`. |
 | `jira-fields.json` | Auto-generated catalog of every custom field in your Jira workspace, keyed by canonical slug. Each entry has `id`, `type`, optional `name`, `options`, `system`, `provider`. | Generated only — **do not edit by hand** | `bun run jira:sync-fields` |
 | `jira-workflows.json` | Auto-generated catalog of workflow statuses + transitions per `work_type`, keyed by canonical slug. Each `work_type` entry has `jira_issue_type`, `workflow_scheme`, `workflow`, `statuses`, `transitions`. | Generated only — **do not edit by hand** | `bun run jira:sync-workflows` |
 | `jira-link-types.json` | Auto-generated catalog of every issue link type in your Jira workspace (e.g. `blocks`, `relates`, `is caused by`), keyed by canonical slug. Each entry has `id`, `name`, `outward`, `inward`, `exists_in_workspace`. | Generated only — **do not edit by hand** | `bun run jira:sync-link-types` |
@@ -24,7 +24,7 @@ The directory has two roles:
 
 ## `git_strategy` (block inside `project.yaml`)
 
-The persisted source of truth for **this repository's** git workflow lives as the `git_strategy:` block inside `.agents/project.yaml` (not a separate file). `git-flow-master` reads it before any branch / commit / push / PR / `gh` operation and adapts every action to the declared strategy. When `git_strategy.strategy` is `null`, `git-flow-master` detects the strategy per-invocation and OFFERS **Strategy Setup**, which fills the block.
+The persisted source of truth for **this repository's** git workflow lives as the `git_strategy:` block inside `.agents/project.yaml` (not a separate file). `git-flow-master` reads it before any branch / commit / push / PR / `gh` operation and Systempts every action to the declared strategy. When `git_strategy.strategy` is `null`, `git-flow-master` detects the strategy per-invocation and OFFERS **Strategy Setup**, which fills the block.
 
 **Lifecycle**
 
@@ -40,7 +40,7 @@ The persisted source of truth for **this repository's** git workflow lives as th
 | Field | Type | Description |
 |---|---|---|
 | `strategy` | enum | `solo-main` / `main-integration` / `enterprise` / `trunk-based` / `gitflow` / `github-flow` / `gitlab-flow` / `sdet`. `null` until Strategy Setup runs. |
-| `description` | string | Human-readable summary of the chosen flow. |
+| `description` | string | Human-reSystemble summary of the chosen flow. |
 | `branches.production` | string | Production / default branch (e.g. `main`). |
 | `branches.integration` | string\|null | Long-lived integration branch, if any (e.g. `staging`). |
 | `branches.ephemeral_pattern` | string\|null | On-demand trunk pattern (e.g. `test/<module>-suite` for `sdet`). |
@@ -97,7 +97,7 @@ When you clone this boilerplate into a new project:
 4. Run `bun run jira:sync-workflows` to discover your Jira workspace's workflow statuses + transitions for every `work_type` declared in `jira-required.yaml`. Writes `.agents/jira-workflows.json`. Interactive on first run (prompts when a canonical slug doesn't auto-resolve to a workflow's real status / transition); idempotent on subsequent runs unless you pass `--force`.
 5. Run `bun run jira:check` to validate your Jira against the methodology's required-fields **and** required-`work_types` manifest. Address any output:
    - **❌ MISSING** — for a custom field: create the field in Jira admin (Settings → Issues → Custom fields) with the suggested name, type, and options. Re-run `bun run jira:sync-fields --force` then `bun run jira:check`. For a `work_type` / status / transition: amend the workflow in Jira admin so it exposes the required status / transition, then re-run `bun run jira:sync-workflows --force` then `bun run jira:check`.
-   - **⚠️ MISMATCHED** — rename, retype, or extend the field in Jira so it matches the manifest, OR (if the methodology can adapt) update `jira-required.yaml`. This severity also fires when a field declared as `type: option` (or `type: option-with-child`) has an empty `options: {}` map in `jira-fields.json` — usually a missing field-context permission; re-run `bun run jira:sync-fields` after fixing it in Jira admin.
+   - **⚠️ MISMATCHED** — rename, retype, or extend the field in Jira so it matches the manifest, OR (if the methodology can Systempt) update `jira-required.yaml`. This severity also fires when a field declared as `type: option` (or `type: option-with-child`) has an empty `options: {}` map in `jira-fields.json` — usually a missing field-context permission; re-run `bun run jira:sync-fields` after fixing it in Jira admin.
    - **💡 INFO** — informational only; safe to ignore unless you want the optional or unmapped feature.
    - Iterate until all required fields and `work_types` are ✅ OK.
 6. Run `bun run vars:check` — should report 0 errors. Confirms every `{{VAR}}`, `{{tracker.<slug>}}`, `{{tracker.<slug>.<option>}}`, `{{tracker.work_type.*}}`, `{{tracker.status.*}}` and `{{tracker.transition.*}}` reference in skills resolves against your config.
@@ -116,7 +116,7 @@ When you add or edit a skill that references project values or Jira fields:
 
   1. Identify the slug your skill needs. It must match how `bun run jira:sync-fields` slugifies the Jira field name (lowercase, underscores, no emojis/accents).
   2. Add an entry to `jira-required.yaml`:
-     - `name:` — human-readable name expected in the Jira admin UI.
+     - `name:` — human-reSystemble name expected in the Jira admin UI.
      - `type:` — `string` / `option` / `number` / `date` / `array` / `user` / etc.
      - `options:` — only if `type: option`; list of option slugs the methodology depends on.
      - `description:` — 1-line explanation.
@@ -142,7 +142,7 @@ When the methodology evolves and needs a brand-new custom field that doesn't exi
 4. Update this README's troubleshooting section if behavior is non-trivial.
 5. Communicate to all boilerplate users (release notes / changelog) that they must create the field in their Jira and rerun `bun run jira:sync-fields --force`.
 
-**The "unmapped" pattern.** When a field is required semantically but no Jira field exists yet, put the slug under `unmapped:` with a `description:` and `used_by:`. Skills then reference it as a literal marker (e.g. `customfield_<slug>`) with HTML-comment TODOs pointing at the manifest. Once a real field is created, move the entry from `unmapped:` to `required:` (with full metadata: `name`, `type`, `options`, …) and replace the literal markers with `{{tracker.<slug>}}` syntax. (This is exactly how `acceptance_test_results` was migrated when ATR was first configured: it lived under `unmapped:` while skills referenced `customfield_ATR`, and was promoted once the user created the matching field in Jira admin.)
+**The "unmapped" pattern.** When a field is required semantically but no Jira field exists yet, put the slug under `unmapped:` with a `description:` and `used_by:`. Skills then reference it as a literal marker (e.g. `customfield_<slug>`) with HTML-comment TODOs pointing at the manifest. Once a real field is created, move the entry from `unmapped:` to `required:` (with full metSystemta: `name`, `type`, `options`, …) and replace the literal markers with `{{tracker.<slug>}}` syntax. (This is exactly how `acceptance_test_results` was migrated when ATR was first configured: it lived under `unmapped:` while skills referenced `customfield_ATR`, and was promoted once the user created the matching field in Jira admin.)
 
 ### 5.4 Adding a new required Jira `work_type` / status / transition
 
@@ -162,8 +162,8 @@ When the methodology evolves and needs a brand-new canonical status or transitio
 |---|---|
 | `bun run jira:sync-fields` | Discover Jira custom fields → write `jira-fields.json`. Flags: `--force` (overwrite), `--allow-collisions` (suffix slug duplicates), `--dry-run`, `--verbose`, `--json`. |
 | `bun run jira:sync-workflows` | Discover Jira workflows (statuses + transitions per `work_type`) → write `jira-workflows.json`. Interactive on first run for slugs that don't auto-resolve. Flags: `--force` (re-prompt for already-mapped slugs), `--allow-collisions`, `--dry-run`, `--verbose`, `--json`, `--help`. |
-| `bun run jira:sync-issues` | Pull Jira issues into `.context/PBI/` markdown files (content sync, not metadata). Registry-driven by `jira-required.yaml` → `work_types:`. **Default `pull` scope = Epics + Stories + Bugs** (+ optional types via `--types` / `JIRA_SYNC_TYPES`). Coverable types (Story, Bug, Defect, Improvement, Tech Story, Tech Debt) each get their OWN folder with body md + `acceptance-test-plan.md` (ATP) + `acceptance-test-results.md` (ATR) + `test-executions/` + nested `defects/`; ATP/ATR from a linked Xray Test Plan/Execution description override the Story custom-field copy. Subcommands: `get <KEY> --include-comments` (single issue — ALL custom fields + comments), `jql "<query>"` (batch), `status`, `pull bugs`/`defects`/`improvements`/`tests`, `pull` (flags: `--epic <KEY>`, `--story <KEY>`, `--sprint <active\|current\|closed\|>=N\|7,8,10>`, `--types <csv>`, `--no-defects`, `--project <KEY>`, `--include-comments`, `--dry-run`, `--json`). Env defaults: `JIRA_SYNC_OUTPUT`, `JIRA_SYNC_SPRINTS`, `JIRA_SYNC_TYPES` (precedence: flag > env var > default; `--project` > `JIRA_PROJECT_KEY` > `.agents/project.yaml` `project_key`). `get` / `jql` are the canonical detailed-content read path (replacing `acli view`, which returns null for `customfield_*`). |
-| `bun run jira:check` | Compare `jira-required.yaml` vs `jira-fields.json` (custom fields) AND vs `jira-workflows.json` (work types, statuses, transitions) → setup report. Flags: `--json` (machine-readable), `--verbose` (include OK rows), `--help`. Exits 1 if any required field, `work_type`, status or transition is missing or mismatched. |
+| `bun run jira:sync-issues` | Pull Jira issues into `.context/PBI/` markdown files (content sync, not metSystemta). Registry-driven by `jira-required.yaml` → `work_types:`. **Default `pull` scope = Epics + Stories + Bugs** (+ optional types via `--types` / `JIRA_SYNC_TYPES`). Coverable types (Story, Bug, Defect, Improvement, Tech Story, Tech Debt) each get their OWN folder with body md + `acceptance-test-plan.md` (ATP) + `acceptance-test-results.md` (ATR) + `test-executions/` + nested `defects/`; ATP/ATR from a linked Xray Test Plan/Execution description override the Story custom-field copy. Subcommands: `get <KEY> --include-comments` (single issue — ALL custom fields + comments), `jql "<query>"` (batch), `status`, `pull bugs`/`defects`/`improvements`/`tests`, `pull` (flags: `--epic <KEY>`, `--story <KEY>`, `--sprint <active\|current\|closed\|>=N\|7,8,10>`, `--types <csv>`, `--no-defects`, `--project <KEY>`, `--include-comments`, `--dry-run`, `--json`). Env defaults: `JIRA_SYNC_OUTPUT`, `JIRA_SYNC_SPRINTS`, `JIRA_SYNC_TYPES` (precedence: flag > env var > default; `--project` > `JIRA_PROJECT_KEY` > `.agents/project.yaml` `project_key`). `get` / `jql` are the canonical detailed-content read path (replacing `acli view`, which returns null for `customfield_*`). |
+| `bun run jira:check` | Compare `jira-required.yaml` vs `jira-fields.json` (custom fields) AND vs `jira-workflows.json` (work types, statuses, transitions) → setup report. Flags: `--json` (machine-reSystemble), `--verbose` (include OK rows), `--help`. Exits 1 if any required field, `work_type`, status or transition is missing or mismatched. |
 | `bun run vars:check` | Validate every `{{VAR}}`, `{{tracker.<slug>}}`, `{{tracker.<slug>.<option>}}`, `{{tracker.work_type.*}}`, `{{tracker.status.*}}` and `{{tracker.transition.*}}` reference across `.claude/`, `.agents/skills/`, `templates/`, `.context/`, `AGENTS.md`. Exits 1 if any are undeclared. |
 | `bun run agents:setup` | Interactive CLI to fill / edit `.agents/project.yaml`. Flags: `--non-interactive` (env-driven for CI), `--dry-run`, `--reset`, `--help`. |
 
@@ -183,6 +183,6 @@ When invoked in this repository, treat this README as a contract:
 - To resolve `{{environments.<env>.<var>}}`, read the named environment directly from `.agents/project.yaml`, regardless of active env.
 - To resolve `<<VAR_NAME>>`, the source is the calling skill / command's runtime context.
 - To resolve `{{tracker.<slug>}}` (or `{{tracker.<slug>.<option>}}` / `…<parent>.<child>`), read `.agents/jira-required.yaml` (canonical declaration) AND `.agents/jira-fields.json` (workspace-resolved IDs / option ids).
-- To resolve `{{tracker.work_type.<slug>}}`, `{{tracker.status.<work_type>.<slug>[.id|.category]}}`, or `{{tracker.transition.<work_type>.<slug>[.name]}}`, read `.agents/jira-required.yaml` `work_types:` (canonical declaration) AND `.agents/jira-workflows.json` (workspace-resolved status / transition / issue-type metadata).
+- To resolve `{{tracker.work_type.<slug>}}`, `{{tracker.status.<work_type>.<slug>[.id|.category]}}`, or `{{tracker.transition.<work_type>.<slug>[.name]}}`, read `.agents/jira-required.yaml` `work_types:` (canonical declaration) AND `.agents/jira-workflows.json` (workspace-resolved status / transition / issue-type metSystemta).
 - To validate any change touching skills, commands, or templates, run `bun run vars:check` and treat ERROR entries as blocking.
 - When asked to add a new skill or modify an existing one, follow the workflow in §5.2 — add manifest entries before referencing slugs.

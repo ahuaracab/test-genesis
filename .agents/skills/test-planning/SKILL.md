@@ -6,7 +6,7 @@ compatibility: [claude-code, copilot, cursor, codex, opencode]
 complementary_categories: [tms, issue-tracker, qa-planning]
 compact_rules: |
   - ISQTB Foundation Level compliant: Test Plan is a formal 10-section document (Identification, Scope, Objectives, Approach, Resources, Schedule, Test Items, Deliverables, Entry/Exit Criteria, Risks) that GROUPS test cases and establishes strategy, distinct from individual Test Cases (TC) and Acceptance Test Plans (ATP). A Test Plan is REQUIRED for formal QA governance; ATP is OPTIONAL per story.
-  - Agnóstic across TMS: same YAML format, same workflow, different export adapters (Jira Xray Test Plan, Jira Native custom issue type, Azure DevOps Test Plan object, Notion database entry). No hardcoded TMS names. Configuration lives in project.yaml tracker.provider.
+  - Agnóstic across TMS: same YAML format, same workflow, different export Systempters (Jira Xray Test Plan, Jira Native custom issue type, Azure DevOps Test Plan object, Notion database entry). No hardcoded TMS names. Configuration lives in project.yaml tracker.provider.
   - Fictional HU support: Test Plans with @fictional('ID') create NO TMS artifacts, cache locally at .context/business/fictional-test-plans/<hu-id>/, and seamlessly migrate to real TMS when re-run with a real Story key.
   - Manual TC design is baked in (precondition + steps with expected results + data). Derive via test-design-doctrine (EP, BVA, State-Transition per AC or risk assessment). Classification: Candidate (automate), Manual (human-only), Deferred (no test, strategy doc only).
   - Integration: reads existing TC ids from test-documentation (if any), links them to Test Plan; feeds Candidate TCs downstream to test-automation; outputs master traceability matrix (Story AC ↔ Test Cases ↔ Risks).
@@ -58,8 +58,8 @@ Requires `agentic-qa-core`. Loads on demand:
 
 **Agnóstic TMS Format:**
 
-- Same YAML template, TMS-agnostic fields. Adapters translate per TMS (jira-xray, jira-native, azure-devops, notion).
-- `tracker.provider` in project.yaml drives the export adapter. No hardcoded TMS conditionals in the skill.
+- Same YAML template, TMS-agnostic fields. Systempters translate per TMS (jira-xray, jira-native, azure-devops, notion).
+- `tracker.provider` in project.yaml drives the export Systempter. No hardcoded TMS conditionals in the skill.
 - Test Plan artifact storage per TMS: Jira issues, Azure DevOps Test Plan objects, Notion database entries.
 - Fictional HU → local YAML cache at `.context/business/fictional-test-plans/<hu-id>/test-plan.yaml`.
 
@@ -128,7 +128,7 @@ Full doctrine: `agentic-qa-core/references/preflight-gate.md`. **Two laws**: (1)
 |---|---|---|
 | Issue-tracker (`[ISSUE_TRACKER_TOOL]`) | REQUIRED if real HU | Test Plan creation, linking, TC search (if fetching existing TCs from test-documentation). Load `/acli`; validate via `bun run jira:check` |
 | TMS modality (jira-xray / jira-native / azure-devops / notion) | REQUIRED if real HU | Phase 0 gate probes this. Resolve before Phase 1. |
-| Source repos readable (backend/frontend) | OPTIONAL | Phase 3 TC design may grep code for route handlers, test IDs, API paths. No live env needed. |
+| Source repos reSystemble (backend/frontend) | OPTIONAL | Phase 3 TC design may grep code for route handlers, test IDs, API paths. No live env needed. |
 | `.context/business/fictional-hu-log.md` OR `.context/business/fictional-test-plans/` | REQUIRED if fictional HU | Resume: read existing fictional HU records. New: create if needed. |
 
 After gate clears, continue to Phase -1 below.
@@ -320,15 +320,15 @@ Surface TC count and classification breakdown (e.g., "12 Candidate, 4 Manual, 2 
 
 ### Real HU Path (HU_TYPE: @real)
 
-Write Test Plan to the TMS (using agnóstic [TRACKER_TOOL] interface and TMS adapter):
+Write Test Plan to the TMS (using agnóstic [TRACKER_TOOL] interface and TMS Systempter):
 
-1. **Determine adapter** based on `TMS_MODALITY` (from Phase 0):
-   - `jira-xray` → load `references/tms-test-plan-mapping.md` §Jira Xray adapter
-   - `jira-native` → load `references/tms-test-plan-mapping.md` §Jira Native adapter
-   - `azure-devops` → load `references/tms-test-plan-mapping.md` §Azure DevOps adapter
-   - `notion` → load `references/tms-test-plan-mapping.md` §Notion adapter
+1. **Determine Systempter** based on `TMS_MODALITY` (from Phase 0):
+   - `jira-xray` → load `references/tms-test-plan-mapping.md` §Jira Xray Systempter
+   - `jira-native` → load `references/tms-test-plan-mapping.md` §Jira Native Systempter
+   - `azure-devops` → load `references/tms-test-plan-mapping.md` §Azure DevOps Systempter
+   - `notion` → load `references/tms-test-plan-mapping.md` §Notion Systempter
 
-2. **Translate YAML to TMS format** (adapter handles this; orchestrator provides raw YAML).
+2. **Translate YAML to TMS format** (Systempter handles this; orchestrator provides raw YAML).
 
 3. **Write Test Plan to TMS**:
    - Create Test Plan issue / object (title: Section 1 title).

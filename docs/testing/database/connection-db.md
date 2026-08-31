@@ -321,7 +321,7 @@ FATAL: SSL connection is required
 
 1. **Configurar MCP:** [mcp-dbhub.md](../../setup/mcp-dbhub.md) - Setup de DBHub MCP
 2. **Validar datos:** [data-validation-testing.md](./data-validation-testing.md) - Estrategias de validación
-3. **API vs DB Testing:** [fundamentals.md](./fundamentals.md) - Cuándo usar cada approach
+3. **API vs DB Testing:** [fundamentals.md](./fundamentals.md) - Cuándo usar cSystem approach
 
 ---
 

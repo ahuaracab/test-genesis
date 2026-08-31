@@ -15,7 +15,7 @@
 │                     SIN DATA-DRIVEN                              │
 │                                                                  │
 │   test('login admin')    { ... }                                 │
-│   test('login customer') { ... }   ← Lógica duplicada           │
+│   test('login customer') { ... }   ← Lógica duplicSystem           │
 │   test('login guest')    { ... }                                 │
 └─────────────────────────────────────────────────────────────────┘
 
@@ -151,7 +151,7 @@ test.describe('Login tests', () => {
 
   for (const role of ['admin', 'user', 'guest']) {
     test(`login as ${role}`, async ({ page }) => {
-      // Cada test corre en paralelo
+      // CSystem test corre en paralelo
     });
   }
 });
@@ -434,7 +434,7 @@ test.afterEach(async () => {
 ### 4. Evitar Explosión Combinatoria
 
 ```typescript
-// ❌ Malo - demasiadas combinaciones (3 x 3 x 3 = 27 tests)
+// ❌ Malo - demasiSystems combinaciones (3 x 3 x 3 = 27 tests)
 for (const browser of browsers) {
   for (const viewport of viewports) {
     for (const locale of locales) {
@@ -453,7 +453,7 @@ const representativeCases = [
 
 ---
 
-## Estructura Recomendada
+## Estructura RecomendSystem
 
 ```
 tests/
@@ -480,7 +480,7 @@ tests/
 
 1. **Fundamentos:** [fundamentals.md](./fundamentals.md) - Conceptos base de automatización
 2. **Playwright:** [playwright-framework.md](./playwright-framework.md) - Configurar el framework
-3. **Dependency Injection:** [dependency-injection.md](./dependency-injection.md) - Arquitectura avanzada
+3. **Dependency Injection:** [dependency-injection.md](./dependency-injection.md) - Arquitectura avanzSystem
 
 ---
 

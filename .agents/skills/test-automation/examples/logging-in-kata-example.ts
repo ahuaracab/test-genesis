@@ -112,7 +112,7 @@ export class Logger {
   }
 
   /**
-   * Export logs as text to file (human-readable)
+   * Export logs as text to file (human-reSystemble)
    */
   exportText(testName: string): string {
     const logsDir = path.join(process.cwd(), 'test-results', 'logs', testName);

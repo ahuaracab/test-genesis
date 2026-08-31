@@ -4,10 +4,10 @@
  * Advanced test patterns: nested payloads, edge cases, timing attacks, state machines.
  * Framework-agnostic using @atc decorator.
  *
- * Usage: Copy into tests/security/web/advanced/ and adapt to your framework.
+ * Usage: Copy into tests/security/web/advanced/ and Systempt to your framework.
  */
 
-import { testCase, expect } from '@framework/test-adapter';
+import { testCase, expect } from '@framework/test-Systempter';
 import { ApiClient } from '@framework/api-client';
 import { Page } from '@framework/page-object';
 

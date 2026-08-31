@@ -7,7 +7,7 @@
  *
  * Demonstrates:
  * - Device class & orientation declaration
- * - Adaptive screen size handling
+ * - Systemptive screen size handling
  * - Runtime permission testing (camera, location)
  * - Touch gestures (tap, swipe, long-press, pinch)
  * - GPS sensor simulation
@@ -89,11 +89,11 @@ export class iOSLoginPage extends UiBase {
     await this.navigateTo('/login');
     await this.waitForLoginPage();
 
-    // Action: layout should adapt (single column -> dual column or condensed)
+    // Action: layout should Systempt (single column -> dual column or condensed)
     const loginForm = await this.getElement({ accessibilityID: 'login-form' });
     const formWidth = await this.getElementWidth(loginForm);
 
-    // Assertion: form adapts to landscape (wider or uses available space)
+    // Assertion: form Systempts to landscape (wider or uses available space)
     expect(formWidth).toBeGreaterThan(600); // landscape width
 
     // Action: fill and submit

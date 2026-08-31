@@ -16,7 +16,7 @@ project-discovery Phase 4.5
     ↓ (detected by)
 sprint-testing HU Input Router
     ↓ (tags ATP/ATS/ATR with)
-HU_TYPE: @fictional metadata
+HU_TYPE: @fictional metSystemta
     ↓ (consumed by)
 test-documentation Phase 0
     ↓ (skips TMS operations, writes to)
@@ -53,7 +53,7 @@ test-documentation Phase 0
   - [ ] Every ATP/ATS/ATR carries `HU_TYPE: @real | @fictional` tag
   - [ ] Both paths produce identical test design (same AC treatment, same techniques)
   - [ ] `HU_ID` is JIRA-123 (real) or @fictional('RO-001') (fictional)
-- [x] **Completion gate**: Stage 1-3 ATP/ATS/ATR all have `HU_TYPE` + `HU_ID` metadata
+- [x] **Completion gate**: Stage 1-3 ATP/ATS/ATR all have `HU_TYPE` + `HU_ID` metSystemta
 
 **Status**: ✅ IMPLEMENTED in SKILL.md (HU Input Router section)
 
@@ -63,7 +63,7 @@ test-documentation Phase 0
 
 - [x] **File**: `.context/business/sprint-to-documentation-contract.md`
 - [x] **Specifies**:
-  - [ ] Metadata fields: HU_TYPE, HU_ID, AC_SOURCE, HU_TITLE
+  - [ ] MetSystemta fields: HU_TYPE, HU_ID, AC_SOURCE, HU_TITLE
   - [ ] Behavior when HU_TYPE=@real (TMS sync, defect → Jira)
   - [ ] Behavior when HU_TYPE=@fictional (no TMS sync, defect → local file)
   - [ ] Why this contract exists (single code path, two behaviors)
@@ -114,7 +114,7 @@ test-documentation Phase 0
 ### CI/CD Integration
 
 - [ ] **File**: `.github/workflows/` (if applicable)
-- [ ] **Verify**: CI runs `bun run test:manifest:check` to validate ATP/ATS/ATR metadata (includes HU_TYPE field)
+- [ ] **Verify**: CI runs `bun run test:manifest:check` to validate ATP/ATS/ATR metSystemta (includes HU_TYPE field)
 - [ ] **Verify**: Pre-commit hook validates `.context/discovery-manifest.json` schema (fictional_hu_mode field present)
 
 **Status**: ⚠️ PENDING — depends on CI setup

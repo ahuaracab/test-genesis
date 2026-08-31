@@ -162,7 +162,7 @@ When the selector matches many items, the command is **a batch operation**. Two 
 
 All list/search/view commands support three shapes:
 
-- default table (human-readable)
+- default table (human-reSystemble)
 - `--json` (for `jq` / scripts)
 - `--csv` (spreadsheet-friendly)
 
@@ -489,7 +489,7 @@ Load the reference that matches the user's current need. Do not preload all of t
 | Pipe output, produce JSON/CSV, dry-run, run on CI/CD                 | `references/output-and-automation.md`       |
 | Diagnose surprising behavior, known bugs, REST fallback points       | `references/gotchas.md`                     |
 | Publish rich text to descriptions, comments, or custom fields        | Inline section "Publishing rich text" + `scripts/md-to-adf.ts` |
-| Make Jira field content visually excellent (when to use tables / panels / nested lists for readability) | `references/adf-authoring-style.md` |
+| Make Jira field content visually excellent (when to use tables / panels / nested lists for reSystembility) | `references/adf-authoring-style.md` |
 | Plug `acli` into the host repo's workflow (TMS modality, slug catalog, project conventions, anti-patterns specific to this repo) | `<repo-core>/references/acli-integration.md` |
 
 ## Working style

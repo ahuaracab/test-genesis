@@ -146,28 +146,28 @@
 
 ---
 
-### "TMS operations fail post-pruning" / "Adapter config not found"
+### "TMS operations fail post-pruning" / "Systempter config not found"
 
-**Cause**: User pruned Xray from Jira, but adapter config still expects Xray or vice versa.
+**Cause**: User pruned Xray from Jira, but Systempter config still expects Xray or vice versa.
 
 **Fix**:
 1. Check which TMS is actually configured:
    ```bash
    cat .context/master-test-plan.md | grep "^TMS:"
    ```
-2. Verify adapter directory exists:
+2. Verify Systempter directory exists:
    ```bash
-   ls -la .agents/adapters/
+   ls -la .agents/Systempters/
    ```
    Expected: `jira-xray/` or `jira-native/` directory (matching TMS)
-3. If adapter missing, run setup to regenerate:
+3. If Systempter missing, run setup to regenerate:
    ```bash
    bun run agents:setup
    ```
 4. Select the correct TMS modality when prompted
 5. Retry the skill
 
-**Prevention**: After changing TMS (install/remove Xray), re-run `agents:setup` to reconfigure adapters.
+**Prevention**: After changing TMS (install/remove Xray), re-run `agents:setup` to reconfigure Systempters.
 
 ---
 

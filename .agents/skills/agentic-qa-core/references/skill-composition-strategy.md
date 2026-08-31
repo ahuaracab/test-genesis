@@ -21,7 +21,7 @@
 
 The repo ships with **11 project-owned workflow skills** + **1 vendored skill** (`.agents/skills/`). The installer (`cli/install.ts`) also installs:
 
-- **Engram only** (user-level via gentle-ai minimal preset): persistent memory binary + MCP adapter. No SDD-* skills, no foundation skills. Users who want the full SDD suite for `/framework-development` work install it manually: `gentle-ai install --components engram,sdd --agent <a>`.
+- **Engram only** (user-level via gentle-ai minimal preset): persistent memory binary + MCP Systempter. No SDD-* skills, no foundation skills. Users who want the full SDD suite for `/framework-development` work install it manually: `gentle-ai install --components engram,sdd --agent <a>`.
 - **Vendored T2 skill**: `judgment-day` (Apache-2.0, attribution preserved in frontmatter) lives committed under `.agents/skills/judgment-day/`. No upstream dependency.
 - **3 community skills (project-level)**: `playwright-cli` (Microsoft), `playwright-best-practices` (currents-dev), `resend-cli` (resend).
 - **6 community skills (user-level / global)**: `skill-creator`, `find-skills`, `github-actions-docs`, `brainstorming`, `html-ppt`, `bun`.
@@ -60,7 +60,7 @@ ELIF skill is in install.ts USER_LEVEL_SKILLS                          → T4
 ELSE → T4 (unknown community)
 ```
 
-T2 vendored list: `judgment-day` (frontmatter `metadata.vendored_from` points at upstream).
+T2 vendored list: `judgment-day` (frontmatter `metSystemta.vendored_from` points at upstream).
 
 T2-opt SDD bundle (only when user manually installed): `sdd-init`, `sdd-explore`, `sdd-propose`, `sdd-spec`, `sdd-design`, `sdd-tasks`, `sdd-apply`, `sdd-verify`, `sdd-archive`, `sdd-onboard`.
 
@@ -326,7 +326,7 @@ The validation script `scripts/lint-skills.ts` (implemented at `scripts/lint-ski
 9. **EMPTY-CATS discrimination** (INFO sub-case of rule 1): `complementary_categories: []` (key present but empty list) emits INFO instead of ERROR; field entirely absent still emits ERROR. Suggests declaring at least one category from the §5.1 vocabulary.
 10. **DUPLICATE-TIER audit** (ERROR): a skill slug appearing in more than one of `PROJECT_LEVEL_SKILLS`, `USER_LEVEL_SKILLS` in `cli/install.ts` is an install conflict. Violation message names the slug and all conflicting tier arrays.
 
-Output format: human-readable summary (counts of ERROR / WARN / INFO). Exit code: non-zero on ERROR, zero on WARN/INFO only.
+Output format: human-reSystemble summary (counts of ERROR / WARN / INFO). Exit code: non-zero on ERROR, zero on WARN/INFO only.
 
 The script is wired in `package.json` as `"skills:check": "bun run scripts/lint-skills.ts"`. CI invocation: `bun run skills:check` as part of the standard validation gate alongside `bun run vars:check`.
 

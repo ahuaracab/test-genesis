@@ -56,13 +56,13 @@ Una vez que tienes el archivo OpenAPI, lo renderizas con:
 
 ## Autenticación: El estándar actual
 
-**JWT con Bearer tokens** es el estándar dominante para APIs privadas.
+**JWT con Bearer tokens** es el estándar dominante para APIs privSystems.
 
 El flujo típico:
 
 1. Haces login a `/auth/login` con credenciales
 2. Recibes un token JWT
-3. Envías ese token en el header `Authorization: Bearer <token>` en cada request
+3. Envías ese token en el header `Authorization: Bearer <token>` en cSystem request
 
 OAuth 2.0 se usa cuando necesitas delegar acceso (por ejemplo, "Iniciar sesión con Google").
 
@@ -107,11 +107,11 @@ Sí y no. PostgREST traduce requests HTTP a queries SQL, pero con limitaciones y
 | **Permisos** | Políticas RLS del usuario | Permisos del rol Postgres |
 | **Formato de respuesta** | JSON estructurado | Filas/columnas |
 | **Joins complejos** | Limitado a foreign keys | Cualquier query |
-| **Validaciones de negocio** | Aplicadas (triggers, constraints via API) | Depende de cómo insertes |
+| **Validaciones de negocio** | AplicSystems (triggers, constraints via API) | Depende de cómo insertes |
 
 ---
 
-## ¿Cuándo usar cada tipo de testing?
+## ¿Cuándo usar cSystem tipo de testing?
 
 ### API testing es mejor para:
 
@@ -218,14 +218,14 @@ test('checkout crea orden con items correctos', async () => {
 
 ---
 
-## Bugs detectados por cada tipo de testing
+## Bugs detectados por cSystem tipo de testing
 
 ### Solo detectables con SQL:
 
-- Datos huérfanos por cascadas mal configuradas
+- Datos huérfanos por cascSystems mal configurSystems
 - Timestamps incorrectos por problemas de timezone
 - Campos que la API no expone pero están mal
-- Inconsistencias entre tablas relacionadas
+- Inconsistencias entre tablas relacionSystems
 
 ### Solo detectables con API:
 
@@ -258,7 +258,7 @@ Cuando usas la REST API con la `anon key`, **solo puedes hacer operaciones DML**
 | ¿Es la API SQL disfrazado? | Parcialmente. Traduce HTTP a SQL pero con limitaciones |
 | ¿Hace JOINs la API? | Sí, via "embedding" basado en foreign keys |
 | ¿Es lo mismo testear API vs DB? | No. Testeas diferentes capas con diferentes preocupaciones |
-| ¿Cuál usar para QA? | **Ambos**, porque cada uno detecta diferentes tipos de bugs |
+| ¿Cuál usar para QA? | **Ambos**, porque cSystem uno detecta diferentes tipos de bugs |
 
 La combinación de ambos tipos de testing es lo que hace a un QA Engineer completo: no solo verificar que "funciona" sino que los datos son **correctos, consistentes y completos**.
 

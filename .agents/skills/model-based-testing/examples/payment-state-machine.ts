@@ -35,7 +35,7 @@ interface PaymentTransition {
 
 /**
  * @interface Payment
- * Payment entity with state and metadata
+ * Payment entity with state and metSystemta
  */
 interface Payment {
   id: string;

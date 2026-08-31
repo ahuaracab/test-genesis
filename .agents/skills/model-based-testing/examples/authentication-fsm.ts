@@ -23,7 +23,7 @@ enum AuthState {
 
 /**
  * @interface AuthSession
- * Authentication session entity with state and metadata
+ * Authentication session entity with state and metSystemta
  */
 interface AuthSession {
   userId: string;

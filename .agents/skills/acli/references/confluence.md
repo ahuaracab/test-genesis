@@ -91,7 +91,7 @@ acli confluence space view --id 123456 --icon --labels --permissions
 
 Flags: `--id` (numeric), `--icon`, `--labels`, `--operations`, `--permissions`, `--properties`, `--role-assignments` (EAP sites only), `--include-all`, `--desc-format` (`plain` · `view`), `--json`.
 
-> **Asymmetry**: `space view` takes `--id` (numeric), but `space create / update / archive / restore` use `--key` (the human-readable key like `ENG`). Use `space list --json` to find the numeric ID for a known key.
+> **Asymmetry**: `space view` takes `--id` (numeric), but `space create / update / archive / restore` use `--key` (the human-reSystemble key like `ENG`). Use `space list --json` to find the numeric ID for a known key.
 
 ### create
 

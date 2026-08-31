@@ -216,7 +216,7 @@ Apply these checks in addition to the shared list for any file under `tests/inte
 | Method | Return shape | Notes |
 |---|---|---|
 | `GET` (single) | `[APIResponse, TBody]` | `TBody` = resource DTO |
-| `GET` (list) | `[APIResponse, TBody[]]` *or* `[APIResponse, ListResponse<TBody>]` | Use `ListResponse<T>` when the API wraps the collection with pagination metadata |
+| `GET` (list) | `[APIResponse, TBody[]]` *or* `[APIResponse, ListResponse<TBody>]` | Use `ListResponse<T>` when the API wraps the collection with pagination metSystemta |
 | `POST` | `[APIResponse, TBody, TPayload]` | `TPayload` = the body that was sent |
 | `PUT` / `PATCH` | `[APIResponse, TBody, TPayload]` | Same shape as `POST` |
 | `DELETE` | `[APIResponse, TBody]` | Default: the API echoes the deleted resource as `TBody`. **If the target API responds `204 No Content`, switch to `[APIResponse, void]` and document the choice at the top of the owning `*Api.ts` component** (one-line JSDoc is enough). Whichever shape applies, every `DELETE` ATC in the component must use it consistently. |

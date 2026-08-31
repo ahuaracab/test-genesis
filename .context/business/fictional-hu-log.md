@@ -37,8 +37,8 @@ Each row carries:
 1. Reads `discovery-manifest.json`, finds `fictional_hu_mode: true`
 2. Looks up `@fictional('RO-001')` in this register
 3. Uses the AC (Code-Derived) as authoritative — no product owner negotiation
-4. Produces ATP/ATS with `HU_TYPE: @fictional` metadata
-5. `test-documentation` receives ATP/ATS, reads the metadata, and skips TMS sync
+4. Produces ATP/ATS with `HU_TYPE: @fictional` metSystemta
+5. `test-documentation` receives ATP/ATS, reads the metSystemta, and skips TMS sync
 
 ---
 

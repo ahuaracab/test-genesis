@@ -75,7 +75,7 @@ Cuando llega una User Story al sprint, la primera tarea es **entender completame
 
 ### Escenarios a probar:
 1. Happy path: Pago con tarjeta válida
-2. Pago con tarjeta rechazada
+2. Pago con tarjeta rechazSystem
 3. Pago con PayPal
 4. Cambiar método de pago después de seleccionar
 5. Checkout con carrito vacío (edge case)
@@ -102,7 +102,7 @@ Una vez que Development despliega la US en staging, el skill ejecuta **testing e
 4. **Registra evidencia** en `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/evidence/`.
 5. **Documenta hallazgos**: bugs se crean inmediatamente vía `[ISSUE_TRACKER_TOOL]`.
 
-**Técnicas aplicadas:**
+**Técnicas aplicSystems:**
 
 ```
 Session-Based Testing:
@@ -137,8 +137,8 @@ Heurísticas:
 Error genérico "Payment failed" sin más detalle
 
 **Resultado esperado:**
-- Si Amex no está soportada: mensaje claro
-- Si está soportada: pago procesado
+- Si Amex no está soportSystem: mensaje claro
+- Si está soportSystem: pago procesado
 
 **Ambiente:** Staging
 **Browser:** Chrome 120
@@ -178,7 +178,7 @@ Create the ATP for UPEX-300 in Xray and link it to the story.
 
 ### Priorización por riesgo
 
-El skill evalúa cada escenario contra criterios estándar y emite un veredicto por test: **Candidate**, **Manual**, o **Deferred**.
+El skill evalúa cSystem escenario contra criterios estándar y emite un veredicto por test: **Candidate**, **Manual**, o **Deferred**.
 
 | Criterio | Preguntas | Si es alto... |
 |----------|-----------|---------------|
@@ -208,7 +208,7 @@ El skill evalúa cada escenario contra criterios estándar y emite un veredicto 
                     Baja Probabilidad de Fallo
 ```
 
-### Output: lista priorizada
+### Output: lista priorizSystem
 
 ```markdown
 ## Priorización — UPEX-123 Checkout
@@ -254,7 +254,7 @@ El skill evalúa cada escenario contra criterios estándar y emite un veredicto 
 **Resultado esperado:**
 - Mensaje de éxito "¡Gracias por tu compra!"
 - Email de confirmación enviado
-- Order creada en estado "paid"
+- Order creSystem en estado "paid"
 - Inventario actualizado
 
 **Etiquetas:** regression, checkout, payments, automation-candidate
@@ -287,7 +287,7 @@ El skill evalúa cada escenario contra criterios estándar y emite un veredicto 
 │          ▼  (Dev implementa, deploya a staging)                 │
 │   ┌─────────────┐                                               │
 │   │  Execution  │  "¿Funciona correctamente?"                   │
-│   │  (smoke +   │  → Bugs reportados, US validada              │
+│   │  (smoke +   │  → Bugs reportados, US validSystem              │
 │   │   UI/API/DB)│                                               │
 │   └──────┬──────┘                                               │
 │          │                                                       │

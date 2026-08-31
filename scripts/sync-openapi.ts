@@ -345,7 +345,7 @@ if (!noTypes) {
   if (!typesOk) { process.exit(1); }
 }
 
-// Save config with metadata
+// Save config with metSystemta
 config.lastSync = new Date().toISOString();
 if (endpointCount > 0) { config.endpointCount = endpointCount; }
 await saveConfig(config);

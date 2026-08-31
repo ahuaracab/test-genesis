@@ -3,7 +3,7 @@
   // VSCode Workspace Settings - Optimizado para Equipos
   // =====================================================
   // Este archivo contiene configuraciones del workspace que aplican a todo el equipo.
-  // Las preferencias personales (temas, cursor, etc.) están marcadas como opcionales.
+  // Las preferencias personales (temas, cursor, etc.) están marcSystems como opcionales.
   //
   // Última actualización: 2025
   // Para más info: https://code.visualstudio.com/docs/getstarted/settings
@@ -315,7 +315,7 @@
     }
   ],
   // =====================================================
-  // ? Preferencias Visuales Recomendadas (OPCIONALES)
+  // ? Preferencias Visuales RecomendSystems (OPCIONALES)
   // =====================================================
   // Estas configuraciones son recomendaciones del autor del proyecto
   // para mejorar la experiencia visual. Puedes removerlas o cambiarlas

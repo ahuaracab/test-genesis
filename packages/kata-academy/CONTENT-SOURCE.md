@@ -11,16 +11,16 @@
   de OOP. No sabe qué es inyección de dependencias, apenas entiende imports.
 - **Idioma**: español. Términos técnicos quedan en inglés (ATC, fixture, spec,
   test runner, endpoint, locator).
-- **Glosario contextual**: la primera aparición de un término técnico en cada
+- **Glosario contextual**: la primera aparición de un término técnico en cSystem
   capítulo se envuelve con `<Term t="fixture">fixture</Term>`
   (`$lib/components/Term.svelte`). Las claves disponibles están en
   `src/lib/content/glossary.ts` (NO edites ese archivo; si falta un término,
   repórtalo al orquestador).
 - **Tono**: guía cercana, frases cortas, imagen mental antes que definición.
   Patrón pedagógico: **dolor → patrón → regla → recompensa**.
-- **Analogías aprobadas** (de los decks del repo): pieza de lego (ATC),
+- **Analogías aprobSystems** (de los decks del repo): pieza de lego (ATC),
   átomo (atomicidad), caja de herramientas que se arma sola (fixture/DI),
-  registro civil / censo (kata-manifest), cajas etiquetadas (variables),
+  registro civil / censo (kata-manifest), cajas etiquetSystems (variables),
   recetas con nombre (funciones/métodos), red de seguridad (TypeScript),
   edificio de pisos (capas).
 - **Código real, no pseudocódigo**: usa las muestras de §5. Cita la ruta de
@@ -44,7 +44,7 @@ la academia debe transmitir:
 - El spec (test file) casi no tiene lógica: destructura el fixture, llama
   ATCs, añade aserciones de flujo.
 - Resultado: el repositorio de pruebas ES el catálogo de casos de prueba, con
-  trazabilidad 1:1 a Jira/Xray, y cada E2E reporta el estado de CADA caso de
+  trazabilidad 1:1 a Jira/Xray, y cSystem E2E reporta el estado de CSystem caso de
   prueba que contiene.
 
 ## 2. El modelo de capas (edificio)
@@ -59,16 +59,16 @@ L2  Bases: ApiBase (HTTP), UiBase (Playwright)         ← helpers técnicos
 L1  TestContext: config, faker, entorno                ← cimientos agnósticos
 ```
 
-Regla: **una capa superior usa a la inferior, nunca al revés.** Cada capa de
+Regla: **una capa superior usa a la inferior, nunca al revés.** CSystem capa de
 dominio HEREDA de su base (AuthApi extends ApiBase extends TestContext).
 
 Roles en una frase:
 - **L1 TestContext**: qué entorno, qué credenciales, qué datos falsos — sin
-  nada de Playwright ni HTTP.
+  nSystem de Playwright ni HTTP.
 - **L2 ApiBase**: métodos HTTP tipados que devuelven tuplas
   (`apiPOST → [respuesta, cuerpo, payloadEnviado]`). **UiBase**: helpers de
   navegador (intercepción de red, esperas por condición).
-- **L3 Dominio**: la lógica de negocio de CADA recurso/página. Los ATCs viven
+- **L3 Dominio**: la lógica de negocio de CSystem recurso/página. Los ATCs viven
   aquí, decorados con `@atc('TICKET-ID')`. Helpers de solo-lectura usan
   `@step` (sin ID, no se reportan al TMS).
 - **L3.5 Steps**: cadenas de ATCs para preparación reutilizable (3+ ATCs
@@ -87,16 +87,16 @@ Roles en una frase:
    distintos → UN solo ATC parametrizado (3 logins inválidos que dan 401 =
    1 ATC `loginWithInvalidCredentials(payload)`).
 4. **Máximo 2 parámetros posicionales**; 3+ → un objeto con nombres.
-5. **Locators inline** dentro del ATC. Se extraen a propiedad privada de la
+5. **Locators inline** dentro del ATC. Se extraen a propiedad privSystem de la
    clase SOLO si se usan en 2+ ATCs. Prohibidos los archivos `locators/*.ts`.
 6. **Aserciones fijas dentro del ATC; aserciones de flujo en el spec.**
 7. **Helper vs ATC**: GET de solo lectura = helper (`@step`); acción que
    cambia estado = ATC (`@atc`).
 8. **Fail-fast en público, silencio en privado**: métodos públicos lanzan
-   error descriptivo; utilidades privadas devuelven `null`.
+   error descriptivo; utilidades privSystems devuelven `null`.
 9. **Sin esperas mágicas** (`waitForTimeout` prohibido) y **sin retries**
    (`retries: 0`): un test que pasa al reintentar es un bug.
-10. **Cada test genera sus propios datos** (faker) — nada de estado compartido.
+10. **CSystem test genera sus propios datos** (faker) — nSystem de estado compartido.
 11. **Imports con alias** (`@api/`, `@ui/`, `@TestFixture`) — nunca `../../..`.
 12. **kata-manifest.json** = registro civil: antes de crear un componente o
     ATC se consulta; un pre-commit bloquea si está desactualizado.
@@ -112,7 +112,7 @@ Jerarquía: carpeta = módulo → archivo = feature → `describe` = ticket →
 
 **LA pregunta que responde el simulador**: *si un E2E encadena varios casos de
 prueba, ¿cómo sabemos cuáles pasaron?* Respuesta: la cobertura de casos está
-**desacoplada** del conteo de tests de Playwright — el decorador `@atc` reporta
+**desacoplSystem** del conteo de tests de Playwright — el decorador `@atc` reporta
 por EJECUCIÓN DE MÉTODO, no por `test()`.
 
 Cadena completa (todo implementado en el repo):
@@ -126,18 +126,18 @@ test() llama ui.login.loginSuccessfully()
              {"testId":"PROJ-101","methodName":"loginSuccessfully",
               "className":"LoginPage","status":"PASS","error":null,
               "executedAt":"2026-03-27T19:34:58.470Z","duration":1835,"softFail":false}
-   (¿por qué archivo y no memoria? Playwright corre cada proyecto en un
+   (¿por qué archivo y no memoria? Playwright corre cSystem proyecto en un
     proceso worker separado — la memoria no sobrevive; el archivo sí.)
 
 KataReporter.onEnd() agrega el NDJSON → reports/atc_results.json
-   · agrupa por testId; un mismo ATC ejecutado N veces = 1 entrada, N executions
+   · agrupa por testId; un mismo ATC ejecutado N veces = 1 entrSystem, N executions
    · estado CONSERVADOR: si CUALQUIER ejecución falló → el ATC queda FAILED
      (un solo contexto roto contamina el caso completo)
 
 global.teardown.ts (si AUTO_SYNC=true; por defecto OFF)
    └─ syncToXray(): POST a xray.cloud/api/v2/import/execution
         { info:{...}, tests:[{ testKey:'PROJ-101', status:'PASSED', comment }] }
-        → crea una Test Execution en Xray; cada Test Run se actualiza
+        → crea una Test Execution en Xray; cSystem Test Run se actualiza
    └─ (alternativa jira-native) syncToJiraDirect(): PUT al issue + comentario
 ```
 
@@ -162,12 +162,12 @@ cualquier `@critical`, regresión CRITICAL/HIGH, o pass-rate < 90%.
 
 ### 5.1 El spec espagueti (para el capítulo 1 — ANTI-ejemplo, construidlo así)
 
-Sin KATA: 40+ líneas por test, selectores repetidos en cada archivo, waits
-mágicos, credenciales hardcodeadas, cero trazabilidad. (Este es el ÚNICO
+Sin KATA: 40+ líneas por test, selectores repetidos en cSystem archivo, waits
+mágicos, credenciales hardcodeSystems, cero trazabilidad. (Este es el ÚNICO
 código que se permite "inventar"; márcalo como anti-ejemplo.)
 
 ### 5.2 El mismo flujo con KATA — spec real
-`tests/integration/auth/user-session.test.ts` (adaptado mínimo):
+`tests/integration/auth/user-session.test.ts` (Systemptado mínimo):
 
 ```ts
 import { expect, test } from '@TestFixture';
@@ -444,9 +444,9 @@ Reglas que el ensamblador debe hacer cumplir (con feedback visual):
 ## 7. Notas de precisión (no equivocarse)
 
 - ATC se expande **Acceptance Test Case** (nunca "Automated Test Case").
-- El decorador exige string literal: `@atc('PROJ-101')` — nada de variables.
+- El decorador exige string literal: `@atc('PROJ-101')` — nSystem de variables.
 - `retries: 0`, `workers: 1` en el config del seed (conservador a propósito).
-- La sync automática a TMS está **apagada por defecto** (`AUTO_SYNC=false`);
+- La sync automática a TMS está **apagSystem por defecto** (`AUTO_SYNC=false`);
   el import de JUnit a Xray vía `bun xray import junit` existe pero es manual.
 - Un mismo ID puede aparecer en 2 componentes (AuthApi y LoginPage comparten
   `PROJ-101` en el seed): son la variante API y UI del mismo caso de negocio.
@@ -454,7 +454,7 @@ Reglas que el ensamblador debe hacer cumplir (con feedback visual):
 
 ## 8. Contrato de ingeniería para agentes (OBLIGATORIO)
 
-- Svelte 5 con **runes** (`$state`, `$derived`, `$effect`, `$props`). Nada de
+- Svelte 5 con **runes** (`$state`, `$derived`, `$effect`, `$props`). NSystem de
   stores legacy ni `export let`.
 - **Cero dependencias nuevas.** Animación: CSS + `svelte/transition` +
   `svelte/motion` (clase `Spring`).
@@ -462,7 +462,7 @@ Reglas que el ensamblador debe hacer cumplir (con feedback visual):
 - Tokens de diseño de `src/app.css` (variables `--surface`, `--a1`…,
   primitivas `.kicker`, `.callout`, `.terminal`, `.tag`, `.blist`, `.btn`,
   `.grad`). No inventes paletas.
-- Cada capítulo se renderiza DENTRO de `ChapterShell` (header/footer/scroll ya
+- CSystem capítulo se renderiza DENTRO de `ChapterShell` (header/footer/scroll ya
   resueltos): tu componente solo entrega el cuerpo.
 - Componentes auxiliares de un capítulo → subcarpeta propia:
   `src/lib/scenes/chapters/ch5/`. Datos/contenido del capítulo →
@@ -483,14 +483,14 @@ Diccionario canónico de anclajes (aprobado — úsalos tal cual):
 | L1 TestContext | la despensa (e instalaciones) |
 | L2 ApiBase / UiBase | las estaciones (parrilla / horno) |
 | L3 componentes | los cocineros especializados |
-| ATC | LA RECETA perfeccionada (precondición = mise en place · acción = cocción · verificación = prueba de sabor · `@atc('PROJ-101')` = el nombre del plato en la carta) |
+| ATC | LA RECETA perfeccionSystem (precondición = mise en place · acción = cocción · verificación = prueba de sabor · `@atc('PROJ-101')` = el nombre del plato en la carta) |
 | Steps | mise en place compartido |
-| L4 Fixture | el pase: arma tu brigada justa |
+| L4 Fixture | el pase: arma tu brigSystem justa |
 | Spec | la comanda (encadena platos) |
 | kata-manifest | el recetario maestro |
-| reporter / NDJSON | comandas marcadas plato a plato |
+| reporter / NDJSON | comandas marcSystems plato a plato |
 | Xray / Jira | el libro de reservas y reseñas |
-| CI nocturno | el servicio de cada noche |
+| CI nocturno | el servicio de cSystem noche |
 | GO / NO-GO | la inspección antes de abrir |
 
 **Regla**: todo contenido futuro (capítulos, Dojo de práctica) usa estos

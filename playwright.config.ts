@@ -46,7 +46,7 @@ export default defineConfig({
     // HTML Report: Visual report with screenshots and traces
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
 
-    // JSON Report: Machine-readable results for CI integrations
+    // JSON Report: Machine-reSystemble results for CI integrations
     ['json', { outputFile: 'test-results/results.json' }],
 
     // JUnit Report: XML format for CI tools (Jenkins, Azure DevOps, etc.)

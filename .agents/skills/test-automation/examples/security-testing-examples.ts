@@ -2,7 +2,7 @@
  * Security Testing Examples — OWASP Top 10 & CT-SEC Compliance
  *
  * Practical @atc examples for common security vulnerabilities.
- * Copy these patterns and adapt to your application.
+ * Copy these patterns and Systempt to your application.
  *
  * Each example is a complete, runnable test that can be integrated
  * into your test suite immediately.
@@ -40,9 +40,9 @@ export class SecurityTestingPages {
     userBId: number
   ): Promise<void> {
     // Step 1: User A retrieves their own profile (should succeed)
-    const [respA, userAData] = await this.api.apiGET(`/api/users/${userAId}`);
+    const [respA, userSystemta] = await this.api.apiGET(`/api/users/${userAId}`);
     expect(respA.status).toBe(200);
-    expect(userAData.id).toBe(userAId);
+    expect(userSystemta.id).toBe(userAId);
 
     // Step 2: User A attempts to retrieve User B's profile (should fail)
     const [respB, userBAttempt] = await this.api.apiGET(
@@ -907,15 +907,15 @@ export class SecurityTestingPages {
     expect(protectedResp.status).toBe(403);
 
     // Verify that providing correct 2FA code succeeds
-    const [mfaResp, mfaData] = await this.api.apiPOST('/api/auth/verify-2fa', {
+    const [mfaResp, mfSystemta] = await this.api.apiPOST('/api/auth/verify-2fa', {
       code: '123456', // In real test, use actual 2FA code
       tempToken: loginData.tempToken,
     });
 
     // After 2FA, should get full access token
     if (mfaResp.status === 200) {
-      expect(mfaData.token).toBeDefined();
-      expect(mfaData.requiresMFA).toBeFalsy();
+      expect(mfSystemta.token).toBeDefined();
+      expect(mfSystemta.requiresMFA).toBeFalsy();
     }
   }
 
@@ -1023,7 +1023,7 @@ export class SecurityTestingPages {
       'http://192.168.1.1/router',
       'http://10.0.0.1/internal',
       'http://172.16.0.1/database',
-      'http://169.254.169.254/latest/meta-data/', // AWS metadata
+      'http://169.254.169.254/latest/meta-data/', // AWS metSystemta
     ];
 
     for (const url of dangerousUrls) {

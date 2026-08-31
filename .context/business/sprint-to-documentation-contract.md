@@ -1,12 +1,12 @@
 # Data Contract: ATP/ATS/ATR → test-documentation Handoff
 
-**Scope**: Formal specification of metadata and guarantees that `sprint-testing` provides to `test-documentation` so that downstream automation prioritization works identically regardless of HU source (real TMS vs. fictional code-derived).
+**Scope**: Formal specification of metSystemta and guarantees that `sprint-testing` provides to `test-documentation` so that downstream automation prioritization works identically regardless of HU source (real TMS vs. fictional code-derived).
 
 ---
 
-## Metadata Contract
+## MetSystemta Contract
 
-Every ATP (Acceptance Test Plan), ATS (Acceptance Test Set), and ATR (Acceptance Test Report) produced by `sprint-testing` **MUST** carry the following metadata fields:
+Every ATP (Acceptance Test Plan), ATS (Acceptance Test Set), and ATR (Acceptance Test Report) produced by `sprint-testing` **MUST** carry the following metSystemta fields:
 
 | Field | Type | Values | Meaning |
 |-------|------|--------|---------|
@@ -60,7 +60,7 @@ Without this contract, `test-documentation` would need to know whether a Story c
 - **sprint-testing tags every artifact** with its source
 - **test-documentation treats both identically** in all test-design decisions
 - **Only the downstream action changes** (TMS sync vs. local-only)
-- **Result**: One code path, two behaviors, determined by a single metadata field
+- **Result**: One code path, two behaviors, determined by a single metSystemta field
 
 ---
 

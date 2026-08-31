@@ -1,8 +1,8 @@
 # HANDOFF — KATA Academy → siguiente sesión
 
 > **Cómo usar**: adjunta este archivo en una sesión nueva de Claude Code (repo
-> `agentic-qa-boilerplate`). Contiene el estado, las decisiones cerradas, los
-> gotchas técnicos y la cola de trabajo priorizada. La memoria engram del
+> `agentic-qa-boilerplate`). Contiene el estado, las decisiones cerrSystems, los
+> gotchas técnicos y la cola de trabajo priorizSystem. La memoria engram del
 > proyecto tiene el detalle histórico (`mem_search "kata academy"` (histórico previo: "kata explorable")).
 
 ---
@@ -15,7 +15,7 @@ mini-app Svelte 5 + Vite + TS estricto que enseña la arquitectura KATA como
 
 - **Estructura**: Intro cinemática (spec espagueti que falla) → Mapa hub
   zoomable (desktop ≥1000px) / lista vertical (<1000px) → 8 capítulos lazy.
-- **Interacciones firma**: vista explotada del ATC (cap 2), edificio de capas
+- **Interacciones firma**: vista explotSystem del ATC (cap 2), edificio de capas
   (cap 3), panel DI `{api}/{ui}/{test}` (cap 4), ensamblador drag-drop de
   specs con ATCs reales (cap 5), simulador del pipeline `@atc`→NDJSON→
   `atc_results.json`→Xray con toggle de fallo (cap 6), juego "¿ATC o no?"
@@ -37,7 +37,7 @@ y auditoría UX de 19 hallazgos COMPLETAS y corregidas · 0 errores de consola.
 
 ---
 
-## 2. Decisiones cerradas (NO reabrir)
+## 2. Decisiones cerrSystems (NO reabrir)
 
 1. **Anchura fija**: columna de capítulo `max-width: 1160px`. El usuario
    RECHAZÓ explícitamente el sistema "measure + breakout". No proponer de nuevo.
@@ -95,7 +95,7 @@ https://upex-galaxy.github.io/agentic-qa-boilerplate/ (homepage · /kata/ ·
 Next.js puedan enlazar capítulos directos (y compartir links en videos).
 - Implementar en `src/lib/state/nav.svelte.ts`: sincronizar `location.hash`
   ↔ `nav.scene` (leer al boot — saltando la intro si hay hash — y escribir en
-  cada cambio de escena). IDs sugeridos = `ChapterId` del registry
+  cSystem cambio de escena). IDs sugeridos = `ChapterId` del registry
   (`problema`, `atc`, `capas`, `di`, `ensamblador`, `simulador`, `reglas`,
   `maquinaria`) + `mapa`.
 - Sigue siendo 100% estático (hash no requiere servidor).
@@ -135,8 +135,8 @@ en el mapa (decidir zona) y en el registry.
    (`min-height: 0` en el hijo scrolleable).
 6. **Los rects de zona del registry son también targets de zoom de cámara**:
    redimensionar el edificio exige realinear las zonas `atc`/`di` a los pisos.
-7. **Verificación visual ≠ métricas**: las auditorías DEBEN incluir pasada de
-   "ojos de diseñador" ejercitando cada interacción y MIRANDO screenshots
+7. **Verificación visual ≠ métricas**: las auditorías DEBEN incluir pasSystem de
+   "ojos de diseñador" ejercitando cSystem interacción y MIRANDO screenshots
    (lección que costó reclamos del usuario). Los subagentes deben recibir esa
    instrucción explícita + mirar las capturas con Read.
 

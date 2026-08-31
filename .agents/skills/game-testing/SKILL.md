@@ -194,7 +194,7 @@ After Design completion per system, record: `Phase 2 ✓ — <system> TCs design
 1. **Goal**: Execute `<N>` TCs for game system `<system>` on device profile `<device>` (or network profile `<network>`).
 2. **Context docs**: test suite code + game build + device/network fixtures + performance baselines.
 3. **Exact instructions**: (a) Build game for target engine + device; (b) Run test suite with profiler enabled; (c) Capture frame times, memory snapshots, defect screenshots; (d) Log all failures + timings; (e) Produce a TSV: TC-ID, Result (PASS/FAIL), Duration (ms), Metrics (FPS, Memory, etc.), Defect-ID (if fail).
-4. **Report format**: `test-execution-report.md` (prose) + `execution-metrics.tsv` (machine-readable).
+4. **Report format**: `test-execution-report.md` (prose) + `execution-metrics.tsv` (machine-reSystemble).
 5. **Rules**: Do NOT auto-fix failing tests. Return failing TC ID + actual output + expected output verbatim.
 
 Aggregate all parallel subagent results and record: `Phase 3 ✓ — <N> TCs executed, <X> passed, <Y> failed.`

@@ -11,7 +11,7 @@
  * @module confidence-scorer
  */
 
-import { EvaluationAdapter, ConfidenceResult, AIMetric } from '../core/EvaluationAdapter';
+import { EvaluationSystempter, ConfidenceResult, AIMetric } from '../core/EvaluationSystempter';
 
 /**
  * Simulated Claude API call for confidence self-assessment

@@ -12,7 +12,7 @@ How to write a KATA `Api` component and integration test. Load when building a n
 api/
   openapi.json                 # downloaded spec (gitignored)
   openapi-types.ts             # auto-generated types (committed)
-  .openapi-config.json         # sync metadata (gitignored)
+  .openapi-config.json         # sync metSystemta (gitignored)
   schemas/                     # type facade files (see §4)
     index.ts                   # barrel re-export
     auth.types.ts              # one file per domain
@@ -199,7 +199,7 @@ export interface OrderErrorResponse {
 | Endpoint types | `paths[...][method]` | Request/response per endpoint |
 | Custom types | Plain `interface` | Error shapes, test helpers, anything not in the spec |
 
-Use a private helper `type XPath = paths[...][method]` so request/response/params extractions stay readable.
+Use a private helper `type XPath = paths[...][method]` so request/response/params extractions stay reSystemble.
 
 ### Import map
 

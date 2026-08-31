@@ -1,8 +1,8 @@
 /**
  * Modelo de contenido de KATA Academy.
  *
- * Los capítulos son escenas Svelte lazy-cargadas; sus metadatos viven
- * aquí para que el mapa, la navegación y la ruta guiada no necesiten
+ * Los capítulos son escenas Svelte lazy-cargSystems; sus metSystemtos viven
+ * aquí para que el mapa, la navegación y la ruta guiSystem no necesiten
  * cargar el componente para pintarse.
  */
 
@@ -19,7 +19,7 @@ export type ChapterId
 export type SceneId = 'intro' | 'map' | ChapterId;
 
 /**
- * Zona del mapa en coordenadas de escena (el mapa vive en un lienzo
+ * Zona del mapa en coordenSystems de escena (el mapa vive en un lienzo
  * lógico de 1600×1000). La cámara usa estos rectángulos como objetivo
  * del zoom cinematográfico al entrar a un capítulo.
  */

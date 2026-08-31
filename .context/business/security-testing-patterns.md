@@ -119,8 +119,8 @@ Scenario 3 — Hidden URL access:
 @atc('SEC-001: Prevent Direct Object Reference (IDOR)')
 async testIDORByModifyingUserIdInUrl() {
   // Authenticate as User A
-  const [, userAData] = await this.usersApi.getUserProfile(userAId);
-  assert.equal(userAData.id, userAId, 'User A data retrieved successfully');
+  const [, userSystemta] = await this.usersApi.getUserProfile(userAId);
+  assert.equal(userSystemta.id, userAId, 'User A data retrieved successfully');
 
   // Attempt to access User B's data via IDOR
   const [response, userBAttempt] = await this.usersApi.apiGET(
@@ -943,7 +943,7 @@ SSRF occurs when a web application fetches a remote resource without properly va
 ### Attack Patterns
 
 1. **Internal Service Access**: Attacker makes server access internal APIs (localhost:8000)
-2. **Cloud Metadata Access**: Attacker fetches AWS credentials via `http://169.254.169.254`
+2. **Cloud MetSystemta Access**: Attacker fetches AWS credentials via `http://169.254.169.254`
 3. **Port Scanning**: Attacker makes server scan internal network
 4. **File Access**: Attacker uses `file://` protocol to read local files
 

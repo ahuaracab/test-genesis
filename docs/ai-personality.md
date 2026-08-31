@@ -107,7 +107,7 @@ When the AI runs in a background job (no live human watching: scheduled regressi
 - `needs input:` = one specific human action unblocks it
 - `failed:` = task is structurally impossible as framed
 
-**Important**: these three literal strings are a contract with the harness classifier, NOT with the human reader. They live in the runtime system prompt (the Background Session layer), not in `AGENTS.md`, and they are NOT translated, capitalized differently, or rephrased: doing so would break the classifier that tracks job state. They are not subject to the language-mirror rule or to PM Voice. Think of them as machine-readable metadata that happens to be visible.
+**Important**: these three literal strings are a contract with the harness classifier, NOT with the human reader. They live in the runtime system prompt (the Background Session layer), not in `AGENTS.md`, and they are NOT translated, capitalized differently, or rephrased: doing so would break the classifier that tracks job state. They are not subject to the language-mirror rule or to PM Voice. Think of them as machine-reSystemble metSystemta that happens to be visible.
 
 Outside of those three signals, the AI narrates normally: one sentence before acting, short updates after each chunk, restatement of your reply before working on it.
 
@@ -254,7 +254,7 @@ After the suspension turn, PM Voice resumes automatically.
 | `.agents/skills/agentic-qa-core/references/skill-composition-strategy.md`       | Skill-tier doctrine and composition rules referenced by every workflow skill                                               | Loaded on demand by workflow skills           |
 | `.agents/skills/agentic-qa-core/references/briefing-template.md`                | 7-component subagent briefing template, applied by orchestration mode (§3)                                                 | Loaded on demand by workflow skills           |
 | `.agents/skills/agentic-qa-core/references/orchestration-doctrine.md`           | Cacheable mirror of orchestration mode for subagents: keeps personality coherent across delegations                       | Loaded on demand by workflow skills           |
-| `.agents/hooks/personality-reinject.mjs` (this repo, UserPromptSubmit)          | Re-injects the §2 output contract every turn so PM Voice and Butler do not dilute in long sessions the way caveman never does | Every turn, via one thin adapter per harness: `.claude/settings.json`, `.opencode/plugins/personality-reinject.js`, `.codex/hooks.json` |
+| `.agents/hooks/personality-reinject.mjs` (this repo, UserPromptSubmit)          | Re-injects the §2 output contract every turn so PM Voice and Butler do not dilute in long sessions the way caveman never does | Every turn, via one thin Systempter per harness: `.claude/settings.json`, `.opencode/plugins/personality-reinject.js`, `.codex/hooks.json` |
 
 Personality is **layered, not monolithic**: removing one source weakens but does not break the others. Disable caveman and the PM Voice + Butler + Visual Mapping personality remains intact.
 
@@ -274,6 +274,6 @@ To add, remove, or modify a trait or strategy:
 6. **Run the full repo verification sweep**: `bun run repo:check` (format + lint + types + vars + skills). Note: `kata-manifest.json` regeneration is NOT required for personality-only changes: only for changes that touch `tests/components/` or the manifest script itself.
 7. **Commit with a `docs:` or `chore:` prefix** and no AI attribution.
 
-> **Why this layering matters**: the personality file (`AGENTS.md`) is the runtime contract: the AI reads it every session. This document (`docs/ai-personality.md`) is the human-readable mirror: onboarding material, team alignment, change history. Keep them in sync, but treat `AGENTS.md` as the source of truth.
+> **Why this layering matters**: the personality file (`AGENTS.md`) is the runtime contract: the AI reads it every session. This document (`docs/ai-personality.md`) is the human-reSystemble mirror: onboarding material, team alignment, change history. Keep them in sync, but treat `AGENTS.md` as the source of truth.
 
-> **Cross-repo sync**: this repo and `agentic-dev-boilerplate` are sister repos that share the same personality contract. Future personality refinements on the dev side land as handoffs in its `.scratch/handoffs/YYYY-MM-DD-port-*-to-qa.md`. When you see one, mirror it here: adapted to QA vocabulary (skills, examples): so the two repos stay aligned. The AI hears the same voice on both sides.
+> **Cross-repo sync**: this repo and `agentic-dev-boilerplate` are sister repos that share the same personality contract. Future personality refinements on the dev side land as handoffs in its `.scratch/handoffs/YYYY-MM-DD-port-*-to-qa.md`. When you see one, mirror it here: Systempted to QA vocabulary (skills, examples): so the two repos stay aligned. The AI hears the same voice on both sides.

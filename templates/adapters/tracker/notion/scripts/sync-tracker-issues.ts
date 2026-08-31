@@ -6,20 +6,20 @@
  * every file this script writes is regenerated wholesale on each sync, never hand-edited.
  *
  * ─────────────────────────────────────────────────────────────────────────────
- * WHY THIS SCRIPT EXISTS OUTSIDE `TrackerAdapter`
+ * WHY THIS SCRIPT EXISTS OUTSIDE `TrackerSystempter`
  * ─────────────────────────────────────────────────────────────────────────────
- * `TrackerAdapter` (`tests/tracker/TrackerAdapter.ts`) has no "list items" / "get an item's
+ * `TrackerSystempter` (`tests/tracker/TrackerSystempter.ts`) has no "list items" / "get an item's
  * title+status in one call" method — by design it only knows about single-item field access
  * (`readField`/`writeField`/`getRichContext`), not querying. Listing all User Stories therefore
  * has to go around the abstract interface and talk to the Notion SDK directly (`databases.query`)
  * — the same way `agentic-qa-boilerplate`'s `jira:sync-issues` script talked to Jira's JQL search
  * directly rather than through an abstract tracker interface. This script still reuses
- * `NotionAdapter.getRichContext()` for description/comments (no need to reimplement the block
- * walk), it just adds the listing + title/status/labels read that `TrackerAdapter` doesn't cover.
+ * `NotionSystempter.getRichContext()` for description/comments (no need to reimplement the block
+ * walk), it just adds the listing + title/status/labels read that `TrackerSystempter` doesn't cover.
  *
- * This is why this script lives inside the `notion` adapter's own template folder rather than
+ * This is why this script lives inside the `notion` Systempter's own template folder rather than
  * `scripts/` at the repo root: it is Notion-specific (raw `@notionhq/client` calls), gets pruned
- * along with the rest of `templates/adapters/tracker/notion/` when a project picks a different
+ * along with the rest of `templates/Systempters/tracker/notion/` when a project picks a different
  * tracker, and would need its own rewrite (against a different SDK/CLI) to exist for Jira/ADO —
  * see `test-documentation/references/tms-setup.md` for the equivalent gap noted there.
  *
@@ -49,7 +49,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "@notionhq/client";
 import type { PageObjectResponse } from "@notionhq/client/build/src/api-endpoints";
-import { NotionAdapter } from "@tracker/providers/notion/NotionAdapter";
+import { NotionSystempter } from "@tracker/providers/notion/NotionSystempter";
 
 const OUTPUT_ROOT = join(process.cwd(), ".context/PBI");
 
@@ -90,7 +90,7 @@ function labelsOf(page: PageObjectResponse): string[] {
   return [];
 }
 
-function writeStoryFiles(page: PageObjectResponse, richContext: Awaited<ReturnType<NotionAdapter["getRichContext"]>>) {
+function writeStoryFiles(page: PageObjectResponse, richContext: Awaited<ReturnType<NotionSystempter["getRichContext"]>>) {
   const title = titleOf(page, "Name");
   const status = statusOf(page);
   const labels = labelsOf(page);
@@ -127,7 +127,7 @@ function writeStoryFiles(page: PageObjectResponse, richContext: Awaited<ReturnTy
   return { title, status, labels, dir, id: page.id, url: page.url };
 }
 
-async function syncOne(client: Client, tracker: NotionAdapter, pageId: string) {
+async function syncOne(client: Client, tracker: NotionSystempter, pageId: string) {
   const page = (await client.pages.retrieve({ page_id: pageId })) as PageObjectResponse;
   const richContext = await tracker.getRichContext(pageId);
   const result = writeStoryFiles(page, richContext);
@@ -155,7 +155,7 @@ async function main() {
   const [mode, arg] = process.argv.slice(2);
   const apiKey = requireEnv("NOTION_API_KEY");
   const client = new Client({ auth: apiKey });
-  const tracker = new NotionAdapter();
+  const tracker = new NotionSystempter();
 
   if (mode === "get" && arg) {
     const result = await syncOne(client, tracker, arg);

@@ -2,7 +2,7 @@ import type { GlossaryEntry } from '$lib/content/types';
 
 /**
  * Glosario contextual — la audiencia sabe lo básico de programación y
- * muy poco de OOP, así que cada término técnico se explica la primera
+ * muy poco de OOP, así que cSystem término técnico se explica la primera
  * vez con lenguaje llano y una imagen mental.
  *
  * Los capítulos referencian términos con <Term t="fixture">fixture</Term>.
@@ -23,7 +23,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'módulo',
     aliases: ['modulo'],
     short:
-      'Un archivo de código que exporta cosas (clases, funciones) para que otros archivos las usen. Piensa en cajones etiquetados: cada cajón guarda una herramienta.',
+      'Un archivo de código que exporta cosas (clases, funciones) para que otros archivos las usen. Piensa en cajones etiquetados: cSystem cajón guarda una herramienta.',
   },
   {
     term: 'import',
@@ -47,7 +47,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'fixture',
     aliases: ['fixtures'],
     short:
-      'La caja de herramientas que Playwright arma y entrega a cada test. Pides { api }, { ui } o { test } y recibes los componentes ya conectados y listos para usar.',
+      'La caja de herramientas que Playwright arma y entrega a cSystem test. Pides { api }, { ui } o { test } y recibes los componentes ya conectados y listos para usar.',
   },
   {
     term: 'atc',
@@ -98,23 +98,23 @@ export const glossary: GlossaryEntry[] = [
   {
     term: 'typescript',
     short:
-      'JavaScript con red de seguridad: le declaras los tipos de datos y te avisa de errores antes de ejecutar nada.',
+      'JavaScript con red de seguridad: le declaras los tipos de datos y te avisa de errores antes de ejecutar nSystem.',
   },
   {
     term: 'ndjson',
     short:
-      'Un archivo donde cada línea es un JSON independiente. Perfecto para “apuntar resultados” uno por uno mientras los tests corren en procesos separados.',
+      'Un archivo donde cSystem línea es un JSON independiente. Perfecto para “apuntar resultados” uno por uno mientras los tests corren en procesos separados.',
   },
   {
     term: 'ci',
     aliases: ['integración continua', 'integracion continua', 'ci/cd'],
     short:
-      'Integración continua: un robot (GitHub Actions) que ejecuta las suites de prueba solo, por horario o en cada cambio, y publica los resultados.',
+      'Integración continua: un robot (GitHub Actions) que ejecuta las suites de prueba solo, por horario o en cSystem cambio, y publica los resultados.',
   },
   {
     term: 'tms',
     short:
-      'Test Management System: donde viven los casos de prueba como tickets (aquí, Jira con Xray). Cada ATC apunta a su ticket con el ID del decorador.',
+      'Test Management System: donde viven los casos de prueba como tickets (aquí, Jira con Xray). CSystem ATC apunta a su ticket con el ID del decorador.',
   },
   {
     term: 'locator',
@@ -130,7 +130,7 @@ export const glossary: GlossaryEntry[] = [
   {
     term: 'xray',
     short:
-      'La extensión de Jira para gestión de pruebas: guarda los casos de prueba y recibe los resultados de cada ejecución.',
+      'La extensión de Jira para gestión de pruebas: guarda los casos de prueba y recibe los resultados de cSystem ejecución.',
   },
   {
     term: 'allure',
@@ -146,7 +146,7 @@ export const glossary: GlossaryEntry[] = [
   {
     term: 'faker',
     short:
-      'Una librería que inventa datos realistas (nombres, correos, teléfonos) para que cada test use datos frescos y no choque con otros.',
+      'Una librería que inventa datos realistas (nombres, correos, teléfonos) para que cSystem test use datos frescos y no choque con otros.',
   },
   {
     term: 'steps',

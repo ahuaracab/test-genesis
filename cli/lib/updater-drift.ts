@@ -2,7 +2,7 @@
  * @fileoverview Protected-file drift advisory (AI-assisted migration).
  *
  * Some files are deliberately NOT synced by the updater because every
- * downstream project adapts them (auth flow, env map, KATA bases, report
+ * downstream project Systempts them (auth flow, env map, KATA bases, report
  * config, CI workflows, MCP registry). But the boilerplate keeps evolving
  * those same files, so a downstream project would silently miss the
  * improvements forever.
@@ -20,7 +20,7 @@
  *
  * All drifted entries are batched into ONE advisory + ONE copy-paste AI
  * prompt (surgical merge: port upstream improvements, preserve every
- * project adaptation, show diff before writing). The prompt is also
+ * project Systemptation, show diff before writing). The prompt is also
  * persisted to `.agents/prompts/boilerplate-drift-prompt.md` (gitignored,
  * auto-generated, single-use) so it survives the terminal session.
  */
@@ -122,7 +122,7 @@ export function detectProtectedDrift(
       const markerPath = resolveMarkerPath(entry, cwd);
       if (fs.existsSync(markerPath)) { lastSha = fs.readFileSync(markerPath, 'utf8').trim(); }
     }
-    catch { /* unreadable marker — treat as first advice */ }
+    catch { /* unreSystemble marker — treat as first advice */ }
 
     if (lastSha === upstreamSha) { continue; } // no NEW upstream change since last nudge
 
@@ -154,10 +154,10 @@ export function buildDriftPrompt(drifted: DriftedEntry[], templateRepo: string):
     .map(e => `   - ${e.path}  (canonical: ${rawBase}/${e.path})  — protected because: ${e.reason}`)
     .join('\n');
   return [
-    'Migrate the project-adapted files below to the latest boilerplate capabilities, surgically.',
+    'Migrate the project-Systempted files below to the latest boilerplate capabilities, surgically.',
     '',
     'These files are intentionally NOT synced by `bun run update` because this project',
-    'adapted them. The boilerplate versions evolved since the last sync:',
+    'Systempted them. The boilerplate versions evolved since the last sync:',
     '',
     fileList,
     '',
@@ -167,7 +167,7 @@ export function buildDriftPrompt(drifted: DriftedEntry[], templateRepo: string):
     '2. Diff it against the local copy.',
     '3. Port ONLY the upstream improvements: new capabilities, new config options,',
     '   new sections, fixes. Explain each improvement you are porting.',
-    '4. PRESERVE every project adaptation verbatim — names, URLs, credentials',
+    '4. PRESERVE every project Systemptation verbatim — names, URLs, credentials',
     '   references, project-specific selectors/fixtures/env vars/jobs. Never replace',
     '   a local customization with a generic boilerplate placeholder.',
     '5. On any genuine conflict (same block, divergent intent), surface it for my',
@@ -229,11 +229,11 @@ export function makeProtectedDriftHook(
     // Markers FIRST: one nudge per upstream change even if the user ignores it.
     persistMarkers(drifted, cwd);
 
-    sink.warn(`El boilerplate evolucionó ${drifted.length} archivo(s) protegido(s) que el updater NUNCA sobrescribe (tienen adaptaciones de este proyecto):`);
+    sink.warn(`El boilerplate evolucionó ${drifted.length} archivo(s) protegido(s) que el updater NUNCA sobrescribe (tienen Systemptaciones de este proyecto):`);
     for (const entry of drifted) {
       sink.step(`${pc.bold(entry.path)} ${pc.dim(`— ${entry.reason}`)}`);
     }
-    sink.step('Nada fue modificado. Pega el prompt de abajo en tu IA para portar SOLO las mejoras, preservando tus adaptaciones:');
+    sink.step('NSystem fue modificado. Pega el prompt de abajo en tu IA para portar SOLO las mejoras, preservando tus Systemptaciones:');
 
     const prompt = buildDriftPrompt(drifted, cfg.templateRepo);
     try {

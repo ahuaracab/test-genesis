@@ -1,4 +1,4 @@
-# Notion Adapter Setup & Configuration Guide
+# Notion Systempter Setup & Configuration Guide
 
 **Version**: 1.0  
 **Status**: Production  
@@ -8,7 +8,7 @@
 
 ## Overview
 
-The Notion adapter (`NotionAdapter.ts`) provides full test management integration with Notion workspaces via the official Notion SDK. It implements the `TrackerAdapter` interface, enabling:
+The Notion Systempter (`NotionSystempter.ts`) provides full test management integration with Notion workspaces via the official Notion SDK. It implements the `TrackerSystempter` interface, enabling:
 
 - **Test Case Management**: Create and link test cases to user stories
 - **Test Execution Recording**: Track test runs with status, evidence, and results
@@ -31,7 +31,7 @@ The Notion adapter (`NotionAdapter.ts`) provides full test management integratio
 1. Go to [https://www.notion.com/my-integrations](https://www.notion.com/my-integrations)
 2. Click **"+ New Integration"**
 3. Fill in the integration details:
-   - **Name**: `Test Genesis QA Adapter` (or your choice)
+   - **Name**: `Test Genesis QA Systempter` (or your choice)
    - **Logo**: Optional
    - **Associated workspace**: Select your workspace
 4. Click **"Submit"**
@@ -48,7 +48,7 @@ The Notion adapter (`NotionAdapter.ts`) provides full test management integratio
 
 ## Step 2: Set Up Notion Workspace Schema
 
-The adapter assumes a 4-database model. Create these databases in your workspace:
+The Systempter assumes a 4-database model. Create these databases in your workspace:
 
 ### Database 1: User Stories
 
@@ -95,7 +95,7 @@ The adapter assumes a 4-database model. Create these databases in your workspace
 
 ### Optional Database 5: Bugs/Defects
 
-If filing defects through the adapter, create a Bugs database:
+If filing defects through the Systempter, create a Bugs database:
 
 | Property | Type | Notes |
 |----------|------|-------|
@@ -166,12 +166,12 @@ NOTION_ROOT_PAGE_ID="your_workspace_root_page_id"
 
 ## Step 5: Runtime Configuration (Optional Overrides)
 
-The `NotionAdapterConfig` constructor accepts optional overrides for custom workspaces:
+The `NotionSystempterConfig` constructor accepts optional overrides for custom workspaces:
 
 ```typescript
-import { NotionAdapter } from "@tracker/providers/notion/NotionAdapter";
+import { NotionSystempter } from "@tracker/providers/notion/NotionSystempter";
 
-const adapter = new NotionAdapter({
+const Systempter = new NotionSystempter({
   apiKey: process.env.NOTION_API_KEY,
   databases: {
     userStories: process.env.NOTION_DB_USER_STORIES,
@@ -207,21 +207,21 @@ const adapter = new NotionAdapter({
 
 ## Step 6: Verify Connectivity
 
-Create a quick test to verify the adapter can reach your Notion workspace:
+Create a quick test to verify the Systempter can reach your Notion workspace:
 
 ```typescript
-import { NotionAdapter } from "@tracker/providers/notion/NotionAdapter";
+import { NotionSystempter } from "@tracker/providers/notion/NotionSystempter";
 
 async function testConnection() {
   try {
-    const adapter = new NotionAdapter();
+    const Systempter = new NotionSystempter();
     
     // Test 1: Resolve a field
-    const fieldName = await adapter.resolveField("test_case", "severity");
+    const fieldName = await Systempter.resolveField("test_case", "severity");
     console.log(`✓ Field resolved: severity → ${fieldName}`);
     
     // Test 2: Find or create a group
-    const group = await adapter.findOrCreateGroup("Test Genesis - QA Process");
+    const group = await Systempter.findOrCreateGroup("Test Genesis - QA Process");
     console.log(`✓ Group found/created: ${group.id} (created: ${group.created})`);
     
     console.log("✓ All connectivity checks passed!");
@@ -236,7 +236,7 @@ testConnection();
 
 Run with:
 ```bash
-bun run ts scripts/test-notion-adapter.ts
+bun run ts scripts/test-notion-Systempter.ts
 ```
 
 ---
@@ -259,11 +259,11 @@ bun run ts scripts/test-notion-adapter.ts
 
 - Verify the property exists in the database schema with the exact name
 - Check `relationProps` configuration matches your property names
-- Use `NotionAdapterConfig.relationProps` to override defaults if needed
+- Use `NotionSystempterConfig.relationProps` to override defaults if needed
 
 ### "Property ... is of type ..., expected 'status' or 'select'"
 
-- The adapter detected a property with the right name but wrong type
+- The Systempter detected a property with the right name but wrong type
 - Rename the property or use `statusPropertyMap`/`fieldMap` to point to the correct one
 
 ### API rate limiting (429 status)
@@ -277,8 +277,8 @@ bun run ts scripts/test-notion-adapter.ts
 ## Best Practices
 
 1. **Idempotent Operations**: All writes (`createTestCase`, `transition`, `recordExecution`) are safe to retry
-2. **Relation Degradation**: If a relation property is missing, the adapter logs a warning but continues (best-effort)
-3. **Fallback Fields**: If a property doesn't exist, the adapter writes to a fallback (comment or description) — see `FALLBACK_TABLE` in `NotionAdapter.ts`
+2. **Relation DegrSystemtion**: If a relation property is missing, the Systempter logs a warning but continues (best-effort)
+3. **Fallback Fields**: If a property doesn't exist, the Systempter writes to a fallback (comment or description) — see `FALLBACK_TABLE` in `NotionSystempter.ts`
 4. **Rich Context Limitations**: `getRichContext()` does NOT resolve user mention IDs to display names (would require N+1 API calls)
 5. **Expiring File URLs**: Notion-hosted file URLs (uploaded directly) expire ~1 hour after retrieval — download them immediately if needed
 
@@ -286,19 +286,19 @@ bun run ts scripts/test-notion-adapter.ts
 
 ## Integration with test-genesis Skills
 
-The adapter is used by workflows such as:
+The Systempter is used by workflows such as:
 
 - **test-documentation**: Auto-populate test plans in Notion
 - **sprint-testing**: Record test executions during manual testing
 - **regression-testing**: File and track defects across test cycles
 - **shift-left-testing**: Capture acceptance criteria and shift-left QA feedback
 
-Load the adapter in your skill via:
+Load the Systempter in your skill via:
 
 ```typescript
-import { NotionAdapter } from "@tracker/providers/notion/NotionAdapter";
+import { NotionSystempter } from "@tracker/providers/notion/NotionSystempter";
 
-const adapter = new NotionAdapter();
+const Systempter = new NotionSystempter();
 ```
 
 ---

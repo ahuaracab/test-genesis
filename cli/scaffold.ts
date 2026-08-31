@@ -1,11 +1,11 @@
 #!/usr/bin/env bun
 /**
  * test-genesis scaffold CLI — creates a NEW project directory containing only
- * `templates/base` plus the concrete adapter(s) the user selects, discovered
- * dynamically from each `templates/adapters/<kind>/<option>/adapter.manifest.yaml`.
+ * `templates/base` plus the concrete Systempter(s) the user selects, discovered
+ * dynamically from each `templates/Systempters/<kind>/<option>/Systempter.manifest.yaml`.
  *
  * "Copy only what's selected" by design (never copy-everything-then-delete): the
- * generator never even reads the files of an unselected adapter, so there is no
+ * generator never even reads the files of an unselected Systempter, so there is no
  * window where dead code from a discarded option could leak into the output.
  *
  * Usage:
@@ -21,13 +21,13 @@ import { select } from "@inquirer/prompts";
 
 const REPO_ROOT = resolve(import.meta.dirname, "..");
 const TEMPLATES_BASE = join(REPO_ROOT, "templates", "base");
-const TEMPLATES_ADAPTERS = join(REPO_ROOT, "templates", "adapters");
-const ADAPTER_KINDS = ["ui", "mobile", "tracker", "evaluation", "performance"] as const;
-type AdapterKind = (typeof ADAPTER_KINDS)[number];
+const TEMPLATES_SystemPTERS = join(REPO_ROOT, "templates", "Systempters");
+const SystemPTER_KINDS = ["ui", "mobile", "tracker", "evaluation", "performance"] as const;
+type SystempterKind = (typeof SystemPTER_KINDS)[number];
 
-interface AdapterManifest {
+interface SystempterManifest {
   id: string;
-  kind: AdapterKind;
+  kind: SystempterKind;
   label: string;
   description?: string;
   files: string[];
@@ -36,12 +36,12 @@ interface AdapterManifest {
   mutually_exclusive_with?: string[];
   post_copy_script?: string | null;
   merge_fragments?: { package_json_scripts?: Record<string, string> };
-  dir: string; // absolute path to the adapter's own folder, set after discovery
+  dir: string; // absolute path to the Systempter's own folder, set after discovery
 }
 
 interface Args {
   targetDir: string;
-  selections: Partial<Record<AdapterKind, string>>;
+  selections: Partial<Record<SystempterKind, string>>;
   name?: string;
   nonInteractive: boolean;
   noInstall: boolean;
@@ -50,7 +50,7 @@ interface Args {
 
 function parseArgs(argv: string[]): Args {
   const positional: string[] = [];
-  const selections: Partial<Record<AdapterKind, string>> = {};
+  const selections: Partial<Record<SystempterKind, string>> = {};
   let name: string | undefined;
   let nonInteractive = false;
   let noInstall = false;
@@ -61,7 +61,7 @@ function parseArgs(argv: string[]): Args {
     if (arg === "--no-install") { noInstall = true; continue; }
     if (arg === "--dry-run") { dryRun = true; continue; }
     const m = arg.match(/^--(ui|mobile|tracker|evaluation|performance)=(.+)$/);
-    if (m && m[1] && m[2]) { selections[m[1] as AdapterKind] = m[2]; continue; }
+    if (m && m[1] && m[2]) { selections[m[1] as SystempterKind] = m[2]; continue; }
     const nameMatch = arg.match(/^--name=(.+)$/);
     if (nameMatch && nameMatch[1]) { name = nameMatch[1]; continue; }
     if (arg.startsWith("--")) { throw new Error(`Unknown flag: ${arg}`); }
@@ -75,20 +75,20 @@ function parseArgs(argv: string[]): Args {
   return { targetDir, selections, name, nonInteractive, noInstall, dryRun };
 }
 
-async function discoverAdapters(): Promise<Record<AdapterKind, AdapterManifest[]>> {
-  const registry: Record<AdapterKind, AdapterManifest[]> = { ui: [], mobile: [], tracker: [], evaluation: [], performance: [] };
-  if (!existsSync(TEMPLATES_ADAPTERS)) return registry;
+async function discoverSystempters(): Promise<Record<SystempterKind, SystempterManifest[]>> {
+  const registry: Record<SystempterKind, SystempterManifest[]> = { ui: [], mobile: [], tracker: [], evaluation: [], performance: [] };
+  if (!existsSync(TEMPLATES_SystemPTERS)) return registry;
 
-  for (const kind of ADAPTER_KINDS) {
-    const kindDir = join(TEMPLATES_ADAPTERS, kind);
+  for (const kind of SystemPTER_KINDS) {
+    const kindDir = join(TEMPLATES_SystemPTERS, kind);
     if (!existsSync(kindDir)) continue;
     const entries = await readdir(kindDir, { withFileTypes: true });
     for (const entry of entries) {
       if (!entry.isDirectory()) continue;
-      const manifestPath = join(kindDir, entry.name, "adapter.manifest.yaml");
+      const manifestPath = join(kindDir, entry.name, "Systempter.manifest.yaml");
       if (!existsSync(manifestPath)) continue;
       const raw = await readFile(manifestPath, "utf8");
-      const parsed = parseYaml(raw) as Omit<AdapterManifest, "dir">;
+      const parsed = parseYaml(raw) as Omit<SystempterManifest, "dir">;
       registry[kind].push({ ...parsed, dir: join(kindDir, entry.name) });
     }
   }
@@ -96,12 +96,12 @@ async function discoverAdapters(): Promise<Record<AdapterKind, AdapterManifest[]
 }
 
 async function promptForSelections(
-  registry: Record<AdapterKind, AdapterManifest[]>,
-  presets: Partial<Record<AdapterKind, string>>
-): Promise<Partial<Record<AdapterKind, string>>> {
-  const result: Partial<Record<AdapterKind, string>> = { ...presets };
+  registry: Record<SystempterKind, SystempterManifest[]>,
+  presets: Partial<Record<SystempterKind, string>>
+): Promise<Partial<Record<SystempterKind, string>>> {
+  const result: Partial<Record<SystempterKind, string>> = { ...presets };
 
-  for (const kind of ["ui", "tracker", "mobile", "evaluation", "performance"] as AdapterKind[]) {
+  for (const kind of ["ui", "tracker", "mobile", "evaluation", "performance"] as SystempterKind[]) {
     if (result[kind]) continue; // already set via flag
     const options = registry[kind];
     const choices = [
@@ -109,11 +109,11 @@ async function promptForSelections(
       { name: "none", value: "__none__" },
     ];
     if (options.length === 0) {
-      console.log(`(no ${kind} adapters available yet — skipping)`);
+      console.log(`(no ${kind} Systempters available yet — skipping)`);
       continue;
     }
     const picked = await select({
-      message: `Which ${kind} adapter?`,
+      message: `Which ${kind} Systempter?`,
       choices,
       default: kind === "mobile" || kind === "evaluation" || kind === "performance" ? "__none__" : undefined,
     });
@@ -123,13 +123,13 @@ async function promptForSelections(
 }
 
 function resolveManifest(
-  registry: Record<AdapterKind, AdapterManifest[]>,
-  kind: AdapterKind,
+  registry: Record<SystempterKind, SystempterManifest[]>,
+  kind: SystempterKind,
   id: string
-): AdapterManifest {
+): SystempterManifest {
   const found = registry[kind].find((m) => m.id === id);
   if (!found) {
-    throw new Error(`Unknown ${kind} adapter "${id}". Available: ${registry[kind].map((m) => m.id).join(", ") || "(none)"}`);
+    throw new Error(`Unknown ${kind} Systempter "${id}". Available: ${registry[kind].map((m) => m.id).join(", ") || "(none)"}`);
   }
   return found;
 }
@@ -167,18 +167,18 @@ async function copyBase(targetDir: string, dryRun: boolean): Promise<void> {
 async function mergePackageJson(
   targetDir: string,
   projectName: string,
-  selectedAdapters: AdapterManifest[],
+  selectedSystempters: SystempterManifest[],
   dryRun: boolean
 ): Promise<void> {
   const pkgPath = join(targetDir, "package.json");
   const skeleton = JSON.parse(await readFile(join(TEMPLATES_BASE, "package.json"), "utf8"));
   skeleton.name = projectName;
 
-  for (const adapter of selectedAdapters) {
-    const deps = adapter.npm_dependencies;
+  for (const Systempter of selectedSystempters) {
+    const deps = Systempter.npm_dependencies;
     if (deps?.runtime) Object.assign(skeleton.dependencies ??= {}, deps.runtime);
     if (deps?.dev) Object.assign(skeleton.devDependencies ??= {}, deps.dev);
-    const scripts = adapter.merge_fragments?.package_json_scripts;
+    const scripts = Systempter.merge_fragments?.package_json_scripts;
     if (scripts) Object.assign(skeleton.scripts ??= {}, scripts);
   }
 
@@ -189,16 +189,16 @@ async function mergePackageJson(
   await writeFile(pkgPath, JSON.stringify(skeleton, null, 2) + "\n");
 }
 
-async function mergeEnvExample(targetDir: string, selectedAdapters: AdapterManifest[], dryRun: boolean): Promise<void> {
+async function mergeEnvExample(targetDir: string, selectedSystempters: SystempterManifest[], dryRun: boolean): Promise<void> {
   const envPath = join(targetDir, ".env.example");
   const base = existsSync(envPath) ? await readFile(envPath, "utf8") : "";
-  const blocks = selectedAdapters
+  const blocks = selectedSystempters
     .filter((a) => a.env_vars && a.env_vars.length > 0)
     .map((a) => `\n# ${a.label}\n${(a.env_vars ?? []).map((v) => `${v}=`).join("\n")}\n`);
   if (blocks.length === 0) return;
   const merged = base + blocks.join("");
   if (dryRun) {
-    console.log(`[dry-run] would append ${blocks.length} adapter env block(s) to ${envPath}`);
+    console.log(`[dry-run] would append ${blocks.length} Systempter env block(s) to ${envPath}`);
     return;
   }
   await writeFile(envPath, merged);
@@ -206,14 +206,14 @@ async function mergeEnvExample(targetDir: string, selectedAdapters: AdapterManif
 
 async function writeSelectionRecord(
   targetDir: string,
-  selections: Partial<Record<AdapterKind, string>>,
+  selections: Partial<Record<SystempterKind, string>>,
   dryRun: boolean
 ): Promise<void> {
   const record = {
     ...selections,
     scaffoldedAt: new Date().toISOString(),
   };
-  const outPath = join(targetDir, ".template", "selected-adapters.json");
+  const outPath = join(targetDir, ".template", "selected-Systempters.json");
   if (dryRun) {
     console.log(`[dry-run] would write ${outPath}:`, record);
     return;
@@ -236,19 +236,19 @@ async function main() {
 
   console.log(`test-genesis scaffold — target: ${target}\n`);
 
-  const registry = await discoverAdapters();
+  const registry = await discoverSystempters();
   const selections = args.nonInteractive
     ? args.selections
     : await promptForSelections(registry, args.selections);
 
-  const selectedManifests: AdapterManifest[] = [];
-  for (const kind of ADAPTER_KINDS) {
+  const selectedManifests: SystempterManifest[] = [];
+  for (const kind of SystemPTER_KINDS) {
     const id = selections[kind];
     if (!id) continue;
     selectedManifests.push(resolveManifest(registry, kind, id));
   }
 
-  console.log("\nSelected adapters:");
+  console.log("\nSelected Systempters:");
   if (selectedManifests.length === 0) console.log("  (none — base-only scaffold)");
   for (const m of selectedManifests) console.log(`  - ${m.kind}: ${m.label}`);
   console.log("");
@@ -258,10 +258,10 @@ async function main() {
   console.log("Copying base...");
   await copyBase(target, args.dryRun);
 
-  for (const adapter of selectedManifests) {
-    console.log(`Copying adapter files: ${adapter.label}...`);
-    for (const pattern of adapter.files) {
-      const copied = await copyGlob(adapter.dir, pattern, target, args.dryRun);
+  for (const Systempter of selectedManifests) {
+    console.log(`Copying Systempter files: ${Systempter.label}...`);
+    for (const pattern of Systempter.files) {
+      const copied = await copyGlob(Systempter.dir, pattern, target, args.dryRun);
       if (args.dryRun) console.log(`  [dry-run] ${pattern} -> ${copied.length} file(s)`);
     }
   }
@@ -272,7 +272,7 @@ async function main() {
   console.log("Merging .env.example...");
   await mergeEnvExample(target, selectedManifests, args.dryRun);
 
-  console.log("Writing .template/selected-adapters.json...");
+  console.log("Writing .template/selected-Systempters.json...");
   await writeSelectionRecord(target, selections, args.dryRun);
 
   if (args.dryRun) {
@@ -299,13 +299,13 @@ async function main() {
       console.warn("test:manifest generation failed — run `bun run test:manifest` manually in the target directory.");
     }
 
-    for (const adapter of selectedManifests) {
-      if (!adapter.post_copy_script) continue;
-      console.log(`Running post-copy script for ${adapter.label}: ${adapter.post_copy_script}`);
-      const [cmd, ...rest] = adapter.post_copy_script.split(" ");
+    for (const Systempter of selectedManifests) {
+      if (!Systempter.post_copy_script) continue;
+      console.log(`Running post-copy script for ${Systempter.label}: ${Systempter.post_copy_script}`);
+      const [cmd, ...rest] = Systempter.post_copy_script.split(" ");
       if (!cmd) continue;
       const result = Bun.spawnSync([cmd, ...rest], { cwd: target, stdout: "inherit", stderr: "inherit" });
-      if (result.exitCode !== 0) console.warn(`Post-copy script for ${adapter.label} failed — run it manually.`);
+      if (result.exitCode !== 0) console.warn(`Post-copy script for ${Systempter.label} failed — run it manually.`);
     }
   }
 

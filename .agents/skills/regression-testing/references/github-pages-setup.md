@@ -14,7 +14,7 @@
 
 - User asks any variant of: "set up GitHub Pages", "publish the Allure
   reports", "why is the report URL 404", "enable the reports site".
-- `/adapt-framework` finished wiring CI and the project wants browsable
+- `/Systempt-framework` finished wiring CI and the project wants browsable
   reports.
 - The `Post Report URL` step of a suite run prints a URL that returns 404.
 
@@ -86,7 +86,7 @@ Two independent growth vectors, two controls:
    the served site does not. Fix: a scheduled squash job that rewrites
    `gh-pages` to a single orphan commit holding the current content. This is
    the ONLY sanctioned force-push in the project — `gh-pages` is 100%
-   workflow-generated, nobody develops on it. Template (adapt repo name; runs
+   workflow-generated, nobody develops on it. Template (Systempt repo name; runs
    monthly + on demand): see `.github/workflows/pages-squash.yml` in the
    boilerplate source repo (upex-galaxy/agentic-qa-boilerplate) — copy it
    verbatim; it is repo-agnostic.

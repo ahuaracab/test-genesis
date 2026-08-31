@@ -1,13 +1,13 @@
 /**
- * NotionAdapter — reference implementation of `TrackerAdapter` (see
- * `../../TrackerAdapter.ts`) backed by the official Notion SDK (`@notionhq/client`).
+ * NotionSystempter — reference implementation of `TrackerSystempter` (see
+ * `../../TrackerSystempter.ts`) backed by the official Notion SDK (`@notionhq/client`).
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * ASSUMED WORKSPACE SCHEMA (see `./NOTION_SETUP.md` for click-by-click setup)
  * ─────────────────────────────────────────────────────────────────────────────
  * Notion has no native "Test Execution" item like Jira/Xray or Azure DevOps Test
  * Plans. Per the project plan, the model is synthesized as 4 related databases
- * that this adapter assumes already exist (it never creates databases):
+ * that this Systempter assumes already exist (it never creates databases):
  *
  *   1. User Stories       title "Name"
  *                          relation "Test Plans"      -> Test Plans
@@ -82,7 +82,7 @@
  *    per the manifest lives on `test_case`, a slot our default Test Cases schema
  *    does not carve out (Test Cases only has a lifecycle `Status`, not an
  *    execution-result status) — degrade to a comment automatically, without the
- *    adapter needing a special case.
+ *    Systempter needing a special case.
  *
  * 3. Fallback targets are implemented for real (never a TODO): `comment` calls
  *    `comments.create`; `description` appends a paragraph block to the page body
@@ -91,12 +91,12 @@
  *
  * 4. The `.agents/tracker-required.yaml` fallback table is mirrored here as
  *    `FALLBACK_TABLE` (see below) rather than parsed from YAML at runtime, to
- *    keep this adapter dependency-free of a repo-root-relative path lookup that
+ *    keep this Systempter dependency-free of a repo-root-relative path lookup that
  *    would break once templates are instantiated into a consumer project. Keep
  *    the two in sync by hand; a drift check could be added to
  *    `scripts/lint-vars.ts` later if this becomes a real footgun.
  *
- * 5. `getRichContext()` — the only method in this adapter that reads a page's FULL
+ * 5. `getRichContext()` — the only method in this Systempter that reads a page's FULL
  *    content rather than a single declared field — is implemented as a recursive walk
  *    of `blocks.children.list`, paginating at every level and recursing into any block
  *    reporting `has_children: true` (toggles, synced blocks, table rows, columns, etc.
@@ -111,7 +111,7 @@
  *         externally-hosted asset, e.g. a Figma export pasted as an external image) has
  *         no such expiry.
  *      b. The Comments API's `created_by` is a `PartialUserObjectResponse` — an id only,
- *         no display name. Resolving it to a human-readable name would need one
+ *         no display name. Resolving it to a human-reSystemble name would need one
  *         `users.retrieve()` call per unique commenter, which this method does not do
  *         (to avoid an unbounded N+1 fan-out on threads with many distinct commenters).
  *         `RichContextComment.author` is therefore the raw Notion user id, not a name.
@@ -143,7 +143,7 @@ import type {
 
 // `RichTextItemRequest` is a local (non-exported) type in the SDK's api-endpoints module,
 // so we declare a minimal structural equivalent for the plain-text rich_text items this
-// adapter constructs. Anything richer (mentions, equations, annotations beyond bold) is
+// Systempter constructs. Anything richer (mentions, equations, annotations beyond bold) is
 // out of scope — the SDK's own request types still validate the final payload shape.
 type NotionRichTextItem = {
   type: "text";
@@ -164,8 +164,8 @@ import type {
   RichContext,
   RichContextAttachment,
   RichContextComment,
-  TrackerAdapter,
-} from "@tracker/TrackerAdapter";
+  TrackerSystempter,
+} from "@tracker/TrackerSystempter";
 
 // ── Config types ──────────────────────────────────────────────────────────
 
@@ -184,7 +184,7 @@ export interface NotionDatabaseIds {
   bugs?: string;
 }
 
-export interface NotionAdapterConfig {
+export interface NotionSystempterConfig {
   /** Defaults to `process.env.NOTION_API_KEY`. */
   apiKey?: string;
   /** Defaults to reading the 4 `NOTION_DB_*` env vars documented in NOTION_SETUP.md. */
@@ -322,7 +322,7 @@ function toTitleCase(slug: string): string {
  * Reads `.agents/tracker-workflows.json`'s `statuses` section — the per-project,
  * discovered-from-the-real-workspace status map (see `test-documentation/references/tms-setup.md`
  * §7). Absent file/section is normal (a project that hasn't discovered its real status names yet)
- * and NOT an error: this adapter still works via `toTitleCase()`'s naive default, it just risks
+ * and NOT an error: this Systempter still works via `toTitleCase()`'s naive default, it just risks
  * writing a status literal that doesn't match any option on the target property until the file
  * exists. Resolved relative to `process.cwd()` — every skill/script in this repo runs from the
  * project root (see `package.json` scripts), so this matches how `.env`/`.agents/project.yaml` are
@@ -369,21 +369,21 @@ const RAW_URL_PATTERN = /https?:\/\/[^\s)>\]]+/g;
 function requireEnv(name: string, provided: string | undefined): string {
   const value = provided ?? process.env[name];
   if (!value) {
-    throw new NotionAdapterError(
-      `Missing required configuration: ${name}. Set it in .env or pass it explicitly in NotionAdapterConfig.`
+    throw new NotionSystempterError(
+      `Missing required configuration: ${name}. Set it in .env or pass it explicitly in NotionSystempterConfig.`
     );
   }
   return value;
 }
 
-export class NotionAdapterError extends Error {
+export class NotionSystempterError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = "NotionAdapterError";
+    this.name = "NotionSystempterError";
   }
 }
 
-export class NotionAdapter implements TrackerAdapter {
+export class NotionSystempter implements TrackerSystempter {
   readonly provider = "notion" as const;
 
   private readonly client: Client;
@@ -395,7 +395,7 @@ export class NotionAdapter implements TrackerAdapter {
   private readonly titleProperty: Record<keyof NotionDatabaseIds, string>;
   private readonly relationProps: RelationProps;
 
-  constructor(config: NotionAdapterConfig = {}) {
+  constructor(config: NotionSystempterConfig = {}) {
     const apiKey = requireEnv("NOTION_API_KEY", config.apiKey);
     this.client = new Client({ auth: apiKey });
 
@@ -417,7 +417,7 @@ export class NotionAdapter implements TrackerAdapter {
     this.relationProps = mergeDefined(DEFAULT_RELATION_PROPS, config.relationProps);
   }
 
-  // ── TrackerAdapter ─────────────────────────────────────────────────────
+  // ── TrackerSystempter ─────────────────────────────────────────────────────
 
   async resolveField(_entity: string, abstractKey: string): Promise<string> {
     // Notion resolves properties by name globally (not per-entity-type ids like Jira),
@@ -426,7 +426,7 @@ export class NotionAdapter implements TrackerAdapter {
     // is checked separately, at write/read time, against the real page.
     const name = this.fieldMap[abstractKey];
     if (!name) {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `No Notion property mapped for abstract field "${abstractKey}". Add it to fieldMap.`
       );
     }
@@ -436,7 +436,7 @@ export class NotionAdapter implements TrackerAdapter {
   async transition(itemId: string, workType: string, toAbstractStatus: string): Promise<void> {
     const propertyName = this.statusPropertyMap[workType];
     if (!propertyName) {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `No status property configured for work_type "${workType}". Add it to statusPropertyMap.`
       );
     }
@@ -444,7 +444,7 @@ export class NotionAdapter implements TrackerAdapter {
     const page = await this.retrievePage(itemId);
     const prop = page.properties[propertyName];
     if (!prop) {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `Page ${itemId} has no property "${propertyName}" — cannot transition work_type "${workType}". ` +
           `Add a status/select property named "${propertyName}" to its database, or override statusPropertyMap.`
       );
@@ -464,7 +464,7 @@ export class NotionAdapter implements TrackerAdapter {
         properties: { [propertyName]: { select: { name: literalValue } } },
       } as UpdatePageParameters);
     } else {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `Property "${propertyName}" on page ${itemId} is of type "${prop.type}", expected "status" or "select".`
       );
     }
@@ -486,7 +486,7 @@ export class NotionAdapter implements TrackerAdapter {
     // Degrade gracefully per fallback.target in tracker-required.yaml (see FALLBACK_TABLE).
     const fallback = FALLBACK_TABLE[abstractKey];
     if (!fallback) {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `Abstract field "${abstractKey}" is neither mapped to an existing Notion property nor ` +
           `declared with a fallback in tracker-required.yaml. Cannot write.`
       );
@@ -531,7 +531,7 @@ export class NotionAdapter implements TrackerAdapter {
         // Non-fatal: the test case was created successfully; the story relation is
         // best-effort convenience only.
         console.warn(
-          `[NotionAdapter] createTestCase: could not link ${created.id} to story ${payload.linkedStoryId}: ` +
+          `[NotionSystempter] createTestCase: could not link ${created.id} to story ${payload.linkedStoryId}: ` +
             `${err instanceof Error ? err.message : String(err)}`
         );
       }
@@ -554,7 +554,7 @@ export class NotionAdapter implements TrackerAdapter {
     try {
       await this.appendRelation(storyId, this.relationProps.storyToTestCase, testId);
     } catch (err) {
-      if (err instanceof NotionAdapterError && /has no relation property/.test(err.message)) {
+      if (err instanceof NotionSystempterError && /has no relation property/.test(err.message)) {
         return; // optional back-relation not present on this workspace's User Stories schema
       }
       throw err;
@@ -635,10 +635,10 @@ export class NotionAdapter implements TrackerAdapter {
     if (exact) return { id: exact.id, created: false };
 
     if (!this.rootPageId) {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `No page titled "${name}" found (search only sees what this integration has access to — ` +
           `confirm sharing per NOTION_SETUP.md §3), and no rootPageId configured ` +
-          `(NotionAdapterConfig.rootPageId / NOTION_ROOT_PAGE_ID) to create one under.`
+          `(NotionSystempterConfig.rootPageId / NOTION_ROOT_PAGE_ID) to create one under.`
       );
     }
     const created = await this.client.pages.create({
@@ -654,8 +654,8 @@ export class NotionAdapter implements TrackerAdapter {
       // comment on the source story rather than throwing outright, per createDefect()'s own
       // interface doc comment. Only throw when there is truly nowhere to attach it.
       if (!payload.sourceStoryId) {
-        throw new NotionAdapterError(
-          `No "bugs" database configured (NOTION_DB_BUGS / NotionAdapterConfig.databases.bugs) and ` +
+        throw new NotionSystempterError(
+          `No "bugs" database configured (NOTION_DB_BUGS / NotionSystempterConfig.databases.bugs) and ` +
             `no sourceStoryId given to attach a fallback comment to. Cannot file this ${payload.classification}.`
         );
       }
@@ -697,7 +697,7 @@ export class NotionAdapter implements TrackerAdapter {
     if (payload.component) await this.tryWriteSelectOrText(created.id, "Component", payload.component);
 
     // Every abstract field below already has a fieldMap default + FALLBACK_TABLE entry —
-    // writeField() handles "property missing on this Bugs database" degradation on its own,
+    // writeField() handles "property missing on this Bugs database" degrSystemtion on its own,
     // so this loop never needs its own try/catch per field.
     const abstractFields: Array<[string, unknown]> = [
       ["severity", payload.severity],
@@ -728,7 +728,7 @@ export class NotionAdapter implements TrackerAdapter {
         await this.appendRelation(created.id, this.relationProps.defectToStory, payload.sourceStoryId);
       } catch (err) {
         console.warn(
-          `[NotionAdapter] createDefect: could not link ${created.id} to story ${payload.sourceStoryId}: ` +
+          `[NotionSystempter] createDefect: could not link ${created.id} to story ${payload.sourceStoryId}: ` +
             `${err instanceof Error ? err.message : String(err)}`
         );
       }
@@ -754,7 +754,7 @@ export class NotionAdapter implements TrackerAdapter {
         }
       } catch (err) {
         console.warn(
-          `[NotionAdapter] createDefect: could not record parentGroupId ${payload.parentGroupId} on ` +
+          `[NotionSystempter] createDefect: could not record parentGroupId ${payload.parentGroupId} on ` +
             `${created.id}: ${err instanceof Error ? err.message : String(err)}`
         );
       }
@@ -847,7 +847,7 @@ export class NotionAdapter implements TrackerAdapter {
   private async retrievePage(pageId: string): Promise<PageObjectResponse> {
     const page: GetPageResponse = await this.client.pages.retrieve({ page_id: pageId });
     if (!("properties" in page)) {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `Page ${pageId} returned a partial object (insufficient integration permissions?).`
       );
     }
@@ -877,7 +877,7 @@ export class NotionAdapter implements TrackerAdapter {
       } as ListBlockChildrenParameters);
 
       for (const block of page.results) {
-        if (!("type" in block)) continue; // PartialBlockObjectResponse — no readable content
+        if (!("type" in block)) continue; // PartialBlockObjectResponse — no reSystemble content
         index += 1;
         this.collectBlockContent(block, textParts, attachments, links, index);
         if (block.has_children) {
@@ -1029,7 +1029,7 @@ export class NotionAdapter implements TrackerAdapter {
     ];
     if (prop?.type === "select") return { select: { name: literalValue } };
     if (prop?.type === "status") return { status: { name: literalValue } };
-    throw new NotionAdapterError(
+    throw new NotionSystempterError(
       `Property "${propertyName}" on database ${databaseId} is of type "${prop?.type ?? "(missing)"}", ` +
         `expected "status" or "select".`
     );
@@ -1039,13 +1039,13 @@ export class NotionAdapter implements TrackerAdapter {
     const page = await this.retrievePage(pageId);
     const prop = page.properties[propertyName];
     if (!prop) {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `Page ${pageId} has no relation property "${propertyName}". Create it in the database ` +
           `schema or override relationProps.`
       );
     }
     if (prop.type !== "relation") {
-      throw new NotionAdapterError(
+      throw new NotionSystempterError(
         `Property "${propertyName}" on page ${pageId} is of type "${prop.type}", expected "relation".`
       );
     }
@@ -1092,7 +1092,7 @@ export class NotionAdapter implements TrackerAdapter {
       case "people":
         return { people: (Array.isArray(value) ? value : [value]).map((v) => ({ id: String(v) })) };
       default:
-        throw new NotionAdapterError(
+        throw new NotionSystempterError(
           `writeField: unsupported/unwritable Notion property type "${propType}".`
         );
     }

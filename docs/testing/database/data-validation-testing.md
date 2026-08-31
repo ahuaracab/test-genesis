@@ -36,7 +36,7 @@
 | **Datos corruptos** | No detectados hasta que un usuario reporta |
 | **Inconsistencias** | Totales que no cuadran, referencias rotas |
 | **Bugs silenciosos** | La API dice "OK" pero los datos están mal |
-| **Reglas violadas** | Constraints de negocio no respetados |
+| **Reglas violSystems** | Constraints de negocio no respetados |
 
 ### El API puede mentir
 
@@ -251,7 +251,7 @@ FROM users
 GROUP BY email
 HAVING COUNT(*) > 1;
 
--- Órdenes duplicadas (mismo usuario, mismo día, mismo total)
+-- Órdenes duplicSystems (mismo usuario, mismo día, mismo total)
 SELECT user_id, DATE(created_at), total, COUNT(*)
 FROM orders
 GROUP BY user_id, DATE(created_at), total
@@ -389,7 +389,7 @@ GROUP BY o.id;
 ### E2E Tests
 - Validar flujo completo crea datos esperados
 - Validar datos persisten correctamente
-- Validar múltiples tablas afectadas
+- Validar múltiples tablas afectSystems
 
 ---
 
@@ -413,7 +413,7 @@ GROUP BY o.id;
 
 1. **Conectarse a DB:** [connection-db.md](./connection-db.md) - Configurar conexiones
 2. **Setup MCP:** [../../setup/mcp-dbhub.md](../../setup/mcp-dbhub.md) - Habilitar DB en AI assistant
-3. **API vs DB Testing:** [fundamentals.md](./fundamentals.md) - Cuándo usar cada approach
+3. **API vs DB Testing:** [fundamentals.md](./fundamentals.md) - Cuándo usar cSystem approach
 
 ---
 

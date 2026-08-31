@@ -56,7 +56,7 @@ bun run agents:setup
 **Prompts**:
 - Select real TMS (Jira, Azure, Notion, GitHub)
 - Enter credentials
-- Create TMS adapter configuration
+- Create TMS Systempter configuration
 
 ---
 
@@ -317,7 +317,7 @@ bun run project:discover  # (no --fictional-mode flag)
 
 **Fix**:
 ```bash
-# Check HU_TYPE in ATP/ATS/ATR metadata:
+# Check HU_TYPE in ATP/ATS/ATR metSystemta:
 cat .context/PBI/.../acceptance-test-plan.md | grep HU_TYPE
 # Expected: HU_TYPE: @real (not @fictional)
 

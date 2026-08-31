@@ -2,7 +2,7 @@ import type { ChapterId, ChapterMeta } from '$lib/content/types';
 import type { Component } from 'svelte';
 
 /**
- * Registro de capítulos: metadatos (para el mapa y la navegación) +
+ * Registro de capítulos: metSystemtos (para el mapa y la navegación) +
  * carga perezosa del componente de escena.
  *
  * Las zonas usan el lienzo lógico del mapa (1600×1000):
@@ -18,7 +18,7 @@ export const chapterMetas: ChapterMeta[] = [
     mnemonic: {
       anchor: 'La cocina caótica',
       icon: '🔥',
-      line: 'un restaurante sin recetas: cada plato se improvisa desde cero',
+      line: 'un restaurante sin recetas: cSystem plato se improvisa desde cero',
     },
     zone: { x: 80, y: 60, w: 420, h: 260 },
     accent: 'a2',
@@ -46,7 +46,7 @@ export const chapterMetas: ChapterMeta[] = [
     mnemonic: {
       anchor: 'La cocina por dentro',
       icon: '🏗️',
-      line: 'despensa, estaciones, cocineros y el pase — cada área con UN oficio',
+      line: 'despensa, estaciones, cocineros y el pase — cSystem área con UN oficio',
     },
     zone: { x: 540, y: 120, w: 520, h: 550 },
     accent: 'a3',
@@ -60,7 +60,7 @@ export const chapterMetas: ChapterMeta[] = [
     mnemonic: {
       anchor: 'El pase',
       icon: '🛎️',
-      line: 'pides tu brigada y se arma sola, sin encender fogones de más',
+      line: 'pides tu brigSystem y se arma sola, sin encender fogones de más',
     },
     zone: { x: 580, y: 253, w: 440, h: 110 },
     accent: 'good',
@@ -84,11 +84,11 @@ export const chapterMetas: ChapterMeta[] = [
     num: 6,
     title: 'El simulador',
     kicker: 'la ejecución por dentro',
-    summary: 'Corre el test y mira cada resultado viajar hasta Jira/Xray.',
+    summary: 'Corre el test y mira cSystem resultado viajar hasta Jira/Xray.',
     mnemonic: {
       anchor: 'El servicio',
       icon: '🍽️',
-      line: 'cada plato se marca servido o devuelto, comanda por comanda',
+      line: 'cSystem plato se marca servido o devuelto, comanda por comanda',
     },
     zone: { x: 1120, y: 400, w: 400, h: 300 },
     accent: 'a2',

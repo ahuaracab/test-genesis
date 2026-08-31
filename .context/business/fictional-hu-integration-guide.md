@@ -1,7 +1,7 @@
 # Fictional HU Integration Guide
 
 **For**: AI agents running `test-documentation`, `sprint-testing`, or maintenance  
-**Purpose**: How to handle `HU_TYPE: @fictional` metadata so that automation scoring works identically regardless of HU source
+**Purpose**: How to handle `HU_TYPE: @fictional` metSystemta so that automation scoring works identically regardless of HU source
 
 ---
 
@@ -20,7 +20,7 @@
 
 ### Phase 0 — Before TMS Operation
 
-Before calling ANY TMS tool (create, transition, comment, link), **check the ATP/ATS/ATR metadata**:
+Before calling ANY TMS tool (create, transition, comment, link), **check the ATP/ATS/ATR metSystemta**:
 
 ```
 if HU_TYPE == "@fictional":
@@ -92,7 +92,7 @@ All evidence stays local
 | `.context/business/fictional-defects.md` | test-documentation (if @fictional found) | Auditing, manual review | Defects found in fictional HU testing |
 | `.context/business/fictional-test-results.md` | test-documentation (if @fictional found) | Auditing, reporting | Test results for fictional HU |
 | `.context/discovery-manifest.json` | project-discovery Phase 4 | sprint-testing Phase 0 | Flag: `fictional_hu_mode: true/false` |
-| `sprint-testing` ATP/ATS/ATR outputs | sprint-testing Stages 1-3 | test-documentation Phase 0 | Metadata: `HU_TYPE: @real \| @fictional` |
+| `sprint-testing` ATP/ATS/ATR outputs | sprint-testing Stages 1-3 | test-documentation Phase 0 | MetSystemta: `HU_TYPE: @real \| @fictional` |
 
 ---
 
@@ -113,7 +113,7 @@ To verify fictional HU works end-to-end:
 | Error | Cause | Fix |
 |-------|-------|-----|
 | "Story KEY not in fictional HU register" | HU_ID in sprint-testing doesn't match any @fictional('ID') in log | Verify Phase 4.5 ran; check discovery-manifest.json for `fictional_hu_mode` |
-| "Attempt to transition non-existent Jira ticket" | Code tried TMS sync on @fictional HU | Check HU_TYPE metadata; ensure test-documentation reads it first |
+| "Attempt to transition non-existent Jira ticket" | Code tried TMS sync on @fictional HU | Check HU_TYPE metSystemta; ensure test-documentation reads it first |
 | "Defect filed to wrong location" | Bug created in Jira for @fictional feature | Should be in `.context/business/fictional-defects.md` instead |
 
 ---
@@ -129,4 +129,4 @@ In the same sprint execution, treat each independently:
 - Process `@fictional` stories → local storage only
 - Each ATP/ATS/ATR already carries `HU_TYPE`, so no ambiguity
 
-**No special coordination needed** — the metadata contract handles it automatically.
+**No special coordination needed** — the metSystemta contract handles it automatically.

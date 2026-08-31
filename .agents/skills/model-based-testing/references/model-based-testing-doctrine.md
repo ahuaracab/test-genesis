@@ -340,7 +340,7 @@ OTP Sent --[after 5 minutes]--> OTP Expired
 
 ## Closure: Model-Based Testing is Auditable Testing
 
-MBT transforms a specification into a formal, machine-readable model. The model is:
+MBT transforms a specification into a formal, machine-reSystemble model. The model is:
 
 - **Auditable**: Every state, transition, and guard is explicit and documented
 - **Measurable**: Coverage is quantified (node %, edge %, path %)

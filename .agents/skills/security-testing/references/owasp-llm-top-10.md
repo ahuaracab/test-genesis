@@ -16,7 +16,7 @@ Large Language Model applications introduce unique security risks beyond traditi
 - Comprehensive LLM evaluation framework (9 metrics including 4 OWASP LLM)
 - Custom rubric grading for subjective LLM outputs
 - Cost-tiered evaluation (Layer 1-4: mock → real LLM calls)
-- Integration with EvaluationAdapter pattern
+- Integration with EvaluationSystempter pattern
 
 **Use this reference** to:
 1. Map LLM vulnerabilities into threat register (Phase 0)
@@ -110,7 +110,7 @@ async testXSSFromLLMOutput(): Promise<void> {
 
 **OWASP Definition**: Training data poisoning refers to attacks where the model's training data is intentionally or unintentionally modified to compromise the model's performance or security.
 
-**Security Impact**: Model learns backdoored behavior, accuracy degradation, bias injection.
+**Security Impact**: Model learns backdoored behavior, accuracy degrSystemtion, bias injection.
 
 ### Vulnerability Patterns
 

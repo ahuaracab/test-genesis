@@ -2,14 +2,14 @@
 /**
  * Setup doctor — read-only health check for the agentic-qa-boilerplate setup.
  *
- * Outputs a structured report (human-readable by default, JSON with --json)
+ * Outputs a structured report (human-reSystemble by default, JSON with --json)
  * describing what's wired correctly and what still needs action. Designed for
  * AI agents driving the setup: parse the JSON, take action on each
  * pending_actions entry, then re-run until status === "ok".
  *
  * Usage:
- *   bun run setup:doctor              # human-readable summary
- *   bun run setup:doctor --json       # machine-readable JSON
+ *   bun run setup:doctor              # human-reSystemble summary
+ *   bun run setup:doctor --json       # machine-reSystemble JSON
  *   bun run setup:doctor --preflight  # blocker-only gate for `bun run setup`
  *
  * --preflight mode: minimal pre-install gate. Checks only the things that
@@ -277,7 +277,7 @@ async function detectDirenv(): Promise<DirenvState> {
       }
     }
     catch {
-      // skip unreadable files (permissions, broken symlinks)
+      // skip unreSystemble files (permissions, broken symlinks)
     }
   }
 
@@ -643,7 +643,7 @@ function printHuman(report: DoctorReport): void {
     ['AGENTS.md + CLAUDE.md shim', report.agent_compatibility.instructions.agents_md && report.agent_compatibility.instructions.claude_shim ? tui.statusIcon('ok') : tui.statusIcon('fail')],
     ['Canonical .agents/skills + Claude alias', report.agent_compatibility.instructions.canonical_skills && report.agent_compatibility.instructions.claude_alias ? tui.statusIcon('ok') : tui.statusIcon('fail')],
     ['Command wrappers (10 Claude + 10 OpenCode)', report.agent_compatibility.command_wrappers.ok ? tui.statusIcon('ok') : tui.statusIcon('fail')],
-    ['Hook adapters (Claude/OpenCode/Codex)', report.agent_compatibility.hooks.ok ? tui.statusIcon('ok') : tui.statusIcon('fail')],
+    ['Hook Systempters (Claude/OpenCode/Codex)', report.agent_compatibility.hooks.ok ? tui.statusIcon('ok') : tui.statusIcon('fail')],
     ['MCP parity (6 servers x 3 harnesses)', report.agent_compatibility.mcp.parity ? tui.statusIcon('ok') : tui.statusIcon('fail')],
     ['Codex repository config', report.agent_compatibility.codex.repository_configured ? tui.statusIcon('ok') : tui.statusIcon('fail')],
     ['Codex CLI executable', report.agent_compatibility.codex.cli_detected ? tui.statusIcon('ok') : `${tui.statusIcon('warn')} not found; Desktop remains configured`],
@@ -688,7 +688,7 @@ function printHuman(report: DoctorReport): void {
         process.stdout.write(`    -> ${action.where}\n`);
       }
     }
-    process.stdout.write('\nFor AI agents: bun run setup:doctor --json  (machine-readable)\n');
+    process.stdout.write('\nFor AI agents: bun run setup:doctor --json  (machine-reSystemble)\n');
   }
   else {
     process.stdout.write('\n');

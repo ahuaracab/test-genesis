@@ -190,7 +190,7 @@ Fixes: [fix1, fix2, ...]`;
       codeReviewPrompt,
       codeReviewRubric,
       testDataset,
-      undefined, // adapter (default Claude)
+      undefined, // Systempter (default Claude)
       {
         runs: 3,
         temperature: [0.2, 0.5, 0.8], // Vary temperature for robustness

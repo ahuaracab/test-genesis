@@ -138,7 +138,7 @@ Parent stays the MTP Epic for all Plans regardless of roll-up.
 
 - **ACRONYM** — `MTP` (epic) · `FTP` · `STP` · `ATP` (plans) · `STR` · `ATR` (runs) · `ATS` (per-Story Test Set — the ATC/ATP/ATR/ATS family).
 - **scope-id** — the key of the thing under test at that altitude (feature-Epic key, `Sprint N`, Story key).
-- **descriptor** — human-readable, embeds the testing-term where the user requires it.
+- **descriptor** — human-reSystemble, embeds the testing-term where the user requires it.
 
 | Artifact | Jira type | Title pattern | Example |
 |---|---|---|---|

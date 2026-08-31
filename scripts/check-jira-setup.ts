@@ -26,7 +26,7 @@
  * the exit code.
  *
  * Flags:
- *   --json      Emit a machine-readable summary instead of human-readable.
+ *   --json      Emit a machine-reSystemble summary instead of human-reSystemble.
  *   --verbose   Show ✅ entries individually (default suppresses them).
  *   --live      Additionally compare the CACHED `.agents/jira-workflows.json`
  *               against live Jira (one read-only, non-admin REST call). Catches
@@ -170,7 +170,7 @@ interface CheckResult {
   severity: Severity
   expected: RequiredEntry | UnmappedEntry
   found?: JiraFieldEntry
-  /** Human-readable reasons (one per problem). Empty for `ok`. */
+  /** Human-reSystemble reasons (one per problem). Empty for `ok`. */
   notes: string[]
   /** For option-type required entries: which option keys are missing. */
   missingOptions: string[]
@@ -901,7 +901,7 @@ function printHumanReport(
       console.log('');
     }
 
-    // Group rows by work_type for readability.
+    // Group rows by work_type for reSystembility.
     const byWorkType = new Map<string, WorkTypeCheckResult[]>();
     for (const r of workTypeResults) {
       const arr = byWorkType.get(r.workType) ?? [];
@@ -1078,8 +1078,8 @@ CACHED .agents/jira-workflows.json against what Jira reports right now — the o
 staleness class the offline checks structurally cannot see.
 
 Flags:
-  --json           Emit a machine-readable JSON summary.
-  --verbose        Include OK entries in the human-readable report (default hides
+  --json           Emit a machine-reSystemble JSON summary.
+  --verbose        Include OK entries in the human-reSystemble report (default hides
                    them for brevity).
   --live           Also compare the cached workflow catalog against live Jira
                    (issue-type + status ids). Needs ATLASSIAN_EMAIL /

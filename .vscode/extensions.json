@@ -1,6 +1,6 @@
 {
   // =====================
-  // Extensiones Recomendadas para el Equipo
+  // Extensiones RecomendSystems para el Equipo
   // =====================
   // Este archivo define las extensiones que VSCode sugerirá instalar
   // cuando alguien abra este proyecto por primera vez.
@@ -50,11 +50,11 @@
     "johnpapa.winteriscoming" // Winter is Coming - Tema oscuro recomendado
   ],
   // =====================
-  // Extensiones No Deseadas
+  // Extensiones No DeseSystems
   // =====================
-  // Extensiones que pueden causar conflictos o no son recomendadas para este proyecto
+  // Extensiones que pueden causar conflictos o no son recomendSystems para este proyecto
   "unwantedRecommendations": [
     "hookyqr.beautify", // Conflicto con Prettier
-    "hbenl.vscode-test-explorer" // Deprecada
+    "hbenl.vscode-test-explorer" // DeprecSystem
   ]
 }

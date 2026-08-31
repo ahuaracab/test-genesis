@@ -3,7 +3,7 @@ name: game-testing
 description: "Plan, design, and execute game testing strategies across mechanics, progression, multiplayer, AI, and security. Covers Web, Mobile, Console engines (Unity/Unreal/Godot). Use for: test planning across game systems, designing test cases for gameplay mechanics, testing progression/save systems, multiplayer networking validation, AI behavior verification, performance profiling, cheat detection and security hardening. Derives from ISTQB GA and OWASP Gaming Security. Do NOT use for: building game assets (use game-dev), running full regression suites (use regression-testing), or documenting test results in Jira (use test-documentation)."
 license: MIT
 compatibility: [claude-code, copilot, cursor, codex, opencode]
-complementary_categories: [testing-game, testing-multiplayer, testing-security, testing-performance]
+complementary_categories: [testing-e2e, testing-security, testing-metrics]
 ---
 
 ## Forbidden invocations

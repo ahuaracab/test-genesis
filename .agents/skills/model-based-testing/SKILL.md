@@ -3,7 +3,7 @@ name: model-based-testing
 description: "Skill for designing and executing model-based testing strategies using state machines, finite state automata (FSM), and graph-based coverage models. Covers state-machine modeling, transition coverage (state pairs, path coverage), guard conditions, and actions. Use for testing any stateful system: workflows, multi-step processes, authentication flows, payment state machines, order processing. Generates formal test cases from state models and measures coverage via node/edge/path criteria. Agnóstic to framework. Do NOT use for: stage 4 TMS documentation + ROI (test-documentation), stage 5 automation coding (test-automation), stage 6 regression suite execution (regression-testing), or onboarding a new repo (project-discovery)."
 license: MIT
 compatibility: [claude-code, copilot, cursor, codex, opencode]
-complementary_categories: [testing-strategy, test-design]
+complementary_categories: [qa-planning, testing-e2e]
 compact_rules: |
   - State-machine modeling is a formal test-design technique (Canon: `agentic-qa-core/references/test-design-doctrine.md`), not a post-hoc documentation step. Build the model BEFORE generating test cases.
   - Coverage in model-based testing = node coverage (all states visited) + edge coverage (all transitions executed) + path coverage (selected sequences); path coverage is optional and risk-driven.

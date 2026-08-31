@@ -3,7 +3,7 @@ name: mobile-testing
 description: "Plan, execute, and validate automated tests for iOS, Android, and cross-platform mobile applications (React Native, Flutter). Adaptive testing across screen sizes, orientations, network conditions, and runtime permissions. Touch input patterns (tap, swipe, long-press, pinch), sensor testing (GPS, accelerometer, gyroscope), performance profiling (battery, memory, CPU), and security validation (OWASP Mobile Top 10, SSL pinning, jailbreak detection). Use for: iOS automation (XCTest), Android automation (Espresso), cross-platform testing (Detox, Appium), mobile performance SLA validation, security gate, device adaptation testing. Do NOT use for: web automation (use test-automation), CI/CD orchestration (use regression-testing), or framework setup (use adapt-framework)."
 license: MIT
 compatibility: [claude-code, copilot, cursor, codex, opencode]
-complementary_categories: [testing-e2e, testing-mobile, automation-mobile, security-testing]
+complementary_categories: [testing-e2e, testing-security, testing-metrics]
 standards: [ISTQB-CTAL-TA-Mobile, OWASP-Mobile-Top-10, IEEE-29119-2]
 ---
 
@@ -11,7 +11,7 @@ standards: [ISTQB-CTAL-TA-Mobile, OWASP-Mobile-Top-10, IEEE-29119-2]
 
 **NEVER invoke `/sdd-*` skills from this workflow.** Mobile testing is self-contained and does not chain SDD. If you need to refactor test infrastructure, fixtures, or mobile-baseline architecture, exit this skill first and invoke `/framework-development` — which itself runs Plan → Code → Verify natively (no SDD required).
 
-This boundary is mechanical, not advisory: `scripts/lint-skills.ts` rejects any `/sdd-` mention outside this section. See: `.agents/skills/qa-core/references/adr-doctrine.md` §4 (governs users who manually install SDD).
+This boundary is mechanical, not advisory: `scripts/lint-skills.ts` rejects any `/sdd-` mention outside this section. See: `.agents/skills/agentic-qa-core/references/adr-doctrine.md` §4 (governs users who manually install SDD).
 
 # Mobile Testing — iOS, Android, Cross-Platform
 
@@ -81,7 +81,7 @@ This skill is **per-scope**: `<scope>` = `<JIRA-KEY>` (ticket-driven) or `<modul
 
 1. `test-manifest.json` (root) — authoritative registry of every Component and `@testCase` ID. Anti-duplication gate.
 2. `.agents/skills/mobile-testing/references/mobile-test-patterns.md` + `mobile-security-testing.md` + `mobile-performance-testing.md` — full doctrine for adaptive testing, permissions, sensors, security, performance.
-3. `.agents/skills/test-automation/references/automation-architecture.md` + `typescript-conventions.md` — architecture layers, Test Case identity, fixture selection, import aliases.
+3. `.agents/skills/test-automation/references/automation-standards.md` + `typescript-patterns.md` — architecture layers, Test Case identity, fixture selection, import aliases.
 4. `tests/components/` — existing iOS/Android/cross-platform component shape on disk.
 5. The Story's `.md` files under `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` — acceptance-criteria.md, scope, business rules, comments.
 6. The Story's ATP (Acceptance Test Plan) — source of truth for scenarios that become Test Cases.
@@ -268,8 +268,8 @@ Review checklist (mobile-specific additions):
 - **Mobile test design, adaptive scenarios, device/orientation/network matrix** → `references/mobile-test-patterns.md`
 - **OWASP Mobile Top 10, SSL pinning, jailbreak detection, keychain/keystore testing** → `references/mobile-security-testing.md`
 - **Battery profiling, memory leaks, CPU throttling, network simulation patterns** → `references/mobile-performance-testing.md`
-- **Architecture, fixture selection, Test Case rules** → `.agents/skills/test-automation/references/automation-architecture.md`
-- **Session resume, plan.md/progress.md schemas, archive policy** → `.agents/skills/qa-core/references/session-management.md`
+- **Architecture, fixture selection, Test Case rules** → `.agents/skills/test-automation/references/automation-standards.md`
+- **Session resume, plan.md/progress.md schemas, archive policy** → `.agents/skills/agentic-qa-core/references/session-management.md`
 
 ---
 

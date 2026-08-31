@@ -3,7 +3,7 @@ name: security-testing
 description: "Plan and execute security testing across OWASP Top 10 (web, API, mobile, LLM). Use for threat modeling, vulnerability assessment, compliance audits (ISTQB CT-SEC, ISO 27001), and security hardening. Framework-agnostic; extends test-automation with security-focused test design."
 license: MIT
 compatibility: [claude-code, copilot, cursor, codex, opencode]
-complementary_categories: [testing-security, testing-web, testing-api, testing-mobile, testing-llm, automation-cli]
+complementary_categories: [testing-security, testing-e2e, testing-api, testing-llm, automation-cli]
 standards: [OWASP-Top-10, OWASP-API-Top-10, OWASP-Mobile-Top-10, OWASP-LLM-Top-10, ISTQB-CT-SEC, ISO-27001]
 ---
 

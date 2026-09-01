@@ -25,26 +25,23 @@ function getTmsLinkUrl(testId: string): string {
     case 'jira-native':
     case 'jira-xray':
       if (!config.tms.jira.url) {
-        console.warn(`[getTmsLinkUrl] Jira URL not configured. Set ATLASSIAN_URL or tracker.base_url in project.yaml`);
-        return '';
+        throw new Error(`[getTmsLinkUrl] Jira URL not configured. Set ATLASSIAN_URL env var or tracker.base_url in .agents/project.yaml`);
       }
       return `${config.tms.jira.url}/browse/${testId}`;
     case 'notion':
       if (!config.tms.notion?.databaseId) {
-        console.warn(`[getTmsLinkUrl] Notion database ID not configured. Set NOTION_DATABASE_ID`);
-        return '';
+        throw new Error(`[getTmsLinkUrl] Notion database ID not configured. Set NOTION_DATABASE_ID env var`);
       }
       return `https://notion.so/${config.tms.notion.databaseId}?filter=${testId}`;
     case 'azure-devops':
       if (!config.tms.azureDevOps?.org || !config.tms.azureDevOps?.project) {
-        console.warn(`[getTmsLinkUrl] Azure DevOps org or project not configured. Set AZURE_DEVOPS_ORG and AZURE_DEVOPS_PROJECT`);
-        return '';
+        throw new Error(`[getTmsLinkUrl] Azure DevOps org or project not configured. Set AZURE_DEVOPS_ORG and AZURE_DEVOPS_PROJECT env vars`);
       }
       return `https://dev.azure.com/${config.tms.azureDevOps.org}/${config.tms.azureDevOps.project}/_workitems/edit/${testId}`;
     case 'none':
       return ''; // Fictional HU mode — no TMS link
     default:
-      throw new Error(`[getTmsLinkUrl] Unknown TMS provider: ${config.tms.provider}. Check TMS_PROVIDER env var or tracker.provider in project.yaml`);
+      throw new Error(`[getTmsLinkUrl] Unknown TMS provider: ${config.tms.provider}. Valid: jira-native|jira-xray|notion|azure-devops|none. Check TMS_PROVIDER env var or tracker.provider in project.yaml`);
   }
 }
 

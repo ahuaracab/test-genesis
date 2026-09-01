@@ -200,9 +200,13 @@ export class JiraAdapter implements ITMSAdapter {
 
   /**
    * Resolve internal field names to Jira custom field IDs
+   * Loads mappings from `.agents/jira-fields.json` catalog (pre-synced via `bun run jira:sync-fields`)
    */
   async resolveFields(internalFieldNames: string[]): Promise<FieldMapping[]> {
     const mappings: FieldMapping[] = [];
+
+    // Load field catalog
+    const fieldsCatalog = await this._loadFieldsCatalog();
 
     for (const fieldName of internalFieldNames) {
       // Check cache first
@@ -211,13 +215,21 @@ export class JiraAdapter implements ITMSAdapter {
         continue;
       }
 
-      // TODO: Load from `.agents/jira-fields.json` (Phase 6)
-      // For now, stub implementation
+      // Look up field in catalog
+      const catalogEntry = fieldsCatalog[fieldName as keyof typeof fieldsCatalog];
+
+      if (!catalogEntry) {
+        // Field not in catalog — log warning and skip
+        console.warn(`[JiraAdapter] Field "${fieldName}" not found in .agents/jira-fields.json. Run 'bun run jira:sync-fields' to refresh.`);
+        continue;
+      }
+
       const mapping: FieldMapping = {
         internalName: fieldName,
-        tmsFieldName: `customfield_${Math.random()}`, // Placeholder
-        type: 'string',
-        isCustom: true,
+        tmsFieldName: catalogEntry.id,
+        type: catalogEntry.type as FieldMapping['type'],
+        isCustom: catalogEntry.id.startsWith('customfield_'),
+        description: catalogEntry.name,
       };
 
       this.fieldCache.set(fieldName, mapping);
@@ -394,5 +406,32 @@ export class JiraAdapter implements ITMSAdapter {
       linkedIssueId: link.inwardIssue?.key ?? link.outwardIssue?.key ?? '',
       linkedIssueKey: link.inwardIssue?.key ?? link.outwardIssue?.key,
     }));
+  }
+
+  /**
+   * Load Jira field ID catalog from `.agents/jira-fields.json`
+   * This file is pre-synced via `bun run jira:sync-fields` and contains
+   * the mapping of framework field names to Jira custom field IDs.
+   */
+  private async _loadFieldsCatalog(): Promise<Record<string, { id: string; type: string; name: string }>> {
+    // In Node.js/Bun runtime, we can load JSON files directly
+    // This assumes the file is accessible relative to the adapter
+    try {
+      const catalogPath = new URL('../../../.agents/jira-fields.json', import.meta.url);
+      const response = await fetch(catalogPath, { method: 'GET' });
+
+      if (!response.ok) {
+        throw new Error(`Failed to load jira-fields.json: ${response.statusText}`);
+      }
+
+      return await response.json() as Record<string, { id: string; type: string; name: string }>;
+    }
+    catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(
+        `[JiraAdapter] Cannot load field catalog from .agents/jira-fields.json: ${message}. `
+        + 'Run `bun run jira:sync-fields` to generate it, or ensure the file exists.',
+      );
+    }
   }
 }

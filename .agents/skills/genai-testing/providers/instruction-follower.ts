@@ -15,7 +15,7 @@
  * @module instruction-follower
  */
 
-import { EvaluationSystempter, InstructionFollowingResult, AIMetric } from '../core/EvaluationSystempter';
+import { EvaluationAdapter, InstructionFollowingResult, AIMetric } from '../core/EvaluationAdapter';
 
 /**
  * Individual instruction check result

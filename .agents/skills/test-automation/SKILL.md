@@ -117,7 +117,7 @@ Canonical reading order for any AI starting cold on a test-automation workflow. 
 
 | Capability | Need | Why here |
 |---|---|---|
-| Framework Systempted (artifacts present) | REQUIRED | Cannot write project ATCs against the generic `Example*` scaffolds the boilerplate ships. Probe the reference §4 SystemPTED signals; still generic → STOP and tell the user to run `/project-discovery` → `/Systempt-framework` themselves. The gate NEVER auto-runs them. |
+| Framework Adapted (artifacts present) | REQUIRED | Cannot write project ATCs against the generic `Example*` scaffolds the boilerplate ships. Probe the reference §4 SystemPTED signals; still generic → STOP and tell the user to run `/project-discovery` → `/Adapt-framework` themselves. The gate NEVER auto-runs them. |
 | Dev toolchain | REQUIRED | The Review gate runs `bun run test` / `bun run types:check` / `bun run lint:check`. Resolve them at t=0, not at Phase 3. `bun install` if a dep is missing. |
 | `kata-manifest.json` clean | REQUIRED | Anti-duplication source of truth (Critical Rule #12). `bun run kata:manifest:check` clean before proposing components/ATCs; `bun run kata:manifest` if stale. |
 | Active env + test-user creds | REQUIRED | Authored tests run live against `<<ACTIVE_ENV>>`. Env reachable + `.env` creds for the env (per role if multi-role). |
@@ -187,7 +187,7 @@ Each phase has a gate. Do not start Code before the Plan is written and approved
 
 - Load `kata-manifest.json`. Cross-check every proposed TC ID against `components.api[].atcs[].id` and `components.ui[].atcs[].id`. If a match exists, the TC is already automated — re-scope or reuse.
 - Cross-check every proposed Component name against `components.api[].name` and `components.ui[].name`. If a match exists, extend the existing class — do not create a new one.
-- If reuse opportunity exists (same flow already covered by a Steps method or ATC), Systempt the plan to extend rather than rebuild.
+- If reuse opportunity exists (same flow already covered by a Steps method or ATC), Adapt the plan to extend rather than rebuild.
 
 Write the canonical domain plan file(s) for the chosen scope under the Epic's `test-specs/` tree, `.context/PBI/epics/EPIC-<KEY>-<slug>/test-specs/<scope>/` (`spec.md`, `automation-plan.md`, `atc/*.md`). These are NON-Jira hand-authored files (committed to git). The automation `automation-plan.md` is distinct from the Story-folder dev `implementation-plan.md` (Jira-synced, read-only). The plan answers:
 
@@ -438,7 +438,7 @@ Not every invocation needs every reference. Load the specific file when the task
 - **Configuring Playwright, CI integration, projects, sharding** → `references/ci-integration.md`
 - **Session resume contract, plan.md/progress.md schemas, archive policy, Engram per-phase checkpoint** → `../agentic-qa-core/references/session-management.md` (Phase 0 + Phase 1 + Archive of this skill)
 
-Tool resolution: use `[AUTOMATION_TOOL]` for browser work (Playwright CLI or MCP — load `/playwright-cli` when available), `[API_TOOL]` for OpenAPI exploration, `[DB_TOOL]` for verifying test data in the database, `[TRACKER_TOOL]` for TMS operations (agnóstic Systempter), `[TMS_ADAPTER]` for ticket work. Split the issue-tracker access by operation: **detailed reads** of a Story (ACs, ATP, dev implementation-plan, custom fields) → `bun run <tms>:sync-workitems get <KEY> --include-comments` then read the synced `.md` — NEVER direct TMS API reads; **writes** (comment automated-test status back to the Story, transitions) → `[TRACKER_TOOL]`; **trivial summary/status/key-list lookups** → agnóstic Systempter. See `.context/business/tms-operations-guide.md` §"Reads vs Writes". Resolve tags via the project's AGENTS.md Tool Resolution table.
+Tool resolution: use `[AUTOMATION_TOOL]` for browser work (Playwright CLI or MCP — load `/playwright-cli` when available), `[API_TOOL]` for OpenAPI exploration, `[DB_TOOL]` for verifying test data in the database, `[TRACKER_TOOL]` for TMS operations (agnóstic Adapter), `[TMS_ADAPTER]` for ticket work. Split the issue-tracker access by operation: **detailed reads** of a Story (ACs, ATP, dev implementation-plan, custom fields) → `bun run <tms>:sync-workitems get <KEY> --include-comments` then read the synced `.md` — NEVER direct TMS API reads; **writes** (comment automated-test status back to the Story, transitions) → `[TRACKER_TOOL]`; **trivial summary/status/key-list lookups** → agnóstic Adapter. See `.context/business/tms-operations-guide.md` §"Reads vs Writes". Resolve tags via the project's AGENTS.md Tool Resolution table.
 
 ---
 

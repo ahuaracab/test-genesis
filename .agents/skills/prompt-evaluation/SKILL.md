@@ -201,7 +201,7 @@ console.log(
 
 ## Integration with Other Skills
 
-**`genai-testing`**: Provides `RubricGrader`, `EvaluationSystempter`, provider implementations (Claude, OpenAI).
+**`genai-testing`**: Provides `RubricGrader`, `EvaluationAdapter`, provider implementations (Claude, OpenAI).
 
 **`agentic-qa-core/references/`**: Loads `genai-evaluation-doctrine.md` for ISTQB/IEEE/OWASP standards mapping.
 

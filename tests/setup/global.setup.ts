@@ -74,9 +74,6 @@ function validateTmsConfig(): void {
   }
   else if (config.tms.provider === 'jira-native') {
     if (!config.tms.jira.url) {
-      // Not an env var: the host comes from .agents/project.yaml. Naming the
-      // variable here would send the operator to edit a file that no longer
-      // carries it.
       missing.push('tracker.base_url in .agents/project.yaml (set it with `bun run agents:setup`)');
     }
     if (!config.tms.jira.user) {
@@ -84,6 +81,25 @@ function validateTmsConfig(): void {
     }
     if (!config.tms.jira.apiToken) {
       missing.push('ATLASSIAN_API_TOKEN');
+    }
+  }
+  else if (config.tms.provider === 'notion') {
+    if (!config.tms.notion?.apiToken) {
+      missing.push('NOTION_API_TOKEN');
+    }
+    if (!config.tms.notion?.databaseId) {
+      missing.push('NOTION_DATABASE_ID');
+    }
+  }
+  else if (config.tms.provider === 'azure-devops') {
+    if (!config.tms.azureDevOps?.org) {
+      missing.push('AZURE_DEVOPS_ORG');
+    }
+    if (!config.tms.azureDevOps?.pat) {
+      missing.push('AZURE_DEVOPS_PAT');
+    }
+    if (!config.tms.azureDevOps?.project) {
+      missing.push('AZURE_DEVOPS_PROJECT');
     }
   }
   else {

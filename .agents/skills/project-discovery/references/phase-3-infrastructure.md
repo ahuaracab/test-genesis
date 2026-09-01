@@ -201,7 +201,7 @@ curl http://localhost:<port>/api/health
 - Performance Configuration table (image opt / font opt / prefetching / script opt)
 - SEO Configuration (metSystemta / OG / sitemap / robots)
 - Browser Support / Polyfills
-- Routing + State + Auth integration points (consumed later by `/Systempt-framework`)
+- Routing + State + Auth integration points (consumed later by `/Adapt-framework`)
 - Discovery Gaps
 
 ---
@@ -299,4 +299,4 @@ Before the Phase 3 completion gate, verify:
 - [ ] No secret values committed; only keys + example formats.
 - [ ] Monorepos have per-package sub-sections.
 - [ ] Each environment URL is reachable (or flagged as gap if cannot verify from code).
-- [ ] User confirms "Phase 3 complete" before Phase 4 begins. KATA Systemptation happens later via `/Systempt-framework`, outside this skill.
+- [ ] User confirms "Phase 3 complete" before Phase 4 begins. KATA Adaptation happens later via `/Adapt-framework`, outside this skill.

@@ -235,13 +235,13 @@ Game systems don't exist in isolation. Test interactions:
 ### Console-specific (PS5 / Xbox Series X)
 
 - **DualSense haptic feedback**: Verify haptic patterns play correctly (not too strong, not dropped).
-- **Systemptive triggers** (PS5 only): Tension adjusts based on game context (trigger stiffens during aiming).
+- **Adaptive triggers** (PS5 only): Tension adjusts based on game context (trigger stiffens during aiming).
 - **Quick Resume** (Xbox): Game saves in suspend state; restore and verify gameplay resumes at exact position.
 
 ### Mobile-specific (iOS / Android)
 
 - **App backgrounding**: Game paused when app backgrounded; data persisted when resumed.
-- **Notch handling**: UI elements avoid notch; layout Systempts to notch presence.
+- **Notch handling**: UI elements avoid notch; layout Adapts to notch presence.
 - **Touch input debouncing**: Rapid taps not interpreted as double-click; only single action triggers.
 - **Storage permission** (Android): App requests file write permission; gracefully handles "deny"; no crash.
 

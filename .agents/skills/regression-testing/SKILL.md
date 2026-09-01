@@ -70,7 +70,7 @@ This skill is compliant with the doctrine in `AGENTS.md` §"Orchestration Mode (
 |---|---|---|
 | GitHub CLI authenticated | REQUIRED | Every stage drives CI via `gh` (`gh auth status`, `gh workflow run`, `gh run watch`, `gh run download`). Not authed → user runs `gh auth login` (suggest the `!` prefix); do not proceed. |
 | Workflow files present | REQUIRED | `.github/workflows/` must hold the regression/smoke/sanity workflow for the chosen suite, with the inputs this skill passes. |
-| GitHub Actions Secrets/Variables | REQUIRED | The runner authenticates with env-prefixed creds (`secrets.<ENV>_USER_EMAIL` / `_PASSWORD`) + `XRAY_*` / `ATLASSIAN_*` as Repository/Environment Secrets — the suite 401s mid-run without them. `gh secret list` (add `--env <env>` for environment scope) shows them; missing → `gh secret set <NAME>` from `.env`. `/Systempt-framework` only emits a manual list today, so this is the most common silent gap. |
+| GitHub Actions Secrets/Variables | REQUIRED | The runner authenticates with env-prefixed creds (`secrets.<ENV>_USER_EMAIL` / `_PASSWORD`) + `XRAY_*` / `ATLASSIAN_*` as Repository/Environment Secrets — the suite 401s mid-run without them. `gh secret list` (add `--env <env>` for environment scope) shows them; missing → `gh secret set <NAME>` from `.env`. `/Adapt-framework` only emits a manual list today, so this is the most common silent gap. |
 | Allure 3 local | REQUIRED | `bunx allure` resolves (devDep, no global install); `allurerc.mjs` present for `bun allure:agent` markdown triage. |
 | Active env | REQUIRED | The suite runs against `<<ACTIVE_ENV>>` (default `{{DEFAULT_ENV}}`). Confirm it is the intended target before a 20–60 min run. |
 | `[TMS_TOOL]` (result sync) | OPTIONAL | Only when `.agents/project.yaml` `testing.tms_cli` is set — Stage 3 pushes run status. jira-xray → Xray adapter + `XRAY_*`. |
@@ -130,7 +130,7 @@ The boilerplate pins `allure` / `allure-playwright` / `allure-js-commons` at sca
 1. `npm view allure version && npm view allure-playwright version` → compare against `package.json`.
 2. **Same major behind** → summarize the news for the user (release notes: `gh api repos/allure-framework/allure3/releases`), then offer `bun update allure allure-playwright allure-js-commons` (or bump the `^` ranges + `bun install`). Keep `allure-js-commons` in lockstep with `allure-playwright` (it is imported directly by `tests/components/TestFixture.ts` for the `layer` auto-label).
 3. **New major available** → NEVER upgrade silently. Present breaking changes and wait for explicit user approval.
-4. **Config-currency (older scaffolds)** — `bun run update` syncs skills and appends new devDeps, but it NEVER overwrites `allurerc.mjs` or `tests/components/TestFixture.ts` (project-Systempted files). If the local `allurerc.mjs` predates the current template (no `historyPath`, no `categories`, or stale `plugin-dashboard` instances), OFFER to migrate it: fetch the boilerplate's current `allurerc.mjs` as reference (`https://raw.githubusercontent.com/upex-galaxy/agentic-qa-boilerplate/main/allurerc.mjs`), preserve the project's `name`, and port the config. Same for the `_allureLayer` auto-fixture in `TestFixture.ts` (feeds the testingPyramid + durations-by-layer charts in Awesome's Graphs tab) — without it those charts render empty. Never overwrite silently; show the diff and wait for approval.
+4. **Config-currency (older scaffolds)** — `bun run update` syncs skills and appends new devDeps, but it NEVER overwrites `allurerc.mjs` or `tests/components/TestFixture.ts` (project-Adapted files). If the local `allurerc.mjs` predates the current template (no `historyPath`, no `categories`, or stale `plugin-dashboard` instances), OFFER to migrate it: fetch the boilerplate's current `allurerc.mjs` as reference (`https://raw.githubusercontent.com/upex-galaxy/agentic-qa-boilerplate/main/allurerc.mjs`), preserve the project's `name`, and port the config. Same for the `_allureLayer` auto-fixture in `TestFixture.ts` (feeds the testingPyramid + durations-by-layer charts in Awesome's Graphs tab) — without it those charts render empty. Never overwrite silently; show the diff and wait for approval.
 5. After any bump: `bun allure:generate` from existing results (or a sandbox run) and confirm the report renders — the root `index.html` must open the Awesome report directly, with the Report | Graphs | Timeline mode dropdown working.
 
 Known gotchas to preserve on upgrade (context in `allurerc.mjs` comments):
@@ -388,11 +388,11 @@ For each issue that clears the gate:
    (Part 4).
 4. **Link to the source Story/feature** for traceability via the causal link
    (Part 4) — the regressed ATC's covering Story.
-5. **Write via [TRACKER_TOOL]** (doctrine Part 6): create via agnóstic Systempter
+5. **Write via [TRACKER_TOOL]** (doctrine Part 6): create via agnóstic Adapter
    (translates to TMS-native create API); set customfields/components on an
-   existing issue via `[TRACKER_TOOL]` which Systempts to the TMS's native field
+   existing issue via `[TRACKER_TOOL]` which Adapts to the TMS's native field
    update API; `qa_assignee` is read-before-write. Because this stage may run
-   **from CI**, **load the agnóstic TMS Systempter first** (it owns auth, syntax,
+   **from CI**, **load the agnóstic TMS Adapter first** (it owns auth, syntax,
    and TMS-specific patterns via `.context/business/tms-operations-guide.md` §Writes).
 
 Run the doctrine's **filing gate** (Part 9) before submitting each issue. Save

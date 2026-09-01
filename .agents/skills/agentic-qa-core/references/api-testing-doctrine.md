@@ -43,7 +43,7 @@ Use the MCP's dynamic meta-tools to learn the contract before sending anything:
 
 Record the endpoints relevant to the ticket into the `test-session-memory.md` API table (Method | Endpoint | Purpose | AC).
 
-**Spec source (Systemptable per project).** `OPENAPI_SPEC_PATH` points the MCP at the schema, and accepts **either**:
+**Spec source (Adaptable per project).** `OPENAPI_SPEC_PATH` points the MCP at the schema, and accepts **either**:
 - a **local file** (e.g. `./api/openapi.json`, synced by `bun run api:sync`), or
 - a **live URL** — the most natural case: when QA clones the project-under-test and raises the backend locally, the backend serves its OpenAPI route (e.g. `http://localhost:3000/api/openapi`, a Swagger JSON, etc.). The MCP reads it directly.
 

@@ -1,8 +1,21 @@
+---
+name: performance-testing
+description: "Agnóstic performance testing with 3 independent sub-modules: API Performance (K6/Gatling/JMeter), Web e2e Performance (Playwright), and Mobile Performance (reference). Use for load testing, stress testing, performance baselines, and latency verification. Do NOT use for functional testing (/sprint-testing), automation (/test-automation), or regression suites (/regression-testing)."
+license: MIT
+compatibility: [claude-code, copilot, cursor, codex, opencode]
+complementary_categories: [testing-e2e, testing-api, performance]
+compact_rules: |
+  - 3 independent sub-modules: API Performance (K6/Gatling/JMeter), Web e2e Performance (Playwright), Mobile Performance (reference). Choose which to run; no inter-dependencies.
+  - API Performance: providers K6, Gatling, JMeter; scenarios load/stress/spike/endurance/smoke; metrics response-time/throughput/error-rate; thresholds per provider.
+  - Web e2e Performance: Playwright framework; scenarios cold-load/warm-cache/slow-network; metrics FCP/LCP/CLS/page-load/interaction-latency; @testCase-decorated timing assertions.
+  - Mobile Performance: reference guide (no execution module); links to mobile-testing skill.
+  - Maturity: EXPERIMENTAL (CTAL-TA + CTFL §6).
+---
+
 # performance-testing Skill
 
 > Agnóstic performance testing with 3 **completely independent** sub-modules: API Performance (K6/Gatling/JMeter), Web e2e Performance (Playwright), and Mobile Performance (reference).
 
-**Maturity**: EXPERIMENTAL — CTAL-TA + CTFL §6 (Performance Testing)  
 **Language**: English (repo artifacts)  
 **Last Updated**: 2026-08-31
 

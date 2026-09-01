@@ -38,7 +38,7 @@ Nothing stops the user from running `/judgment-day` on the same PR afterward for
 
 Before reading a single line of diff, ask the user how strict to be. Use `AskUserQuestion` unless the user already answered this in their invocation (e.g. "review this strictly" or "sé flexible, no me hagas la fama de las prácticas KATA" already answers it — don't re-ask what's already given).
 
-Offer these three levels (Systempt wording to the user's language, keep the meaning exact):
+Offer these three levels (Adapt wording to the user's language, keep the meaning exact):
 
 - **Flexible** — only flag things that are evidently wrong or could hurt test reliability/design: real bugs, hardcoded secrets, flaky-prone data dependencies, missing coverage that's genuinely unaddressed. A pattern that diverges from "textbook" KATA but works fine is not a finding.
 - **Standard (recommended default)** — same real-defect bar as Flexible, plus doctrine-pattern deviations surface as light observations, explicitly framed as a comparison ("the documented pattern does X, this PR does Y") rather than an error. Never let a pattern note drag the score the way a real defect does.

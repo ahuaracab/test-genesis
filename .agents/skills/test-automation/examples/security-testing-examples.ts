@@ -2,7 +2,7 @@
  * Security Testing Examples — OWASP Top 10 & CT-SEC Compliance
  *
  * Practical @atc examples for common security vulnerabilities.
- * Copy these patterns and Systempt to your application.
+ * Copy these patterns and Adapt to your application.
  *
  * Each example is a complete, runnable test that can be integrated
  * into your test suite immediately.

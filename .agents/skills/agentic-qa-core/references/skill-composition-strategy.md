@@ -21,7 +21,7 @@
 
 The repo ships with **11 project-owned workflow skills** + **1 vendored skill** (`.agents/skills/`). The installer (`cli/install.ts`) also installs:
 
-- **Engram only** (user-level via gentle-ai minimal preset): persistent memory binary + MCP Systempter. No SDD-* skills, no foundation skills. Users who want the full SDD suite for `/framework-development` work install it manually: `gentle-ai install --components engram,sdd --agent <a>`.
+- **Engram only** (user-level via gentle-ai minimal preset): persistent memory binary + MCP Adapter. No SDD-* skills, no foundation skills. Users who want the full SDD suite for `/framework-development` work install it manually: `gentle-ai install --components engram,sdd --agent <a>`.
 - **Vendored T2 skill**: `judgment-day` (Apache-2.0, attribution preserved in frontmatter) lives committed under `.agents/skills/judgment-day/`. No upstream dependency.
 - **3 community skills (project-level)**: `playwright-cli` (Microsoft), `playwright-best-practices` (currents-dev), `resend-cli` (resend).
 - **6 community skills (user-level / global)**: `skill-creator`, `find-skills`, `github-actions-docs`, `brainstorming`, `html-ppt`, `bun`.

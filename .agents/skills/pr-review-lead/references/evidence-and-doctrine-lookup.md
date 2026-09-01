@@ -39,7 +39,7 @@ If the external repo has **no** doctrine of any kind (no `AGENTS.md`, no `.agent
 
 ## Reading the PR itself for evidence
 
-Real, concrete examples of the commands used in a live external-repo review (Systempt the owner/repo/PR number):
+Real, concrete examples of the commands used in a live external-repo review (Adapt the owner/repo/PR number):
 
 ```bash
 # PR metSystemta, body, commit list

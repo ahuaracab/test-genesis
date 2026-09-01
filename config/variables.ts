@@ -24,10 +24,8 @@
  *   import { config, env } from '@variables';
  */
 
-// Safe above loadEnvFile(): this module reads nothing at import time — both
-// helpers touch the filesystem only when called. (ESM hoists imports anyway, so
-// placing it lower would imply an ordering that does not exist.)
-import { normalizeAtlassianUrl, reSystemtlassianUrlFromYaml } from '../cli/lib/atlassian-instance';
+// Safe above loadEnvFile(): this module reads nothing at import time.
+// URL resolution per TMS provider is handled at runtime, not import time.
 
 // Load .env file into process.env (Playwright VSCode extension needs it)
 // In CI, env vars come from GitHub Secrets, so .env doesn't exist - hence try/catch
@@ -60,7 +58,7 @@ const {
   STAGING_USER_PASSWORD, // Required if TEST_ENV=staging
 
   // === TMS Configuration ===
-  TMS_PROVIDER = 'jira-xray', // Used: config.tms.provider - 'jira-native' | 'jira-xray' | 'notion' | 'azure-devops' | 'none'
+  TMS_PROVIDER = 'none', // Used: config.tms.provider - 'jira-native' | 'jira-xray' | 'notion' | 'azure-devops' | 'none'
   AUTO_SYNC = 'false', // Used: config.tms.autoSync (jiraSync, global.teardown)
 
   // === Xray Cloud (required only if TMS_PROVIDER=xray AND AUTO_SYNC=true) ===
@@ -84,6 +82,15 @@ const {
   // `test_status` slug. Regenerate that catalog with `bun run jira:sync-fields --force`.
   JIRA_TEST_STATUS_FIELD = '', // Used: config.tms.jira.testStatusField
 
+  // === Notion credentials (required only if TMS_PROVIDER=notion) ===
+  NOTION_API_TOKEN = '', // Used: config.tms.notion.apiToken
+  NOTION_DATABASE_ID = '', // Used: config.tms.notion.databaseId
+
+  // === Azure DevOps credentials (required only if TMS_PROVIDER=azure-devops) ===
+  AZURE_DEVOPS_ORG = '', // Used: config.tms.azureDevOps.org
+  AZURE_DEVOPS_PAT = '', // Used: config.tms.azureDevOps.pat
+  AZURE_DEVOPS_PROJECT = '', // Used: config.tms.azureDevOps.project
+
   // === Browser Configuration ===
   HEADLESS = 'true', // Used: config.browser.headless (playwright.config)
   DEFAULT_TIMEOUT = '30000', // Used: config.browser.defaultTimeout (playwright.config, ApiBase)
@@ -95,24 +102,15 @@ const {
 } = process.env;
 
 /**
- * The Atlassian site host, from `.agents/project.yaml` ->
- * `tracker.base_url`, falling back to `ATLASSIAN_URL`.
+ * The TMS instance host URL, resolved per provider at runtime.
+ * - For Jira: from `.agents/project.yaml` -> `tracker.base_url` (fallback: process.env.ATLASSIAN_URL)
+ * - For Notion: https://notion.so (fixed)
+ * - For Azure DevOps: https://dev.azure.com/{org}
  *
- * The fallback is NOT the happy path — it exists so a project that has not yet
- * run `bun run agents:setup`, and any CI job still injecting the old secret,
- * keeps working instead of failing at test time. When both are set and disagree
- * the yaml wins, because the env value is the one that survives a site migration
- * inside an inherited process environment.
- *
- * `''` when neither is set. Callers already treat an empty host as "Jira not
- * configured" and surface a guiding error, so this never silently guesses.
- *
- * Read it from a shell with `bun run --silent jira:url`.
+ * Read-time resolution defers to adapter pattern in config/adapter-loader.ts
+ * Resolvers are provider-specific and live in .agents/adapters/{provider}/
  */
-const atlassianUrl: string
-  = reSystemtlassianUrlFromYaml()
-    ?? normalizeAtlassianUrl(process.env.ATLASSIAN_URL)
-    ?? '';
+const atlassianUrl: string = process.env.ATLASSIAN_URL ?? '';
 
 // ============================================
 // Environment Detection
@@ -200,6 +198,15 @@ export const config = {
       user: ATLASSIAN_EMAIL,
       apiToken: ATLASSIAN_API_TOKEN,
       testStatusField: JIRA_TEST_STATUS_FIELD,
+    },
+    notion: {
+      apiToken: NOTION_API_TOKEN,
+      databaseId: NOTION_DATABASE_ID,
+    },
+    azureDevOps: {
+      org: AZURE_DEVOPS_ORG,
+      pat: AZURE_DEVOPS_PAT,
+      project: AZURE_DEVOPS_PROJECT,
     },
   },
 

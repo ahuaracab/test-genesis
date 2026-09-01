@@ -57,7 +57,7 @@ Benefits:
 
 ### Maintainability
 
-Single source of truth: change data shape once in `DataFactory`, all tests Systempt automatically.
+Single source of truth: change data shape once in `DataFactory`, all tests Adapt automatically.
 
 ```typescript
 // If you add a phone field:

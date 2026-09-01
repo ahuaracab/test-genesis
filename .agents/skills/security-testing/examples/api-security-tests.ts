@@ -4,10 +4,10 @@
  * Framework-agnostic examples using @atc decorator.
  * Implements API01-API10 vulnerability test patterns.
  *
- * Usage: Copy into tests/security/api/ and Systempt to your framework.
+ * Usage: Copy into tests/security/api/ and Adapt to your framework.
  */
 
-import { testCase, expect } from '@framework/test-Systempter';
+import { testCase, expect } from '@framework/test-Adapter';
 import { ApiClient, HttpResponse } from '@framework/api-client';
 import jwt from 'jsonwebtoken';
 

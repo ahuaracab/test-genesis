@@ -17,6 +17,30 @@ import * as allure from 'allure-js-commons';
 import { ContentType } from 'allure-js-commons';
 
 // ============================================
+// Provider-Aware TMS Link Resolution
+// ============================================
+
+function getTmsLinkUrl(testId: string): string {
+  switch (config.tms.provider) {
+    case 'jira-native':
+    case 'jira-xray':
+      return config.tms.jira.url ? `${config.tms.jira.url}/browse/${testId}` : '';
+    case 'notion':
+      // Notion uses database ID in URL, filtered by title
+      return config.tms.notion?.databaseId
+        ? `https://notion.so/${config.tms.notion.databaseId}?filter=${testId}`
+        : '';
+    case 'azure-devops':
+      // Azure DevOps uses work item URL
+      return config.tms.azureDevOps?.org && config.tms.azureDevOps?.project
+        ? `https://dev.azure.com/${config.tms.azureDevOps.org}/${config.tms.azureDevOps.project}/_workitems/edit/${testId}`
+        : '';
+    default:
+      return '';
+  }
+}
+
+// ============================================
 // Types
 // ============================================
 
@@ -132,9 +156,10 @@ export function atc(testId: string, options: AtcOptions = {}) {
           allure.severity(options.severity);
         }
 
-        // Link to Jira test case
-        if (config.tms.jira.url !== '') {
-          allure.link(`${config.tms.jira.url}/browse/${testId}`, testId, 'tms');
+        // Link to TMS test case (provider-aware)
+        const tmsUrl = getTmsLinkUrl(testId);
+        if (tmsUrl !== '') {
+          allure.link(tmsUrl, testId, 'tms');
         }
       }
       catch {

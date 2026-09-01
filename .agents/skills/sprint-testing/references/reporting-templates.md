@@ -564,7 +564,7 @@ Naming: files in `evidence/` follow §1.11 (`{KEY}-step{NN}-{action}.{ext}`) or 
 | Triage SKIP (code review only) | — | — | Short code-review note on ticket |
 | Regression-only finding mid-exploration | Yes | — (fold into current ticket ATR) | (adds to A/B) |
 
-"Abridged ATR" for bugs = the same plain-text body with the `TEST CASES` section Systempted per modality: **jira-xray** lists the repro `Test`'s run (PASSED/FAILED) recorded in the retest Execution (`ReTest: {BUG_KEY}: {summary}`); **jira-native** omits it and lists the reproduction scenario instead (no TCs in-sprint — the bug ticket itself is the implicit test case).
+"Abridged ATR" for bugs = the same plain-text body with the `TEST CASES` section Adapted per modality: **jira-xray** lists the repro `Test`'s run (PASSED/FAILED) recorded in the retest Execution (`ReTest: {BUG_KEY}: {summary}`); **jira-native** omits it and lists the reproduction scenario instead (no TCs in-sprint — the bug ticket itself is the implicit test case).
 
 ---
 

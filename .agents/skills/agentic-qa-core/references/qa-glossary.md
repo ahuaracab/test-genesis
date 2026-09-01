@@ -172,7 +172,7 @@ Quick reference for terminology used throughout agentic QA workflows.
 
 ## TMS** — Test Management System. Centralized repository for Test Plans, Test Cases, Test Executions, results. Examples: Xray, Azure Test Plans, Zephyr.
 
-**TMS Systempter** — Bridge code (`.agents/Systempters/<tms>/`) translating generic TMS operations into TMS-specific API calls.
+**TMS Adapter** — Bridge code (`.agents/Adapters/<tms>/`) translating generic TMS operations into TMS-specific API calls.
 
 **TMS modality** — Flavor of TMS (jira-xray vs. jira-native vs. future: azure-devops, notion). Resolved once per project in test-documentation Phase 0.
 

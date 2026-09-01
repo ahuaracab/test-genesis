@@ -12,10 +12,10 @@ Read in order; stop earlier when the batch is small enough that later inputs add
 
 1. `.context/business/business-feature-map.md` + `.context/business/business-data-map.md` + `.context/business/business-api-map.md` — domain vocabulary, entity model, CRUD matrix, auth model + endpoint contracts. Anchors refined ACs in real entities, flows, and API behavior. (All three are hard-required by the Readiness Preflight Gate + Phase 0.3.)
 2. `.context/master-test-plan.md` — regression Epic + in-scope modules. Tells the refinement whether the Story falls inside an already-prioritized area.
-3. The Story's Acceptance Criteria + `**Source spec:**` reference on Jira. Detailed read via `bun run context:hydrate get <STORY_KEY> --include-comments`, then read the synced `acceptance-criteria.md` (+ description). NEVER `acli view` for custom fields. Canonical input — every refined AC must trace back here.
+3. The Story's Acceptance Criteria + `**Source spec:**` reference on TMS. Detailed read via `bun run context:hydrate get <STORY_KEY> --include-comments`, then read the synced `acceptance-criteria.md` (+ description). NEVER use TMS-specific CLI (`acli view`, etc.) for custom fields — use the adapter pattern instead. Canonical input — every refined AC must trace back here.
 4. `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` if a PBI folder already exists for this Story (created by a prior `/sprint-testing` cycle). Carries earlier session notes worth honoring.
-5. `.agents/jira-workflows.json` — Story workflow + valid transitions (`backlog -> shift_left_qa -> estimation`). Source of `{{tracker.transition.story.*}}` slugs used in Phase 3. ALSO the resolver for the `[QA] Shift-Left Review` tracking subtask: read it to confirm a subtask work type exists (+ its transitions) before Phase 1 creates any subtask; if the catalog has no subtask work type, the subtask steps are skipped with a warning — never blocked on.
-6. `.agents/jira-required.yaml` — canonical slug catalog. Source of `{{tracker.acceptance_test_plan}}` and other Jira field slugs touched in handoff.
+5. TMS workflow catalog (Jira: `.agents/jira-workflows.json`, Notion: database schema, Azure: work-item types) — Story workflow + valid transitions. Source of `{{tracker.transition.story.*}}` slugs used in Phase 3. ALSO resolver for the `[QA] Shift-Left Review` tracking subtask: read to confirm a subtask work type exists (+ its transitions) before Phase 1 creates any subtask; if the catalog has no subtask work type, the subtask steps are skipped with a warning — never blocked on.
+6. TMS-specific field catalog (Jira: `.agents/jira-required.yaml`, Notion: database properties, Azure: work-item fields) — canonical slug catalog. Source of `{{tracker.acceptance_test_plan}}` and other field slugs touched in handoff. Resolve via adapter pattern.
 
 ---
 
@@ -294,7 +294,7 @@ For each accepted Story, dispatch ONE Refinement subagent. The subagent loads th
 
 **Reuse contract**: the subagent reads `.agents/skills/sprint-testing/references/acceptance-test-planning.md` §Phases 1-3 + Phase 4 (outline names only). The delta for shift-left mode:
 
-| acceptance-test-planning.md Phase | Shift-Left Systemptation |
+| acceptance-test-planning.md Phase | Shift-Left Adaptation |
 |-----------------------------------|----------------------|
 | Phase 0 — Triage | Already done in this skill's Phase 1. Skip. |
 | Phase 1 — Critical Analysis | Run as-is. Light code exploration only (feasibility check, not reproduction). |
@@ -514,9 +514,9 @@ If Phase 0.3 reports any project-wide context file missing, STOP and hand off �
 
 | Tag | Resolves to | Defined in |
 |-----|-------------|------------|
-| `[TRACKER_TOOL]` | TMS Systempter (jira-xray / jira-native / azure-devops / notion) | `.context/business/tms-operations-guide.md` |
+| `[TRACKER_TOOL]` | TMS Adapter (jira-xray / jira-native / azure-devops / notion) | `.context/business/tms-operations-guide.md` |
 
-> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed reads (description, ACs, scope, comments, parent epic) use `bun run <tms>:sync-workitems get/jql` cached `.md` files, then read the synced `.md`. Writes (custom-field update, comment, transition, label, link) go through `[TRACKER_TOOL]` which Systempts to the active TMS. Rich-text publishing (Markdown) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
+> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed reads (description, ACs, scope, comments, parent epic) use `bun run <tms>:sync-workitems get/jql` cached `.md` files, then read the synced `.md`. Writes (custom-field update, comment, transition, label, link) go through `[TRACKER_TOOL]` which Adapts to the active TMS. Rich-text publishing (Markdown) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
 | `[DB_TOOL]` | DBHub MCP or Supabase MCP | `AGENTS.md` Tool Resolution |
 | `[API_TOOL]` | OpenAPI MCP, Postman, or curl | `AGENTS.md` Tool Resolution |
 

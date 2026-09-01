@@ -4,10 +4,10 @@
  * Framework-agnostic examples using @atc decorator.
  * Implements M1-M10 vulnerability test patterns for iOS/Android.
  *
- * Usage: Copy into tests/security/mobile/ and Systempt to your platform.
+ * Usage: Copy into tests/security/mobile/ and Adapt to your platform.
  */
 
-import { testCase, expect } from '@framework/test-Systempter';
+import { testCase, expect } from '@framework/test-Adapter';
 import { MobileDriver, Device } from '@framework/mobile-driver';
 import { exec } from 'child_process';
 import { promisify } from 'util';

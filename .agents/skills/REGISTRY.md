@@ -1,6 +1,6 @@
 # Skill Registry (auto-generated)
 
-> Generated: `2026-08-31T20:44:16.601Z`
+> Generated: `2026-09-01T03:32:43.348Z`
 > Generator: `bun scripts/build-skill-registry.ts`
 > Protocol: `.agents/skills/agentic-qa-core/references/skill-resolver.md`
 
@@ -8,29 +8,29 @@ This file is the per-session compact-rules cache for the Skill Resolver protocol
 The orchestrator copies one or more `## Skill: <slug>` blocks below into every subagent briefing under `## Project Standards (auto-resolved)`.
 Subagents trust those compact rules and only read the full SKILL.md when explicitly instructed.
 
-Skills indexed: 29
+Skills indexed: 31
 
 ---
 ## Skill: acli
 
-**Purpose**: Atlassian CLI (official `acli` binary, v1.3+ as of 2026) for Jira Cloud, Confluence Cloud, and org admin tasks from the terminal.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- **Silent pagination truncation.** `workitem search` without `--paginate` returns the first page only — no warning. Scripts that count or iterate keys read the wrong number of items.
-- **Auth is per-product.** `acli jira auth login` does not authenticate `acli admin`, `acli confluence`, or `acli rovodev`. There is also a top-level `acli auth` for global OAuth (newer surface). Each scope has its own session.
-- **The "work item" vs "issue" split.** The CLI renamed commands (`jira issue` → `jira workitem`) but the JSON response still has a top-level `issues[]` array and CSV inputs still use `issueType`/`parentIssueId` spellings. Mixing old and new terminology in the same script works, but confuses readers.
-- **Unknown subcommands fail silently.** Typing `acli jira workflow --help` does NOT error — it falls back to `acli jira --help` with exit 0. So "no error" ≠ "command exists". Always verify by checking the help body actually changed.
-- **Hard limits the docs do not advertise.** `acli` cannot list custom fields, edit custom-field values on existing items, manage workflows, manage issue types, or touch project versions/components. See `references/gotchas.md`.
-- Read `complementary_categories` from this skill's frontmatter (`issue-tracker`).
-- Resolve via the host repo's skill-registry cache (`.agents/skills/REGISTRY.md`, built by `scripts/build-skill-registry.ts`). Fallback: scan the session-start `system-reminder` skill list.
-- Apply the threshold rule per the host repo's skill-composition strategy doc (T1 / T3 silent; T4 ASK).
-- The Atlassian MCP fallback documented below is OPT-IN, not a skill — enable manually via `docs/mcp/`.
-- `acli` binary is not installed in the environment.
-- `acli` auth fails and cannot be fixed in the current session.
-- The operation is one of the documented `acli` blind spots: enumerate custom fields, edit custom-field values on existing work items, manage workflows / issue types / priorities / resolutions / project versions / components, upload attachments, add watchers, add an item to a sprint.
-- Bulk operations (acli consumes far fewer tokens per call).
-- Scripting / CI pipelines.
-- Operations that return large result sets (MCP payloads inflate token usage).
+- ---
+- name: acli
+- description: "Atlassian CLI (official `acli` binary, v1.3+ as of 2026) for Jira Cloud, Confluence Cloud, and org admin tasks from the terminal. Use whenever the user wants to create, view, edit, transition, assign, clone, archive, comment on, link, or bulk-operate on Jira work items; list or manage projects, boards, sprints, filters, dashboards, or custom-field definitions; create or update Confluence spaces, pages, or blog posts; activate/deactivate users at the org level; or authenticate to Atlassian from a shell or CI pipeline. Triggers on: `acli`, Atlassian CLI, Jira from the terminal, Confluence from the terminal, bulk Jira operations, scripting Jira, automate Jira tickets, transition a bunch of issues, create issues from a JSON/CSV file, CI pipeline that touches Jira, log in to Jira CLI, switch Atlassian sites, API-token auth for Jira. Use this skill even when the user does not say the word `acli` — if the task is CLI-driven Jira or Confluence work, this is the right tool. Do NOT use for: Atlassian MCP server work (that is a different integration), REST-API-only workflows where no CLI is involved, Bitbucket command-line needs (acli does not cover Bitbucket yet), or the legacy Appfire/Bob Swift `acli` tool (a different product that happens to share the binary name). The Atlassian MCP server is OPT-IN, documented in docs/mcp/."
+- license: MIT
+- compatibility: [claude-code, cursor, codex, opencode]
+- allowed-tools: Bash(acli:*)
+- complementary_categories: [issue-tracker]
+- ---
+- `acli` is Atlassian's official command-line tool for Jira Cloud, Confluence Cloud, and org admin operations. It replaces terminal-based Jira automation that previously required raw REST calls, and unifies Jira + Confluence + admin actions behind one binary with one credential store per product.
+- This skill teaches how to drive `acli` for any intent: one-off commands, batch mutations, scripted pipelines, and CI jobs. **Repo-specific integration** (how this skill plugs into the host repo's workflow, TMS modality, project conventions, anti-patterns) lives in the companion file `<repo-core>/references/acli-integration.md` — load it on demand. See "Navigation" below.
+- `acli` has several traits that make it easy to misuse:
+- 1. **Silent pagination truncation.** `workitem search` without `--paginate` returns the first page only — no warning. Scripts that count or iterate keys read the wrong number of items.
+- 2. **Auth is per-product.** `acli jira auth login` does not authenticate `acli admin`, `acli confluence`, or `acli rovodev`. There is also a top-level `acli auth` for global OAuth (newer surface). Each scope has its own session.
+- 3. **The "work item" vs "issue" split.** The CLI renamed commands (`jira issue` → `jira workitem`) but the JSON response still has a top-level `issues[]` array and CSV inputs still use `issueType`/`parentIssueId` spellings. Mixing old and new terminology in the same script works, but confuses readers.
+- 4. **Unknown subcommands fail silently.** Typing `acli jira workflow --help` does NOT error — it falls back to `acli jira --help` with exit 0. So "no error" ≠ "command exists". Always verify by checking the help body actually changed.
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
@@ -39,90 +39,103 @@ Skills indexed: 29
 
 ---
 
-## Skill: Systempt-framework
+## Skill: adapt-framework
 
-**Purpose**: Systempt this boilerplate's KATA test architecture, auth, schemas, variables, fixtures, CI, MCPs, and reporting to a project already reverse...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- This skill has one mode, `Systempt`. Forward `$ARGUMENTS` unchanged and load `references/Systemptation-workflow.md`.
-- The reference owns the complete idempotent Phase 0-9 workflow. Its boundary is mandatory: Phases 0-2 are analysis and planning only; Phase 3 begins only after explicit approval of `.context/reports/Systempt-framework-plan.md`. Never bypass its genericness scan, credential stops, or ordered verification gate.
+- ---
+- name: adapt-framework
+- description: "Adapt this boilerplate's KATA test architecture, auth, schemas, variables, fixtures, CI, MCPs, and reporting to a project already reverse-engineered by project-discovery. Use for Adapt framework, wire fixtures, connect boilerplate to target stack, or wire auth. Strict gate: analysis and plan first, explicit approval, then writes."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [testing-e2e, testing-api, ci-cd, meta-skill]
+- ---
+- This skill has one mode, `Adapt`. Forward `$ARGUMENTS` unchanged and load `references/Adaptation-workflow.md`.
+- The reference owns the complete idempotent Phase 0-9 workflow. Its boundary is mandatory: Phases 0-2 are analysis and planning only; Phase 3 begins only after explicit approval of `.context/reports/Adapt-framework-plan.md`. Never bypass its genericness scan, credential stops, or ordered verification gate.
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\Systempt-framework\SKILL.md` · phase: `unknown` · extraction strategy: B
+> Source: `.agents\skills\adapt-framework\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: agentic-qa-core
 
-**Purpose**: Foundation skill that hosts shared references cited by other workflow skills (briefing template, dispatch patterns, orchestration doctrin...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- DO NOT create, modify, or delete ANY file while acting as `agentic-qa-core`. It is a passive reference library with no write path of its own.
-- DO NOT write `.context/` artifacts here (that is `/project-discovery`), scaffold tests / fixtures / KATA components (that is `/Systempt-framework` and `/test-automation`), Systempt the framework to a stack (`/Systempt-framework`), sync AI-critical docs (`/sync-ai-context`), or sync OpenAPI schemas (`bun run api:sync`).
-- DO NOT orchestrate a workflow or bootstrap a target repo from this skill. It hosts doctrine; the workflow skills execute it.
-- WHEN a workflow skill cites `agentic-qa-core/references/*.md`: load ONLY the files that skill's `## Dependencies` block names. Never preload the whole reference set.
-- WHEN deriving test cases or coverage from acceptance criteria in ANY testing skill: `references/test-design-doctrine.md` is mandatory reading first.
-- WHEN filing any bug / defect / improvement: `references/defect-management-doctrine.md` is mandatory reading first.
-- WHEN dispatching a subagent: use the 7-component briefing in `references/briefing-template.md` and pick the pattern via `references/dispatch-patterns.md`. A subagent that must answer the user directly also loads `references/behavioral-layer.md` — it inherits no register from the orchestrator.
-- WHEN closing a workflow stage: verify that stage's Definition of Done in `references/stage-gates.md` BEFORE advancing.
-- DO edit the owning skill's `references/*.md` when a rule changes, then run `bun run skills:registry`, then refresh the deck under `packages/decks/agentic-qa-core/`. That order keeps prose, registry, and decks from drifting.
-- DO treat this boilerplate as clone-in-full. Copying a single skill directory in isolation leaves it without the foundation files it depends on, and it will not function.
+- ---
+- name: agentic-qa-core
+- description: "Foundation skill that hosts shared references cited by other workflow skills (briefing template, dispatch patterns, orchestration doctrine, skill composition strategy). Loaded on demand by `shift-left-testing`, `sprint-testing`, `test-documentation`, `test-automation`, `regression-testing`, `project-discovery`, `Adapt-framework`, `framework-development`. Do NOT use for: syncing AI-critical docs (use `/sync-ai-memory`), Adapting KATA tests (use `/Adapt-framework`), or onboarding the target project (use `/project-discovery`)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [meta-skill]
+- ---
+- `agentic-qa-core` is the shared reference library that every workflow skill in this repo cites. It exists so doctrine (briefing template, dispatch patterns, orchestration rules, skill composition tiers) lives in one place instead of being duplicated across every `SKILL.md`.
+- Loading a workflow skill (e.g. `shift-left-testing`, `sprint-testing`, `test-automation`) implies loading the relevant `agentic-qa-core/references/*.md` on demand — workflow skills declare a `## Dependencies` block at the top so the AI knows what to pull in.
+- This skill does NOT orchestrate workflows, does NOT generate files, and does NOT bootstrap a target repo. The entire framework (skills, foundation files, scripts) ships together as one repo; à la carte adoption is not supported — see "Install model" below.
+- <!--
+- This section is Strategy A for scripts/build-skill-registry.ts, and it is
+- load-bearing for CORRECTNESS, not just for quality. Without it the builder
+- fell through to Strategy B, which scrapes bare bullets and cannot see the
+- `agentic-qa-core does not:` sentence that governs the "Out of scope" list —
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: you need the full table of hosted references and who cites each one, the deck-hosting details, or the exact `## Dependencies` block shape to add to a skill.
 
-> Source: `.agents\skills\agentic-qa-core\SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\agentic-qa-core\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: agentic-qa-onboard
 
-**Purpose**: Walks new users through this repo's QA flow — Playwright + KATA + Allure + Xray stack, Jira QA workflow (Backlog → Shift-Left QA → Estima...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- **Speak like a human, not a terminal.** For the whole explanation, **suspend any compressed / caveman register** — full sentences, warm tone, simple words, zero unexplained jargon. Define each technical term the first time you use it ("an ATC — basically one complete test case, start to finish"). This is an explicit in-skill override of the default register; resume your normal style once the person is oriented.
-- **Mirror the user's language.** Spanish in → explain in Spanish. English in → explain in English — but note that the visual decks ship in Spanish only (technical terms stay in English inside them).
-- **Start from where they are.** If the goal is unclear, ask ONE quick question ("are you trying to test a ticket, or understand the whole flow?"). Don't dump all six stages on someone who asked about one.
-- **Concept first, in plain words** — what the activity is and *why* it matters — before any command, flag, or file path.
-- **Then offer the visual presentation.** Each workflow skill has a `how-it-works` deck that walks the skill's workflow step by step: a cover slide, a full workflow map (main path + adjacent paths), then one phase per slide with the craft concepts embedded where they apply. Offer to open it in their browser — follow the opening protocol below.
-- **Hand off when oriented.** Once they know which skill to call, point them at it and step back.
-- **Announce + ask.** "I can open a short visual deck that walks through how `/sprint-testing` works — the full workflow map first, then each phase step by step. Want me to open it in your browser?"
-- **Decks are Spanish-only** (`.es.html`). If the user speaks English, mention the deck is in Spanish (technical terms stay in English) before opening it.
-- **On a yes, open exactly one deck** — published URL first; local file as offline fallback (pick the OS command for the user's platform):
-- **One at a time.** Let the person watch and come back with questions before offering the next skill's deck. Do not batch-open several.
-- **After it opens,** tell them the keys (`←` `→` to move, `S` for speaker notes) and offer to walk the slides together or answer questions as they go.
-- **For "how does KATA work" / architecture questions,** also offer the interactive KATA Academy (`.../kata/`) — 8 interactive chapters, Spanish, presentation mode with the `P` key.
-- Syncs the ticket from Jira via `bun run jira:sync-issues get <KEY> --include-comments` (canonical detailed read — `acli view` returns null for custom fields), then reads the materialized `.md` files.
-- Loads the synced context from `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` (Module = Epic; Jira-synced files are a read-only cache).
-- Explores the relevant code in the target repo.
+- ---
+- name: agentic-qa-onboard
+- description: "Walks new users through this repo's QA flow — Playwright + KATA + Allure + Xray stack, Jira QA workflow (Backlog → Shift-Left QA → Estimation → Ready For Dev → Ready For QA → In Test → QA Approved → Ready For Release → Deployed to Production), /shift-left-testing for pre-sprint AC refinement on backlog Stories, /sprint-testing for in-sprint manual QA, /test-documentation for TMS test cases, /test-automation for KATA-compliant E2E/API tests, /regression-testing for CI suite execution, /framework-development for boilerplate evolution, MCPs available (six canonical: Context7, Tavily, Playwright, DBHub, OpenAPI, Postman — Atlassian is opt-in via docs/mcp/), critical env vars, and the ordered 4-phase NEW-PROJECT setup path (foundation → Jira catalogs → /project-discovery + /Adapt-framework → git Strategy Setup). ALSO the front desk for anyone who is lost or wants to understand how the repo or any workflow skill works — conceptually AND visually: it explains in plain human language (suspending caveman/compressed register) and can open per-skill how-it-works presentations (Spanish, technical terms in English) in the user's default browser after asking. Triggers on: `onboard me to QA`, `explain this QA repo`, `first time using this`, `primer vez en QA`, `/agentic-qa-onboard`, `I don't know how to use this`, `how does sprint-testing / test-automation work`, `how does this skill work`, `show me how it works`, `teach me how QA works here`, `walk me through this skill`, `no sé cómo usar esto`, `no entiendo cómo funciona el repo`, `cómo funciona este skill`, `explícame cómo funciona`, `enséñame cómo se hace`, `how do I set this repo up for my app`, `full setup for a new project`, `cómo configuro el repo para mi proyecto`, `setup completo del repo`. Do NOT use for: pre-sprint refinement (use /shift-left-testing), feature QA on a ticket (use /sprint-testing), authoring test cases in TMS (use /test-documentation), writing automated tests (use /test-automation), running regression suites (use /regression-testing)."
+- license: MIT
+- compatibility: [claude-code, opencode]
+- phase: bootstrap
+- complementary_categories: [meta-skill]
+- ---
+- <!-- Model preferences (advisory; dispatchers may use to route) -->
+- <!--
+- model_preferences:
+- foundation: opus       # high-leverage architectural work
+- planning: sonnet       # structured writing
+- implementation: sonnet # default for code work
+- review: opus           # critical analysis
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\agentic-qa-onboard\SKILL.md` · phase: `bootstrap` · extraction strategy: B
+> Source: `.agents\skills\agentic-qa-onboard\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: bug-screenshot-annotation
 
-**Purpose**: Turns a raw bug screenshot into a QA-style annotated evidence image — circles/ovals around the broken region, arrows, callout text boxes,...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- A quota-walled image MCP was simply unavailable (429 across every tier). Not a design problem — just dead.
-- A second generative service got hard-blocked by the agent runtime's own data-exfiltration classifier, because QA screenshots carry real product/customer/competitor data and the destination was not a trusted host. Critically, **explicit user authorization in chat did not lift the block** — and one screenshot had already leaked to the service's public S3/CloudFront bucket before the second attempt was caught.
-- **Input**: a raw screenshot that already exists on disk (typically in the ticket's PBI `evidence/` folder). This skill overlays shapes; it does not generate or edit images from a text description.
-- **Output**: exactly ONE file that counts as evidence — the final rendered annotated PNG, in the ticket's `evidence/` folder. The crop and the annotation HTML are Bucket C working files (see `../agentic-qa-core/references/evidence-conventions.md` §1): session scratchpad only, never referenced from Jira/ATR/bug tickets.
-- **Not for**: filing the bug (reporting-templates owns that), plain before/after shots that read clearly raw, photos of physical objects/documents.
-- **Identify the region.** From the raw screenshot (or its accessibility snapshot), work out the pixel crop box and roughly where each annotation shape lands relative to it.
-- **Crop with Python + PIL — scratchpad only.**
-- **Build the annotation HTML — scratchpad only.** The crop goes in as a background `<img>`; each annotation is one absolutely-positioned `<div>` overlay. Do NOT design from scratch — copy/adjust the commented blocks in `references/shapes.html` (circle-callout, arrow-to-region, callout-box, badge-corner, axis-tick + axis-tag, before-after) and keep its z-index scale.
-- **Serve it over loopback.** The browser-automation CLI refuses `file://` URLs (errors out before rendering) — a local HTTP server is the only way, and loopback binding is also what keeps this approach exfiltration-safe, not just a workaround:
-- **Capture with the browser-automation CLI.** Load `/playwright-cli` first (CLI → skill auto-load rule) for exact verbs/flags. Flow: open `http://127.0.0.1:<port>/annotation.html`, resize the viewport to the HTML's real dimensions (equal or larger — a smaller viewport clips callouts), then screenshot with an explicit destination path into the ticket's `evidence/` folder, named:
-- **Inspect and iterate.** Read the PNG back and check it reads cleanly. Not optional and not one-shot — expect at least one adjustment pass: move/resize a circle or callout box, rewrap/shorten callout text, nudge the badge or arrow out of a collision.
-- **Clean up.** Kill the HTTP server process (`kill <pid>` or `pkill -f "http.server <port>"`). Never leave it running past the session.
-- **Report the path — immediately, unprompted.** The moment the final PNG lands in `evidence/`, state its repo-relative path in chat, in that same turn (standing contract: `../agentic-qa-core/references/session-footer-contract.md` Part 1). The path must also reappear in the session-close consolidated screenshot list, leading the "Bug annotations" group.
-- **(Optional — this repo's upgrade over the manual-attach model.) Embed into the bug issue.** Jira accepts inline images via the bundled helper — offer to publish the annotated PNG directly as an evidence comment on the bug (human confirms first):
-- **Badge hidden behind a callout box.** Both are `position: absolute`; without explicit stacking, DOM order (not visual intent) decides paint order. `references/shapes.html` fixes this with an explicit z-index scale — base image `1` → circles/arrows/ticks `10` → callout boxes `20` → corner badge `30` (always topmost). Skipping the scale is the #1 source of annotation bugs; don't let a copy-pasted block quietly drop its `z-index`.
+- ---
+- name: bug-screenshot-annotation
+- description: "Turns a raw bug screenshot into a QA-style annotated evidence image — circles/ovals around the broken region, arrows, callout text boxes, a 'BUG — <KEY>' corner badge, and axis tick-marks for date/offset bugs. Use whenever a bug is visual or positional (overlapping elements, misalignment, wrong date/offset on a chart axis, a UI element in the wrong place) and a plain screenshot would need a paragraph to explain what's wrong — the annotated image should make the defect obvious at a glance, the way a QA engineer would mark it up with Snagit or Markup. Triggers on: annotate bug screenshot, mark up evidence, add circles/arrows to screenshot, clarify this bug visually, anota este bug, marca la captura, resalta el bug en la imagen. Runs 100% locally (HTML+CSS overlays rendered via a loopback-only HTTP server and captured with playwright-cli) — do NOT use for photos of physical objects or documents where the fix is inherent to an external image-editing/generative service; this skill only knows how to overlay shapes on a screenshot you already have on disk. Do NOT use for filing the bug itself (that's sprint-testing Stage 2/3) or for routine before/after screenshots that already read clearly without markup — this skill is for the specific case where a raw screenshot alone doesn't communicate the defect."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- ---
+- Reference/utility skill (same tier as `/playwright-cli`): loaded INSIDE the subagent that is already executing a testing stage — it does not spawn agents of its own and has no dispatch strategy. Typical caller: `/sprint-testing` Stage 2, when a bug found during exploration is visual/positional (see `../sprint-testing/references/exploration-patterns.md` §"Bugs found during exploration").
+- An earlier design routed screenshots through external generative image-editing services. Both attempts failed, one dangerously:
+- - A quota-walled image MCP was simply unavailable (429 across every tier). Not a design problem — just dead.
+- - A second generative service got hard-blocked by the agent runtime's own data-exfiltration classifier, because QA screenshots carry real product/customer/competitor data and the destination was not a trusted host. Critically, **explicit user authorization in chat did not lift the block** — and one screenshot had already leaked to the service's public S3/CloudFront bucket before the second attempt was caught.
+- The standing lesson: **QA evidence containing real product or customer data never routes through an external image service, generative or otherwise.** This skill sidesteps the risk entirely — everything happens with HTML+CSS rendered by an HTTP server bound to `127.0.0.1`, captured by a local browser-automation CLI; nothing leaves the machine. If a genuinely unhandleable case appears (e.g. annotating a photo of physical signage), go back to the user and talk through anonymization first — NEVER quietly pipe a real screenshot to an external service.
+- - **Input**: a raw screenshot that already exists on disk (typically in the ticket's PBI `evidence/` folder). This skill overlays shapes; it does not generate or edit images from a text description.
+- - **Output**: exactly ONE file that counts as evidence — the final rendered annotated PNG, in the ticket's `evidence/` folder. The crop and the annotation HTML are Bucket C working files (see `../agentic-qa-core/references/evidence-conventions.md` §1): session scratchpad only, never referenced from Jira/ATR/bug tickets.
+- - **Not for**: filing the bug (reporting-templates owns that), plain before/after shots that read clearly raw, photos of physical objects/documents.
+- 1. **Identify the region.** From the raw screenshot (or its accessibility snapshot), work out the pixel crop box and roughly where each annotation shape lands relative to it.
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
@@ -133,24 +146,24 @@ Skills indexed: 29
 
 ## Skill: framework-development
 
-**Purpose**: Framework evolution mode — evolves the QA boilerplate itself (KATA, fixtures, cli/, scripts/, api/schemas/ pipeline, package.json deps).
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- `kata-manifest.json` — Component + ATC registry (source of truth per Critical Rule #12). Establishes what already exists before any new fixture API, Page, Api, Steps module, or ATC ID is proposed.
-- `.agents/skills/test-automation/references/kata-architecture.md` + `.agents/skills/test-automation/references/typescript-patterns.md` — KATA layer flow (TestContext → ApiBase / UiBase → YourApi / YourPage → TestFixture), ATC identity rules, fixture-selection contract, import-alias conventions.
-- `tests/components/` — current Api / Page / Steps shape; required reading when touching any L2 / L3 surface or adding a fixture consumed by these components.
-- `cli/install.ts` — installer flow; required reading when evolving the installer, adding install steps, or modifying boilerplate scaffold behavior.
-- `scripts/sync-openapi.ts` + `api/schemas/` — OpenAPI-derived TypeScript types pipeline; required reading when touching the API contract pipeline, schema generation, or any consumer of generated facades.
-- `package.json` + `bun.lockb` — dep landscape; required reading before bumping Playwright / Bun / TypeScript / fixture-runtime versions or adding/removing scripts.
-- **Plan artifact location**: `.session/framework-development/<change-name>/plan.md`. The `.session/` tree is gitignored — the plan is local, not committed. Recovery on mid-run crash: the file persists; the orchestrator reads it back on the next session via Phase 0 resume check (see `agentic-qa-core/references/session-management.md` §4).
-- **Grace period for legacy path**: prior versions wrote to `.scratch/framework-changes/<change-name>/{plan.md, apply-progress.md}`. Phase 0 also checks the legacy path during the grace period — if found, the orchestrator offers to copy state to the new `.session/...` location before resuming.
-- **Path guardrails injected per dispatch**: every Plan and Code subagent briefing MUST include the line `KATA invariants and ALLOWED/FORBIDDEN paths: .agents/skills/framework-development/references/kata-invariants.md (read §10 before touching any file).` Do NOT inline the path tables — the reference is authoritative.
-- **On any subagent failure**: STOP, return the failing report, do NOT auto-rerun. The orchestrator decides retry / skip / abort. See `.agents/skills/agentic-qa-core/references/orchestration-doctrine.md`.
-- **Strict TDD flag** is set in Phase 1's `plan.md` under §"Strict TDD flag". Default OFF. Flipped ON only when the user explicitly opted in. Code phase reads it from the plan; no separate cache needed.
-- Read `references/kata-invariants.md` §10 (ALLOWED + FORBIDDEN paths).
-- Ask the user (or infer from the request): "Which paths will this change touch?"
-- For each path, look it up in §10 ALLOWED → proceed. Or §10 FORBIDDEN → abort and redirect to the skill named in the row.
-- If a path matches neither table, ASK the user explicitly — never assume.
+- ---
+- name: framework-development
+- description: "Framework evolution mode — evolves the QA boilerplate itself (KATA, fixtures, cli/, scripts/, api/schemas/ pipeline, package.json deps). Self-contained Plan → Code → Verify → Archive pipeline; runs under the `gentle-ai install --preset minimal` install (no SDD-* skills required). Use when adding new fixture APIs, refactoring KATA base classes, evolving the installer, modifying the OpenAPI sync pipeline, or any change to the framework infrastructure that is NOT per-ticket test writing or manual QA. Triggers on: /framework-development, \"evolve framework\", \"framework refactor\", \"new fixture API\", \"modify KATA base\", \"refactor cli\", \"boilerplate evolution\". Do NOT use for: writing tests for a ticket (use /test-automation), manual QA per ticket (use /sprint-testing), documenting test cases (use /test-documentation), running regression suites (use /regression-testing)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [framework-evolution, meta-skill]
+- ---
+- Gateway skill for changes to the framework itself: KATA layers, fixtures, installer, OpenAPI pipeline, scripts, doctrine docs. Per-ticket QA work, test specs, and TMS documentation are owned by other workflow skills (`/sprint-testing`, `/test-documentation`, `/test-automation`, `/regression-testing`) and MUST NOT trigger this skill.
+- The skill exists because framework-surface changes — new fixture, new layer helper, installer rewrite, manifest extractor — deserve a planning gate before code. Per-ticket test writing already has its own gate in `/test-automation` Plan → Code → Review; this skill is its architectural-surface counterpart.
+- ---
+- Canonical reading order for any AI starting cold on a framework-development workflow. Read in order; stop earlier when the change is small enough that later inputs add no signal.
+- 1. `kata-manifest.json` — Component + ATC registry (source of truth per Critical Rule #12). Establishes what already exists before any new fixture API, Page, Api, Steps module, or ATC ID is proposed.
+- 2. `.agents/skills/test-automation/references/kata-architecture.md` + `.agents/skills/test-automation/references/typescript-patterns.md` — KATA layer flow (TestContext → ApiBase / UiBase → YourApi / YourPage → TestFixture), ATC identity rules, fixture-selection contract, import-alias conventions.
+- 3. `tests/components/` — current Api / Page / Steps shape; required reading when touching any L2 / L3 surface or adding a fixture consumed by these components.
+- 4. `cli/install.ts` — installer flow; required reading when evolving the installer, adding install steps, or modifying boilerplate scaffold behavior.
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
@@ -161,141 +174,164 @@ Skills indexed: 29
 
 ## Skill: framework-orientation
 
-**Purpose**: The front desk for anyone new to test-genesis — a human or a fresh AI agent session — who needs the whole framework explained in plain la...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- **Plain language first, jargon second.** Explain what a skill does in a sentence a non-QA engineer would understand before naming the ISTQB/IEEE term for it. The jargon is real and citable (see `references/lifecycle-primer.md`), not invented — but it's the second sentence, not the first.
-- **Never explain a skill's internal doctrine in place of that skill.** This skill says "sprint-testing plans/executes/reports manual QA for one ticket" — it does not reproduce sprint-testing's own Planning/Execution/Reporting workflow inline. Point at the skill; let it load its own detail (`AGENTS.md` Rule 9).
-- **Answer "which skill do I need" as the primary job.** Most orientation requests are really a routing question in disguise — someone describes a task in plain words and needs to know which of the eleven skills answers it. `references/skill-map.md`'s decision table exists for exactly this.
-- **Distinguish itself from `project-discovery` explicitly, every time the two could be confused.** This skill onboards a *person* to the *framework*. `project-discovery` onboards the *framework* to a *target repository's business/codebase context*. Same verb ("onboard"), opposite direction — get this backwards and the user ends up in the wrong skill.
-- **The lifecycle explanation matches this repo's own stated methodology, never a different or invented one.** README.md and `agentic-qa-core/SKILL.md` are the source of truth for what STLC / Shift-Left / Shift-Right / Risk-Based Testing mean *in this repo* — `references/lifecycle-primer.md` explains those same real, ISTQB-recognized concepts in plain language, it does not substitute a different framework.
+- ---
+- name: framework-orientation
+- phase: "meta (no stage — onboards a person to the framework, never a project to be tested)"
+- description: "The front desk for anyone new to test-genesis — a human or a fresh AI agent session — who needs the whole framework explained in plain language before diving into a specific skill: what the skills do, which one to reach for, what the 6 configured MCPs are for, and how the lifecycle (STLC + Shift-Left/Shift-Right + Risk-Based Testing) fits together. Use for: onboard me, explain this repo, first time using this, walk me through this skill, I'm lost, I don't understand how this works, no entiendo como funciona esto, explicame este repositorio, orientame en el framework, por donde empiezo. Do NOT use for: onboarding a TARGET repository's business/codebase context (that's `project-discovery` — a completely different thing: this skill orients a human to the test-genesis framework itself, not to any project being tested)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [meta-skill, onboarding]
+- ---
+- Nobody opens a QA framework with eleven skills, six MCP servers, and a layered automation architecture and immediately knows where to start. This skill is the plain-language answer to "what is all this and which piece do I actually need right now" — for a human new to the repo, and equally for a fresh AI agent session that has never seen this codebase before and needs the map before it starts picking skills on its own.
+- This is explanation, not execution. It never writes test code, never files a defect, never runs a suite — it points at the skill that does, and says why that one and not a neighbor that sounds similar.
+- ---
+- Requires `agentic-qa-core` only to describe it accurately (it hosts the shared references every workflow skill cites — see `references/skill-map.md`). This skill does not load any `agentic-qa-core/references/*.md` doctrine file itself; it describes what exists and where, then hands off.
+- - **Plain language first, jargon second.** Explain what a skill does in a sentence a non-QA engineer would understand before naming the ISTQB/IEEE term for it. The jargon is real and citable (see `references/lifecycle-primer.md`), not invented — but it's the second sentence, not the first.
+- - **Never explain a skill's internal doctrine in place of that skill.** This skill says "sprint-testing plans/executes/reports manual QA for one ticket" — it does not reproduce sprint-testing's own Planning/Execution/Reporting workflow inline. Point at the skill; let it load its own detail (`AGENTS.md` Rule 9).
+- - **Answer "which skill do I need" as the primary job.** Most orientation requests are really a routing question in disguise — someone describes a task in plain words and needs to know which of the eleven skills answers it. `references/skill-map.md`'s decision table exists for exactly this.
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: a new session needs the full map before its first task, or a user explicitly says they're lost mid-workflow and needs to re-orient.
 
-> Source: `.agents\skills\framework-orientation\SKILL.md` · phase: `meta (no stage — onboards a person to the framework, never a project to be tested)` · extraction strategy: A
+> Source: `.agents\skills\framework-orientation\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: game-testing
 
-**Purpose**: Plan, design, and execute game testing strategies across mechanics, progression, multiplayer, AI, and security.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- **Mechanics testing** covers input (keyboard/gamepad/touch), collision detection, physics, animation states, and edge cases (boundary conditions, rapid input, lag).
-- **Progression testing** validates save/load state (persistence, data integrity), unlock systems, level transitions, economy (resources, pricing, balance), and soft-reset scenarios.
-- **Multiplayer testing** probes network lag, synchronization (position, state, animation), cheating (speed hacks, teleporting, duplicate items), and latency tolerance.
-- **AI testing** exercises behavior trees, difficulty tuning, fairness (win rate vs player skill), pattern detection, and difficulty-scaling edge cases.
-- **Performance testing** measures FPS (frames-per-second consistency), memory profiling (heap growth, leaks), battery drain, and thermal throttling.
-- **Security testing** detects save-data tampering, client-side validation bypass, input injection, and unauthorized progression.
-- All acceptance criteria covered (floor).
-- System interactions: mechanics ↔ progression, progression ↔ multiplayer, multiplayer ↔ AI, AI ↔ performance.
-- State transitions: idle → active → pause → resume → exit.
-- Network scenarios: latency (0–500ms), packet loss (0–5%), disconnection + reconnect.
-- Device variety: processor tiers, RAM tiers, GPU variants.
-- Progression state (save files): create via game client → version-control → load as fixture.
-- Multiplayer simulation: use game client + bot/mock server + network throttling.
-- Performance profiling: frame-time histograms (p50/p95/p99), memory snapshots at T0/T-active/T-cleanup.
-- Per game system (mechanics, progression, multiplayer, AI) apply 1:N expansion per `agentic-qa-core/references/test-design-doctrine.md`.
+- ---
+- name: game-testing
+- description: "Plan, design, and execute game testing strategies across mechanics, progression, multiplayer, AI, and security. Covers Web, Mobile, Console engines (Unity/Unreal/Godot). Use for: test planning across game systems, designing test cases for gameplay mechanics, testing progression/save systems, multiplayer networking validation, AI behavior verification, performance profiling, cheat detection and security hardening. Derives from ISTQB GA and OWASP Gaming Security. Do NOT use for: building game assets (use game-dev), running full regression suites (use regression-testing), or documenting test results in Jira (use test-documentation)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [testing-e2e, testing-security, testing-metrics]
+- ---
+- **NEVER invoke `/sdd-*` skills from this workflow.** SDD is an optional user-installed ceremony; this skill ships self-contained and does not chain SDD under any condition. If you need to refactor game-testing components, fixtures, or test frameworks, exit this skill first and invoke `/framework-development`.
+- This boundary is mechanical, not advisory: `scripts/lint-skills.ts` rejects any `/sdd-` mention outside this section. See `.agents/skills/agentic-qa-core/references/skill-composition-strategy.md` §4.
+- Design and execute comprehensive game testing across mechanics, progression, multiplayer, AI, and security systems. Four phases, always in this order: **Plan → Design → Execute → Report**.
+- Game testing spans multiple domains — each with distinct risk profiles and test strategies. This skill unifies them under a single test-architecture doctrine derived from ISTQB GA (General Acceptance) and OWASP Gaming Security.
+- ---
+- Requires `agentic-qa-core`. Loads on demand:
+- - `agentic-qa-core/references/test-design-doctrine.md` — **MANDATORY before planning test cases.** Governs the 1:N derivation from acceptance criteria, formal-technique triggers (EP, BVA, State-Transition), and floor-not-ceiling coverage model.
+- - `agentic-qa-core/references/briefing-template.md`, `agentic-qa-core/references/dispatch-patterns.md`, `agentic-qa-core/references/stage-gates.md`, `agentic-qa-core/references/adr-doctrine.md` — cited inline by the sections that use them.
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: designing game test architecture, choosing test frameworks per engine, or applying the Phase 3 review checklist.
 
-> Source: `.agents\skills\game-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\game-testing\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: genai-testing
 
-**Purpose**: Plan and implement AI/LLM output evaluation using extended KATA framework.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- **9 metrics total**: 4 OWASP (prompt_injection, sensitive_info_disclosure, excessive_agency, unbounded_consumption) + 5 new (hallucination, instruction_following, bias, confidence_score, custom_rubric).
-- **Provider-agnostic**: Systempter pattern allows Claude, OpenAI, custom LLM backends. Change LLM via config, not code.
-- **Non-deterministic**: hallucination/bias/instruction scores vary by model temperature + grading run. Use **rubric grading** + **confidence scoring** for reliability gates.
-- **Rubric design**: ISTQB test design patterns (EP, BVA) applied to rubric criteria. Per-criterion 0-5 scale with anchor descriptions. Avoid subjective grading.
-- **Cost model**: Layer 1 (mocked) free → Layer 2 (cheap) → Layer 3 (real LLM calls) → Layer 4 (production sampling). Use Layer 1/2 on PR, Layer 3+ on nightly/manual.
-- **Decorator integration**: `@evalCase('TICKET-ID', [metrics])` extends `@atc`. Backward compatible — existing `@atc` tests unaffected.
-- **Manifest**: `kata-manifest.json` must list all custom rubrics + @evalCase IDs (anti-duplication).
-- **LLM config**: `.env` specifies LLM backend + cost layer (GENAI_PROVIDER=claude|openai, GENAI_COST_LAYER=1|2|3|4).
-- **Rubric schemas**: custom rubrics in `tests/data/rubrics/` or inline in test code (prefer stored).
+- ---
+- name: genai-testing
+- description: "Plan and implement AI/LLM output evaluation using extended KATA framework. Use when testing AI model quality, evaluating agent behavior, measuring prompt injection resistance, detecting hallucinations, assessing bias/fairness, validating instruction compliance, or grading outputs against custom rubrics. Full CTAL-TAE + IEEE 29119-2 ext + OWASP Top 10 for LLM compliance."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [testing-ai, testing-security, testing-llm, automation-cli, evaluation]
+- standards: [CTAL-TAE, IEEE-29119-2, OWASP-Top-10-LLM]
+- ---
+- Plan and implement **AI/LLM output evaluation** using the KATA framework extended with evaluation metrics. CTAL-TAE (Advanced Tester — Automation) + IEEE 29119-2 ext (non-deterministic metrics) + OWASP Top 10 for LLM Applications compliance.
+- **Three evaluation phases**: Phase 0 (Resume) → Phase 1 (Evaluation Plan) → Phase 2 (Implement Metrics) → Phase 3 (Grade & Report).
+- ---
+- Extends `test-automation` skill. Requires:
+- - `.agents/skills/test-automation/references/` — KATA architecture, test design doctrine
+- - `.agents/skills/test-automation/core/EvaluationAdapter.ts` — base interfaces (in this skill)
+- - `.agents/skills/genai-testing/core/EvaluationAdapter.ts` — extended metrics (new)
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\genai-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\genai-testing\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: git-flow-master
 
-**Purpose**: End-to-end Git operator for any branching strategy.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- "I want to start work on UPEX-123" → branch creation
-- "commit and push", "subir cambios", "push to main" → commit + push flow
-- "abrí un PR contra staging" → PR creation
-- "tengo conflictos al hacer pull" → conflict resolution
-- "este PR va a quedar enorme" → chained-PR planning hand-off
-- "qué estrategia de git usamos en este repo" → strategy detection / persistence
-- "el push fue rechazado" → diagnostic + recovery flow
-- Current branch.
-- Dirty / clean working tree (staged / unstaged / untracked counts).
-- Unpushed / unpulled commits (ahead / behind upstream).
-- Upstream status (no upstream, up-to-date, diverged).
-- Remote name(s) — most repos have one (`origin`); some have a fork + upstream.
-- **A `404` from `branches/{b}/protection` does NOT mean the branch is unprotected.** A repo governed by rulesets returns `404` there while enforcing PR requirements, approvals, signed commits and non-fast-forward bans through `rules/branches/{b}`. Stopping at the classic endpoint produces a confident "unprotected" reading on a branch that requires a reviewed pull request.
-- **A push that succeeds is not evidence of an absent rule.** Org owners and anyone on the ruleset bypass list push through while the rule still binds everyone else. When a push prints `Changes must be made through a pull request`, that was a BYPASS: report it as one, never as permission. With `git_strategy.policy.admin_bypass: true` (or the divergence listed in `git_strategy.policy.accepted_divergences`), the `Bypassed rule violations` remote line is the DOCUMENTED norm — mention it in the report as expected, do NOT treat it as an anomaly, do NOT stall asking for confirmation, and NEVER open a PR to "satisfy" the rule.
-- **`require_code_owner_review: true` with no `CODEOWNERS` file is unsatisfiable, not strict.** Nobody outside the bypass list can clear it, so every merge becomes a bypass.
+- ---
+- name: git-flow-master
+- description: "End-to-end Git operator for any branching strategy. Auto-detects the project's strategy (solo-main, main+integration, enterprise multi-branch, trunk-based, GitFlow, GitHub Flow, GitLab Flow, SDET integration-trunk for chained test-automation suites) from .git config, branches, and the `git_strategy:` block in `.agents/project.yaml`, then Adapts every commit, branch, push, PR, conflict-fix, and chained-PR action to that strategy. Use this skill whenever the user wants to: create a branch (`crear branch`, `new feature branch`, `start work on UPEX-123`), commit changes (`commit this`, `commitear esto`, `make a commit`, `commit and push`), push code (`push`, `push to main`, `push to staging`, `subir cambios`), open a pull request (`create PR`, `open PR`, `abrir PR`, `crear pull request`, `gh pr create`), fix merge conflicts (`fix conflict`, `resolver conflicto`, `merge conflict`, `rebase conflict`, `push rejected`), plan stacked or chained PRs (`stack of PRs`, `chained PRs`, `split this PR`, `PR demasiado grande`), set up an isolated git worktree (`worktree`, `work in a worktree`, `isolate this work`, `parallel session`, `aislar el trabajo`, `trabajar aislado`), set up or bootstrap a branching strategy on a fresh repo (`set up our git strategy`, `bootstrap branching`, `configura el flujo de git`, `git strategy setup`, `materialize the git flow`, `create the staging branch and write the runbook`), or pick / change / set up a branching strategy (`git flow`, `git strategy`, `branching strategy`, `which git flow do we use`, `set up our git strategy`, `bootstrap branching`, `configura el flujo de git`). Trigger even when the user does not say `git-flow-master` literally — if the work is git-or-PR-shaped, this is the right tool. Do NOT use for: testing tickets (use /sprint-testing), authoring test cases in TMS (use /test-documentation), writing automated tests (use /test-automation), running regression suites (use /regression-testing), or general code editing — git-flow-master operates strictly on the version-control layer."
+- license: MIT
+- compatibility: [claude-code, opencode]
+- phase: implementation
+- complementary_categories: []
+- ---
+- <!-- Model preferences (advisory; dispatchers may use to route) -->
+- <!--
+- model_preferences:
+- foundation: opus       # high-leverage architectural work
+- planning: sonnet       # structured writing
+- implementation: sonnet # default for code work
+- review: opus           # critical analysis
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\git-flow-master\SKILL.md` · phase: `implementation` · extraction strategy: B
+> Source: `.agents\skills\git-flow-master\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: jira-administration
 
-**Purpose**: Run bounded Jira administration workflows for project Components or Atlassian instance migration.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- Exactly ONE mode per run: `components` (`references/components.md`) or `instance-migration` (`references/instance-migration.md`). Load only that mode's reference. Never combine the two, never fall through into the other.
-- Mode unclear → ASK. Do not infer one from a bare "fix Jira" / "sync Jira" request.
-- Load `/acli` before any Jira operation. Load other tool-owner skills only when the selected reference requires them.
-- Missing MCP or Jira credentials = HARD STOP (`AGENTS.md` Critical Rule #10). Name the exact env var, point at `.env` / `.env.example`, ask for an agent-session restart. No workaround, no partial run.
-- Read-first on every mutation: inspect the live state before authoring any plan. Nothing is created, applied, deleted, or repointed without the user's explicit approval given inside the same run.
-- `components`: derive and inspect → author the plan file → dry-run → WAIT for explicit approval → only then `--apply`.
-- `instance-migration`: resolve and confirm BOTH instances → audit and verify reachability → WAIT for explicit approval → only then change files or the `acli` session. That session lives at `~/.config/acli` and is machine-global: re-login repoints every repo on the host, not just this one.
-- The Atlassian host lives in `.agents/project.yaml` → `issue_tracker.atlassian_url` and NOWHERE else locally. A stale `ATLASSIAN_URL` in `.env` or the process environment is contamination to DELETE, never to update — a second copy is what goes stale.
-- Template-repo carve-out: if `.agents/project.yaml` → `project.project_name` is `null`, the repo is an un-onboarded template. Leave `atlassian_url` and `project_key` `null`, say so in the report, and never manufacture a commit to hide the emptiness.
-- Run only the selected reference's verification steps. Never run the other mode's.
-- Forward `$ARGUMENTS` unchanged.
+- ---
+- name: jira-administration
+- description: "Run bounded Jira administration workflows for project Components or Atlassian instance migration. Use for jira-components, sync Jira components, jira-instance-migration, changed Jira URL, or repoint Jira. Both modes are sealed behind read-first analysis and explicit user approval before any Jira, credential-session, or repository mutation."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [issue-tracker, meta-skill]
+- ---
+- Choose exactly one mode and load only its reference.
+- If the mode is unclear, ask. Never combine both modes in one run.
+- The sealed mutation contract. Binding on every run of either mode:
+- - Exactly ONE mode per run: `components` (`references/components.md`) or `instance-migration` (`references/instance-migration.md`). Load only that mode's reference. Never combine the two, never fall through into the other.
+- - Mode unclear → ASK. Do not infer one from a bare "fix Jira" / "sync Jira" request.
+- - Load `/acli` before any Jira operation. Load other tool-owner skills only when the selected reference requires them.
+- - Missing MCP or Jira credentials = HARD STOP (`AGENTS.md` Critical Rule #10). Name the exact env var, point at `.env` / `.env.example`, ask for an agent-session restart. No workaround, no partial run.
+- - Read-first on every mutation: inspect the live state before authoring any plan. Nothing is created, applied, deleted, or repointed without the user's explicit approval given inside the same run.
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the mode is ambiguous, a dry-run diff or migration audit looks wrong, or you need the selected reference's step-by-step phases and verification list.
 
-> Source: `.agents\skills\jira-administration\SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\jira-administration\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: judgment-day
 
-**Purpose**: Trigger: judgment day, dual review, adversarial review, juzgar.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- `/test-automation` — Review phase for high-risk test changes
-- `/git-flow-master` — pre-PR gate when the diff is large or touches shared fixtures / base classes
-- `/framework-development` — pre-archive review of framework evolution diffs
-- The diff / files / PR / architecture slice under review — the literal target the user named.
-- `AGENTS.md` — repo conventions, Critical Rules, behavioral layer (the judges must score against these, not generic best-practice).
-- `.agents/skills/REGISTRY.md` — skill registry; resolve which project skills apply to the target's file paths + task type, and inject the same `Skills to load before work` block into both judge prompts.
-- The change's spec / PR description / Jira ticket — the stated intent. Judges score against intent, not their imagined intent.
-- `references/prompts-and-formats.md` — judge prompts, fix prompts, warning rubric, verdict table format.
-- Prior judge outputs from earlier rounds (Round 2+ only) — to detect regressions or stale findings vs. new ones.
-- Resolve project skills before launching agents: read skill registry, match skill paths by target files/task, and inject the same `Skills to load before work` block into both judge prompts and fix prompts.
-- Launch **two blind judges in parallel** with identical target and criteria; never review the code yourself.
-- Wait for both judges before synthesis; never accept a partial verdict.
-- Classify warnings as `WARNING (real)` only if normal intended use can trigger them; otherwise downgrade to INFO as `WARNING (theoretical)`.
-- Ask before fixing Round 1 confirmed issues.
-- After any fix agent runs, immediately re-launch both judges in parallel before commit/push/done/session summary.
+- ---
+- name: judgment-day
+- description: "Trigger: judgment day, dual review, adversarial review, juzgar. Run blind dual review, fix confirmed issues, then re-judge."
+- license: Apache-2.0
+- complementary_categories: [meta-skill]
+- metSystemta:
+- author: gentleman-programming
+- version: "1.4"
+- vendored_from: "https://github.com/Gentleman-Programming/gentle-ai"
+- ---
+- Load this skill only when the user explicitly asks for Judgment Day, dual/adversarial review, or equivalent Spanish trigger (`juzgar`, `que lo juzguen`). Review a specific target: files, feature, PR, or architecture slice.
+- Within this QA boilerplate, this skill is cited as an OPTIONAL adversarial augmentation by:
+- - `/test-automation` — Review phase for high-risk test changes
+- - `/git-flow-master` — pre-PR gate when the diff is large or touches shared fixtures / base classes
+- - `/framework-development` — pre-archive review of framework evolution diffs
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
@@ -306,59 +342,81 @@ Skills indexed: 29
 
 ## Skill: mobile-testing
 
-**Purpose**: Plan, execute, and validate automated tests for iOS, Android, and cross-platform mobile applications (React Native, Flutter).
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- "All ACs covered" is the FLOOR, not the success bar. The Test Case set must also cover risk-beyond-AC: permission prompts, orientation changes, network throttling, sensor failures, screen edge interactions, and anomalies the AC is silent on.
-- 1:N is the default: one AC maps to multiple Test Cases. Partition by: device type (iPhone vs iPad vs Android phone), orientation (portrait vs landscape), network condition (WiFi vs 4G vs offline), permission state (granted vs denied).
-- Apply techniques by trigger: EP always; BVA on screen breakpoints and gesture coordinates; State-Transition for permission lifecycle and app backgrounding; Device-Matrix for combinable factors (device type × orientation × network — document reduction).
-- Parametrize for artifact economy: same-behavior data variants → ONE parameterized `@atc` per partition.
-- An AC is the business assertion; a Test Case is its concrete exploration (Precondition + Action + Assertions).
-- Plan → Code → Review, always in order. Only automate `Candidate` verdicts from `/test-documentation`.
-- Fixture selection: API-only → `{ api }` (no app); UI-only → `{ ui }`; hybrid → `{ test }`.
-- Test Case = atomic mini-flow; NEVER calls another Test Case. Reusable chains → a Steps module.
-- Max 2 positional params (3+ → object param). Locators inline (extract only at 2+ uses).
-- Public methods fail fast; utilities silent-fail (return null).
-- **Mobile-specific**: Every screen-based test must declare target device class (iPhone, Android phone, tablet) and orientation. Network throttling, permission state, and sensor simulation are preconditions, not assertions.
+- ---
+- name: mobile-testing
+- description: "Plan, execute, and validate automated tests for iOS, Android, and cross-platform mobile applications (React Native, Flutter). Adaptive testing across screen sizes, orientations, network conditions, and runtime permissions. Touch input patterns (tap, swipe, long-press, pinch), sensor testing (GPS, accelerometer, gyroscope), performance profiling (battery, memory, CPU), and security validation (OWASP Mobile Top 10, SSL pinning, jailbreak detection). Use for: iOS automation (XCTest), Android automation (Espresso), cross-platform testing (Detox, Appium), mobile performance SLA validation, security gate, device Adaptation testing. Do NOT use for: web automation (use test-automation), CI/CD orchestration (use regression-testing), or framework setup (use Adapt-framework)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [testing-e2e, testing-security, testing-metrics]
+- standards: [ISTQB-CTAL-TA-Mobile, OWASP-Mobile-Top-10, IEEE-29119-2]
+- ---
+- **NEVER invoke `/sdd-*` skills from this workflow.** Mobile testing is self-contained and does not chain SDD. If you need to refactor test infrastructure, fixtures, or mobile-baseline architecture, exit this skill first and invoke `/framework-development` — which itself runs Plan → Code → Verify natively (no SDD required).
+- This boundary is mechanical, not advisory: `scripts/lint-skills.ts` rejects any `/sdd-` mention outside this section. See: `.agents/skills/agentic-qa-core/references/adr-doctrine.md` §4 (governs users who manually install SDD).
+- Execute agnóstic mobile testing across XCTest, Espresso, Detox, and Appium frameworks. Design Adaptive test scenarios for multiple screen sizes, orientations, network conditions, and runtime permissions. Plan → Design → Execute → Report workflow with four critical testing dimensions: **functional behavior**, **input Adaptation**, **security posture**, and **performance SLA**.
+- Three phases, always in this order: **Plan → Code → Review**. Never jump straight to code. Platform agnósticidad is enforced: same test structure for iOS, Android, and cross-platform.
+- ---
+- Requires `agentic-qa-core`. Loads on demand:
+- - `agentic-qa-core/references/test-design-doctrine.md` — **MANDATORY before planning which Test Cases to write from acceptance criteria.** Governs 1:N Test Case derivation, EP-merge rules, BVA triggers, and floor-not-ceiling coverage.
+- (truncated — read full SKILL.md for the rest)
 
-**Read full SKILL.md when**: writing Systemptive test scenarios, choosing fixtures for hybrid flows, or applying the Phase 3 review checklist.
+**Read full SKILL.md when**: writing Adaptive test scenarios, choosing fixtures for hybrid flows, or applying the Phase 3 review checklist.
 
-> Source: `.agents\skills\mobile-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\mobile-testing\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: model-based-testing
 
-**Purpose**: Skill for designing and executing model-based testing strategies using state machines, finite state automata (FSM), and graph-based cover...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- State-machine modeling is a formal test-design technique (Canon: `agentic-qa-core/references/test-design-doctrine.md`), not a post-hoc documentation step. Build the model BEFORE generating test cases.
-- Coverage in model-based testing = node coverage (all states visited) + edge coverage (all transitions executed) + path coverage (selected sequences); path coverage is optional and risk-driven.
-- State explosion: always identify simplifying strategies (aggregate states, eliminate transient states, separate orthogonal dimensions) before finalizing the model.
-- Guard conditions and actions are part of the transition spec; test them as part of transition coverage, never skip.
-- Apply State-Transition technique when: AC involves state changes, workflows, multi-step processes, or state-dependent behavior. One AC = one or more state machines (1:N default).
-- Never collapse a multi-step AC into a single test case. Explode it per transition type: happy path (guard true), blocked path (guard false), action side-effects, error recovery.
-- Derived test case ≠ AC verification; always include coverage beyond the AC (error states, boundary transitions, invalid state combinations).
-- Document the model (state diagram, transition table, guard/action specs) BEFORE and WITH the test cases — models ARE documentation.
+- ---
+- name: model-based-testing
+- description: "Skill for designing and executing model-based testing strategies using state machines, finite state automata (FSM), and graph-based coverage models. Covers state-machine modeling, transition coverage (state pairs, path coverage), guard conditions, and actions. Use for testing any stateful system: workflows, multi-step processes, authentication flows, payment state machines, order processing. Generates formal test cases from state models and measures coverage via node/edge/path criteria. Agnóstic to framework. Do NOT use for: stage 4 TMS documentation + ROI (test-documentation), stage 5 automation coding (test-automation), stage 6 regression suite execution (regression-testing), or onboarding a new repo (project-discovery)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [qa-planning, testing-e2e]
+- compact_rules: |
+- - State-machine modeling is a formal test-design technique (Canon: `agentic-qa-core/references/test-design-doctrine.md`), not a post-hoc documentation step. Build the model BEFORE generating test cases.
+- - Coverage in model-based testing = node coverage (all states visited) + edge coverage (all transitions executed) + path coverage (selected sequences); path coverage is optional and risk-driven.
+- - State explosion: always identify simplifying strategies (aggregate states, eliminate transient states, separate orthogonal dimensions) before finalizing the model.
+- - Guard conditions and actions are part of the transition spec; test them as part of transition coverage, never skip.
+- - Apply State-Transition technique when: AC involves state changes, workflows, multi-step processes, or state-dependent behavior. One AC = one or more state machines (1:N default).
+- - Never collapse a multi-step AC into a single test case. Explode it per transition type: happy path (guard true), blocked path (guard false), action side-effects, error recovery.
+- - Derived test case ≠ AC verification; always include coverage beyond the AC (error states, boundary transitions, invalid state combinations).
+- - Document the model (state diagram, transition table, guard/action specs) BEFORE and WITH the test cases — models ARE documentation.
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: designing the model from requirements, planning coverage strategy, or scaling to complex multi-dimensional state spaces.
 
-> Source: `.agents\skills\model-based-testing\SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
+> Source: `.agents\skills\model-based-testing\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: performance-testing
 
-**Purpose**: Execute performance testing (load, stress, endurance, spike) across agnóstic providers (K6, Gatling, JMeter).
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- Execute agnóstic performance testing across K6, Gatling, and JMeter providers. Design load scenarios with configurable virtual user ramps, duration stages, and response-time/error-rate thresholds. Run smoke-tier (PR gate) and full-scale (manual/scheduled) performance tests.
-- Two execution tiers: **Smoke (PR gate: 10 VUs × 10s)** and **Full (manual/scheduled: 100-200 VUs × 2-5 min)**. Measures throughput, latency percentiles (p50/p95/p99), error rates, and compares against ISTQB SLA patterns.
-- Three phases, always in this order: **Resume → Design Scenario → Execute → Report**.
 - ---
-- **NEVER invoke `/sdd-*` skills from this workflow.** Performance testing is self-contained and does not chain SDD. If you need to refactor test data, fixtures, or performance-baseline infrastructure, exit this skill first and invoke `/framework-development`.
-- This boundary is mechanical: `scripts/lint-skills.ts` rejects any `/sdd-` mention outside this section.
-- This skill is scaffolded and ready for Phase 0 — Resume → Phase 1 — Scenario Design → Phase 2 — Execution.
+- name: performance-testing
+- description: "Agnóstic performance testing with 3 independent sub-modules: API Performance (K6/Gatling/JMeter), Web e2e Performance (Playwright), and Mobile Performance (reference). Use for load testing, stress testing, performance baselines, and latency verification. Do NOT use for functional testing (/sprint-testing), automation (/test-automation), or regression suites (/regression-testing)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [testing-e2e, testing-api, performance]
+- compact_rules: |
+- - 3 independent sub-modules: API Performance (K6/Gatling/JMeter), Web e2e Performance (Playwright), Mobile Performance (reference). Choose which to run; no inter-dependencies.
+- - API Performance: providers K6, Gatling, JMeter; scenarios load/stress/spike/endurance/smoke; metrics response-time/throughput/error-rate; thresholds per provider.
+- - Web e2e Performance: Playwright framework; scenarios cold-load/warm-cache/slow-network; metrics FCP/LCP/CLS/page-load/interaction-latency; @testCase-decorated timing assertions.
+- - Mobile Performance: reference guide (no execution module); links to mobile-testing skill.
+- - Maturity: EXPERIMENTAL (CTAL-TA + CTFL §6).
+- ---
+- **Language**: English (repo artifacts)
+- **Last Updated**: 2026-08-31
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
@@ -368,24 +426,24 @@ Skills indexed: 29
 
 ## Skill: pr-review-lead
 
-**Purpose**: Acts as a QA Lead / QA Architect reviewing a pull request's test-automation work against this repo's KATA doctrine (or the target repo's...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- `agentic-qa-core/references/briefing-template.md`, `agentic-qa-core/references/dispatch-patterns.md`, `agentic-qa-core/references/orchestration-doctrine.md` — when a PR is large enough to warrant subagent fan-out (see Step 2).
-- The default doctrine set for KATA/test-automation PRs, read fresh every invocation (never from memory of a prior session): `test-automation/references/kata-architecture.md`, `test-automation/references/typescript-patterns.md`, `test-automation/references/review-checklists.md`, `agentic-qa-core/references/test-design-doctrine.md`, `agentic-qa-core/references/defect-management-doctrine.md`.
-- `references/severity-and-scoring.md`, `references/evidence-and-doctrine-lookup.md`, `references/output-and-posting-flow.md` — this skill's own reference material, read at the step noted below.
-- **Flexible** — only flag things that are evidently wrong or could hurt test reliability/design: real bugs, hardcoded secrets, flaky-prone data dependencies, missing coverage that's genuinely unaddressed. A pattern that diverges from "textbook" KATA but works fine is not a finding.
-- **Standard (recommended default)** — same real-defect bar as Flexible, plus doctrine-pattern deviations surface as light observations, explicitly framed as a comparison ("the documented pattern does X, this PR does Y") rather than an error. Never let a pattern note drag the score the way a real defect does.
-- **Strict** — full literal compliance pass against every applicable doctrine file. A deviation is a tagged finding even when it works fine, especially anything that isn't really part of the documented flow/architecture. Still keep the Real vs. Pattern buckets separate in the output — Strict widens what counts as a finding, it does not turn pattern notes into "errors."
-- **This repo**: load `AGENTS.md` in full, plus the doctrine files listed under Dependencies above. This is the reference standard.
-- **External repo**: check whether the target repo ships its own `AGENTS.md` / `.agents/skills/` / `.context/` doctrine before assuming anything — many sibling projects are forked from this same boilerplate and carry (a possibly-evolved version of) the same KATA doctrine, but you cannot assume that without checking. If it has its own doctrine, that repo's doctrine is authoritative for this review, not this repo's copy. If it has none, fall back to this repo's KATA doctrine as the reference standard, and say so explicitly in the output ("this repo has no doctrine of its own, findings are graded against `agentic-qa-boilerplate`'s KATA conventions").
-- **This repo, current branch's PR**: `gh pr view`/`gh pr diff` against the working repo.
-- **External repo**: `gh pr view <N> --repo <owner>/<repo> --json ...` for metSystemta/commits/files, then per-file `gh api repos/<owner>/<repo>/pulls/<N>/files --paginate` for patches. Large PRs (`gh pr diff` errors past ~20k lines, a real limit you will hit) fall back to per-file patches via the same paginated `files` endpoint — never give up and skim the PR description instead of the code.
-- Distinguish real work from noise: a large diff is sometimes 95%+ an unrelated bulk sync/vendor-update commit. Check `commits[].messageHeadline` before assuming every line matters; call this out to the user rather than reviewing the noise commit line-by-line.
-- A concrete code location (file:line in the diff) showing the defect itself, and/or
-- A doctrine file:section backing the "this is wrong per our conventions" claim.
-- **Real / Reliability** — bugs, hardcoded credentials, data dependencies that can silently break, scalability foot-guns, genuinely unaddressed coverage gaps. Weighted at every strictness level.
-- **Pattern / Doctrine-deviation** — diverges from a documented convention but isn't a functional defect. Weight depends on the Step 0 level (soft observation at Flexible/Standard, tagged finding at Strict — see `references/severity-and-scoring.md`).
+- ---
+- name: pr-review-lead
+- description: "Acts as a QA Lead / QA Architect reviewing a pull request's test-automation work against this repo's KATA doctrine (or the target repo's own doctrine, if it has one) and general QA best practices — grounding every finding in a concrete doctrine citation or code location, never a guess. Use whenever the user wants to review, audit, or give feedback on a colleague's or a teammate's PR, whether it lives in THIS repo or an external repo the user points at (owner/repo#PR via gh). Triggers on: revisa este PR, review this PR, revisá este pull request, dame feedback de este PR, actúa de QA lead, haz de QA lead reviewer, audita este pull request, pr-review-lead, revisión de PR externo, review external repo PR, dale feedback a este trabajo de automatización, evalúa este PR contra KATA, is this PR any good, cómo quedó este PR de automatización. Always runs a strictness preflight first (Flexible / Standard / Strict) before analyzing anything, and never posts a comment to GitHub without the user's explicit final OK. Do NOT use for reviewing your own uncommitted working-tree diff before opening a PR (that's the default code-review flow), for a blind dual-adversarial pass/fail review (that's `/judgment-day`), or for opening/merging the PR itself (that's `/git-flow-master`)."
+- license: MIT
+- compatibility: [claude-code, opencode]
+- complementary_categories: [meta-skill]
+- ---
+- You are acting as a senior QA Lead / QA Architect giving a peer feedback on their pull request. Not a linter, not a nitpicker: a mentor who has read the doctrine this codebase actually documents, has read the diff, and can point at exactly where each claim comes from. Every finding traces to something real — a line in the diff, a line in a skill/doctrine file, or an explicit "this is my opinion, not a repo rule."
+- This skill exists because that's what a real review session in this repo looked like: read the target repo's own conventions first, read the actual diffs (not just the PR description), triage findings with the user before writing anything, let the user push back and recalibrate severity on the spot, draft the feedback, and never post until the user says go.
+- Requires `agentic-qa-core`. Loads on demand:
+- - `agentic-qa-core/references/briefing-template.md`, `agentic-qa-core/references/dispatch-patterns.md`, `agentic-qa-core/references/orchestration-doctrine.md` — when a PR is large enough to warrant subagent fan-out (see Step 2).
+- - The default doctrine set for KATA/test-automation PRs, read fresh every invocation (never from memory of a prior session): `test-automation/references/kata-architecture.md`, `test-automation/references/typescript-patterns.md`, `test-automation/references/review-checklists.md`, `agentic-qa-core/references/test-design-doctrine.md`, `agentic-qa-core/references/defect-management-doctrine.md`.
+- - `references/severity-and-scoring.md`, `references/evidence-and-doctrine-lookup.md`, `references/output-and-posting-flow.md` — this skill's own reference material, read at the step noted below.
+- Nothing stops the user from running `/judgment-day` on the same PR afterward for a second, differently-shaped opinion — the two are complementary, not redundant. This skill's differentiator is the **evidence trail** (doctrine citations) and the **calibrated severity model** (Step 4) that a blind pass/fail verdict doesn't give you.
+- ---
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
@@ -396,45 +454,52 @@ Skills indexed: 29
 
 ## Skill: project-context
 
-**Purpose**: Generate or refresh the canonical business context maps and master test plan.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- Exactly ONE mode per run: `data` · `features` · `api` · `test-plan` · `refresh-all`. Load only that mode's reference; never open a second one in the same pass.
-- Mode → reference → output: `data` → `references/data.md` → `.context/business/business-data-map.md` · `features` → `references/features.md` → `.context/business/business-feature-map.md` · `api` → `references/api.md` → `.context/business/business-api-map.md` · `test-plan` → `references/test-plan.md` → `.context/master-test-plan.md`.
-- User did not name a mode → ASK. NEVER infer `refresh-all` from a generic "refresh the context" request.
-- `refresh-all` runs strictly `data` → `features` → `api` → `test-plan`, one at a time. Each reference's own validation and approval gate must close before the next is loaded. Never skip ahead.
-- Artifact missing = CREATE mode: may write once the analysis completes. Artifact exists = UPDATE mode: generate a candidate, show the diff summary, WAIT for explicit approval. NEVER overwrite an existing artifact without that approval.
-- Stop the run on a hard dependency failure or a rejected overwrite. A missing SOFT dependency is not a stop: record it as a Discovery Gap and continue, exactly as the selected reference defines.
-- NEVER invent business facts. Read every source the selected reference requires; anything unverified belongs under the output's mandatory `## Discovery Gaps` section, not asserted in the body.
-- After a successful artifact write, add the pointer to `AGENTS.md` ONLY when that pointer is missing. Never add operational prose to `CLAUDE.md`.
-- Forward `$ARGUMENTS` unchanged to the selected mode.
+- ---
+- name: project-context
+- description: "Generate or refresh the canonical business context maps and master test plan. Use for business-data-map, business-feature-map, business-api-map, master-test-plan, refresh project context, refresh all context, entity map, feature inventory, API business map, or risk-ranked test roadmap. Routes exactly one mode at a time unless refresh-all is explicit. UPDATE mode always shows a diff and waits for approval before overwriting."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [testing-e2e, testing-api, meta-skill]
+- ---
+- Own the four regenerative project-context artifacts without duplicating their workflows across harness commands.
+- - Exactly ONE mode per run: `data` · `features` · `api` · `test-plan` · `refresh-all`. Load only that mode's reference; never open a second one in the same pass.
+- - Mode → reference → output: `data` → `references/data.md` → `.context/business/business-data-map.md` · `features` → `references/features.md` → `.context/business/business-feature-map.md` · `api` → `references/api.md` → `.context/business/business-api-map.md` · `test-plan` → `references/test-plan.md` → `.context/master-test-plan.md`.
+- - User did not name a mode → ASK. NEVER infer `refresh-all` from a generic "refresh the context" request.
+- - `refresh-all` runs strictly `data` → `features` → `api` → `test-plan`, one at a time. Each reference's own validation and approval gate must close before the next is loaded. Never skip ahead.
+- - Artifact missing = CREATE mode: may write once the analysis completes. Artifact exists = UPDATE mode: generate a candidate, show the diff summary, WAIT for explicit approval. NEVER overwrite an existing artifact without that approval.
+- - Stop the run on a hard dependency failure or a rejected overwrite. A missing SOFT dependency is not a stop: record it as a Discovery Gap and continue, exactly as the selected reference defines.
+- - NEVER invent business facts. Read every source the selected reference requires; anything unverified belongs under the output's mandatory `## Discovery Gaps` section, not asserted in the body.
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the requested mode is ambiguous, a `refresh-all` chain fails mid-sequence, or you need the selected reference's own analysis steps and validation gate.
 
-> Source: `.agents\skills\project-context\SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\project-context\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: project-discovery
 
-**Purpose**: Onboard a project through four discovery phases: Constitution, Architecture, Infrastructure, and Specification.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- **Target project repo** — path resolved at session start (see "Before starting: target repo location" below). Read code and any in-repo PRD. This is the primary source of truth — discovery is reverse-engineering, never aspirational design.
-- **Target repo's `README.md` and existing onboarding docs** — fastest path to project intent, stack signals, and run commands before deep code reads.
-- **`.context/` directory** (if partial state exists from a prior discovery run) — informs Phase 0 resume decisions and prevents redundant work. Diff against current code before overwriting.
-- **`.agents/project.yaml` and `.env.example`** — variable resolution patterns (`{{PROJECT_KEY}}`, env URLs, MCP names) that every downstream context file references.
-- **`kata-manifest.json`** — registry of existing KATA Components + ATCs. Anchors what test surface the boilerplate already expects so discovery records gaps coherently.
-- **`.agents/skills/agentic-qa-core/references/skill-composition-strategy.md`** — workflow context for downstream handoffs (`project-context`, `Systempt-framework`, `sprint-testing`, `test-documentation`).
-- **Business / domain docs supplied by the user** (Confluence, Notion exports, internal wikis) — secondary source for business model and glossary when in-repo signal is thin.
-- Check `.session/project-discovery/progress.md`.
-- If it does NOT exist → proceed to "Before starting: target repo location" below, then "Pick the scope first" (which writes `plan.md`).
-- If it DOES exist:
-- Read `plan.md` (chosen scope, target repo path, phase plan).
-- Read tail of `progress.md` (last completed phase + next planned phase).
-- Surface to the user: scope chosen, target repo, last completed phase, next phase, any open Discovery Gaps from the last entry.
-- Offer **resume / restart / abort**. On `restart`, archive to `.session/.archive/<YYYY-MM-DD>-project-discovery-aborted/` before proceeding.
-- **Project Connection** -- repo paths, tech stack detection, environment URLs, credentials from `.env`, team contacts.
+- ---
+- name: project-discovery
+- description: "Onboard a project through four discovery phases: Constitution, Architecture, Infrastructure, and Specification. Produces PRD, SRS, domain glossary, infrastructure context, and backlog access, then hands business maps and the master test plan to `project-context`. Use for set up this project, onboard this repo, connect to project, discover architecture, or create PRD/SRS. Do NOT use for incremental context refresh (`project-context`), writing tests, TMS documentation, running suites, Adapting KATA (`Adapt-framework`), or technical OpenAPI sync (`bun run api:sync`)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [meta-skill]
+- ---
+- Turn an unknown codebase into a testable project. Four phases, always in order, gated on completion of the previous one. The output is a set of context files the rest of the skills (`shift-left-testing`, `sprint-testing`, `test-automation`, `test-documentation`, `regression-testing`) rely on.
+- The discovery is **conversational**: you read the code, ask when ambiguous, confirm before writing files. Never fabricate -- if you cannot verify a claim from the source, mark it as a "Discovery Gap" and move on.
+- Grounding methodology: **IQL (Integrated Quality Lifecycle)** — QA is continuous from requirement to release, not a gate at the end. The full rationale and step breakdown live in `docs/methodology/IQL-methodology.md` (shared across all QA skills). This skill does not depend on reading it — only point the user there if they ask why the discovery is structured this way.
+- ---
+- Canonical reading order when starting cold on a discovery run. Read in order; stop earlier when the scope is small enough that later inputs add no signal.
+- 1. **Target project repo** — path resolved at session start (see "Before starting: target repo location" below). Read code and any in-repo PRD. This is the primary source of truth — discovery is reverse-engineering, never aspirational design.
+- 2. **Target repo's `README.md` and existing onboarding docs** — fastest path to project intent, stack signals, and run commands before deep code reads.
+- 3. **`.context/` directory** (if partial state exists from a prior discovery run) — informs Phase 0 resume decisions and prevents redundant work. Diff against current code before overwriting.
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
@@ -443,25 +508,87 @@ Skills indexed: 29
 
 ---
 
-## Skill: quality-metrics
+## Skill: prompt-evaluation
 
-**Purpose**: Generates unified quality dashboards and metrics reports by reading pass rates, defect counts, test coverage, and automation ROI from all...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- Pass Rate = (passed / total) × 100
-- Defect Density = (critical+major / SLOC) × 1000
-- Escape Rate = (production defects / total discovered) × 100
-- Coverage = (features with TC / total features) × 100
-- Automation ROI = (automated tests / total tests) × 100
-- Health Score = (PR×0.40)+(Cov×0.30)+((100-ER)×0.20)+(ROI×0.10)
-- Pass Rate < 85% → RED
-- Coverage < 60% → RED
-- Escape Rate > 5% → RED
-- Health Score < 70 → RED
+- ---
+- name: prompt-evaluation
+- phase: "automation (iterative quality assurance for LLM-based prompts and agents)"
+- description: "Systematic evaluation and improvement of prompts through automated rubric-based scoring. Execute a 5-step cycle: draft prompt → create test dataset → run prompt against cases → grade output → iterate. Designed for both single-prompt optimization and batch evaluation of agent outputs. Maps to ISTQB CTAL-TAE, IEEE 29119-2 (non-deterministic metrics), and OWASP Top 10 for LLM Applications."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [genai-testing, quality-metrics, automation]
+- ---
+- This skill operationalizes the Claude Academy "Prompt Evaluation" course material into a repeatable workflow. Instead of testing a prompt once and hoping it works, run it through a documented pipeline: dataset → execution → grading → metric → iteration.
+- The cycle catches quality issues before they reach production. A prompt that passes one manual test may fail silently on 20% of real-world inputs; this skill's dataset-driven approach finds those edge cases early.
+- ---
+- - **Rubric-first design.** Before running a single prompt, define what "good" means: specific criteria (accuracy, clarity, format compliance), point values, and anchor descriptions. The rubric is the contract between your prompt and the evaluation. `references/rubric-design-patterns.md` provides templates for common patterns (code generation, summarization, classification, synthesis).
+- - **Dataset is sacred. Never skip it.** The dataset—3–10 representative test cases—is the only thing that stands between "my prompt works for me" and "my prompt works for all users." Seed it by hand, generate it with Claude, or hybrid. The size matters less than coverage of edge cases and variability.
+- - **Multi-run grading for critical metrics.** Prompts are non-deterministic by nature (temperature, model sampling). A single run reporting 8/10 could be 7/10 on the next run. Per IEEE 29119-2 extension doctrine, run critical evaluations 3–5 times and report average ± confidence interval, not a point score.
+- - **Grading is split: code + model.** Use code-based grading (JSON validation, syntax checks, format rules) for what code can measure objectively, and LLM-based grading (quality assessment, relevance, completeness) for what requires judgment. Combine them: average the scores, or weight toward code for consistency.
+- (truncated — read full SKILL.md for the rest)
+
+**Read full SKILL.md when**: designing a rubric for a new prompt category, setting up a batch evaluation, or establishing evaluation gates in CI/CD.
+
+> Source: `.agents\skills\prompt-evaluation\SKILL.md` · phase: `unknown` · extraction strategy: B
+
+---
+
+## Skill: quality-metrics
+
+**Purpose**: (no description in frontmatter)
+
+**Compact Rules**:
+- ---
+- name: quality-metrics
+- description: "Generates unified quality dashboards and metrics reports by reading pass rates, defect counts, test coverage, and automation ROI from all testing skills (sprint-testing, test-documentation, regression-testing, test-automation). Calculates ISQTB metrics (Pass Rate, Defect Density, Escape Rate, Coverage %), produces trend analysis, and exports HTML/Markdown dashboards with health scoring. Use for: executive quality reports, post-sprint retrospectives, trend analysis, quality gate assessments, ROI reporting. Triggers on: quality dashboard, metrics report, health status, pass rate trend, quality scorecard, aggregate testing metrics, generate quality report. Do NOT use for: modifying test data or defect records (read-only), Adapting automation frameworks (use Adapt-framework), or orchestrating test execution (use sprint-testing/regression-testing)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [testing-e2e, testing-metrics, reporting]
+- ---
+- **NEVER invoke `/sdd-*` skills from this workflow.** SDD is an optional user-installed ceremony; this skill ships self-contained and does not chain SDD under any condition.
+- This boundary is mechanical, not advisory: `scripts/lint-skills.ts` rejects any `/sdd-` mention outside this section.
+- Generate unified quality dashboards that aggregate metrics from all testing phases (sprint-testing, test-documentation, regression-testing, test-automation) and produce actionable quality reports.
+- Five phases, always in this order: **Resume → Collect → Calculate → Export → Audit**. All reads are non-destructive (no modifications to any test artifacts).
+- ---
+- Requires `agentic-qa-core`. Loads on demand:
+- - `agentic-qa-core/references/behavioral-layer.md` — metrics reporting style
+- - `agentic-qa-core/references/session-management.md` — Phase 0 resume check
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\quality-metrics\SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\quality-metrics\SKILL.md` · phase: `unknown` · extraction strategy: B
+
+---
+
+## Skill: rag-testing
+
+**Purpose**: (no description in frontmatter)
+
+**Compact Rules**:
+- ---
+- name: rag-testing
+- phase: "automation (quality assurance for retrieval-augmented generation systems)"
+- description: "Systematic evaluation of RAG (Retrieval-Augmented Generation) systems: validate document chunking strategies, embedding quality, retrieval relevance, and end-to-end answer correctness. Designed for chatbots, knowledge bases, and AI agents that retrieve context before generating responses. Maps to ISTQB Test Design, IEEE 29119-2 (multi-run metrics), and OWASP Top 10 for LLM (data exposure, hallucination). Complements prompt-evaluation for systems that depend on external knowledge."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [genai-testing, prompt-evaluation, quality-metrics]
+- ---
+- This skill operationalizes Claude Academy "Introducing RAG" through "A Multi-Index RAG Pipeline" (Lessons 32–38) into a repeatable, measurable evaluation workflow. Unlike prompt-evaluation (which tests standalone prompts), RAG testing validates the full pipeline: document chunking → embedding generation → semantic/lexical search → downstream LLM answer generation.
+- RAG systems introduce two new failure modes:
+- 1. **Retrieval failure**: Wrong documents retrieved, even if the LLM could answer correctly
+- 2. **Context-answer mismatch**: Correct documents retrieved, but LLM doesn't use them properly
+- This skill detects both.
+- ---
+- - **RAG = Chunking + Retrieval + Generation.** Test each layer independently first, then the full chain. A failure in chunking cascades to retrieval; a failure in retrieval cascades to generation. Isolate the layer.
+- (truncated — read full SKILL.md for the rest)
+
+**Read full SKILL.md when**: designing a retrieval strategy for a new knowledge base, establishing SLAs for retrieval precision/recall, or setting up CI/CD gates that block deployments when retrieval quality degrades.
+
+> Source: `.agents\skills\rag-testing\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -495,23 +622,29 @@ Skills indexed: 29
 
 ## Skill: security-testing
 
-**Purpose**: Plan and execute security testing across OWASP Top 10 (web, API, mobile, LLM).
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- **Scope**: 40 vulnerability classes across 4 OWASP domains (A01-A10 web, API01-API10, M1-M10 mobile, LLM01-LLM10 AI).
-- **Threat model first**: identify assets, threats, mitigations BEFORE designing tests (STRIDE, PASTA, or risk-based selection).
-- **Test design**: apply ISTQB security patterns (boundary value, error guessing, equivalence partitioning) to each OWASP class.
-- **Automated + manual**: Layer 1 (automated code scan) + Layer 2 (dynamic test harness) + Layer 3 (manual pen test). Use Layers 1-2 in CI, Layer 3 on audit gates.
-- **Compliance mapping**: each test case maps to OWASP + ISO 27001 + PCI-DSS/HIPAA/SOC2 if required.
-- **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Systempter pattern allows swapping.
-- **Negative testing**: every OWASP test is adversarial (attacker POV), not just happy-path validation.
-- **Manifest**: `kata-manifest.json` lists all security test cases + threat IDs (anti-duplication).
-- **Threat register**: `.threats/register.json` documents assets, threats per asset, severity, test coverage.
-- **OWASP mapping**: every test case tags @owasp(domain, id) for traceability.
+- ---
+- name: security-testing
+- description: "Plan and execute security testing across OWASP Top 10 (web, API, mobile, LLM). Use for threat modeling, vulnerability assessment, compliance audits (ISTQB CT-SEC, ISO 27001), and security hardening. Framework-agnostic; extends test-automation with security-focused test design."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [testing-security, testing-e2e, testing-api, testing-llm, automation-cli]
+- standards: [OWASP-Top-10, OWASP-API-Top-10, OWASP-Mobile-Top-10, OWASP-LLM-Top-10, ISTQB-CT-SEC, ISO-27001]
+- ---
+- Plan and execute **security testing** across all four OWASP domains: Web (OWASP Top 10 2021), API (API Top 10), Mobile (Mobile Top 10), and LLM (LLM Top 10 for AI Applications). ISTQB CT-SEC (Certified Tester — Security Testing) + ISO 27001 + framework-agnostic test design.
+- **Four execution phases**: Phase 0 (Threat Model) → Phase 1 (Security Plan) → Phase 2 (Execute Tests) → Phase 3 (Security Report).
+- ---
+- Extends `test-automation` skill. Optionally integrates with `genai-testing` for LLM security.
+- Requires:
+- - `.agents/skills/test-automation/references/` — KATA architecture, test design doctrine
+- - `.agents/skills/security-testing/references/` — OWASP mappings (web, API, mobile, LLM)
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\security-testing\SKILL.md` · phase: `unknown` · extraction strategy: A
+> Source: `.agents\skills\security-testing\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
@@ -549,11 +682,11 @@ Skills indexed: 29
 - A criterion is a business assertion; a test case is a concrete exploration of it. Run the Test-Design Checklist before finalizing the ATP.
 - CLASSIFY before filing — stop hardcoding "Bug". **Bug** = affected feature already live above Staging (end-user visible); **Defect** = feature still pre-release (Staging or below), the normal output of sprint testing; **Improvement** = not a broken AC (an enhancement, or an under-specified/absent AC surfaced by a test-beyond-AC). Classification follows the FEATURE's lifecycle stage, not where the problem was found. (Canon: `agentic-qa-core/references/defect-management-doctrine.md` Part 1.)
 - `qa_assignee` (`{{tracker.qa_assignee}}`) = the authenticated session user (self-assign). Set it when a Story is TAKEN INTO TESTING (start_testing) and on every filed Bug / Defect / Improvement. NEVER-OVERWRITE an existing owner (read-before-write); distinct from the native dev `assignee` (Part 2).
-- `components` (native, MANDATORY) = the affected product module/Epic, must pre-exist in the Jira Components module (Part 3).
+- `components` (native, MANDATORY) = the affected product module/Epic, must pre-exist in your TMS (Part 3).
 - Three-axis model: **parent** = QA Defect Management process epic (`qa.qa_epics.defect_epic`, found-or-created — NEVER a product/dev epic, NEVER the Story); **issue link** = the source Story (traceability); **components** = product module (Part 4).
 - `priority` (native) is auto-derived from `{{tracker.severity}}` (critica→Highest, mayor→High, moderSystem→Medium, menor→Low, trivial→Lowest); override with a 1-line justification (Part 5.1).
 - Three stages, always in order: Stage 1 Planning → Stage 2 Execution → Stage 3 Reporting. Hand off Stages 4/5/6 to `test-documentation` / `test-automation` / `regression-testing`.
-- TMS is source of truth. Read tickets via `bun run jira:sync-issues get <KEY> --include-comments`, then the synced `.md`. NEVER `acli workitem view` for custom fields (returns `null`).
+- TMS is source of truth. Read tickets via `bun run context:hydrate get <KEY> --include-comments`, then the synced `.md`. NEVER use direct TMS CLI for custom field values — use the agnóstic adapter instead.
 - Bugs run the veto + triage + risk-score decision tree BEFORE any ATP is written.
 - Execution = smoke pass first, then trifuerza (UI/API/DB) exploration; capture evidence under the PBI folder.
 - API testing = three-tool maneuver: OpenAPI MCP for schema (READ-ONLY) → `bun run api:login` for the token (→ `.auth/tokens.env`) → **curl** for authenticated requests. NEVER execute via the OpenAPI MCP. Canon: `agentic-qa-core/references/api-testing-doctrine.md`.
@@ -575,13 +708,21 @@ Skills indexed: 29
 
 ## Skill: sync-ai-context
 
-**Purpose**: Synchronize AI-critical repository documents against current context, package scripts, skills, aliases, and project identity.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- Legacy `sync-ai-memory` invocations route to `sync` for backward compatibility. The canonical name avoids confusion with Engram persistent memory.
-- Forward `$ARGUMENTS` unchanged.
-- Load `references/sync.md`, patch only verified facts, preserve all protected sections, run its cross-document and security checks, then report per-file outcomes.
-- This skill synchronizes repository documents. It does not read, write, merge, or replace Engram observations.
+- ---
+- name: sync-ai-context
+- description: "Synchronize AI-critical repository documents against current context, package scripts, skills, aliases, and project identity. Use for sync AI context, sync AI memory docs, refresh repository instructions, sync-ai-memory, or documentation drift. Preserves human prose and stable policy sections; patches only verified drift."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [meta-skill]
+- ---
+- Use `references/sync.md` for this skill's only mode, `sync`.
+- - Legacy `sync-ai-memory` invocations route to `sync` for backward compatibility. The canonical name avoids confusion with Engram persistent memory.
+- - Forward `$ARGUMENTS` unchanged.
+- - Load `references/sync.md`, patch only verified facts, preserve all protected sections, run its cross-document and security checks, then report per-file outcomes.
+- - This skill synchronizes repository documents. It does not read, write, merge, or replace Engram observations.
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
@@ -629,7 +770,7 @@ Skills indexed: 29
 - ATS is MANDATORY per Story (`ATS: {US_ID}: {story title}`, even with a single TC): a `Test Set` holding ALL the Story's TCs, parented to the QA Test Artifacts epic, `components` INHERITED from the Story (mandatory — the components exemption applies ONLY to the optional feature-level `TS:` grouping sets).
 - Set-first creation order: find-or-create the ATS, ATP and ATR BEFORE the first TC (module-driven pre-creates the containers because parallel TC sharding needs the targets to exist); add each TC to the ATS, THEN derive the ATP's and the Execution's test lists FROM the ATS membership — never three independent id lists.
 - Coverage truth (live-verified): ONLY the ATS→Story `is tested by` link fills the Xray coverage panel. Story↔ATP and Story↔ATR links are administrative traceability and contribute ZERO coverage — keep them, never count them as coverage.
-- Membership: Modality jira-xray → TC∈ATS/ATP/ATR is Xray-internal (GraphQL, via `/xray-cli`), NEVER a Jira issue link (and never in the TC title). Modality jira-native carve-out: with the Test Set work type present, membership IS expressed as TC→ATS issue links; work type absent → no ATS.
+- Membership: Modality jira-xray → TC∈ATS/ATP/ATR is Xray-internal (GraphQL, via Xray adapter), NEVER a Jira issue link (and never in the TC title). Modality jira-native carve-out: with the Test Set work type present, membership IS expressed as TC→ATS issue links; work type absent → no ATS.
 - Direct TC→Story links are the cascade's LAST RESORT (valid only when no ATS can exist — e.g. jira-native without the Test Set work type), not the default. The defect is a TC with NO path to its Story, not the direct link itself.
 
 **Read full SKILL.md when**: resolving TMS modality, computing ROI, writing Gherkin, or wiring US-ATP-ATR-TC traceability links.
@@ -640,69 +781,80 @@ Skills indexed: 29
 
 ## Skill: test-management
 
-**Purpose**: Orchestrate test-team resource allocation, real-time execution monitoring, issue triage, and escalation workflows per ISTQB CTAL-TM.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- ISTQB CTAL-TM aligned: five-phase workflow (Plan → Resource Allocate → Monitor → Escalate → Report) per IEEE 29119-3 testing governance standards.
-- Team modality: homogeneous (single skill pool) or heterogeneous (multi-specialty: UI/API/DB testers, automation engineers, exploratory specialists). Skills matrix drives assignment logic.
-- Capacity forecast: total_available_hours = (team_size × hours_per_person × % utilization) - contingency_buffer (typically 20%). Compare against test_case_count × avg_hours_per_case to flag over/under-allocation.
-- Parallel execution: dependency graph (test DAG) identifies blocks and sequential constraints; tests without dependencies run concurrently. Monitor cycle time per dependency chain.
-- SLA tracking (HARD GATE): real-time dashboards track blocker <2min, bug triage <30min, high-severity fix <4h, critical fix <1h SLAs. Breaches trigger escalation immediately.
-- Issue triage: severity (Critical, High, Medium, Low, Trivial via impact × reproducibility matrix) + priority (business ranking, 1–5) + assignee (skill match + availability). Triage time ≤30min HARD GATE.
-- Defect categorization: NEVER hardcode "Bug". Use defect-management-doctrine (Bug vs Defect vs Improvement per feature lifecycle) — triage severity independently of classification.
-- Blocker detection rules: test execution hangs >2min, integration endpoint unavailable, fixture setup fails, environment instability detected. Auto-escalate immediately; do NOT retry silently.
-- Corrective actions: (1) Retry (flaky test, transient infrastructure), (2) Investigate (trace root cause, file defect if applicable), (3) Skip & Continue (acceptable risk, document reasoning), (4) Escalate (infra outage, blocking defect). Each triggers different rollback/resume logic.
-- Post-execution metrics: pass/fail rate, avg execution time, blocker frequency, defect escape rate (bugs found post-regression vs in-sprint), coverage delta (test count vs risk vs TC count).
-- Load balancing: dynamic reassignment if a tester falls behind. Rebalance when execution progress drops below forecast baseline or >2 blockers accumulate.
-- Team coordination: parallel execution plan lists independent test chains; dependencies are explicitly routed (e.g., Test B waits for Test A's result). A dependency dashboard shows real-time blockage.
-- On subagent failure: STOP, report partial state, surface SLA breach if applicable, offer retry / reassign / escalate. No auto-skip of high-severity cases.
-- Never quote a script name from memory — read package.json and confirm the bun run command exists.
-- Manifest is the source of truth: read kata-manifest.json before proposing new test components.
+- ---
+- name: test-management
+- description: "Orchestrate test-team resource allocation, real-time execution monitoring, issue triage, and escalation workflows per ISTQB CTAL-TM. Manages capacity planning, skills matrices, parallel test execution, blocker detection, SLA tracking, and severity-based issue routing. Use for sprint QA team coordination, regression-testing program management, execution bottleneck resolution, and team SLA governance. Do NOT use for test-case design (test-planning / sprint-testing), test automation scaffolding (test-automation), or TMS artifact publishing (test-documentation)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [qa-planning, issue-tracker, reporting]
+- compact_rules: |
+- - ISTQB CTAL-TM aligned: five-phase workflow (Plan → Resource Allocate → Monitor → Escalate → Report) per IEEE 29119-3 testing governance standards.
+- - Team modality: homogeneous (single skill pool) or heterogeneous (multi-specialty: UI/API/DB testers, automation engineers, exploratory specialists). Skills matrix drives assignment logic.
+- - Capacity forecast: total_available_hours = (team_size × hours_per_person × % utilization) - contingency_buffer (typically 20%). Compare against test_case_count × avg_hours_per_case to flag over/under-allocation.
+- - Parallel execution: dependency graph (test DAG) identifies blocks and sequential constraints; tests without dependencies run concurrently. Monitor cycle time per dependency chain.
+- - SLA tracking (HARD GATE): real-time dashboards track blocker <2min, bug triage <30min, high-severity fix <4h, critical fix <1h SLAs. Breaches trigger escalation immediately.
+- - Issue triage: severity (Critical, High, Medium, Low, Trivial via impact × reproducibility matrix) + priority (business ranking, 1–5) + assignee (skill match + availability). Triage time ≤30min HARD GATE.
+- - Defect categorization: NEVER hardcode "Bug". Use defect-management-doctrine (Bug vs Defect vs Improvement per feature lifecycle) — triage severity independently of classification.
+- - Blocker detection rules: test execution hangs >2min, integration endpoint unavailable, fixture setup fails, environment instability detected. Auto-escalate immediately; do NOT retry silently.
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\test-management\SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
+> Source: `.agents\skills\test-management\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: test-planning
 
-**Purpose**: Create formal, ISQTB-compliant Test Plans (ISO/IEC/IEEE 29119) for any TMS: Jira Xray, Jira Native, Azure DevOps, or Notion.
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- ISQTB Foundation Level compliant: Test Plan is a formal 10-section document (Identification, Scope, Objectives, Approach, Resources, Schedule, Test Items, Deliverables, Entry/Exit Criteria, Risks) that GROUPS test cases and establishes strategy, distinct from individual Test Cases (TC) and Acceptance Test Plans (ATP). A Test Plan is REQUIRED for formal QA governance; ATP is OPTIONAL per story.
-- Agnóstic across TMS: same YAML format, same workflow, different export Systempters (Jira Xray Test Plan, Jira Native custom issue type, Azure DevOps Test Plan object, Notion database entry). No hardcoded TMS names. Configuration lives in project.yaml tracker.provider.
-- Fictional HU support: Test Plans with @fictional('ID') create NO TMS artifacts, cache locally at .context/business/fictional-test-plans/<hu-id>/, and seamlessly migrate to real TMS when re-run with a real Story key.
-- Manual TC design is baked in (precondition + steps with expected results + data). Derive via test-design-doctrine (EP, BVA, State-Transition per AC or risk assessment). Classification: Candidate (automate), Manual (human-only), Deferred (no test, strategy doc only).
-- Integration: reads existing TC ids from test-documentation (if any), links them to Test Plan; feeds Candidate TCs downstream to test-automation; outputs master traceability matrix (Story AC ↔ Test Cases ↔ Risks).
-- Phase 0 resume check (per agentic-qa-core session-management.md) MANDATORY. HU_TYPE detection before phase 0 (real vs fictional). No TMS operations for fictional HU.
+- ---
+- name: test-planning
+- description: "Create formal, ISQTB-compliant Test Plans (ISO/IEC/IEEE 29119) for any TMS: Jira Xray, Jira Native, Azure DevOps, or Notion. Design manual test cases, establish traceability to acceptance criteria, and produce production-ready Test Plan artifacts that can be immediately uploaded to your TMS or cached locally for fictional HU projects."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- complementary_categories: [tms, issue-tracker, qa-planning]
+- compact_rules: |
+- - ISQTB Foundation Level compliant: Test Plan is a formal 10-section document (Identification, Scope, Objectives, Approach, Resources, Schedule, Test Items, Deliverables, Entry/Exit Criteria, Risks) that GROUPS test cases and establishes strategy, distinct from individual Test Cases (TC) and Acceptance Test Plans (ATP). A Test Plan is REQUIRED for formal QA governance; ATP is OPTIONAL per story.
+- - Agnóstic across TMS: same YAML format, same workflow, different export Adapters (Jira Xray Test Plan, Jira Native custom issue type, Azure DevOps Test Plan object, Notion database entry). No hardcoded TMS names. Configuration lives in project.yaml tracker.provider.
+- - Fictional HU support: Test Plans with @fictional('ID') create NO TMS artifacts, cache locally at .context/business/fictional-test-plans/<hu-id>/, and seamlessly migrate to real TMS when re-run with a real Story key.
+- - Manual TC design is baked in (precondition + steps with expected results + data). Derive via test-design-doctrine (EP, BVA, State-Transition per AC or risk assessment). Classification: Candidate (automate), Manual (human-only), Deferred (no test, strategy doc only).
+- - Integration: reads existing TC ids from test-documentation (if any), links them to Test Plan; feeds Candidate TCs downstream to test-automation; outputs master traceability matrix (Story AC ↔ Test Cases ↔ Risks).
+- - Phase 0 resume check (per agentic-qa-core session-management.md) MANDATORY. HU_TYPE detection before phase 0 (real vs fictional). No TMS operations for fictional HU.
+- ---
+- **NEVER invoke `/sdd-*` skills from this workflow.** Test Planning is self-contained and does not chain SDD. If you need to refactor test-design patterns or test-data fixtures, exit this skill first and invoke `/framework-development` — which itself runs Plan → Code → Verify natively.
+- (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
 
-> Source: `.agents\skills\test-planning\SKILL.md` · phase: `unknown` · source: frontmatter `compact_rules` (verbatim)
+> Source: `.agents\skills\test-planning\SKILL.md` · phase: `unknown` · extraction strategy: B
 
 ---
 
 ## Skill: xray-cli
 
-**Purpose**: Xray Cloud test management via `bun xray` CLI: create/list tests, manage test executions and plans, import JUnit/Cucumber/Xray JSON resul...
+**Purpose**: (no description in frontmatter)
 
 **Compact Rules**:
-- Confirm the project is in Modality jira-xray. Resolution logic lives in `test-documentation/SKILL.md` §Phase 0.
-- If the project is in Modality jira-native (no Xray plugin) -> **do not use this skill**. Instead, load `/acli` — TMS operations map to native Jira issues (see `test-documentation/references/jira-setup.md`).
-- **Jira key**: `{{PROJECT_KEY}}-194` — resolved via Jira REST in-process. Requires Jira credentials configured (`auth login --jira-url --jira-email --jira-token` or the `JIRA_*` env vars).
-- **Numeric Xray issueId**: `1042389` — used as-is, no resolution call.
-- *Missing at Xray layer*: tests linked at the Jira layer but not registered with Xray. `--apply` re-attaches them.
-- *Missing at Jira layer*: tests registered with Xray but without a Jira issuelink. Reported only — sync never auto-deletes.
-- `~/.xray-cli/config.json` - Stored credentials and default project
-- `~/.xray-cli/token.json` - Cached auth token (24h validity)
-- **Xray credentials missing/broken** → Critical Rule #10 applies: STOP, name the
-- **Jira-layer operations only** (issue links, summaries, transitions, comments
-- **X1.** NEVER call `bun xray ...` directly from workflow skills (`sprint-testing`, `test-documentation`, `test-automation`, `regression-testing`). Workflow skills use `[TMS_TOOL]` pseudo-code and load `/xray-cli` — only this skill owns the literal CLI syntax.
-- **X2.** NEVER cache Xray bearer tokens beyond their 24h TTL. Stale tokens produce silent 401s mid-import that look like network blips; re-auth via `bun xray auth login` instead of catching the error.
-- **X3.** NEVER batch-import test results without first verifying the Test Plan / Test Execution keys exist in the target project. Orphan results get rejected and the whole import aborts — pre-check with `exec get` / `plan get`.
-- **X4.** NEVER hand-craft Xray JSON payloads (`testInfo`, `iterations`, `evidences`) outside `bun xray`. The CLI owns the canonical shape; drift from it breaks future schema migrations and silently mis-attributes evidence to the wrong run.
-- **X5.** NEVER run `bun xray import` or `bun xray backup restore` against production without `--dry-run` first. These commands write irreversibly across hundreds of TCs and runs — preview the diff before applying.
+- ---
+- name: xray-cli
+- description: "Xray Cloud test management via `bun xray` CLI: create/list tests, manage test executions and plans, import JUnit/Cucumber/Xray JSON results, update run statuses, back up and restore projects, link defects. Triggers on: create a test in Xray, import test results to Xray, list Xray executions, update run status, backup Xray project, restore Xray tests, link defect to run, sync tests, Xray auth login. Do NOT use for: writing automated tests (test-automation); documenting test cases or ROI analysis (test-documentation); running CI regression suites (regression-testing); browser automation (playwright-cli)."
+- license: MIT
+- compatibility: [claude-code, copilot, cursor, codex, opencode]
+- allowed-tools: Bash(bun xray:*)
+- complementary_categories: [tms]
+- ---
+- This skill owns `[TMS_TOOL]` **only in Modality jira-xray** (Jira Cloud + Xray plugin installed). Before invoking any command from this skill:
+- 1. Confirm the project is in Modality jira-xray. Resolution logic lives in `test-documentation/SKILL.md` §Phase 0.
+- 2. If the project is in Modality jira-native (no Xray plugin) -> **do not use this skill**. Instead, load `/acli` — TMS operations map to native Jira issues (see `test-documentation/references/jira-setup.md`).
+- Agents arriving here from a `[TMS_TOOL] ...` pseudocode block without having resolved modality first should pause and consult the modality resolver before proceeding.
+- bun xray auth status
+- bun xray auth login --client-id ABC123 --client-secret xyz789
+- bun xray test list --project DEMO
 - (truncated — read full SKILL.md for the rest)
 
 **Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).

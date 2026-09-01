@@ -37,7 +37,7 @@ Genai-testing already covers OWASP LLM in depth; this skill adds web, API, mobil
 - **Test design**: apply ISTQB security patterns (boundary value, error guessing, equivalence partitioning) to each OWASP class.
 - **Automated + manual**: Layer 1 (automated code scan) + Layer 2 (dynamic test harness) + Layer 3 (manual pen test). Use Layers 1-2 in CI, Layer 3 on audit gates.
 - **Compliance mapping**: each test case maps to OWASP + ISO 27001 + PCI-DSS/HIPAA/SOC2 if required.
-- **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Systempter pattern allows swapping.
+- **Framework-agnostic**: web (Selenium/Playwright), API (curl/Postman), mobile (Appium), LLM (custom evaluators). Adapter pattern allows swapping.
 - **Negative testing**: every OWASP test is adversarial (attacker POV), not just happy-path validation.
 
 **Readiness gates:**

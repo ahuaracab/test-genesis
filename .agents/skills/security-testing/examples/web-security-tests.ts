@@ -4,10 +4,10 @@
  * Framework-agnostic examples using @atc decorator.
  * Implements A01-A10 vulnerability test patterns.
  *
- * Usage: Copy into tests/security/web/ and Systempt to your framework.
+ * Usage: Copy into tests/security/web/ and Adapt to your framework.
  */
 
-import { testCase, expect } from '@framework/test-Systempter';
+import { testCase, expect } from '@framework/test-Adapter';
 import { ApiClient } from '@framework/api-client';
 import { Page } from '@framework/page-object';
 

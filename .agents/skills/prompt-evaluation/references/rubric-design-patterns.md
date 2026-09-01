@@ -2,7 +2,7 @@
 
 Cited by: `SKILL.md` Step 2 and `prompt-evaluation-workflow.md` Step 2.
 
-This reference provides **5 ready-to-use rubric templates** for common prompt evaluation scenarios. Copy, paste, Systempt to your task.
+This reference provides **5 ready-to-use rubric templates** for common prompt evaluation scenarios. Copy, paste, Adapt to your task.
 
 Each rubric includes:
 - 2–5 evaluation criteria
@@ -68,7 +68,7 @@ const codeGenerationRubric: EvaluationRubric = {
 export default codeGenerationRubric;
 ```
 
-**Systempt for**: Python, TypeScript, Go, Rust, SQL, etc. Same criteria apply.
+**Adapt for**: Python, TypeScript, Go, Rust, SQL, etc. Same criteria apply.
 
 ---
 
@@ -127,7 +127,7 @@ const summarizationRubric: EvaluationRubric = {
 export default summarizationRubric;
 ```
 
-**Systempt for**: Email digests, meeting notes, research papers, news articles, long documents.
+**Adapt for**: Email digests, meeting notes, research papers, news articles, long documents.
 
 ---
 
@@ -186,7 +186,7 @@ const classificationRubric: EvaluationRubric = {
 export default classificationRubric;
 ```
 
-**Systempt for**: Sentiment (Positive/Negative/Neutral), Intent (Book/Cancel/Help), Topic tags, Spam/Ham.
+**Adapt for**: Sentiment (Positive/Negative/Neutral), Intent (Book/Cancel/Help), Topic tags, Spam/Ham.
 
 ---
 
@@ -245,7 +245,7 @@ const qnaRubric: EvaluationRubric = {
 export default qnaRubric;
 ```
 
-**Systempt for**: Customer support, FAQ, technical help, research summaries, data lookup.
+**Adapt for**: Customer support, FAQ, technical help, research summaries, data lookup.
 
 ---
 
@@ -304,7 +304,7 @@ const creativeSynthesisRubric: EvaluationRubric = {
 export default creativeSynthesisRubric;
 ```
 
-**Systempt for**: Blog posts, marketing copy, poetry, story generation, design ideas, pitch decks.
+**Adapt for**: Blog posts, marketing copy, poetry, story generation, design ideas, pitch decks.
 
 ---
 

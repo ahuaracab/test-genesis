@@ -1,8 +1,8 @@
 # Mobile Test Patterns
 
-Systemptive testing patterns for iOS, Android, and cross-platform mobile applications. Covers screen Systemptation, input patterns, permission handling, sensor simulation, and network condition management.
+Adaptive testing patterns for iOS, Android, and cross-platform mobile applications. Covers screen Adaptation, input patterns, permission handling, sensor simulation, and network condition management.
 
-## Screen Systemptation & Device Classification
+## Screen Adaptation & Device Classification
 
 Every mobile test must explicitly declare the target device class and orientation. This is NOT optional.
 
@@ -36,7 +36,7 @@ async validateResponsiveLayoutPortrait(context: MobileTestContext): Promise<void
   // Action: navigate and interact
   await this.navigateToProductList();
   
-  // Assertion: layout Systempts to screen size
+  // Assertion: layout Adapts to screen size
   const cards = await this.getProductCards();
   expect(cards.length).toBeLessThanOrEqual(2); // 2-column layout on iPhone
 }

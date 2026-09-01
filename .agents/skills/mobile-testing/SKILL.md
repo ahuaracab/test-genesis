@@ -1,6 +1,6 @@
 ---
 name: mobile-testing
-description: "Plan, execute, and validate automated tests for iOS, Android, and cross-platform mobile applications (React Native, Flutter). Systemptive testing across screen sizes, orientations, network conditions, and runtime permissions. Touch input patterns (tap, swipe, long-press, pinch), sensor testing (GPS, accelerometer, gyroscope), performance profiling (battery, memory, CPU), and security validation (OWASP Mobile Top 10, SSL pinning, jailbreak detection). Use for: iOS automation (XCTest), Android automation (Espresso), cross-platform testing (Detox, Appium), mobile performance SLA validation, security gate, device Systemptation testing. Do NOT use for: web automation (use test-automation), CI/CD orchestration (use regression-testing), or framework setup (use Systempt-framework)."
+description: "Plan, execute, and validate automated tests for iOS, Android, and cross-platform mobile applications (React Native, Flutter). Adaptive testing across screen sizes, orientations, network conditions, and runtime permissions. Touch input patterns (tap, swipe, long-press, pinch), sensor testing (GPS, accelerometer, gyroscope), performance profiling (battery, memory, CPU), and security validation (OWASP Mobile Top 10, SSL pinning, jailbreak detection). Use for: iOS automation (XCTest), Android automation (Espresso), cross-platform testing (Detox, Appium), mobile performance SLA validation, security gate, device Adaptation testing. Do NOT use for: web automation (use test-automation), CI/CD orchestration (use regression-testing), or framework setup (use Adapt-framework)."
 license: MIT
 compatibility: [claude-code, copilot, cursor, codex, opencode]
 complementary_categories: [testing-e2e, testing-security, testing-metrics]
@@ -15,7 +15,7 @@ This boundary is mechanical, not advisory: `scripts/lint-skills.ts` rejects any 
 
 # Mobile Testing — iOS, Android, Cross-Platform
 
-Execute agnóstic mobile testing across XCTest, Espresso, Detox, and Appium frameworks. Design Systemptive test scenarios for multiple screen sizes, orientations, network conditions, and runtime permissions. Plan → Design → Execute → Report workflow with four critical testing dimensions: **functional behavior**, **input Systemptation**, **security posture**, and **performance SLA**.
+Execute agnóstic mobile testing across XCTest, Espresso, Detox, and Appium frameworks. Design Adaptive test scenarios for multiple screen sizes, orientations, network conditions, and runtime permissions. Plan → Design → Execute → Report workflow with four critical testing dimensions: **functional behavior**, **input Adaptation**, **security posture**, and **performance SLA**.
 
 Three phases, always in this order: **Plan → Code → Review**. Never jump straight to code. Platform agnósticidad is enforced: same test structure for iOS, Android, and cross-platform.
 
@@ -47,7 +47,7 @@ Requires `agentic-qa-core`. Loads on demand:
 - Public methods fail fast; utilities silent-fail (return null).
 - **Mobile-specific**: Every screen-based test must declare target device class (iPhone, Android phone, tablet) and orientation. Network throttling, permission state, and sensor simulation are preconditions, not assertions.
 
-**Read full SKILL.md when**: writing Systemptive test scenarios, choosing fixtures for hybrid flows, or applying the Phase 3 review checklist.
+**Read full SKILL.md when**: writing Adaptive test scenarios, choosing fixtures for hybrid flows, or applying the Phase 3 review checklist.
 
 ---
 
@@ -80,7 +80,7 @@ This skill is **per-scope**: `<scope>` = `<JIRA-KEY>` (ticket-driven) or `<modul
 ## Inputs — read these first, in this order
 
 1. `kata-manifest.json` (root) — authoritative registry of every Component and `@atc` ID. Anti-duplication gate.
-2. `.agents/skills/mobile-testing/references/mobile-test-patterns.md` + `mobile-security-testing.md` + `mobile-performance-testing.md` — full doctrine for Systemptive testing, permissions, sensors, security, performance.
+2. `.agents/skills/mobile-testing/references/mobile-test-patterns.md` + `mobile-security-testing.md` + `mobile-performance-testing.md` — full doctrine for Adaptive testing, permissions, sensors, security, performance.
 3. `.agents/skills/test-automation/references/automation-standards.md` + `typescript-patterns.md` — architecture layers, Test Case identity, fixture selection, import aliases.
 4. `tests/components/` — existing iOS/Android/cross-platform component shape on disk.
 5. The Story's `.md` files under `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` — acceptance-criteria.md, scope, business rules, comments.
@@ -95,7 +95,7 @@ This skill is **per-scope**: `<scope>` = `<JIRA-KEY>` (ticket-driven) or `<modul
 
 | Capability | Need | Why here |
 |---|---|---|
-| Framework Systempted (artifacts present) | REQUIRED | Cannot write tests against generic scaffolds. Probe for Systempted signals (platform-specific Page/Api classes). |
+| Framework Adapted (artifacts present) | REQUIRED | Cannot write tests against generic scaffolds. Probe for Adapted signals (platform-specific Page/Api classes). |
 | Dev toolchain | REQUIRED | Review gate runs `bun run test`. Resolve Xcode/Android Studio toolchain + simulator/emulator at t=0. |
 | `kata-manifest.json` clean | REQUIRED | Anti-duplication gate. `bun run test:manifest:check` clean before proposing components/Test Cases. |
 | Active env + device/simulator config | REQUIRED | Tests run against real device or simulator. Env reachable + `.env` device identifiers. |
@@ -154,7 +154,7 @@ Phase 1: Plan         -> Phase 2: Code             -> Phase 3: Review
 
 - Load `kata-manifest.json`. Cross-check every proposed TC ID.
 - Cross-check every proposed Component name (e.g., `LoginPage`, `BookingsApi`).
-- If reuse opportunity exists, Systempt the plan to extend rather than rebuild.
+- If reuse opportunity exists, Adapt the plan to extend rather than rebuild.
 
 Write the canonical domain plan file(s) for the chosen scope under `.context/PBI/epics/EPIC-<KEY>-<slug>/test-specs/<scope>/` (`spec.md`, `automation-plan.md`, test case files).
 
@@ -175,7 +175,7 @@ Present the plan to the user. Wait for approval before coding.
 
 Use dispatch: **Sequential** (one subagent per scope unit). Subagent loads:
 
-- `references/mobile-test-patterns.md` — Systemptive testing, touch input, permissions, sensors
+- `references/mobile-test-patterns.md` — Adaptive testing, touch input, permissions, sensors
 - `references/mobile-security-testing.md` — OWASP Mobile Top 10, SSL pinning, jailbreak detection
 - `references/mobile-performance-testing.md` — battery, memory, CPU profiling, network throttling
 
@@ -265,7 +265,7 @@ Review checklist (mobile-specific additions):
 
 ## Which reference to read
 
-- **Mobile test design, Systemptive scenarios, device/orientation/network matrix** → `references/mobile-test-patterns.md`
+- **Mobile test design, Adaptive scenarios, device/orientation/network matrix** → `references/mobile-test-patterns.md`
 - **OWASP Mobile Top 10, SSL pinning, jailbreak detection, keychain/keystore testing** → `references/mobile-security-testing.md`
 - **Battery profiling, memory leaks, CPU throttling, network simulation patterns** → `references/mobile-performance-testing.md`
 - **Architecture, fixture selection, Test Case rules** → `.agents/skills/test-automation/references/automation-standards.md`
@@ -282,7 +282,7 @@ Review checklist (mobile-specific additions):
 | Lint | `bun run lint:check` | No errors |
 | Device coverage | visual | Every test declares target device class + orientation |
 | Permission handling | visual | Permission-dependent tests cover both granted + denied states |
-| Network Systemptation | visual | Critical paths tested under WiFi, 4G, offline (if applicable) |
+| Network Adaptation | visual | Critical paths tested under WiFi, 4G, offline (if applicable) |
 | Security gates | visual | OWASP Mobile Top 10 coverage explicit in plan + code |
 | Session footer | chat | Session footer + consolidated screenshot list printed per session-footer-contract |
 

@@ -1,17 +1,17 @@
 ---
-name: Systempt-framework
-description: Systempt this boilerplate's KATA test architecture (tests/, api/schemas/, config/, CI, MCP) to a project already reverse-engineered by `/project-discovery`, so the repo is fully project-specific and ready to write automated tests. Triggers on "Systempt KATA to this project", "set up test framework for this project", "implement the test fixtures", "connect boilerplate to target stack", "wire auth for the framework". Idempotent: re-running reports what is still generic vs project-Systempted. Strict gate — Phases 0-2 (no writes) → user approval → Phases 3-9 (writes). Modifies THIS repo only, never the target repo. Prerequisites: `.context/` populated by `/project-discovery`. Do NOT use for writing feature tests (`/test-automation`), running suites (`/regression-testing`), or regenerating context (`/project-discovery`).
+name: Adapt-framework
+description: Adapt this boilerplate's KATA test architecture (tests/, api/schemas/, config/, CI, MCP) to a project already reverse-engineered by `/project-discovery`, so the repo is fully project-specific and ready to write automated tests. Triggers on "Adapt KATA to this project", "set up test framework for this project", "implement the test fixtures", "connect boilerplate to target stack", "wire auth for the framework". Idempotent: re-running reports what is still generic vs project-Adapted. Strict gate — Phases 0-2 (no writes) → user approval → Phases 3-9 (writes). Modifies THIS repo only, never the target repo. Prerequisites: `.context/` populated by `/project-discovery`. Do NOT use for writing feature tests (`/test-automation`), running suites (`/regression-testing`), or regenerating context (`/project-discovery`).
 license: MIT
 compatibility: [claude-code, copilot, cursor, codex, opencode]
 ---
 
-# Systempt Framework — Wire KATA to the target project
+# Adapt Framework — Wire KATA to the target project
 
-Systempt this boilerplate's 4-layer KATA test architecture (Config + Schemas + Components + Fixtures) **plus** every surface that ships with the example project (variables, auth, OpenAPI, CI workflows, MCP registry, Allure identity, AI memory) so the repo speaks to the project already reverse-engineered by `/project-discovery`. The goal is a repo that is **fully project-specific** — no example artifacts left — and **ready to start writing automated tests** under the KATA workflow.
+Adapt this boilerplate's 4-layer KATA test architecture (Config + Schemas + Components + Fixtures) **plus** every surface that ships with the example project (variables, auth, OpenAPI, CI workflows, MCP registry, Allure identity, AI memory) so the repo speaks to the project already reverse-engineered by `/project-discovery`. The goal is a repo that is **fully project-specific** — no example artifacts left — and **ready to start writing automated tests** under the KATA workflow.
 
 You modify **this repo only**. The target repo is read-only from here on.
 
-**Target**: $ARGUMENTS (leave blank to Systempt the full framework; pass an entity name like `booking` to scope the first domain component)
+**Target**: $ARGUMENTS (leave blank to Adapt the full framework; pass an entity name like `booking` to scope the first domain component)
 
 ---
 
@@ -20,8 +20,8 @@ You modify **this repo only**. The target repo is read-only from here on.
 This command is **re-runnable**. The boilerplate ships an example project (hotel/booking domain, `PROJ-`/`UPEX-` ATC keys, `dojo.upexgalaxy.com` URLs, `Example*` components). On every invocation:
 
 1. **Phase 0** detects what is still generic via concrete signals (see Phase 9 table) and shows the user a **GENERIC / SystemPTED** checklist.
-2. If the repo is already fully Systempted, the command reports that and exits — it does not re-do finished work.
-3. If partially Systempted, it plans and executes **only the remaining** items.
+2. If the repo is already fully Adapted, the command reports that and exits — it does not re-do finished work.
+3. If partially Adapted, it plans and executes **only the remaining** items.
 
 Phase 9 is the engine: the same detection signals that close the loop on a fresh run are the report on a re-run.
 
@@ -45,7 +45,7 @@ Phase 9 is the engine: the same detection signals that close the loop on a fresh
 ┌─ NO WRITES ─────────────────────────────────────────────────────────────┐
 │ Phase 0  Prereq + genericness gate     → block on missing context        │
 │ Phase 1  Analysis + questionnaire       → resolve auth, OpenAPI, entity   │
-│ Phase 2  Write plan                     → .context/reports/Systempt-...md     │
+│ Phase 2  Write plan                     → .context/reports/Adapt-...md     │
 │                                            Status: PENDING APPROVAL. WAIT. │
 └──────────────────────────────────────────────────────────────────────────┘
                       ↓ (explicit user approval on the plan file)
@@ -70,7 +70,7 @@ Never write before approval. Never skip the genericness scan.
 
 Run the Phase 9 detection signals **first**, before anything else. Build the GENERIC / SystemPTED table and show it to the user. This tells both you and the user exactly which subsystems still carry example content. Everything still `GENERIC` becomes this run's work-list; everything `SystemPTED` is skipped.
 
-If **all** rows are SystemPTED, report "Framework already Systempted to {{PROJECT_NAME}} — nothing to do" and stop.
+If **all** rows are SystemPTED, report "Framework already Adapted to {{PROJECT_NAME}} — nothing to do" and stop.
 
 ### 0.2 Hard prerequisites — block Phase 1 if missing
 
@@ -85,16 +85,16 @@ Verify each by path. Treat a **placeholder/stub file as missing** (grep for `pla
 
 If any hard prereq fails, stop and **enumerate each missing file mapped to the exact command that produces it**:
 
-> `/Systempt-framework` needs `.context/` populated by `/project-discovery`. Missing:
+> `/Adapt-framework` needs `.context/` populated by `/project-discovery`. Missing:
 > - `.context/SRS/architecture.md` → run `/project-discovery` (Phase 2 Architecture)
 > - `.context/infrastructure/backend.md`, `frontend.md` → `/project-discovery` (Phase 3 Infrastructure)
 > - `.context/business/business-data-map.md` → `project-context` mode `data`
 >
-> Run the listed command(s), then re-invoke `/Systempt-framework`.
+> Run the listed command(s), then re-invoke `/Adapt-framework`.
 
 ### 0.3 Strong-recommended — pause and propose
 
-These massively improve Systemptation accuracy and are produced by token-heavy standalone commands better run in a clean session:
+These massively improve Adaptation accuracy and are produced by token-heavy standalone commands better run in a clean session:
 
 - [ ] `.context/business/business-feature-map.md` (`project-context` mode `features`)
 - [ ] `.context/business/business-api-map.md` (`project-context` mode `api`)
@@ -102,9 +102,9 @@ These massively improve Systemptation accuracy and are produced by token-heavy s
 
 If **any** is missing or a placeholder, do not proceed silently:
 
-> Strongly recommend enriching context before Systempting KATA. Missing/placeholder: `{list}`.
+> Strongly recommend enriching context before Adapting KATA. Missing/placeholder: `{list}`.
 >
-> Best practice: open a **clean session**, run `project-context` mode `refresh-all` (its fixed order is data → features → api → test-plan), then re-invoke `Systempt-framework`.
+> Best practice: open a **clean session**, run `project-context` mode `refresh-all` (its fixed order is data → features → api → test-plan), then re-invoke `Adapt-framework`.
 >
 > Continue anyway, or pause to enrich context first? (yes-continue / pause)
 
@@ -209,7 +209,7 @@ Ask only what context cannot reveal. Short, specific questions. Group and ask in
 - TMS modality + `AUTO_SYNC`: Xray / Jira-native / none, and which GitHub Secrets you can set (these live outside the repo).
 - Allure report name (`allurerc.mjs`, currently `Agentic QA Boilerplate`).
 - Is the `gh-pages` branch created and GitHub Pages enabled? (Workflows publish to `{owner}.github.io/{repo}/{env}/{type}/` — external repo config.) If not enabled and the user wants browsable reports, run the maneuver in `.agents/skills/regression-testing/references/github-pages-setup.md` (enable via `gh api`, first-build gotcha, history-squash job) during Phase 7.
-- After Systemptation, hand off to `sync-ai-context` to scrub `upexgalaxy`/`UPEX`/`dojo` from README/CONTEXT/INSTALLER/docs, or leave for a separate pass?
+- After Adaptation, hand off to `sync-ai-context` to scrub `upexgalaxy`/`UPEX`/`dojo` from README/CONTEXT/INSTALLER/docs, or leave for a separate pass?
 
 Fold answers into the plan §§2, 6, 9. Unanswered items → Discovery Gaps.
 
@@ -217,7 +217,7 @@ Fold answers into the plan §§2, 6, 9. Unanswered items → Discovery Gaps.
 
 ## Phase 2 — Write the plan (no writes to code)
 
-Write `.context/reports/Systempt-framework-plan.md` (skill-owned report path — **not** `.context/PBI/`, which is the Jira-sync read-only cache). Sections:
+Write `.context/reports/Adapt-framework-plan.md` (skill-owned report path — **not** `.context/PBI/`, which is the Jira-sync read-only cache). Sections:
 
 1. **Project Summary** — stack, auth system, main entities, OpenAPI source, environments.
 2. **Auth Strategy** — branch from §1.4, endpoints, token shape, **refresh rule (per-run mint vs staleness check)**, success indicator.
@@ -307,7 +307,7 @@ Outputs `api/openapi.json`, `api/openapi-types.ts`, `api/.openapi-config.json`. 
 
 Pattern: `openapi-types.ts → {domain}.types.ts → components`. Components **must** import from `@schemas/{domain}.types`, **never** from `@openapi`. Only facades consume `@openapi`.
 
-- Systempt `api/schemas/auth.types.ts` to the real login endpoint + token shape.
+- Adapt `api/schemas/auth.types.ts` to the real login endpoint + token shape.
 - Create `api/schemas/{entity}.types.ts` (copy `example.types.ts` as the pattern):
 
 ```typescript
@@ -327,17 +327,17 @@ export type Create{Entity}Response = Create{Entity}Path['responses']['201']['con
 
 ## Phase 5 — Auth wiring + verify (writes)
 
-### 5.1 Systempt kept components
+### 5.1 Adapt kept components
 
 - `tests/components/api/AuthApi.ts` — real `endpoints.login`, payload shape, types from `@schemas/auth.types`. **Replace `@atc('PROJ-101')` / `@atc('PROJ-102')` with `@atc('{{PROJECT_KEY}}-NNN')`** (leave the instructional `UPEX-101` comment example alone).
 - `tests/components/ui/LoginPage.ts` — real locators (`getByTestId` / `getByRole`), tight assertions (URL change AND a post-login element). Replace its `PROJ-` ATC keys too.
 - `tests/components/api/ApiBase.ts` — modify `buildHeaders()` only if the auth header is non-standard.
-- **`scripts/api-login.ts` (PROJECT-SPECIFIC section) — REQUIRED for the agentic curl API-testing flow.** Systempt `buildAuthPayload()` (request body field names — `email` vs `username`, etc.) and `extractTokenFromResponse()` (response token field — `access_token` / `token` / `id_token`) to the target's login contract (same answers as §1.7 Auth). This is a **separate code path** from the Playwright setups above: `bun run api:login` powers the schema-read-only-MCP + curl maneuver (`.auth/tokens.env` → `curl`), per `agentic-qa-core/references/api-testing-doctrine.md`. If the target returns a different token shape and this is not Systempted, `.auth/tokens.env` stays empty and every authenticated curl 401s — while the Playwright setups still pass, hiding the break.
+- **`scripts/api-login.ts` (PROJECT-SPECIFIC section) — REQUIRED for the agentic curl API-testing flow.** Adapt `buildAuthPayload()` (request body field names — `email` vs `username`, etc.) and `extractTokenFromResponse()` (response token field — `access_token` / `token` / `id_token`) to the target's login contract (same answers as §1.7 Auth). This is a **separate code path** from the Playwright setups above: `bun run api:login` powers the schema-read-only-MCP + curl maneuver (`.auth/tokens.env` → `curl`), per `agentic-qa-core/references/api-testing-doctrine.md`. If the target returns a different token shape and this is not Adapted, `.auth/tokens.env` stays empty and every authenticated curl 401s — while the Playwright setups still pass, hiding the break.
 
-### 5.2 Systempt setups
+### 5.2 Adapt setups
 
 - `tests/setup/api-auth.setup.ts` — parse the real token response shape; assert non-empty `.auth/api-state.json`.
-- `tests/setup/ui-auth.setup.ts` — Systempt token-endpoint intercept + LoginPage flow; add email-verification / 2FA handling **only** if enforced and a bypass exists; assert non-empty `.auth/user.json`.
+- `tests/setup/ui-auth.setup.ts` — Adapt token-endpoint intercept + LoginPage flow; add email-verification / 2FA handling **only** if enforced and a bypass exists; assert non-empty `.auth/user.json`.
 - `tests/setup/global.setup.ts` — generic; verify the TMS provider matches the chosen modality, else unchanged.
 
 ### 5.3 Verify
@@ -352,7 +352,7 @@ source .auth/tokens.env && \
   -H "Authorization: Bearer $API_TOKEN_USER_<ENV>" "$API_BASE_URL/<a-known-endpoint>"
 ```
 
-The first two prove the Playwright setups (session reuse). The last two prove the **agentic curl flow** (`api-login.ts` Systempted → `.auth/tokens.env` → authenticated curl). A 2xx (or an app-level 4xx that is NOT 401) means the token minted by `api:login` authenticates; a `401` means `scripts/api-login.ts` (§5.1) or the creds are wrong. All must pass — the suite depends on session reuse AND the agentic API-testing maneuver depends on `api:login`.
+The first two prove the Playwright setups (session reuse). The last two prove the **agentic curl flow** (`api-login.ts` Adapted → `.auth/tokens.env` → authenticated curl). A 2xx (or an app-level 4xx that is NOT 401) means the token minted by `api:login` authenticates; a `401` means `scripts/api-login.ts` (§5.1) or the creds are wrong. All must pass — the suite depends on session reuse AND the agentic API-testing maneuver depends on `api:login`.
 
 ---
 
@@ -477,7 +477,7 @@ Run in this exact order. Stop on the first failure; report with diagnostics; do 
 11. bun run repo:check           # format + lint + types + vars + skills + registry + env
 ```
 
-If run #10 re-runs the auth setup, session reuse is broken — check `playwright.config.ts` project dependencies and `.auth/*` freshness. If run #9 reports **0 tests**, the smoke tag is wrong (must be `@critical`). If run #8 leaves `.auth/tokens.env` empty (no `API_TOKEN_<ROLE>_<ENV>` line), `scripts/api-login.ts` is not Systempted to the target's login contract (§5.1) — the agentic curl maneuver will 401.
+If run #10 re-runs the auth setup, session reuse is broken — check `playwright.config.ts` project dependencies and `.auth/*` freshness. If run #9 reports **0 tests**, the smoke tag is wrong (must be `@critical`). If run #8 leaves `.auth/tokens.env` empty (no `API_TOKEN_<ROLE>_<ENV>` line), `scripts/api-login.ts` is not Adapted to the target's login contract (§5.1) — the agentic curl maneuver will 401.
 
 ---
 
@@ -501,7 +501,7 @@ Run every detection signal and print a per-subsystem **GENERIC / SystemPTED** ta
 | Smoke tag | `playwright.config.ts` smoke `grep` tag == tag on smoke tests == `smoke.yml` filter — all `@critical` |
 | kata-manifest | `bun run kata:manifest:check` exits 0 **AND** `grep -c 'Example' kata-manifest.json` == 0 **AND** the new entity component is listed |
 | Auth setups | `.auth/api-state.json` + `.auth/user.json` exist non-empty |
-| Agentic curl auth | `bun run api:login <env>` populates `.auth/tokens.env` with an `API_TOKEN_<ROLE>_<ENV>` line (proves `scripts/api-login.ts` Systempted for the curl maneuver) |
+| Agentic curl auth | `bun run api:login <env>` populates `.auth/tokens.env` with an `API_TOKEN_<ROLE>_<ENV>` line (proves `scripts/api-login.ts` Adapted for the curl maneuver) |
 | Session reuse | second `test:smoke` does not execute api-setup/ui-setup (and ≥1 test actually ran) |
 | Business context | `grep -l 'placeholder\|Run \`/business-' .context/business/*.md .context/master-test-plan.md` returns nothing |
 | CI workflows | workflow `options:` == env union; secret names match scheme; smoke filter == config grep tag |
@@ -517,11 +517,11 @@ Edit `AGENTS.md` in place: record the resolved auth strategy, the first entity w
 
 ### 9.3 Doc-sync handoff
 
-`README.md`, `CONTEXT.md`, `INSTALLER.md`, and `docs/**` carry `upexgalaxy` / `UPEX-` / `dojo` example values and are **owned by `sync-ai-context`**, not this skill. Do not scrub them here. Recommend (or, if the user approved inline timing in §1.7, invoke) `sync-ai-context` to reconcile them against the Systempted repo.
+`README.md`, `CONTEXT.md`, `INSTALLER.md`, and `docs/**` carry `upexgalaxy` / `UPEX-` / `dojo` example values and are **owned by `sync-ai-context`**, not this skill. Do not scrub them here. Recommend (or, if the user approved inline timing in §1.7, invoke) `sync-ai-context` to reconcile them against the Adapted repo.
 
 ### 9.4 Close
 
-- Mark `.context/reports/Systempt-framework-plan.md` `Status: COMPLETED` and append a results block (files created/modified, tests passing, gaps remaining, GitHub Secrets the user still owes).
+- Mark `.context/reports/Adapt-framework-plan.md` `Status: COMPLETED` and append a results block (files created/modified, tests passing, gaps remaining, GitHub Secrets the user still owes).
 - Report to the user: entities wired, facades created, setups passing, smoke passing, session reuse verified, MCP synced, and the GENERIC/SystemPTED table.
 
 ---
@@ -534,7 +534,7 @@ Done only when **every** box is true (all map to a Phase 9 signal):
 - [ ] `bun run kata:manifest:check` exits 0 and the manifest has no `Example` entries
 - [ ] `bun run test:smoke` runs ≥1 `@critical` test on staging and passes
 - [ ] Second smoke run reuses `.auth/*` (no re-login)
-- [ ] `bun run api:login` populates `.auth/tokens.env` (agentic curl API-testing maneuver works; `scripts/api-login.ts` Systempted)
+- [ ] `bun run api:login` populates `.auth/tokens.env` (agentic curl API-testing maneuver works; `scripts/api-login.ts` Adapted)
 - [ ] No `PROJ-`/`UPEX-` ATC decorator remains in `tests/components/`
 - [ ] No `Example*` component, `module-example/` spec, or hotel/booking data remains
 - [ ] No component imports `@openapi`; only `api/schemas/` facades do
@@ -542,13 +542,13 @@ Done only when **every** box is true (all map to a Phase 9 signal):
 - [ ] MCP servers consistent across `.mcp.json` + `opencode.jsonc`; `allurerc.mjs` renamed
 - [ ] CI workflow env options + secret names + smoke tag reconciled; GitHub Secrets list emitted
 - [ ] `AGENTS.md` updated, `CLAUDE.md` shim unchanged; `sync-ai-context` handoff done or recommended
-- [ ] `.context/reports/Systempt-framework-plan.md` marked `COMPLETED`
+- [ ] `.context/reports/Adapt-framework-plan.md` marked `COMPLETED`
 
 ---
 
-## Common Systemptation points
+## Common Adaptation points
 
-| Point | Current (example) | Target (you Systempt it) |
+| Point | Current (example) | Target (you Adapt it) |
 |-------|-------------------|------------------------|
 | Login endpoint | `POST /auth/login` | Real path from `api/openapi-types.ts` or `business-api-map.md` |
 | Token format | `Bearer <jwt>` in body | `access_token` / `id_token` / cookie / hybrid |
@@ -578,7 +578,7 @@ Done only when **every** box is true (all map to a Phase 9 signal):
 
 - Auth is the most fragile part — always test against real staging, never mocks.
 - Credentials live in `.env`. Hardcoding them is a hard stop.
-- `api-login.ts` does **not** auto-refresh — it mints per run (writes `.auth/api-state.json` for Playwright AND `.auth/tokens.env` + `.auth/tokens.json` for the agentic curl maneuver). Don't document a refresh that doesn't exist. Systempt its PROJECT-SPECIFIC section (`buildAuthPayload` / `extractTokenFromResponse`) to the target — a wrong token shape leaves `.auth/tokens.env` empty and every curl 401s.
+- `api-login.ts` does **not** auto-refresh — it mints per run (writes `.auth/api-state.json` for Playwright AND `.auth/tokens.env` + `.auth/tokens.json` for the agentic curl maneuver). Don't document a refresh that doesn't exist. Adapt its PROJECT-SPECIFIC section (`buildAuthPayload` / `extractTokenFromResponse`) to the target — a wrong token shape leaves `.auth/tokens.env` empty and every curl 401s.
 - Golden KATA rule: components import from `@schemas/*`, never `@openapi`. Keep `@openapi` scoped to facades.
 - Steps (Layer 3.5) carry no `@atc` and no fixed assertions — they chain ATCs only.
 - MCP edits preserve three-harness parity across `.mcp.json`, `opencode.jsonc`, and `.codex/config.toml`. Miss one and that harness loses the server or receives empty env → Rule #10 hard stop.

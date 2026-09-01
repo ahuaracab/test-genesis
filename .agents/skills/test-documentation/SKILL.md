@@ -172,32 +172,34 @@ Critical resume case: Phase 3 parallel bulk create interrupted mid-batch. The `p
 
 ## Phase 0 — Resolve TMS modality (mandatory gate)
 
-Every project runs in one of two modalities. Resolve it **before** Phase 1. The same ATP/ATR/TC concepts have **different containers** in each mode.
+Every project runs in one of four modalities. Resolve it **before** Phase 1. The same ATP/ATR/TC concepts have **different containers** in each mode.
 
 ### The question you MUST answer first
 
 ```
-Does this project have Xray installed and licensed on Jira?
-  A. Yes -> Modality jira-xray
-  B. No  -> Modality jira-native (no Xray)
+Which TMS is the project using?
+  A. Jira with Xray plugin   -> Modality jira-xray
+  B. Jira without Xray       -> Modality jira-native
+  C. Notion                  -> Modality notion
+  D. Azure DevOps            -> Modality azure-devops
 ```
 
 ### How to resolve it without asking (in order)
 
-1. Check `AGENTS.md` for `{{TMS_CLI}}`. Value `bun xray` (or any Xray CLI) -> **Modality jira-xray**. Value is unset, `acli`-only, or `{{TMS_CLI}}` matches `{{ISSUE_TRACKER_CLI}}` -> **Modality jira-native**.
-2. If `AGENTS.md` is ambiguous, look for a `.context/master-test-plan.md` line such as `TMS: Xray on Jira` or `TMS: Jira native`.
-3. If still ambiguous, list existing issue types in the project via `[TMS_ADAPTER] List issue types`. If the project exposes `Test Plan` / `Test Execution` / `Test Set` / `Pre-Condition`, it is **Modality jira-xray**. Otherwise **Modality jira-native**.
+1. Check `config/variables.ts` for `TMS_PROVIDER` or `.env` for `config.tms.provider`. Match the value to the modality above.
+2. If `config.tms.provider` is unset, check `AGENTS.md` for `{{TMS_TOOL}}`. Value contains `xray` -> **Modality jira-xray**. Value is `acli` or Jira-only -> **Modality jira-native**. Value is `notion` -> **Modality notion**. Value is `azure` -> **Modality azure-devops**.
+3. If still ambiguous, list existing issue types in the project via `adapter.getAllFields()`. If the project exposes `Test Plan` / `Test Execution` / `Test Set` / `Pre-Condition` (Jira-Xray concepts), it is **Modality jira-xray**. Otherwise **Modality jira-native**.
 4. **Only if all three checks fail**, ask the user the question above. Do NOT ask by default — autoresolve first.
 
 ### What changes per modality
 
-| Artifact | Modality jira-xray | Modality jira-native |
-|----------|---------------------------|---------------------------|
-| **ATP** (Acceptance Test Plan) | `Test Plan` issue titled `ATP: {STORY-KEY}: {story title}`, parented to the **QA Master Test Plan** epic, linked to the US | Same `Test Plan` issue **by excellence** (native Jira work type, Xray-independent); falls back to the Story `{{tracker.acceptance_test_plan}}` field (then a `## Acceptance Test Plan (ATP)` comment) **only when the Test Plan work type is absent** from the instance. |
-| **ATR** (Acceptance Test Results) | `Test Execution` issue with Test Runs per TC, Environment, Begin/End Date, titled `ATR: {STORY-KEY}: Story Testing`, parented to the **QA Test Artifacts** epic | Same `Test Execution` issue **by excellence**; falls back to the Story `{{tracker.acceptance_test_results}}` field (then a `## Acceptance Test Results (ATR)` comment) **only when the Test Execution work type is absent** from the instance. |
-| **TC** (Test Case) | Xray `Test` issue (type Manual / Cucumber / Generic) | Jira-native `Test` issue type (or `Task` with custom type), Description carries the full TC template |
-| **ATS** (Acceptance Test Set) | `Test Set` issue titled `ATS: {US_ID}: {story title}`, mandatory per Story — holds ALL the Story's TCs (membership Xray-internal), linked to the US (`is tested by` — the coverage-panel link) | Same `Test Set` issue **when the work type is present** — membership expressed as **TC→ATS issue links** (the "membership is never a link" rule is xray-only). Work type absent → **no ATS**: direct TC→Story links (cascade last resort) |
-| **TS / Precondition / Test Plan** | First-class Xray issue types (`TS:` feature Set is optional grouping) | Same native work types when present in the instance; absent → use labels + Epic grouping |
+| Artifact | Modality jira-xray | Modality jira-native | Modality notion | Modality azure-devops |
+|----------|---------------------------|---------------------------|---|---|
+| **ATP** (Acceptance Test Plan) | `Test Plan` issue titled `ATP: {STORY-KEY}: {story title}`, parented to the **QA Master Test Plan** epic, linked to the US | Same `Test Plan` issue **by excellence**; falls back to Story field when work type absent | `ATP: {STORY-KEY}: {title}` database page, relation-linked to US | `Test Plan` work item type, linked to US via work-item relation |
+| **ATR** (Acceptance Test Results) | `Test Execution` issue with Test Runs per TC, Environment, Begin/End Date, titled `ATR: {STORY-KEY}: Story Testing`, parented to the **QA Test Artifacts** epic | Same `Test Execution` issue **by excellence**; falls back to Story field when work type absent | `ATR: {STORY-KEY}: Story Testing` database page, relation-linked to US | `Test Execution` work item type, linked to US via work-item relation |
+| **TC** (Test Case) | Xray `Test` issue (type Manual / Cucumber / Generic) | Jira-native `Test` issue type (or `Task` with custom type) | Database record (page) with properties: title, precondition, steps, expected | `Test Case` work item type (or equivalent if not present) |
+| **ATS** (Acceptance Test Set) | `Test Set` issue, mandatory per Story — holds TCs (Xray-internal membership), linked to US (`is tested by`) | Same `Test Set` issue **when work type present**; absent → direct TC→Story links | Database record (page) with relation property `tests_story`, holds TC relations | `Test Set` work item type **when present**; absent → direct TC→Story relations |
+| **TS / Precondition / Test Plan** | First-class Xray issue types (`TS:` feature Set is optional) | Native work types when present; absent → labels + Epic grouping | Database records as pages with relation properties | Native work item types when present; absent → work-item relation grouping |
 | **Result sync** | CI imports JUnit/Cucumber via `[TMS_TOOL] Import Results` -> Test Runs auto-update | Custom script updates Test Status field on each TC + comment with build context |
 | **CLI tag** | `[TMS_TOOL]` resolves to `bun xray` or equivalent | `[TMS_TOOL]` falls through to `[TMS_ADAPTER]` (acli / Jira MCP) |
 
@@ -599,8 +601,8 @@ On Phase 3 partial failure (some chunks 429-rate-limited, some succeeded), archi
 - **Working in Jira native or Jira+Xray mode, creating tests via the right tool, or producing the full Description template** -> read `references/jira-test-management.md` (mode comparison, Xray issue types, Description template, local cache template, CI/CD sync).
 - **Fixing broken traceability (TC not linked to US/ATP/ATR, name wrong)** -> use the procedure in the Linking Order section above, backed by `references/tms-architecture.md` §Traceability Rules.
 - **Deciding if a bug deserves a regression TC** -> run the **Bug-driven decision** (§"When to use each scope"): Phase 0 Q2 (prior bug = prioritize) + ROI → if regression-worthy, **reuse the existing failed Test or create a new one** (golden rule); if not, treat as a failed test → Deferred, no new Test.
-- **TMS operations** -> load agnóstic TMS Systempter (`jira-xray`, `jira-native`, `azure-devops`, `notion`) per `.agents/project.yaml` `tracker.provider`.
-  - **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed READS (custom fields, ACs, ATP/ATR, description, comments, linked issues) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (cached markdown), never direct TMS API reads. TMS WRITES (create Test Plan / Test Execution / link / transition / comment) go through `[TRACKER_TOOL]` which Systempts to the active TMS. Rich-text publishing (Markdown → ADF/HTML/Notion blocks) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
+- **TMS operations** -> load agnóstic TMS Adapter (`jira-xray`, `jira-native`, `azure-devops`, `notion`) per `.agents/project.yaml` `tracker.provider`.
+  - **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): detailed READS (custom fields, ACs, ATP/ATR, description, comments, linked issues) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (cached markdown), never direct TMS API reads. TMS WRITES (create Test Plan / Test Execution / link / transition / comment) go through `[TRACKER_TOOL]` which Adapts to the active TMS. Rich-text publishing (Markdown → ADF/HTML/Notion blocks) handled agnóstically per `.context/business/tms-richtext-publishing-guide.md`.
 - **Session contract (Phase -1 resume, plan.md/progress.md schemas, per-chunk checkpoint for Parallel TC creation, archive policy, Engram per-phase checkpoint)** -> read `../agentic-qa-core/references/session-management.md`. This skill is a producer of `session/test-documentation/<scope>/...` topic keys.
 
 ---

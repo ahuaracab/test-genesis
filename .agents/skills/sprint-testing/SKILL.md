@@ -237,9 +237,9 @@ Stage 3 — Reporting
 
 **Key distinction:** an **execution artifact** (how you run + record a test this sprint) is NOT the **regression repository** (the curated set of repeatable tests). The principle governs the repository, not the sprint execution artifacts.
 
-| | **Modality jira-native** | **Modality jira-xray** (`bun xray` CLI) |
-|---|---|---|
-| Stage 1 (Planning) | TC **outlines only** (names + 1-line precond/expected in the ATP). **No `Test` work items** — a native `Test` issue IS documentation, so it waits for the Stage-4 regression-worthy gate. | **ASK the format once per batch** (see "Test-case format — ask once per batch" below), then **create + execute** Xray `Test` issues for the **planned outlines**, at *executable* detail (preconditions + runnable steps), and run them via a **Test Execution** — all in one pass. By Xray's plugin design the `Test` is the execution unit, so generating these artifacts is what makes the rest of the Xray flow work. All created Tests are aggregated into the Story's **ATS** and the Plan/Execution lists derive from that membership (see "Stage 1 Set-first order" below). **Manual** tests are created **without inline steps**, then steps are added one-by-one (see "Manual Xray test steps — two-step creation"). |
+| | **Modality jira-native** | **Modality jira-xray** | **Modality notion** | **Modality azure-devops** |
+|---|---|---|---|---|
+| Stage 1 (Planning) | TC **outlines only** (names + 1-line precond/expected in the ATP). **No `Test` work items** — a native `Test` issue IS documentation, so it waits for the Stage-4 regression-worthy gate. | **ASK the format once per batch** (Manual/Gherkin), then **create + execute** Xray `Test` issues for the planned outlines, at *executable* detail, and run them via a **Test Execution**. All Tests are aggregated into the Story's **ATS** and lists derive from that membership (see "Stage 1 Set-first order" below). **Manual** tests: two-step creation (no inline steps). | TC **outlines** (names + precond/expected in ATP page). **No `Test` database records** (documentation, deferred to Stage 4). Notion has no execution artifact — Stage 1 is planning-only. | TC **outlines** (names + precond/expected in ATP work item). **No `Test` work items** in-sprint (deferred to Stage 4). Azure DevOps Stage 1 is planning-only like jira-native. |
 
 #### Test-case format — ask once per batch (Modality jira-xray, Stage 1) — AUTHORITATIVE
 
@@ -259,20 +259,31 @@ Xray Cloud **silently drops** steps passed inline to `test create`. So whenever 
 
 Optionally **verify** with `[TMS_TOOL] Get Test` that the steps landed. Gherkin/Cucumber Tests are unaffected (the Gherkin is one field) — this two-step rule applies to **Manual** tests only.
 
-#### Stage 1 Set-first order (Modality jira-xray) — AUTHORITATIVE
+#### Stage 1 Container-first order (All modalities) — AUTHORITATIVE
 
-The Story's coverage backbone is its **ATS** (Acceptance Test Set — `ATS: {US_ID}: {story title}`, `{US_ID}` = the Story key; mandatory per Story, even with a single TC). Stage 1 runs in THIS order:
+The Story's coverage backbone is its **ATS** (Acceptance Test Set — `ATS: {US_ID}: {story title}`, mandatory per Story, even with a single TC). Stage 1 container creation runs in THIS order, **per modality**:
 
-1. **ATS holding ALL the Story's TCs.** Create the sprint `Test` issues, then create/update the Story's ATS (parent: **QA Test Artifacts** epic; **components inherited from the Story — mandatory**) with ALL of them as members, and link **ATS→Story** via the `test` slug (`{{tracker.link_types.test}}`, Story `is tested by` ATS). This link is what fills the Xray coverage panel (live-verified); the ATP→Story and ATR→Story links are administrative traceability only and contribute ZERO coverage.
-2. **ATP item FROM the field (find-or-create).** Pre-sprint the ATP lives ONLY in `{{tracker.acceptance_test_plan}}` — the shift-left pass is field-first and does NOT create the item. Find-or-create the Test Plan issue `ATP: {STORY-KEY}: {story title}` (parent: **QA Master Test Plan** epic) and seed its description from the field content; if the field is empty (no shift-left pass), author the ATP normally and write both the item and the field.
-3. **Derive, never re-list.** The ATP's test list and the ATR Execution's test list are DERIVED from the ATS membership — never maintained as three independent id lists.
-4. **ATR always with environment.** Create the ATR Execution (`ATR: {STORY-KEY}: Story Testing`, parent: **QA Test Artifacts**) ALWAYS carrying the Test Environment resolved from `active_env` in `.agents/project.yaml` (or the session env switch). **No ATR without environment** — hard gate: `agentic-qa-core/references/stage-gates.md` §Stage 1.
+**Modality jira-xray:**
+1. **Create sprint Tests, then ATS.** Create the sprint `Test` issues, then create/update the Story's ATS (parent: **QA Test Artifacts** epic; **components inherited from Story**) holding ALL of them as members (Xray-internal GraphQL membership), and link **ATS→Story** via the `test` slug (`{{tracker.link_types.test}}`, Story `is tested by` ATS). This link fills the Xray coverage panel; ATP→Story and ATR→Story links are administrative only.
+2. **ATP item FROM the field.** Find-or-create the Test Plan issue `ATP: {STORY-KEY}: {story title}` (parent: **QA Master Test Plan** epic) from the field content `{{tracker.acceptance_test_plan}}`; if the field is empty, author normally and write both item and field.
+3. **Derive test lists.** ATP's and ATR's test lists are DERIVED from ATS membership — never independent id lists.
+4. **ATR with environment (hard gate).** Create the ATR Execution `ATR: {STORY-KEY}: Story Testing` (parent: **QA Test Artifacts**) ALWAYS with the Test Environment from `active_env` in `.agents/project.yaml`. No ATR without environment.
 
-TC∈ATS / TC∈ATP / TC∈ATR membership is Xray-internal (GraphQL) — NEVER expressed as Jira issue links in this modality. In jira-native, an instance WITH the Test Set work type expresses membership as `TC→ATS` issue links (explicit carve-out from the no-membership-links rule, which is xray-only); an instance WITHOUT it has no ATS — fall back to direct `TC→Story` links.
+**Modality jira-native / notion / azure-devops:**
+1. **Create ATP from field.** Find-or-create the Test Plan artifact `ATP: {STORY-KEY}: {story title}` (Jira: issue parented to **QA Master Test Plan**; Notion: page; Azure: work item) from the field content `{{tracker.acceptance_test_plan}}`; if empty, author normally.
+2. **Create or find ATS.** Create/find the Test Set artifact `ATS: {US_ID}: {story title}` (Jira: issue **if work type present**, parent: **QA Test Artifacts**; Notion: page with relation; Azure: work item **if work type present**). If work type absent in jira-native/azure, skip to direct TC→Story links.
+3. **Link ATS→Story.** Link via the `test` slug (`{{tracker.link_types.test}}`, Story `is tested by` ATS) — the coverage-bearing edge for all modalities.
+4. **ATR with environment (hard gate).** Create the ATR artifact `ATR: {STORY-KEY}: Story Testing` (Jira: issue parented to **QA Test Artifacts**; Notion: page; Azure: work item) ALWAYS with Test Environment from `.agents/project.yaml`. No ATR without environment.
+
+**Membership semantics per modality:**
+- **jira-xray**: TC∈ATS / TC∈ATP / TC∈ATR is Xray-internal (GraphQL) — NEVER expressed as Jira issue links.
+- **jira-native**: WITH Test Set work type → TC→ATS issue links (explicit carve-out). WITHOUT Test Set → direct TC→Story links.
+- **notion**: TC∈ATS / TC∈ATP / TC∈ATR via relation properties (pre-configured in database schema).
+- **azure-devops**: TC∈ATS / TC∈ATP / TC∈ATR via work-item relations (pre-configured work-item types).
 
 Intended stage asymmetry (not drift): in-sprint Stage 1 creates the TCs first and groups them into the ATS incrementally as they land, while Stage 4 module-driven (`test-documentation`) pre-creates the containers before the first TC because parallel sharding needs the targets to exist.
-| Stage 2 (Execution) | Run planned outlines **+ explore beyond them**; track outline status (PASS/FAIL) in `test-session-memory.md`. | Execute the created Tests in the Test Execution; **explore beyond them**. A throwaway exploratory probe becomes a `Test` ONLY if it found a defect or is worth repeating — otherwise it stays as session evidence / a bug, NOT a `Test` (avoid one-shot-Test explosion). |
-| Stage 4 (`test-documentation`) | **Create** `Test` work items **only for regression-worthy** scenarios (Candidate/Manual) after ROI; apply the feature/Epic label (native's organizer — no Test Set entity). Deferred → report only, no TMS `Test`. | **Select + promote**: from the sprint Xray Tests, the regression-worthy ones (Candidate/Manual) get **enriched** (rich Gherkin, parameterization, edge elaboration), **labelled** `regression-candidate`, **added to the feature Test Set** (1:1 Epic, created lazily if missing) **and the Regression Test Plan**. Deferred sprint Tests stay tied to their Test Execution as historical record — **not promoted, not deleted**. |
+| Stage 2 (Execution) | Run planned outlines **+ explore beyond them**; track outline status (PASS/FAIL) in `test-session-memory.md`. | Execute the created Tests in the Test Execution; **explore beyond them**. A throwaway exploratory probe becomes a `Test` ONLY if it found a defect or is worth repeating — otherwise it stays as session evidence / a bug, NOT a `Test` (avoid one-shot-Test explosion). | Run planned outlines via manual execution (no test artifacts). Track status in `test-session-memory.md`. Notion has no execution artifact tracking. | Run planned outlines via manual execution (no work-item artifacts). Track status in `test-session-memory.md`. |
+| Stage 4 (`test-documentation`) | **Create** `Test` work items **only for regression-worthy** scenarios (Candidate/Manual) after ROI; apply the feature/Epic label (native's organizer — no Test Set entity). Deferred → report only, no TMS `Test`. | **Select + promote**: from the sprint Xray Tests, the regression-worthy ones (Candidate/Manual) get **enriched**, **labelled** `regression-candidate`, **added to the feature Test Set** (1:1 Epic) **and the Regression Test Plan**. Deferred sprint Tests stay tied to their Test Execution as historical record. | **Create** `Test` database records **only for regression-worthy** scenarios (Candidate/Manual) after ROI; create the feature Test Set (lazily if missing). Deferred → report only. | **Create** `Test Case` work items **only for regression-worthy** scenarios (Candidate/Manual) after ROI; add to feature Test Set (lazily if missing). Deferred → report only. |
 
 **Invariants (both modalities):**
 - The **persistent regression set** is ROI-gated in Stage 4, never assumed in Stage 1.
@@ -293,11 +304,11 @@ Session-start is the universal entry. **Single-ticket mode runs the same 4 dispa
 
 | Capability | Need | Why here |
 |---|---|---|
-| Framework Systempted (artifacts present) | REQUIRED | Live QA needs the project wired — `{{WEB_URL}}` / MCP names are `null` on a generic boilerplate. Probe the reference §4 SystemPTED signals; still generic → STOP and tell the user to run `/project-discovery` → `/Systempt-framework` themselves. The gate NEVER auto-runs them. |
+| Framework Adapted (artifacts present) | REQUIRED | Live QA needs the project wired — `{{WEB_URL}}` / MCP names are `null` on a generic boilerplate. Probe the reference §4 SystemPTED signals; still generic → STOP and tell the user to run `/project-discovery` → `/Adapt-framework` themselves. The gate NEVER auto-runs them. |
 | Active env reachable | REQUIRED | Authoring an ATP against a dead env is the highest-cost waste. Probe `{{WEB_URL}}` + `{{API_URL}}` root. This subsumes the env half of Session Start §0.6 — pulled to t=0. |
 | Test-user credentials + roles | REQUIRED | `<<ACTIVE_ENV>>` creds in `.env`. Ask how many roles the ticket needs; one token per role via `scripts/api-login.ts`. |
 | Issue-tracker (`[TMS_ADAPTER]`) + TMS modality | REQUIRED | All ATP/ATR/QA-comment/transition writes go to Jira. Use TMS adapter; resolve modality; load Xray adapter + `XRAY_*` if jira-xray. |
-| OpenAPI MCP (schema read-only) | SCOPE — when API surface is in scope | The `openapi` MCP is **schema-read-only** — discover endpoints + read schemas (`list-api-endpoints` / `get-api-endpoint-schema`); it does NOT execute authenticated requests. Probe that a schema call returns the spec. Generic/unset spec → `/Systempt-framework`. Execution is curl's job (next row). |
+| OpenAPI MCP (schema read-only) | SCOPE — when API surface is in scope | The `openapi` MCP is **schema-read-only** — discover endpoints + read schemas (`list-api-endpoints` / `get-api-endpoint-schema`); it does NOT execute authenticated requests. Probe that a schema call returns the spec. Generic/unset spec → `/Adapt-framework`. Execution is curl's job (next row). |
 | API token for curl (`bun run api:login`) | SCOPE — when API execution is in scope | Authenticated requests run via **curl**, not the MCP. Mint: `bun run api:login [<env>] [--role <role>]` → `.auth/tokens.env`. Execute: `source .auth/tokens.env && curl -H "Authorization: Bearer $API_TOKEN_<ROLE>_<ENV>" "$API_BASE_URL/<path>"`. **No restart needed** (the token never enters an MCP). Canon: `agentic-qa-core/references/api-testing-doctrine.md`. |
 | DBHub MCP | SCOPE — when DB validation is in scope | The trifuerza DB leg. Probe `dbhub` lists schema/tables; `DBHUB_*` in `.env`. Unset → user fills `.env` + RESTART (spawn-time). |
 | Playwright / `/playwright-cli` | SCOPE — when UI surface is in scope | Smoke + UI exploration. Browser present (`bun run pw:install` if not). |
@@ -329,12 +340,18 @@ Batch-sprint mode: Phase 0 fires once per ticket as the loop enters it (NOT once
 
 Every invocation starts by initializing the session, even in batch mode. Session Start:
 
-0. **Resolve TMS modality** (Xray on Jira vs Jira-native). By excellence ATP/ATR/ATS are real Jira items — a `Test Plan` issue (`ATP: {STORY-KEY}: {story title}`) parented to the **QA Master Test Plan** epic, a `Test Execution` issue (`ATR: {STORY-KEY}: Story Testing`) parented to the **QA Test Artifacts** epic, and a `Test Set` issue (`ATS: {US_ID}: {story title}`, the Story's coverage backbone) also parented to **QA Test Artifacts**; the Story custom-field + comment mirror (Modality jira-native) is a **fallback ONLY** when those work types are unavailable. Pre-sprint the ATP lives ONLY in the `{{tracker.acceptance_test_plan}}` field — Stage 1 is where the Test Plan item is born (find-or-create from the field). The modality probe decides which path is live. Title grammar + epic parenting + the Feature-altitude FTP name: `references/acceptance-test-planning.md`. Full resolution algorithm lives in `test-documentation/SKILL.md` §Phase 0 — apply the same four-step probe here (AGENTS.md -> master-test-plan.md -> list issue types -> ask the user). Persist the result into `test-session-memory.md`.
+0. **Resolve TMS modality** (which TMS + modality). ATP/ATR/ATS are **modality-dependent**:
+   - **jira-xray**: ATP = `Test Plan` issue, ATR = `Test Execution` issue, ATS = `Test Set` issue (all Jira work types, Xray-governed)
+   - **jira-native**: ATP = `Test Plan` issue (fallback to Story field if work type absent), ATR = `Test Execution` issue (fallback to Story field if work type absent), ATS = `Test Set` issue (fallback to direct TC→Story links if work type absent)
+   - **notion**: ATP = `ATP: {STORY-KEY}` page, ATR = `ATR: {STORY-KEY}` page, ATS = `ATS: {US_ID}` page, all with relation properties to US
+   - **azure-devops**: ATP = `Test Plan` work item, ATR = `Test Execution` work item, ATS = `Test Set` work item (fallback to direct TC→Story relations if work types absent)
+
+   Full resolution algorithm: check `config.tms.provider` first, then fall back to `test-documentation/SKILL.md` §Phase 0 four-step probe (AGENTS.md -> master-test-plan.md -> list issue types -> ask the user). Persist the result into `test-session-memory.md`.
+
 0.1. **Load required tool skills** — based on the TMS modality resolved in Step 0:
-   - Always load `[TRACKER_TOOL]` (TMS WRITE operations: comment, transition, link, custom-field update, defect creation). Detailed READS (ACs, ATP/ATR, description, comments) use sync cache first (see below), then writes route through the agnóstic Systempter. See `.context/business/tms-operations-guide.md` §"Reads vs Writes".
-   - In **Modality jira-xray**: also load Xray adapter for Test / Test Execution / Test Plan / Test Run operations and traceability reads.
-   - In **Modality jira-native**: adapter covers `[TMS_ADAPTER]` writes and `[TMS_TOOL]` operations — no additional skill needed. Detailed reads still route through the sync script.
-   This step is **mandatory before any pseudocode block below executes**. The skills carry the concrete syntax, flags, and JSON payloads this skill intentionally omits.
+   - Always load `[TMS_ADAPTER]` (agnóstic TMS operations: create/link/transition/custom-field). All four modalities (jira-xray, jira-native, notion, azure-devops) route through the adapter pattern. Detailed READS (ACs, ATP/ATR, description, comments) use sync cache first (`.context/PBI/`), then writes go through the adapter.
+   - No modality-specific tool skill load — the adapter pattern handles all four uniformly.
+   This step is **mandatory before any pseudocode block below executes**. The adapter implementations carry the concrete TMS API syntax and payloads this skill intentionally omits.
 0.5. **Sprint roadmap checkpoint** (batch-sprint mode only — skip in single-ticket mode):
    - Detect batch mode from the user invocation ("process sprint N", "continue sprint", a `sprint-file` parameter, or any phrase that implies a sprint loop).
    - Check whether `.context/reports/SPRINT-{N}-TESTING.md` exists for the target sprint.
@@ -458,9 +475,9 @@ If Session Start reports that any of the project-wide context files are missing,
 | Tag | Resolves to | Defined in |
 |-----|-------------|------------|
 | `[TMS_TOOL]` | xray-cli skill, Atlassian MCP, or `{{TMS_CLI}}` | `AGENTS.md` Tool Resolution |
-| `[TRACKER_TOOL]` | TMS Systempter (jira-xray / jira-native / azure-devops / notion) or `{{TRACKER_CLI}}` | `.context/business/tms-operations-guide.md` |
+| `[TRACKER_TOOL]` | TMS Adapter (jira-xray / jira-native / azure-devops / notion) or `{{TRACKER_CLI}}` | `.context/business/tms-operations-guide.md` |
 
-> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): **detailed reads** of an issue (custom fields, ACs, ATP/ATR, description, comments) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (or cached `.md` files) then read from cache — NEVER sync directly on every read. **Writes / transitions / links / defect creation** go through `[TRACKER_TOOL]` which translates to the active TMS Systempter. **Traceability** (link graph Story↔ATP↔ATR↔TC, test run status) stays on `[TRACKER_TOOL]` (agnóstic) and `[TMS_TOOL]` (TMS-specific operations) — do NOT hardcode TMS-specific commands or field mappings.
+> **Reads vs writes split** (per `.context/business/tms-operations-guide.md`): **detailed reads** of an issue (custom fields, ACs, ATP/ATR, description, comments) use `bun run <tms>:sync-workitems get <KEY> --include-comments` (or cached `.md` files) then read from cache — NEVER sync directly on every read. **Writes / transitions / links / defect creation** go through `[TRACKER_TOOL]` which translates to the active TMS Adapter. **Traceability** (link graph Story↔ATP↔ATR↔TC, test run status) stays on `[TRACKER_TOOL]` (agnóstic) and `[TMS_TOOL]` (TMS-specific operations) — do NOT hardcode TMS-specific commands or field mappings.
 | `[AUTOMATION_TOOL]` | playwright-cli skill or Playwright MCP | `AGENTS.md` Tool Resolution |
 | `[DB_TOOL]` | DBHub MCP or Supabase MCP | `AGENTS.md` Tool Resolution |
 | `[API_TOOL]` | Schema read → OpenAPI MCP (read-only); execute → curl (token via `bun run api:login`) | `AGENTS.md` Tool Resolution + `agentic-qa-core/references/api-testing-doctrine.md` |
@@ -492,7 +509,7 @@ All references are self-contained. Load one at a time.
 - **S3.** NEVER push test results to Jira without an ATR snapshot. The QA comment is a summary; the ATR is the audit record.
 - **S4.** NEVER duplicate the ATR across Jira + Confluence (or any second store). Single source of truth — pick one per the modality decision in `.context/master-test-plan.md` and link from anywhere else.
 - **S5.** NEVER bypass the bug-triage decision tree (veto → risk-score → Severity + Root Cause) when a test fails. Every failure gets a triage before it becomes a Bug ticket.
-- **S6.** NEVER write ATP / ATR bodies in TMS-specific formats (ADF JSON, HTML, Notion blocks) by hand. Write plain Markdown; the agnóstic Systempter translates at runtime per `.context/business/tms-richtext-publishing-guide.md`.
+- **S6.** NEVER write ATP / ATR bodies in TMS-specific formats (ADF JSON, HTML, Notion blocks) by hand. Write plain Markdown; the agnóstic Adapter translates at runtime per `.context/business/tms-richtext-publishing-guide.md`.
 - **S7.** NEVER skip the smoke pass before triforce (UI / API / DB) exploration. Smoke validates the environment; triforce validates the feature. Order matters — a broken env produces false-positive bug reports.
 - **S8.** NEVER mix UI + API + DB findings into a single bug ticket. File per layer (or per root-cause cluster) so triage and routing stay clean.
 - **S9.** NEVER reuse a PBI folder across tickets. Every Story or Bug gets its own `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/` directory; cross-ticket contamination breaks evidence + traceability.

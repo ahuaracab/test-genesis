@@ -18,7 +18,7 @@
  */
 
 import { RubricGrader } from '../genai-testing/providers/rubric-grader';
-import { EvaluationSystempter, RubricResult } from '../genai-testing/core/EvaluationSystempter';
+import { EvaluationAdapter, RubricResult } from '../genai-testing/core/EvaluationAdapter';
 
 /**
  * Test case structure for evaluation dataset
@@ -123,7 +123,7 @@ export class PromptEvaluationPipeline {
    * @param prompt The prompt to evaluate
    * @param rubric The evaluation rubric (criteria, weights)
    * @param dataset Array of test cases
-   * @param Systempter LLM Systempter (Claude, OpenAI, etc.) — defaults to Claude
+   * @param Adapter LLM Adapter (Claude, OpenAI, etc.) — defaults to Claude
    * @param multiRunConfig Optional multi-run grading config
    * @returns PipelineResult with aggregate metrics
    */
@@ -131,7 +131,7 @@ export class PromptEvaluationPipeline {
     prompt: string,
     rubric: EvaluationRubric,
     dataset: TestCase[],
-    Systempter?: EvaluationSystempter,
+    Adapter?: EvaluationAdapter,
     multiRunConfig?: {
       runs: number;
       temperature?: number[];
@@ -166,7 +166,7 @@ export class PromptEvaluationPipeline {
         }
 
         // In real usage, you'd call the LLM here:
-        // const llmOutput = await Systempter.callLLM(promptOutput);
+        // const llmOutput = await Adapter.callLLM(promptOutput);
         // For now, mock it:
         const llmOutput = `[Mock output for ${testCase.name}] This is a simulated LLM response.`;
 
@@ -179,7 +179,7 @@ export class PromptEvaluationPipeline {
             llmOutput,
             rubric,
             multiRunConfig.runs,
-            Systempter
+            Adapter
           );
         } else {
           // Single-run grading (fast)
@@ -337,7 +337,7 @@ export class PromptEvaluationPipeline {
     output: string,
     rubric: EvaluationRubric,
     runs: number,
-    Systempter?: EvaluationSystempter
+    Adapter?: EvaluationAdapter
   ): Promise<RubricResult> {
     const scores: number[] = [];
 

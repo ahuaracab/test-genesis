@@ -7,7 +7,7 @@
  *
  * Demonstrates:
  * - Device class & orientation declaration
- * - Systemptive screen size handling
+ * - Adaptive screen size handling
  * - Runtime permission testing (location, contacts)
  * - Touch gestures (tap, swipe, long-press, pinch)
  * - Accelerometer sensor simulation

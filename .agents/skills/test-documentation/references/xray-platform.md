@@ -193,7 +193,7 @@ Cloud rate limit: ~10 req/s per user (plan-dependent). Batch imports > 100 tests
 
 ## 9. CI/CD integration (reference pattern)
 
-GitHub Actions snippet — Systempt the secret names to the project. The `/regression-testing` skill handles the full CI lifecycle.
+GitHub Actions snippet — Adapt the secret names to the project. The `/regression-testing` skill handles the full CI lifecycle.
 
 ```yaml
 - name: Run tests

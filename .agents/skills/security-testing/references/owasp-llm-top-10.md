@@ -16,7 +16,7 @@ Large Language Model applications introduce unique security risks beyond traditi
 - Comprehensive LLM evaluation framework (9 metrics including 4 OWASP LLM)
 - Custom rubric grading for subjective LLM outputs
 - Cost-tiered evaluation (Layer 1-4: mock → real LLM calls)
-- Integration with EvaluationSystempter pattern
+- Integration with EvaluationAdapter pattern
 
 **Use this reference** to:
 1. Map LLM vulnerabilities into threat register (Phase 0)

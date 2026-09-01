@@ -15,7 +15,7 @@
  * @module rubric-grader
  */
 
-import { EvaluationSystempter, RubricResult, EvaluationRubric, RubricCriterion, GradeResult, AIMetric } from '../core/EvaluationSystempter';
+import { EvaluationAdapter, RubricResult, EvaluationRubric, RubricCriterion, GradeResult, AIMetric } from '../core/EvaluationAdapter';
 
 /**
  * Simulated Claude API call for rubric grading

@@ -13,28 +13,28 @@
  * Requires: AZURE_DEVOPS_ORG, AZURE_DEVOPS_PAT, AZURE_DEVOPS_PROJECT
  */
 
-import type { ITMSAdapter, Issue, IssueLink, SyncResult, SyncError, FieldMapping } from '../../../config/adapter.interface.js';
+import type { FieldMapping, Issue, IssueLink, ITMSAdapter, SyncError, SyncResult } from '../../../config/adapter.interface.js';
 import { writePBICache } from '../pbi-cache-writer.js';
 
 interface AzureWorkItem {
-  id: number;
-  rev: number;
-  fields: Record<string, unknown>;
+  id: number
+  rev: number
+  fields: Record<string, unknown>
   relations?: Array<{
-    rel: string;
-    url: string;
-    attributes?: { name?: string };
-  }>;
+    rel: string
+    url: string
+    attributes?: { name?: string }
+  }>
   _links?: {
-    self: { href: string };
-    html?: { href: string };
-  };
+    self: { href: string }
+    html?: { href: string }
+  }
 }
 
 interface AzureWorkItemType {
-  name: string;
-  referenceName: string;
-  description?: string;
+  name: string
+  referenceName: string
+  description?: string
 }
 
 export class AzureAdapter implements ITMSAdapter {
@@ -84,9 +84,9 @@ export class AzureAdapter implements ITMSAdapter {
    * Fetch a single work item by ID
    */
   async fetchIssue(workItemId: string): Promise<Issue> {
-    const id = parseInt(workItemId, 10);
+    const id = Number.parseInt(workItemId, 10);
     if (Number.isNaN(id)) {
-      throw new Error(`[AzureAdapter] Invalid work item ID: ${workItemId}`);
+      throw new TypeError(`[AzureAdapter] Invalid work item ID: ${workItemId}`);
     }
 
     const response = await fetch(
@@ -242,7 +242,7 @@ export class AzureAdapter implements ITMSAdapter {
 
     return {
       id: `${sourceId}-${targetId}`,
-      type: linkType as IssueLink['type'],
+      type: linkType,
       linkedIssueId: targetId,
       linkedIssueKey: targetId,
       direction: 'outbound',
@@ -263,14 +263,14 @@ export class AzureAdapter implements ITMSAdapter {
 
       // Map common internal names to Azure System fields
       const azureFieldMap: Record<string, string> = {
-        'title': 'System.Title',
-        'description': 'System.Description',
-        'status': 'System.State',
-        'type': 'System.WorkItemType',
-        'priority': 'Microsoft.VSTS.Common.Priority',
-        'assignee': 'System.AssignedTo',
-        'created': 'System.CreatedDate',
-        'updated': 'System.ChangedDate',
+        title: 'System.Title',
+        description: 'System.Description',
+        status: 'System.State',
+        type: 'System.WorkItemType',
+        priority: 'Microsoft.VSTS.Common.Priority',
+        assignee: 'System.AssignedTo',
+        created: 'System.CreatedDate',
+        updated: 'System.ChangedDate',
       };
 
       const azureFieldName = azureFieldMap[fieldName] ?? `Custom.${fieldName}`;
@@ -300,7 +300,7 @@ export class AzureAdapter implements ITMSAdapter {
       throw new Error(`[AzureAdapter] Failed to fetch fields: ${response.statusText}`);
     }
 
-    const data = (await response.json()) as { value?: Array<{ referenceName: string; name: string; type: string }> };
+    const data = (await response.json()) as { value?: Array<{ referenceName: string, name: string, type: string }> };
 
     return (data.value ?? []).map(field => ({
       internalName: field.name,
@@ -389,7 +389,7 @@ export class AzureAdapter implements ITMSAdapter {
   }
 
   private _normalizeWorkItem(workItem: AzureWorkItem): Issue {
-    const fields = workItem.fields as Record<string, unknown>;
+    const fields = workItem.fields;
     const title = (fields['System.Title'] as string) ?? '';
     const workItemType = (fields['System.WorkItemType'] as string) ?? 'Task';
     const state = (fields['System.State'] as string) ?? 'New';
@@ -408,7 +408,7 @@ export class AzureAdapter implements ITMSAdapter {
       metadata: {
         tmsProvider: 'azure-devops',
         tmsInstanceUrl: `https://dev.azure.com/${this.org}/${this.project}`,
-        originalData: workItem,
+        originalData: workItem as unknown as Record<string, unknown>,
       },
     };
   }
@@ -435,12 +435,31 @@ export class AzureAdapter implements ITMSAdapter {
     return typeMap[azureType] ?? 'string';
   }
 
-  private _extractLinks(relations?: Array<{ rel: string; url: string; attributes?: { name?: string } }>): IssueLink[] {
+  private _extractLinks(relations?: Array<{ rel: string, url: string, attributes?: { name?: string } }>): IssueLink[] {
     return (relations ?? []).map(rel => ({
       id: rel.url,
-      type: (rel.rel.split('-')[1] ?? 'relates-to') as IssueLink['type'],
+      type: (rel.rel.split('-')[1] ?? 'relates-to'),
       linkedIssueId: rel.url.split('/').pop() ?? '',
       linkedIssueKey: rel.attributes?.name,
     }));
+  }
+
+  /**
+   * Create or promote a Test case (ISTQB hierarchy support)
+   * Azure DevOps: Create Test Case work item or link to Test Plan
+   */
+  async createOrPromoteTest(testCase: Partial<Issue>, action: 'create' | 'promote', testPlanKey?: string): Promise<Issue> {
+    // Azure: Create Test Case work item
+    const newTest = await this.createIssue({
+      ...testCase,
+      type: 'Test',
+    });
+
+    // If promoting (linking to Test Plan), add the relation
+    if (action === 'promote' && testPlanKey) {
+      await this.linkIssues(newTest.id, testPlanKey, 'is-tested-by');
+    }
+
+    return newTest;
   }
 }

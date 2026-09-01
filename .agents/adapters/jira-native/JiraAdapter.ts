@@ -10,7 +10,7 @@
  * For Jira with Xray test management plugin, use JiraXrayAdapter instead.
  */
 
-import type { ITMSAdapter, Issue, IssueLink, SyncResult, SyncError, FieldMapping, TMSProvider } from '../../../config/adapter.interface.js';
+import type { FieldMapping, Issue, IssueLink, ITMSAdapter, SyncError, SyncResult, TMSProvider } from '../../../config/adapter.interface.js';
 import { config } from '../../../config/variables.js';
 import { writePBICache } from '../pbi-cache-writer.js';
 
@@ -57,7 +57,7 @@ export class JiraAdapter implements ITMSAdapter {
       return true;
     }
     catch (err) {
-      console.error(`[JiraAdapter] Connection error during validation:`, err);
+      console.error('[JiraAdapter] Connection error during validation:', err);
       return false;
     }
   }
@@ -88,7 +88,6 @@ export class JiraAdapter implements ITMSAdapter {
     let startAt = 0;
     const allIssues: Issue[] = [];
 
-    // eslint-disable-next-line no-constant-condition
     while (true) {
       const response = await fetch(
         `${this.baseUrl}/rest/api/3/search?jql=${encodeURIComponent(jql)}&startAt=${startAt}&maxResults=${maxResults}&expand=changelog`,
@@ -99,7 +98,7 @@ export class JiraAdapter implements ITMSAdapter {
         throw new Error(`[JiraAdapter] JQL search failed: ${response.statusText}`);
       }
 
-      const data = await response.json() as { issues?: Record<string, unknown>[]; total?: number; startAt?: number };
+      const data = await response.json() as { issues?: Record<string, unknown>[], total?: number, startAt?: number };
       const issues = data.issues ?? [];
 
       for (const jiraIssue of issues) {
@@ -107,7 +106,7 @@ export class JiraAdapter implements ITMSAdapter {
       }
 
       const total = data.total ?? 0;
-      if (allIssues.length >= total) break;
+      if (allIssues.length >= total) { break; }
 
       startAt += maxResults;
     }
@@ -193,7 +192,7 @@ export class JiraAdapter implements ITMSAdapter {
 
     return {
       id: `${sourceKey}-${targetKey}-${linkType}`,
-      type: linkType as IssueLink['type'],
+      type: linkType,
       linkedIssueId: targetKey,
       linkedIssueKey: targetKey,
       direction: 'outbound',
@@ -218,7 +217,7 @@ export class JiraAdapter implements ITMSAdapter {
       }
 
       // Look up field in catalog
-      const catalogEntry = fieldsCatalog[fieldName as keyof typeof fieldsCatalog];
+      const catalogEntry = fieldsCatalog[fieldName];
 
       if (!catalogEntry) {
         // Field not in catalog — log warning and skip
@@ -254,7 +253,7 @@ export class JiraAdapter implements ITMSAdapter {
       throw new Error(`[JiraAdapter] Failed to fetch fields: ${response.statusText}`);
     }
 
-    const fields = await response.json() as Array<{ id: string; name: string; custom: boolean; schema?: { type: string } }>;
+    const fields = await response.json() as Array<{ id: string, name: string, custom: boolean, schema?: { type: string } }>;
 
     return fields.map(f => ({
       internalName: f.name,
@@ -270,14 +269,14 @@ export class JiraAdapter implements ITMSAdapter {
    * Phase 3: Generic sync script will call this
    */
   async syncIssues(options?: {
-    filter?: Record<string, unknown>;
-    includeDetails?: boolean;
-    maxResults?: number;
+    filter?: Record<string, unknown>
+    includeDetails?: boolean
+    maxResults?: number
   }): Promise<SyncResult> {
     const errors: SyncError[] = [];
     let issuesFetched = 0;
     let issuesCreated = 0;
-    let issuesUpdated = 0;
+    const issuesUpdated = 0;
 
     try {
       const jql = options?.filter?.jql as string ?? `project = "${this.projectKey}"`;
@@ -381,9 +380,9 @@ export class JiraAdapter implements ITMSAdapter {
       key,
       title: (fields.summary as string) ?? '',
       description: (fields.description as string) ?? '',
-      status: ((fields.status as { name: string })?.name ?? 'To Do') as string,
+      status: ((fields.status as { name: string })?.name ?? 'To Do'),
       type: this._mapIssueType(issueType.name),
-      fields: fields as Record<string, unknown>,
+      fields,
       links: this._extractLinks(fields.issuelinks as unknown[] ?? []),
       createdAt: fields.created ? new Date(fields.created as string) : undefined,
       updatedAt: fields.updated ? new Date(fields.updated as string) : undefined,
@@ -409,20 +408,20 @@ export class JiraAdapter implements ITMSAdapter {
 
   private _mapJiraFieldType(jiraType: string): FieldMapping['type'] {
     const typeMap: Record<string, FieldMapping['type']> = {
-      'string': 'string',
-      'number': 'number',
-      'date': 'date',
-      'array': 'multiselect',
-      'option': 'select',
-      'user': 'string',
+      string: 'string',
+      number: 'number',
+      date: 'date',
+      array: 'multiselect',
+      option: 'select',
+      user: 'string',
     };
     return typeMap[jiraType] ?? 'string';
   }
 
   private _extractLinks(issueLinks: unknown[]): IssueLink[] {
-    return (issueLinks as Array<{ id: string; type: { name: string; inward: string; outward: string }; inwardIssue?: { key: string }; outwardIssue?: { key: string } }>).map(link => ({
+    return (issueLinks as Array<{ id: string, type: { name: string, inward: string, outward: string }, inwardIssue?: { key: string }, outwardIssue?: { key: string } }>).map(link => ({
       id: link.id,
-      type: link.type.name as IssueLink['type'],
+      type: link.type.name,
       linkedIssueId: link.inwardIssue?.key ?? link.outwardIssue?.key ?? '',
       linkedIssueKey: link.inwardIssue?.key ?? link.outwardIssue?.key,
     }));
@@ -433,7 +432,7 @@ export class JiraAdapter implements ITMSAdapter {
    * This file is pre-synced via `bun run jira:sync-fields` and contains
    * the mapping of framework field names to Jira custom field IDs.
    */
-  private async _loadFieldsCatalog(): Promise<Record<string, { id: string; type: string; name: string }>> {
+  private async _loadFieldsCatalog(): Promise<Record<string, { id: string, type: string, name: string }>> {
     // In Node.js/Bun runtime, we can load JSON files directly
     // This assumes the file is accessible relative to the adapter
     try {
@@ -444,7 +443,7 @@ export class JiraAdapter implements ITMSAdapter {
         throw new Error(`Failed to load jira-fields.json: ${response.statusText}`);
       }
 
-      return await response.json() as Record<string, { id: string; type: string; name: string }>;
+      return await response.json() as Record<string, { id: string, type: string, name: string }>;
     }
     catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -453,5 +452,31 @@ export class JiraAdapter implements ITMSAdapter {
         + 'Run `bun run jira:sync-fields` to generate it, or ensure the file exists.',
       );
     }
+  }
+
+  /**
+   * Create or promote a Test case (ISTQB hierarchy support)
+   * - jira-native: CREATE new Test work type
+   * - jira-xray: PROMOTE existing Test from sprint into Test Plan (ATP)
+   */
+  async createOrPromoteTest(testCase: Partial<Issue>, action: 'create' | 'promote', testPlanKey?: string): Promise<Issue> {
+    if (action === 'create') {
+      // jira-native: create a new Test work type issue
+      return this.createIssue({
+        ...testCase,
+        type: 'Test',
+      });
+    }
+
+    // jira-xray mode: promote existing Test into Test Plan
+    if (!testPlanKey) {
+      throw new Error('[JiraAdapter] testPlanKey required for promote action');
+    }
+
+    // Link Test to Test Plan (ATP)
+    await this.linkIssues(testCase.key ?? testCase.id ?? '', testPlanKey, 'is-tested-by');
+
+    // Return the Test issue
+    return this.fetchIssue(testCase.key ?? testCase.id ?? '');
   }
 }

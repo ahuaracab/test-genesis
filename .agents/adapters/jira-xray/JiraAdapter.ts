@@ -249,7 +249,7 @@ export class JiraAdapter extends JiraNativeAdapter {
 
     const response = await fetch(`${config.tms.jira.url}/rest/raven/2.0/import/execution`, {
       method: 'POST',
-      headers: this._buildHeaders(),
+      headers: this._getHeaders(),
       body: JSON.stringify(payload),
     });
 

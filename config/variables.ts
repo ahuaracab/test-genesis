@@ -102,13 +102,14 @@ const {
 } = process.env;
 
 /**
- * The TMS instance host URL, resolved per provider at runtime.
- * - For Jira: from `.agents/project.yaml` -> `tracker.base_url` (fallback: process.env.ATLASSIAN_URL)
- * - For Notion: https://notion.so (fixed)
- * - For Azure DevOps: https://dev.azure.com/{org}
+ * DEPRECATED: This variable exists only for legacy compatibility.
+ * TMS instance URLs are NOW resolved per-provider at runtime in config/adapter-loader.ts:
+ * - For Jira: reads tracker.base_url from .agents/project.yaml (canonical source)
+ * - For Notion/Azure: resolved by respective adapters
  *
- * Read-time resolution defers to adapter pattern in config/adapter-loader.ts
- * Resolvers are provider-specific and live in .agents/adapters/{provider}/
+ * ATLASSIAN_URL env var is kept for backward compatibility only.
+ * New code should NOT read this variable directly — use adapter pattern instead.
+ * See config/adapter-loader.ts for current resolution logic.
  */
 const atlassianUrl: string = process.env.ATLASSIAN_URL ?? '';
 

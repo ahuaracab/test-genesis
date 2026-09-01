@@ -102,8 +102,16 @@ function validateTmsConfig(): void {
       missing.push('AZURE_DEVOPS_PROJECT');
     }
   }
-  else {
+  else if (config.tms.provider === 'none') {
+    // Fictional HU mode — no TMS sync required
     return;
+  }
+  else {
+    throw new Error(
+      `[validateTmsConfig] Unknown TMS provider: ${config.tms.provider}. `
+      + 'Valid providers: jira-native, jira-xray, notion, azure-devops, none. '
+      + 'Check TMS_PROVIDER env var or tracker.provider in project.yaml'
+    );
   }
 
   if (missing.length === 0) {

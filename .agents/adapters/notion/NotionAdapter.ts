@@ -191,16 +191,57 @@ export class NotionAdapter implements ITMSAdapter {
 
   /**
    * Link two Notion pages via relation property
-   * TODO: Notion relations are bidirectional; implement linking via relation properties
+   * Maps link types (is-tested-by, relates-to, etc.) to Notion relation properties.
+   * Updates the source page to include the relation to the target page.
    */
-  async linkIssues(sourcePageId: string, targetPageId: string, _linkType: string): Promise<IssueLink> {
-    // Stub: Notion relations would be handled via property updates
-    // Full implementation in Phase 4.1 enhancement
+  async linkIssues(sourcePageId: string, targetPageId: string, linkType: string): Promise<IssueLink> {
+    // Normalize link type to Notion property name (e.g., relates-to → relates_to)
+    const relationPropertyName = this._mapLinkTypeToRelationProperty(linkType);
+
+    // Fetch database schema to verify the relation property exists
+    const schema = this.schemaCache ?? (await this._fetchSchema());
+    const relationProperty = Object.values(schema.properties).find(
+      p => p.type === 'relation' && p.name.toLowerCase() === relationPropertyName.toLowerCase(),
+    );
+
+    if (!relationProperty) {
+      throw new Error(
+        `[NotionAdapter] Relation property "${relationPropertyName}" not found in database. `
+        + `Available relation properties: ${Object.values(schema.properties)
+          .filter(p => p.type === 'relation')
+          .map(p => p.name)
+          .join(', ') || 'none'}`,
+      );
+    }
+
+    // Build payload to add relation to target page
+    const payload = {
+      properties: {
+        [relationProperty.name]: {
+          relation: [{ id: targetPageId }],
+        },
+      },
+    };
+
+    // Update the source page to create the link
+    const response = await fetch(`${this.baseUrl}/pages/${sourcePageId}`, {
+      method: 'PATCH',
+      headers: this._buildHeaders(),
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const error = await response.text();
+      throw new Error(
+        `[NotionAdapter] Failed to link pages: ${response.statusText}. ${error}`,
+      );
+    }
+
     return {
-      id: `${sourcePageId}-${targetPageId}`,
-      type: 'relates-to',
+      id: `${sourcePageId}-${targetPageId}-${linkType}`,
+      type: linkType as IssueLink['type'],
       linkedIssueId: targetPageId,
-      linkedIssueKey: targetPageId,
+      linkedIssueKey: targetPageId.replace(/-/g, '').substring(0, 8),
       direction: 'outbound',
     };
   }
@@ -400,5 +441,14 @@ export class NotionAdapter implements ITMSAdapter {
     // For now, just handle title
 
     return props;
+  }
+
+  /**
+   * Map framework link types to Notion relation property names.
+   * Converts kebab-case (is-tested-by) to snake_case (is_tested_by).
+   */
+  private _mapLinkTypeToRelationProperty(linkType: string): string {
+    // Convert kebab-case to snake_case
+    return linkType.replace(/-/g, '_');
   }
 }

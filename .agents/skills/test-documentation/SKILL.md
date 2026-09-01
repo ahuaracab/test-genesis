@@ -20,7 +20,7 @@ compact_rules: |
   - ATS is MANDATORY per Story (`ATS: {US_ID}: {story title}`, even with a single TC): a `Test Set` holding ALL the Story's TCs, parented to the QA Test Artifacts epic, `components` INHERITED from the Story (mandatory — the components exemption applies ONLY to the optional feature-level `TS:` grouping sets).
   - Set-first creation order: find-or-create the ATS, ATP and ATR BEFORE the first TC (module-driven pre-creates the containers because parallel TC sharding needs the targets to exist); add each TC to the ATS, THEN derive the ATP's and the Execution's test lists FROM the ATS membership — never three independent id lists.
   - Coverage truth (live-verified): ONLY the ATS→Story `is tested by` link fills the Xray coverage panel. Story↔ATP and Story↔ATR links are administrative traceability and contribute ZERO coverage — keep them, never count them as coverage.
-  - Membership: Modality jira-xray → TC∈ATS/ATP/ATR is Xray-internal (GraphQL, via `/xray-cli`), NEVER a Jira issue link (and never in the TC title). Modality jira-native carve-out: with the Test Set work type present, membership IS expressed as TC→ATS issue links; work type absent → no ATS.
+  - Membership: Modality jira-xray → TC∈ATS/ATP/ATR is Xray-internal (GraphQL, via Xray adapter), NEVER a Jira issue link (and never in the TC title). Modality jira-native carve-out: with the Test Set work type present, membership IS expressed as TC→ATS issue links; work type absent → no ATS.
   - Direct TC→Story links are the cascade's LAST RESORT (valid only when no ATS can exist — e.g. jira-native without the Test Set work type), not the default. The defect is a TC with NO path to its Story, not the direct link itself.
 ---
 
@@ -105,7 +105,7 @@ This skill is compliant with the doctrine in `AGENTS.md` §"Orchestration Mode (
 | Phase 0 — Resolve TMS modality                         | inline     | orchestrator only; existing 4-step probe — unchanged                                                                                                        |
 | Phase 1 — Analyze scope                                | Single     | inline — planning lives in the orchestrator (anti-pattern to delegate)                                                                                      |
 | Phase 2 — ROI / Candidate-Manual-Deferred verdict      | Single     | inline — decisions live in the orchestrator                                                                                                                 |
-| Phase 3 — TMS TC creation (N > 10 TCs)                 | Parallel   | M subagents, chunks of ~5-10 TCs per agent; cap = 10 to avoid Jira/Xray rate limits; each subagent loads `/xray-cli` (Modality jira-xray) or `/acli` (Modality jira-native)  |
+| Phase 3 — TMS TC creation (N > 10 TCs)                 | Parallel   | M subagents, chunks of ~5-10 TCs per agent; cap = 10 to avoid Jira/Xray rate limits; each subagent loads Xray adapter (Modality jira-xray) or adapter (Modality jira-native)  |
 | Phase 3 — TMS TC creation (N ≤ 10 TCs)                 | Single     | inline — dispatch overhead is not justified for small batches                                                                                               |
 | Phase 3 — Traceability linking (US <-> ATS/ATP/ATR <-> TCs) | Single     | inline — requires aggregated state of all created entities                                                                                                  |
 | Phase 3 — Final report / coverage matrix               | Single     | inline — synthesis lives in the orchestrator                                                                                                                |
@@ -121,8 +121,8 @@ This skill is compliant with the doctrine in `AGENTS.md` §"Orchestration Mode (
 
 | Capability | Need | Why here |
 |---|---|---|
-| Issue-tracker (`[ISSUE_TRACKER_TOOL]`) | REQUIRED | TC / ATP / ATR creation, linking, transitions. Load `/acli`; validate via `bun run jira:check`. |
-| TMS modality + `[TMS_TOOL]` | REQUIRED | The whole Phase 0 gate. jira-xray → `/xray-cli` loaded + `XRAY_*` creds set + Xray issue types present. jira-native → `/acli` covers it. Resolve before Phase 1; ask only if all auto-checks fail. |
+| Issue-tracker (`[TMS_ADAPTER]`) | REQUIRED | TC / ATP / ATR creation, linking, transitions. Use TMS adapter; validate via `bun run tms:check`. |
+| TMS modality + `[TMS_TOOL]` | REQUIRED | The whole Phase 0 gate. jira-xray → Xray adapter loaded + `XRAY_*` creds set + Xray issue types present. jira-native → adapter covers it. Resolve before Phase 1; ask only if all auto-checks fail. |
 | Source repos reSystemble | OPTIONAL | Phase 1 source-code validation reads backend/frontend code, not a running env — no live-env or DB/API/browser probe needed. |
 
 Active env, test-user creds, DBHub, OpenAPI/`API_TOKEN`, Playwright, `resend` and `kata-manifest.json` (an automation-only concern owned by `/test-automation`) are **N/A** — documentation never hits a live system nor writes test code. After the gate clears (all REQUIRED GREEN), continue to Phase -1 below.
@@ -186,7 +186,7 @@ Does this project have Xray installed and licensed on Jira?
 
 1. Check `AGENTS.md` for `{{TMS_CLI}}`. Value `bun xray` (or any Xray CLI) -> **Modality jira-xray**. Value is unset, `acli`-only, or `{{TMS_CLI}}` matches `{{ISSUE_TRACKER_CLI}}` -> **Modality jira-native**.
 2. If `AGENTS.md` is ambiguous, look for a `.context/master-test-plan.md` line such as `TMS: Xray on Jira` or `TMS: Jira native`.
-3. If still ambiguous, list existing issue types in the project via `[ISSUE_TRACKER_TOOL] List issue types`. If the project exposes `Test Plan` / `Test Execution` / `Test Set` / `Pre-Condition`, it is **Modality jira-xray**. Otherwise **Modality jira-native**.
+3. If still ambiguous, list existing issue types in the project via `[TMS_ADAPTER] List issue types`. If the project exposes `Test Plan` / `Test Execution` / `Test Set` / `Pre-Condition`, it is **Modality jira-xray**. Otherwise **Modality jira-native**.
 4. **Only if all three checks fail**, ask the user the question above. Do NOT ask by default — autoresolve first.
 
 ### What changes per modality
@@ -199,7 +199,7 @@ Does this project have Xray installed and licensed on Jira?
 | **ATS** (Acceptance Test Set) | `Test Set` issue titled `ATS: {US_ID}: {story title}`, mandatory per Story — holds ALL the Story's TCs (membership Xray-internal), linked to the US (`is tested by` — the coverage-panel link) | Same `Test Set` issue **when the work type is present** — membership expressed as **TC→ATS issue links** (the "membership is never a link" rule is xray-only). Work type absent → **no ATS**: direct TC→Story links (cascade last resort) |
 | **TS / Precondition / Test Plan** | First-class Xray issue types (`TS:` feature Set is optional grouping) | Same native work types when present in the instance; absent → use labels + Epic grouping |
 | **Result sync** | CI imports JUnit/Cucumber via `[TMS_TOOL] Import Results` -> Test Runs auto-update | Custom script updates Test Status field on each TC + comment with build context |
-| **CLI tag** | `[TMS_TOOL]` resolves to `bun xray` or equivalent | `[TMS_TOOL]` falls through to `[ISSUE_TRACKER_TOOL]` (acli / Jira MCP) |
+| **CLI tag** | `[TMS_TOOL]` resolves to `bun xray` or equivalent | `[TMS_TOOL]` falls through to `[TMS_ADAPTER]` (acli / Jira MCP) |
 
 ### Persist the decision
 
@@ -259,8 +259,8 @@ After scope confirmation, **write `.session/test-documentation/<scope>/plan.md`*
 | User Story / Epic | Description, ACs, comments, linked issues | Scenario identification, risk signals |
 | Closed bugs linked to the story | Summary, root cause, fix area | Prior-bug prioritization rule |
 | Exploratory session notes | Validated scenarios, observations | Reuse nomenclature already used |
-| Existing ATP (if present) — **modality-aware** (see §Phase 0) | **jira-native**: Story field `{{tracker.acceptance_test_plan}}` → synced `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/acceptance-test-plan.md` (read-only Jira cache — sync via `bun run jira:sync-issues get <STORY> --include-comments`). **jira-xray**: Test Plan issue `description` → `bun run jira:sync-issues get <ATP_KEY>` → `test-plans/TESTPLAN-<KEY>-<slug>.md`; per-TC run state via `[TMS_TOOL]` (xray-cli) | Scenarios may already exist — do not reinvent |
-| Existing ATR (if present) — **modality-aware** (see §Phase 0) | **jira-native**: Story field `{{tracker.acceptance_test_results}}` → synced `acceptance-test-results.md` (same `jira:sync-issues get <STORY> --include-comments`). **jira-xray**: Test Execution issue `description` → `bun run jira:sync-issues get <ATR_KEY>` → `test-executions/TESTEXEC-<KEY>-<slug>.md` (sync supports these types); per-TC run results via `[TMS_TOOL]` (xray-cli) | Prior run results — do not re-execute what is already recorded |
+| Existing ATP (if present) — **modality-aware** (see §Phase 0) | **jira-native**: Story field `{{tracker.acceptance_test_plan}}` → synced `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/acceptance-test-plan.md` (read-only Jira cache — sync via `bun run context:hydrate get <STORY> --include-comments`). **jira-xray**: Test Plan issue `description` → `bun run context:hydrate get <ATP_KEY>` → `test-plans/TESTPLAN-<KEY>-<slug>.md`; per-TC run state via `[TMS_TOOL]` (xray-cli) | Scenarios may already exist — do not reinvent |
+| Existing ATR (if present) — **modality-aware** (see §Phase 0) | **jira-native**: Story field `{{tracker.acceptance_test_results}}` → synced `acceptance-test-results.md` (same `jira:sync-issues get <STORY> --include-comments`). **jira-xray**: Test Execution issue `description` → `bun run context:hydrate get <ATR_KEY>` → `test-executions/TESTEXEC-<KEY>-<slug>.md` (sync supports these types); per-TC run results via `[TMS_TOOL]` (xray-cli) | Prior run results — do not re-execute what is already recorded |
 | Implementation plan / source code | Actual files, APIs, test IDs | Validate design matches implementation before documenting |
 | `.context/business/domain-glossary.md` (if present) | Canonical entity + process names, anti-glossary banned terms | Vocabulary reference for TC names, steps, and preconditions — terms must match the glossary |
 
@@ -411,10 +411,10 @@ Every documented TC must have a parent Regression Epic (single test repository f
 
 > **This Regression Epic IS the QA Test Repository process epic** (`agentic-qa-core/references/defect-management-doctrine.md` Part 4). Resolve it **found-or-created** by the configured name `qa.qa_epics.test_repository_epic.name` (**"QA Test Repository"**); on absence create it once, write the test-repository strategy into its description, and cache its key into `.agents/project.yaml` `qa.qa_epics.test_repository_epic.key`. It is a **QA process epic — never a product/dev epic, never unparented.** Per the three-axis model this parent says only "which QA bucket tracks the Test"; the Test's **product area travels on `components`** (Part 3) and its **Story coverage travels on the issue link** (Part 4) — never on this parent.
 
-> **Prerequisite**: Load `/acli` skill before executing commands below.
+> **Prerequisite**: Use TMS adapter skill before executing commands below.
 
 ```
-[ISSUE_TRACKER_TOOL] Search Issues:
+[TMS_ADAPTER] Search Issues:
   project: {{PROJECT_KEY}}
   query: type = Epic AND summary ~ "QA Test Repository"      # resolve by configured name qa.qa_epics.test_repository_epic.name
 ```
@@ -469,11 +469,11 @@ Read `references/tms-architecture.md` when creating ATP/ATR/TC for a ticket, che
    ALL the Story's TCs; Plan and Execution consume that list).
 7. For each PROMOTED (regression-worthy) TC:
      jira-xray  -> [TMS_TOOL] add TC to the OPTIONAL feature TS (resolve/create per Preflight) + [TMS_TOOL] add to the Regression Test Plan
-                   + [ISSUE_TRACKER_TOOL] label `regression-candidate` (labels are a Jira field; xray-cli has no update-label for existing Tests)
-     jira-native -> [ISSUE_TRACKER_TOOL] apply the feature/Epic label (or add to a feature TS item when the work type exists)
+                   + [TMS_ADAPTER] label `regression-candidate` (labels are a Jira field; xray-cli has no update-label for existing Tests)
+     jira-native -> [TMS_ADAPTER] apply the feature/Epic label (or add to a feature TS item when the work type exists)
 ```
 
-> Per-op tool resolution + the Gherkin-enrichment CLI gap: `references/jira-test-management.md` §"Stage-4 promote + enrich — tool resolution map". Load `/xray-cli` for command syntax — never hardcode it here.
+> Per-op tool resolution + the Gherkin-enrichment CLI gap: `references/jira-test-management.md` §"Stage-4 promote + enrich — tool resolution map". Load Xray adapter for command syntax — never hardcode it here.
 
 Creating a TC before the ATS, ATP and ATR exist leaves orphaned references. Fix any broken links with `references/tms-architecture.md` §Traceability Rules.
 
@@ -481,12 +481,12 @@ Creating a TC before the ATS, ATP and ATR exist leaves orphaned references. Fix 
 
 | TMS stack | Manual test | Automation-candidate test |
 |-----------|-------------|---------------------------|
-| **Xray on Jira** | **Two-step** (Xray Cloud silently drops inline steps): (1) `[TMS_TOOL] Create Test: type=Manual` **without** inline steps, (2) `[TMS_TOOL] Add Test Step` per step (optionally verify with `[TMS_TOOL] Get Test`), then `[ISSUE_TRACKER_TOOL] Update Issue` to paste the complete Description template | `[TMS_TOOL] Create Test: type=Cucumber, gherkin=<high-quality gherkin>` then `[ISSUE_TRACKER_TOOL] Update Issue` with the Description template |
-| **Native Jira (no Xray)** | `[ISSUE_TRACKER_TOOL] Create Issue: issueType=Test, description=<steps table>` | `[ISSUE_TRACKER_TOOL] Create Issue: issueType=Test, description=<gherkin in Description>` |
+| **Xray on Jira** | **Two-step** (Xray Cloud silently drops inline steps): (1) `[TMS_TOOL] Create Test: type=Manual` **without** inline steps, (2) `[TMS_TOOL] Add Test Step` per step (optionally verify with `[TMS_TOOL] Get Test`), then `[TMS_ADAPTER] Update Issue` to paste the complete Description template | `[TMS_TOOL] Create Test: type=Cucumber, gherkin=<high-quality gherkin>` then `[TMS_ADAPTER] Update Issue` with the Description template |
+| **Native Jira (no Xray)** | `[TMS_ADAPTER] Create Issue: issueType=Test, description=<steps table>` | `[TMS_ADAPTER] Create Issue: issueType=Test, description=<gherkin in Description>` |
 
 Always populate Description with the full TC template (Related Story, Priority, ROI, Prior bugs, Test Design gherkin/steps, Variables table, Implementation Code table, Architecture, Available Test IDs, Preconditions, Expected Results). Read `references/jira-test-management.md` when choosing between Xray and native Jira, or when the Description must be filled.
 
-> **Dispatch**: Use the dispatch defined in §Subagent Dispatch Strategy: **Parallel** when N > 10 TCs (cap = 10 subagents), inline otherwise. The full briefings for both Modality jira-xray (via `/xray-cli`) and Modality jira-native (via `/acli`) live in `references/tms-architecture.md` §"Parallel TC creation". The sharding rule, error protocol, and aggregation contract are documented there. The serial flow below is the canonical procedure each subagent runs internally for its assigned chunk.
+> **Dispatch**: Use the dispatch defined in §Subagent Dispatch Strategy: **Parallel** when N > 10 TCs (cap = 10 subagents), inline otherwise. The full briefings for both Modality jira-xray (via Xray adapter) and Modality jira-native (via adapter) live in `references/tms-architecture.md` §"Parallel TC creation". The sharding rule, error protocol, and aggregation contract are documented there. The serial flow below is the canonical procedure each subagent runs internally for its assigned chunk.
 
 ### High-quality Gherkin (for Candidates)
 
@@ -542,7 +542,7 @@ Never jump states. If a TC needs rework, use a `back_from_<state>` transition (e
 {US_ID}: TC#: should <expected outcome> [<connector> <condition>] [given <precondition>]
 ```
 
-- Prefix is **ALWAYS `{US_ID}`** (the User Story key) in every modality — Jira-native, Xray with Test Sets, Xray without. Under Modality jira-xray, Test Set membership is **Xray-internal** (managed via `/xray-cli`, read via `bun xray test enrich`) — NEVER a Jira issue link and NEVER in the TC title. Jira-native carve-out: with a Test Set work type present, membership IS expressed as TC→ATS issue links (still never in the TC title).
+- Prefix is **ALWAYS `{US_ID}`** (the User Story key) in every modality — Jira-native, Xray with Test Sets, Xray without. Under Modality jira-xray, Test Set membership is **Xray-internal** (managed via Xray adapter, read via `bun xray test enrich`) — NEVER a Jira issue link and NEVER in the TC title. Jira-native carve-out: with a Test Set work type present, membership IS expressed as TC→ATS issue links (still never in the TC title).
 - `CORE` (expected outcome): verb + object phrased after `should` — the asserted behavior (`grant access`, `reject login`, `cap input length`).
 - `CONDITIONAL`: the optional connector clause (`when …` / `if …`) plus an optional `given <precondition>`. Omit entirely for unconditional behavior.
 - Vocabulary: entity and process names inside `<expected outcome>` / `<condition>` come from `.context/business/domain-glossary.md` when present — canonical terms only; anti-glossary banned terms must not appear in TC titles or bodies.
@@ -562,7 +562,7 @@ Full reference in `references/tms-conventions.md` §Labels.
 
 ### Local cache (synced — never hand-authored)
 
-After TMS creation, materialize the per-TC cache by running `bun run jira:sync-issues get <STORY_KEY>` — the sync writes one markdown file per linked `Test` issue into `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/test-cases/TEST-<KEY>-<slug>.md`. This directory is `[SYNC]` (Jira mirror, gitignored — see `AGENTS.md` §9): this skill CREATES the `Test` issues in the TMS, links them to the Story, runs the sync, and READS the materialized files — it never authors files in `test-cases/`. File format in `references/jira-test-management.md` §Local cache. This prevents re-reading the TMS in future sessions and gives `test-automation` an immediate handoff.
+After TMS creation, materialize the per-TC cache by running `bun run context:hydrate get <STORY_KEY>` — the sync writes one markdown file per linked `Test` issue into `.context/PBI/epics/EPIC-<KEY>-<slug>/stories/STORY-<KEY>-<slug>/test-cases/TEST-<KEY>-<slug>.md`. This directory is `[SYNC]` (Jira mirror, gitignored — see `AGENTS.md` §9): this skill CREATES the `Test` issues in the TMS, links them to the Story, runs the sync, and READS the materialized files — it never authors files in `test-cases/`. File format in `references/jira-test-management.md` §Local cache. This prevents re-reading the TMS in future sessions and gives `test-automation` an immediate handoff.
 
 ### Per-phase progress + Archive
 
@@ -580,14 +580,14 @@ On Phase 3 partial failure (some chunks 429-rate-limited, some succeeded), archi
 - **Prior-bug rule overrides ROI thresholds**: a scenario tied to a closed bug enters regression even at ROI 1.5-3.0. Source: `references/tms-conventions.md` §9 — Phase 0 filter Q2 ("prior bugs → prioritize even at moderate ROI") plus the `1.5-3.0` "Case by case" band.
 - **Cross-cutting is not a TC**: "Mobile responsive", "XSS prevention", "Performance" are never TCs on their own. They are validated inside other TCs or in an app-level suite.
 - **Linking order is not optional**: create the ATS, ATP and ATR BEFORE the first TC (Set-first — the ATS holds ALL the Story's TCs and the Plan/Execution test lists derive from its membership). If you create TCs first, you get orphaned references and `fix-traceability` is the only way out. This container-first order is an intended asymmetry with `/sprint-testing` Stage 1 (which creates TCs first and grows the ATS incrementally): module-driven Stage 4 pre-creates the targets because parallel TC-creation sharding needs them to exist.
-- **Xray requires two calls**: one `[TMS_TOOL] Create Test` (registers in Xray), then one `[ISSUE_TRACKER_TOOL] Update Issue` to paste the full Description. Skipping the second call leaves a TC with no reSystemble documentation in Jira.
-- **Xray Manual steps are added AFTER create, never inline**: Xray Cloud **silently drops** steps passed to the create call. For a `type=Manual` Test, create it WITHOUT inline steps, then add each step one-by-one via `[TMS_TOOL] Add Test Step`; optionally verify with `[TMS_TOOL] Get Test`. Cucumber Tests are unaffected (Gherkin is a single field). Concrete CLI syntax lives in `/xray-cli`.
+- **Xray requires two calls**: one `[TMS_TOOL] Create Test` (registers in Xray), then one `[TMS_ADAPTER] Update Issue` to paste the full Description. Skipping the second call leaves a TC with no reSystemble documentation in Jira.
+- **Xray Manual steps are added AFTER create, never inline**: Xray Cloud **silently drops** steps passed to the create call. For a `type=Manual` Test, create it WITHOUT inline steps, then add each step one-by-one via `[TMS_TOOL] Add Test Step`; optionally verify with `[TMS_TOOL] Get Test`. Cucumber Tests are unaffected (Gherkin is a single field). Concrete CLI syntax lives in Xray adapter.
 - **Never hardcode UUIDs or emails** in Gherkin. Always use `{variable}` with a Variables table and a query showing how to obtain the real value at runtime.
 - **One (precondition, action) = one TC**. Multiple expected results all belong to the same TC. Splitting assertions into separate TCs is the single most-diagnosed anti-pattern in reviews.
 - **Bug-driven: evaluate first, but if regression-worthy it MUST have a Test (reuse or create).** A closed bug is strong empirical evidence the area regresses, so most qualify and lean Candidate — but not all do (a one-time typo in a stable area is treated like a failed test → Deferred, no new Test). When it qualifies, follow the Bug-driven decision: reuse the existing failed Test if the bug came from one, else create + design a new Test. Golden rule: where an important bug exists, a test must cover it.
 - **Source-code validation is mandatory**: the ATP was written before code. Grep for `data-testid=`, routes, text formats. Log discrepancies in a Refinement Notes section on the TC.
 - **Derive widely, document only the repeatable, automate the few — three layers, three counts.** (1) DESIGN/derive (in `/sprint-testing` planning + exploration): consider many cases by technique (1:N) — this lives in the prioritization analysis, NOT yet in the TMS. (2) DOCUMENT (this skill): create a persistent TMS TC **only** for scenarios worth re-running — Candidate (automated regression) + Manual (manual regression). Deferred scenarios are recorded in the prioritization report and **NOT created in the TMS** (see Three outcomes). (3) AUTOMATE (`/test-automation`): the Candidates. So "analyzed 80 → documented 12 → automated 8" is the healthy shape — **never "document all 80"**. (jira-xray nuance: the 80 may already exist as sprint `Test` artifacts from `/sprint-testing` Stage 1; there "document 12" means **promote 12** into the Regression Test Plan, leaving the rest as unpromoted sprint artifacts.) The guiding principle: *a test enters the regression repository because it will be re-executed (manual or automated), never to hit a coverage count.* If most scenarios end up Candidate/Manual, re-apply Phase 0 harder — most should be Deferred.
-- **TC prefix is ALWAYS the User Story key (`{US_ID}`)** — no longer modality-dependent. In every modality (Jira-native, Xray with Test Sets, Xray without), the TC title is prefixed with the US key. Under jira-xray, Test Set membership is Xray-internal (managed via `/xray-cli`, read via `bun xray test enrich`) — NEVER a Jira issue link and NEVER in the TC title. Jira-native with a Test Set work type: membership IS a TC→ATS issue link (the xray-only prohibition does not apply), but still never in the TC title.
+- **TC prefix is ALWAYS the User Story key (`{US_ID}`)** — no longer modality-dependent. In every modality (Jira-native, Xray with Test Sets, Xray without), the TC title is prefixed with the US key. Under jira-xray, Test Set membership is Xray-internal (managed via Xray adapter, read via `bun xray test enrich`) — NEVER a Jira issue link and NEVER in the TC title. Jira-native with a Test Set work type: membership IS a TC→ATS issue link (the xray-only prohibition does not apply), but still never in the TC title.
 - **Session-footer contract (mandatory at close)**: the final phase is not done until the two chat-facing blocks from `../agentic-qa-core/references/session-footer-contract.md` are printed: (1) consolidated screenshot list — repo-relative paths, verified on disk, bug annotations first — plus in-flow surfacing of every capture's path the instant it lands; (2) Session Footer listing skills/MCPs/CLIs actually used + testing levels touched, with explicit "none" entries for expected-but-untouched levels. Framing for this skill: curation. Multi-subagent sessions: each stage report carries the five footer fields (`skills_loaded`, `mcps_used`, `clis_used`, `testing_levels_touched`, `screenshots_captured`); the orchestrator compiles the footer ONCE at close. Chat only — never in a Jira comment or ATR body.
 
 ---
@@ -616,18 +616,18 @@ Canonical reading order for any AI starting cold on a test-documentation workflo
 3. `.agents/jira-fields.json` — slug → numeric custom-field-ID mapping for ADF / API calls.
 4. `.agents/jira-workflows.json` — `test_case` workflow + transition catalog (Draft → In Design → Ready → …).
 5. `.context/master-test-plan.md` — regression Epic, prioritization rubric, what to test and why.
-6. The Story's AC + spec via `bun run jira:sync-issues get <STORY> --include-comments`, then read **every** synced `.md` in the materialized folder — current Description, AC, scope, business rules, `comments.md`, linked bugs — not just one field. NEVER use `[ISSUE_TRACKER_TOOL]` `view` (returns null for custom fields). **TC note**: a TC body = the `Test` issue `description` (synced both modalities via `bun run jira:sync-issues get <TEST-KEY>`); the Xray Gherkin / Test-Steps plugin field is NOT synced — it mirrors the description, so read the synced TC `.md` for Gherkin/steps.
+6. The Story's AC + spec via `bun run context:hydrate get <STORY> --include-comments`, then read **every** synced `.md` in the materialized folder — current Description, AC, scope, business rules, `comments.md`, linked bugs — not just one field. NEVER use `[TMS_ADAPTER]` `view` (returns null for custom fields). **TC note**: a TC body = the `Test` issue `description` (synced both modalities via `bun run context:hydrate get <TEST-KEY>`); the Xray Gherkin / Test-Steps plugin field is NOT synced — it mirrors the description, so read the synced TC `.md` for Gherkin/steps.
 
 ---
 
 ## Anti-patterns — NEVER do these
 
-- **D1.** NEVER hand-write ADF JSON for Test Case / ATP / ATR bodies. Use the md-to-adf path via `[ISSUE_TRACKER_TOOL]`; ADF authored by hand drifts and breaks renderers.
+- **D1.** NEVER hand-write ADF JSON for Test Case / ATP / ATR bodies. Use the md-to-adf path via `[TMS_ADAPTER]`; ADF authored by hand drifts and breaks renderers.
 - **D2.** NEVER ship a Test Plan without traceability to a Story / Epic. Orphan ATPs are unauditable — link before the first TC lands.
 - **D3.** NEVER over-detail Test Case steps. The spec / KATA ATC is the source of truth; the TC step list is a pointer, not a duplicate.
 - **D4.** NEVER skip ROI scoring. Every TC ends with a Candidate / Manual / Deferred verdict before handoff to `/test-automation`.
 - **D5.** NEVER mix Modality jira-xray and Modality jira-native inside the same Story's ATP. Modality is one-shot per project and Phase 0 resolves it.
-- **D6.** NEVER fabricate Jira field IDs. Run `bun run jira:sync-fields --force` and resolve via `{{tracker.<slug>}}` — hardcoded `customfield_NNNNN` drifts silently.
+- **D6.** NEVER fabricate Jira field IDs. Run `bun run tms:sync-fields --force` and resolve via `{{tracker.<slug>}}` — hardcoded `customfield_NNNNN` drifts silently.
 - **D7.** NEVER link an ATR to multiple ATPs. The relationship is 1:1 (one plan, one results record); multiple ATRs per ATP is fine, the inverse is not.
 - **D8.** NEVER reopen a Closed bug to attach a regression TC. File a new TC and link to the bug via `tests / is tested by` — bug history stays immutable.
 
@@ -635,19 +635,19 @@ Canonical reading order for any AI starting cold on a test-documentation workflo
 
 ## Quick reference — pseudocode per modality
 
-Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution. The shape of the calls differs by modality — the two blocks below are parallel, pick one based on Phase 0.
+Resolve `[TMS_TOOL]` / `[TMS_ADAPTER]` via `AGENTS.md` §Tool Resolution. The shape of the calls differs by modality — the two blocks below are parallel, pick one based on Phase 0.
 
 ### Regression epic (both modalities, run once per project)
 
-> **Prerequisite**: Load `/acli` skill before executing commands below.
+> **Prerequisite**: Use TMS adapter skill before executing commands below.
 
 ```
-[ISSUE_TRACKER_TOOL] Search Issues:
+[TMS_ADAPTER] Search Issues:
   project: {{PROJECT_KEY}}
   query: type = Epic AND summary ~ "QA Test Repository"   # resolve by configured name qa.qa_epics.test_repository_epic.name
 
 # If none, ask the user before creating:
-[ISSUE_TRACKER_TOOL] Create Issue:
+[TMS_ADAPTER] Create Issue:
   project: {{PROJECT_KEY}}
   issueType: Epic
   title: "QA Test Repository"
@@ -656,7 +656,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
 
 ### Modality jira-xray
 
-> **Prerequisite**: Load `/xray-cli` and `/acli` skills before executing commands below.
+> **Prerequisite**: Load Xray adapter and adapter skills before executing commands below.
 
 ```
 # ATS = Xray Test Set issue — MANDATORY per Story (Set-first: create/update it FIRST).
@@ -667,7 +667,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   components: {inherited from the source Story}   # mandatory — the components exemption is feature-level TS: only
   tests: []                       # filled as TCs are created; holds ALL the Story's TCs (even one)
 
-[ISSUE_TRACKER_TOOL] Link Issues:
+[TMS_ADAPTER] Link Issues:
   linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Set (ATS) — THE coverage-panel link
   outward: {ATS_KEY}
   inward:  {STORY_KEY}
@@ -685,7 +685,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   components: {inherited from the source Story}   # mandatory (defect-management doctrine Part 3)
   tests: []                       # derived from the ATS membership (Set-first)
 
-[ISSUE_TRACKER_TOOL] Link Issues:
+[TMS_ADAPTER] Link Issues:
   linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Plan (resolve by slug + verify direction per agentic-qa-core/references/traceability-linking.md §2/§4)
   outward: {ATP_KEY}
   inward:  {STORY_KEY}
@@ -700,7 +700,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   environment: {from .env or session context}
   tests: []                       # derived from the ATS membership (Set-first); filled at Stage 3 or via CI import
 
-[ISSUE_TRACKER_TOOL] Link Issues:
+[TMS_ADAPTER] Link Issues:
   linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Execution
   outward: {ATR_KEY}
   inward:  {STORY_KEY}
@@ -715,7 +715,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   components: {affected product module}           # mandatory (defect-management doctrine Part 3)
   gherkin: {from high-quality gherkin}
 
-[ISSUE_TRACKER_TOOL] Update Issue:
+[TMS_ADAPTER] Update Issue:
   issue: {TEST_KEY}
   description: {full Description template}
 
@@ -759,51 +759,51 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
 > link" rule is xray-only). Work type **absent** → **no ATS**: link each TC to the Story
 > directly (the cascade's last-resort step, shown below).
 >
-> **Prerequisite**: Load `/acli` skill before executing commands below.
+> **Prerequisite**: Use TMS adapter skill before executing commands below.
 
 ```
 # ATS = Test Set issue (when the work type exists — see note above)
-[ISSUE_TRACKER_TOOL] Create Issue:
+[TMS_ADAPTER] Create Issue:
   project: {{PROJECT_KEY}}
   issueType: Test Set
   summary: ATS: {US_ID}: {story title}
   components: [{inherited from the source Story}]   # mandatory — exemption is feature-level TS: only
   # Parent Epic: QA Test Artifacts
 
-[ISSUE_TRACKER_TOOL] Link Issues:
+[TMS_ADAPTER] Link Issues:
   linkType: {{tracker.link_types.test.name}}   # Story is tested by Test Set (ATS)
   outward: {ATS_KEY}
   inward:  {STORY_KEY}
 
 # ATP = Story customfield (fallback only). NO separate issue.
-[ISSUE_TRACKER_TOOL] Update Issue:
+[TMS_ADAPTER] Update Issue:
   issue: {STORY_KEY}
   fields:
     {{tracker.acceptance_test_plan}}: {Test Analysis body}
   labels: +shift-left-reviewed
 
 # FALLBACK only if {{tracker.acceptance_test_plan}} is absent in .agents/jira-fields.json:
-[ISSUE_TRACKER_TOOL] Add Comment:
+[TMS_ADAPTER] Add Comment:
   issue: {STORY_KEY}
   body: |
     ## Acceptance Test Plan (ATP)
     {Test Analysis body}
 
 # ATR = Story customfield (fallback only). NO separate issue.
-[ISSUE_TRACKER_TOOL] Update Issue:
+[TMS_ADAPTER] Update Issue:
   issue: {STORY_KEY}
   fields:
     {{tracker.acceptance_test_results}}: {Test Report body}
 
 # FALLBACK only if {{tracker.acceptance_test_results}} is absent in .agents/jira-fields.json:
-[ISSUE_TRACKER_TOOL] Add Comment:
+[TMS_ADAPTER] Add Comment:
   issue: {STORY_KEY}
   body: |
     ## Acceptance Test Results (ATR)
     {Test Report body}
 
 # TC = Jira-native Test issue (custom issue type configured per jira-setup.md)
-[ISSUE_TRACKER_TOOL] Create Issue:
+[TMS_ADAPTER] Create Issue:
   project: {{PROJECT_KEY}}
   issueType: Test                               # or Task with a Test Type custom field
   summary: {US_ID}: TC#: should <expected outcome> [<connector> <condition>] [given <precondition>]
@@ -812,7 +812,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
   components: [{affected product module}]         # mandatory (defect-management doctrine Part 3)
   epic: {REGRESSION_EPIC_KEY}
 
-[ISSUE_TRACKER_TOOL] Update Issue:
+[TMS_ADAPTER] Update Issue:
   issue: {TEST_KEY}
   description: {full Description template — includes Gherkin if Candidate}
   fields:
@@ -820,7 +820,7 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
 
 # Membership: with a Test Set work type present, add the TC to the ATS via an issue link
 # (jira-native carve-out — membership IS a link here, unlike jira-xray):
-[ISSUE_TRACKER_TOOL] Link Issues:
+[TMS_ADAPTER] Link Issues:
   linkType: {{tracker.link_types.test.name}}   # ATS is tested by Test (TC -> ATS membership link)
   outward: {TEST_KEY}
   inward:  {ATS_KEY}
@@ -830,28 +830,28 @@ Resolve `[TMS_TOOL]` / `[ISSUE_TRACKER_TOOL]` via `AGENTS.md` §Tool Resolution.
 # TC -> ATP -> Story secondary/placement-only, TC -> Story direct last). The defect is a
 # TC with NO path to its Story, not this direct link.
 # This does NOT apply to jira-xray, where the ATS carries coverage and TCs link to the ATP (designed-by) + ATR (executed-by).
-[ISSUE_TRACKER_TOOL] Link Issues:
+[TMS_ADAPTER] Link Issues:
   linkType: {{tracker.link_types.test.name}}   # Story is tested by Test (last-resort traceability edge)
   outward: {TEST_KEY}
   inward:  {STORY_KEY}
 
 # CI result flow (Stage 6) — custom script, no auto-import
 for each {TEST_KEY} in run:
-  [ISSUE_TRACKER_TOOL] Update Issue:
+  [TMS_ADAPTER] Update Issue:
     issue: {TEST_KEY}
     fields:
       Test Status: {PASSED|FAILED|BLOCKED}
-  [ISSUE_TRACKER_TOOL] Add Comment:
+  [TMS_ADAPTER] Add Comment:
     issue: {TEST_KEY}
     body: "Run {date}: {result}. Env: {env}. CI: {url}"
 ```
 
 ### Workflow transition (both modalities — same state machine)
 
-> **Prerequisite**: Load `/acli` skill before executing commands below.
+> **Prerequisite**: Use TMS adapter skill before executing commands below.
 
 ```
-[ISSUE_TRACKER_TOOL] Transition Issue:
+[TMS_ADAPTER] Transition Issue:
   issue: {TEST_KEY}
   transition: {{tracker.transition.test_case.start_design}}   # Draft -> In Design
   # later: {{tracker.transition.test_case.ready_to_run}}              # In Design -> Ready

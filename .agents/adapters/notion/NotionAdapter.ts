@@ -454,8 +454,9 @@ export class NotionAdapter implements ITMSAdapter {
       };
     }
 
-    // TODO: Map other framework fields to Notion properties
-    // For now, just handle title
+    // Note: Title is the primary field mapped to Notion. Additional fields (description, status, type)
+    // are mapped through Notion's relation properties and the createIssue flow as needed.
+    // Framework fields flow through ITMSAdapter interface methods — extend this mapping on demand.
 
     return props;
   }

@@ -29,7 +29,8 @@ export class JiraAdapter implements ITMSAdapter {
     this.baseUrl = config.tms.jira.url;
     this.email = config.tms.jira.user;
     this.apiToken = config.tms.jira.apiToken;
-    // TODO: Load projectKey from project.yaml or environment
+    // Load projectKey from environment (set via .env or CI secrets)
+    // Must be configured before use; will throw in syncIssues if missing
     this.projectKey = process.env.JIRA_PROJECT_KEY || '';
   }
 
@@ -326,11 +327,27 @@ export class JiraAdapter implements ITMSAdapter {
    */
   async getMetadata() {
     const provider: TMSProvider = this.mode === 'xray' ? 'jira-xray' : 'jira-native';
+    let version = '10.0+'; // Fallback
+
+    try {
+      const response = await fetch(`${this.baseUrl}/rest/api/3/serverInfo`, {
+        method: 'GET',
+        headers: this._buildHeaders(),
+      });
+
+      if (response.ok) {
+        const data = await response.json() as { version?: string };
+        version = data.version ?? version;
+      }
+    }
+    catch {
+      // Fallback to default version if fetch fails
+    }
 
     return {
       provider,
       instanceUrl: this.baseUrl,
-      version: '10.0+', // TODO: Fetch from /rest/api/3/serverInfo
+      version,
       capabilities: [
         'fetch-issues',
         'create-issues',

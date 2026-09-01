@@ -12,6 +12,7 @@
 
 import type { ITMSAdapter, Issue, IssueLink, SyncResult, SyncError, FieldMapping, TMSProvider } from '../../../config/adapter.interface.js';
 import { config } from '../../../config/variables.js';
+import { writePBICache } from '../pbi-cache-writer.js';
 
 type JiraMode = 'native' | 'xray'; // Shared between JiraAdapter and XrayAdapter
 
@@ -283,19 +284,21 @@ export class JiraAdapter implements ITMSAdapter {
 
       issuesFetched = issues.length;
 
-      // TODO: Phase 4 — Write issues to `.context/PBI/` markdown cache
-      // For now, just count them
+      // Write issues to `.context/PBI/` markdown cache
+      const contextRoot = process.cwd(); // Assume .context/ is at project root
 
       for (const issue of issues) {
         try {
-          // TODO: Determine if issue is new or existing
-          // TODO: Write to disk
+          writePBICache(issue, {
+            contextRoot,
+            tmsProvider: this.mode === 'xray' ? 'jira-xray' : 'jira-native',
+          });
           issuesCreated++;
         }
         catch (err) {
           errors.push({
             issueKey: issue.key,
-            message: `Failed to write issue: ${err instanceof Error ? err.message : String(err)}`,
+            message: `Failed to write issue cache: ${err instanceof Error ? err.message : String(err)}`,
             severity: 'error',
           });
         }

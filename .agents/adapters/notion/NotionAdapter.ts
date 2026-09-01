@@ -16,6 +16,7 @@
  */
 
 import type { ITMSAdapter, Issue, IssueLink, SyncResult, SyncError, FieldMapping } from '../../../config/adapter.interface.js';
+import { writePBICache } from '../pbi-cache-writer.js';
 
 interface NotionDatabase {
   id: string;
@@ -308,9 +309,25 @@ export class NotionAdapter implements ITMSAdapter {
       const issues = await this.fetchIssues();
       issuesFetched = issues.length;
 
-      // TODO: Phase 3.2 — Write issues to .context/PBI/ markdown cache
-      // For now, just count them
-      issuesCreated = issuesFetched;
+      // Write issues to .context/PBI/ markdown cache
+      const contextRoot = process.cwd(); // Assume .context/ is at project root
+
+      for (const issue of issues) {
+        try {
+          writePBICache(issue, {
+            contextRoot,
+            tmsProvider: 'notion',
+          });
+          issuesCreated++;
+        }
+        catch (err) {
+          errors.push({
+            issueKey: issue.key,
+            message: `Failed to write issue cache: ${err instanceof Error ? err.message : String(err)}`,
+            severity: 'error',
+          });
+        }
+      }
     }
     catch (err) {
       errors.push({

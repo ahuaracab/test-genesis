@@ -54,6 +54,7 @@
     "tms:sync-issues": "bun scripts/sync-issues.ts",
     "notion:validate": "bun scripts/notion-bd-validate.ts",
     "project:setup": "bun scripts/setup-project-config.ts",
+    "create-project": "bun scripts/create-project.ts",
     "jira:check": "bun run tms:check",
     "jira:sync-fields": "bun scripts/sync-jira-fields.ts",
     "jira:sync-issues": "bun scripts/sync-jira-issues.ts",

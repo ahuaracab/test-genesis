@@ -60,7 +60,7 @@ const {
   STAGING_USER_PASSWORD, // Required if TEST_ENV=staging
 
   // === TMS Configuration ===
-  TMS_PROVIDER = 'xray', // Used: config.tms.provider (jiraSync) - 'xray' | 'jira'
+  TMS_PROVIDER = 'jira-xray', // Used: config.tms.provider - 'jira-native' | 'jira-xray' | 'notion' | 'azure-devops' | 'none'
   AUTO_SYNC = 'false', // Used: config.tms.autoSync (jiraSync, global.teardown)
 
   // === Xray Cloud (required only if TMS_PROVIDER=xray AND AUTO_SYNC=true) ===
@@ -188,7 +188,7 @@ export const config = {
 
   // TMS
   tms: {
-    provider: TMS_PROVIDER as 'xray' | 'jira' | 'none',
+    provider: TMS_PROVIDER as 'jira-native' | 'jira-xray' | 'notion' | 'azure-devops' | 'none',
     autoSync: AUTO_SYNC === 'true',
     xray: {
       clientId: XRAY_CLIENT_ID,

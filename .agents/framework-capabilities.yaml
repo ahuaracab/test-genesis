@@ -1,0 +1,71 @@
+# Framework Capabilities — Supported Technologies
+# Source of truth for available testing frameworks and TMS providers
+
+testing:
+  ui:
+    - id: playwright
+      name: Playwright
+      description: Web E2E testing (Chromium, Firefox, WebKit)
+      supported: true
+    - id: cypress
+      name: Cypress
+      description: Modern Web E2E testing
+      supported: false  # planned
+    - id: selenium
+      name: Selenium
+      description: Cross-browser automation
+      supported: false  # planned
+
+  mobile:
+    - id: appium
+      name: Appium
+      description: iOS/Android cross-platform automation
+      supported: true
+    - id: detox
+      name: Detox
+      description: React Native E2E testing
+      supported: true
+    - id: xctest
+      name: XCTest
+      description: Native iOS testing
+      supported: true
+    - id: espresso
+      name: Espresso
+      description: Native Android testing
+      supported: true
+
+  api:
+    - id: playwright
+      name: Playwright (HTTP)
+      description: API testing via Playwright APIRequestContext
+      supported: true
+    - id: axios
+      name: Axios + Jest
+      description: JavaScript HTTP testing
+      supported: false  # can be added
+    - id: supertest
+      name: Supertest
+      description: Node.js HTTP assertion library
+      supported: false  # can be added
+
+tms:
+  - id: jira-native
+    name: Jira Native
+    description: Jira without Xray plugin
+    supported: true
+  - id: jira-xray
+    name: Jira + Xray
+    description: Jira with Xray test management
+    supported: true
+  - id: notion
+    name: Notion
+    description: Notion database as TMS
+    supported: true
+  - id: azure-devops
+    name: Azure DevOps
+    description: Azure DevOps test management
+    supported: true
+  - id: none
+    name: Fictional Mode
+    description: No TMS (code-driven @fictional markers)
+    supported: true

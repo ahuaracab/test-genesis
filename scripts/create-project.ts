@@ -2,16 +2,17 @@
 /**
  * Create QA Project — Create new project from framework
  *
- * Copia el framework, pregunta por stack, y configura automáticamente.
+ * Copia el framework, pregunta por stack (dinámicamente), y configura automáticamente.
  *
  * Uso: bun scripts/create-project.ts <project-name>
  *      bun run create-project my-qa-project
  */
 
-import { select, confirm } from '@inquirer/prompts';
-import { cp, writeFile } from 'node:fs/promises';
+import { select, confirm, input } from '@inquirer/prompts';
+import { cp, writeFile, readFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { existsSync } from 'node:fs';
+import { parse as parseYaml } from 'yaml';
 
 interface ProjectConfig {
   name: string;
@@ -24,13 +25,11 @@ interface ProjectConfig {
 }
 
 async function createProject(): Promise<void> {
-  const projectName = process.argv[2];
-
-  if (!projectName) {
-    console.error('❌ Project name required');
-    console.error('Usage: bun run create-project <project-name>');
-    process.exit(1);
-  }
+  // Ask for project name
+  const projectName = await input({
+    message: 'Project name:',
+    default: 'my-qa-project',
+  });
 
   const projectPath = resolve(projectName);
 
@@ -41,47 +40,68 @@ async function createProject(): Promise<void> {
 
   console.log(`\n🚀 Creating project: ${projectName}\n`);
 
+  // Load framework capabilities dynamically
+  let capabilities: Record<string, any> = {
+    testing: { ui: [], mobile: [], api: [] },
+    tms: [],
+  };
+
+  try {
+    const capPath = resolve('.agents/framework-capabilities.yaml');
+    const capContent = await readFile(capPath, 'utf-8');
+    capabilities = parseYaml(capContent) || capabilities;
+  } catch {
+    console.warn('⚠️ Could not load framework-capabilities.yaml, using defaults');
+  }
+
+  // Build choices for each category (only supported: true)
+  const uiChoices = [
+    ...(capabilities.testing?.ui || [])
+      .filter((t: any) => t.supported)
+      .map((t: any) => ({ value: t.id, name: `${t.name} — ${t.description}` })),
+    { value: 'none', name: 'None' },
+  ];
+
+  const mobileChoices = [
+    ...(capabilities.testing?.mobile || [])
+      .filter((t: any) => t.supported)
+      .map((t: any) => ({ value: t.id, name: `${t.name} — ${t.description}` })),
+    { value: 'none', name: 'None' },
+  ];
+
+  const apiChoices = [
+    ...(capabilities.testing?.api || [])
+      .filter((t: any) => t.supported)
+      .map((t: any) => ({ value: t.id, name: `${t.name} — ${t.description}` })),
+    { value: 'none', name: 'None' },
+  ];
+
+  const tmsChoices = (capabilities.tms || [])
+    .filter((t: any) => t.supported)
+    .map((t: any) => ({ value: t.id, name: `${t.name} — ${t.description}` }));
+
   // 1. UI Testing
   const uiTesting = await select({
     message: 'UI E2E testing:',
-    choices: [
-      { value: 'playwright', name: 'Playwright (Recommended)' },
-      { value: 'cypress', name: 'Cypress' },
-      { value: 'none', name: 'None' },
-    ],
+    choices: uiChoices,
   });
 
   // 2. Mobile Testing
   const mobileTesting = await select({
     message: 'Mobile E2E testing:',
-    choices: [
-      { value: 'appium', name: 'Appium (Recommended)' },
-      { value: 'detox', name: 'Detox (React Native)' },
-      { value: 'none', name: 'None' },
-    ],
+    choices: mobileChoices,
   });
 
   // 3. API Testing
   const apiTesting = await select({
     message: 'API testing:',
-    choices: [
-      { value: 'playwright', name: 'Playwright (HTTP)' },
-      { value: 'axios', name: 'Axios + Jest' },
-      { value: 'supertest', name: 'Supertest' },
-      { value: 'none', name: 'None' },
-    ],
+    choices: apiChoices,
   });
 
   // 4. TMS
   const tms = await select({
     message: 'TMS provider:',
-    choices: [
-      { value: 'notion', name: 'Notion (Recommended)' },
-      { value: 'jira-xray', name: 'Jira + Xray' },
-      { value: 'jira-native', name: 'Jira Native' },
-      { value: 'azure-devops', name: 'Azure DevOps' },
-      { value: 'none', name: 'None (Fictional mode)' },
-    ],
+    choices: tmsChoices,
   });
 
   // Build config

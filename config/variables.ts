@@ -96,7 +96,7 @@ const {
 
 /**
  * The Atlassian site host, from `.agents/project.yaml` ->
- * `issue_tracker.atlassian_url`, falling back to `ATLASSIAN_URL`.
+ * `tracker.base_url`, falling back to `ATLASSIAN_URL`.
  *
  * The fallback is NOT the happy path — it exists so a project that has not yet
  * run `bun run agents:setup`, and any CI job still injecting the old secret,

@@ -138,11 +138,14 @@ function sameInstance(a: string, b: string): boolean {
 // ----------------------------------------------------------------------------
 
 /**
- * Reads `issue_tracker.atlassian_url` from `.agents/project.yaml`.
+ * Reads `tracker.base_url` from `.agents/project.yaml`.
  *
  * Returns `null` when the file is missing, unparseable, the field is absent, or
  * its value is `null` / blank — the boilerplate ships it `null` on purpose so a
  * template repo never carries a concrete site.
+ *
+ * Falls back to `issue_tracker.atlassian_url` for projects that have not yet
+ * migrated to the new `tracker:` section (backward compatibility).
  */
 export function reSystemtlassianUrlFromYaml(yamlPath: string = PROJECT_YAML_PATH): string | null {
   if (!existsSync(yamlPath)) { return null; }
@@ -154,9 +157,22 @@ export function reSystemtlassianUrlFromYaml(yamlPath: string = PROJECT_YAML_PATH
     return null;
   }
   if (parsed === null || typeof parsed !== 'object') { return null; }
-  const tracker = (parsed as Record<string, unknown>).issue_tracker;
-  if (tracker === null || typeof tracker !== 'object') { return null; }
-  return normalizeAtlassianUrl((tracker as Record<string, unknown>).atlassian_url as string);
+
+  // Try new `tracker.base_url` first
+  const trackerNew = (parsed as Record<string, unknown>).tracker;
+  if (trackerNew !== null && typeof trackerNew === 'object') {
+    const url = (trackerNew as Record<string, unknown>).base_url as string;
+    const normalized = normalizeAtlassianUrl(url);
+    if (normalized) { return normalized; }
+  }
+
+  // Fall back to old `issue_tracker.atlassian_url` for backward compatibility
+  const trackerOld = (parsed as Record<string, unknown>).issue_tracker;
+  if (trackerOld !== null && typeof trackerOld === 'object') {
+    return normalizeAtlassianUrl((trackerOld as Record<string, unknown>).atlassian_url as string);
+  }
+
+  return null;
 }
 
 // ----------------------------------------------------------------------------
@@ -192,7 +208,7 @@ export function resolveAtlassianInstance(options: ResolveOptions = {}): Resolved
   }
 
   throw new Error(
-    'Atlassian instance is not set. Fill `issue_tracker.atlassian_url` in '
+    'Atlassian instance is not set. Fill `tracker.base_url` in '
     + '`.agents/project.yaml` — it is the single source of truth, and it is versioned '
     + 'so the value shows up in a diff. Run `bun run agents:setup` for an interactive '
     + 'walkthrough. (`ATLASSIAN_URL` is NOT a `.env` variable anymore; it is read here '
@@ -207,7 +223,7 @@ export function resolveAtlassianInstance(options: ResolveOptions = {}): Resolved
 /** Human label for a run banner, e.g. `.agents/project.yaml`. */
 export function instanceSourceLabel(source: AtlassianUrlSource): string {
   return source === 'project.yaml'
-    ? '.agents/project.yaml -> issue_tracker.atlassian_url'
+    ? '.agents/project.yaml -> tracker.base_url'
     : 'ATLASSIAN_URL env fallback';
 }
 

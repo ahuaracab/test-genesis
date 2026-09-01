@@ -63,13 +63,16 @@ export async function syncResults(reportPath = 'reports/atc_results.json'): Prom
   );
 
   switch (config.tms.provider) {
-    case 'xray':
+    case 'jira-xray':
       return syncToXray(results);
-    case 'jira':
+    case 'jira-native':
       return syncToJiraDirect(results);
     case 'none':
       console.log('[SKIP] No TMS provider configured');
       return { provider: 'none', success: true, message: 'No provider configured' };
+    default:
+      console.log(`[SKIP] TMS provider ${config.tms.provider} does not support direct sync`);
+      return { provider: config.tms.provider, success: true, message: 'Provider does not support sync' };
   }
 }
 

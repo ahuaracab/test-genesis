@@ -64,7 +64,7 @@ function validateTmsConfig(): void {
 
   const missing: string[] = [];
 
-  if (config.tms.provider === 'xray') {
+  if (config.tms.provider === 'jira-xray') {
     if (!config.tms.xray.clientId) {
       missing.push('XRAY_CLIENT_ID');
     }
@@ -72,12 +72,12 @@ function validateTmsConfig(): void {
       missing.push('XRAY_CLIENT_SECRET');
     }
   }
-  else if (config.tms.provider === 'jira') {
+  else if (config.tms.provider === 'jira-native') {
     if (!config.tms.jira.url) {
       // Not an env var: the host comes from .agents/project.yaml. Naming the
       // variable here would send the operator to edit a file that no longer
       // carries it.
-      missing.push('issue_tracker.atlassian_url in .agents/project.yaml (set it with `bun run agents:setup`)');
+      missing.push('tracker.base_url in .agents/project.yaml (set it with `bun run agents:setup`)');
     }
     if (!config.tms.jira.user) {
       missing.push('ATLASSIAN_EMAIL');
